@@ -19,8 +19,9 @@ addresses. It is optional and off until both steps below are done. With it off, 
 - Administrators keep a PHAEMA password and two-step sign-in as a fallback if Microsoft is unavailable. The
   superuser made at installation always signs in with a PHAEMA password and is never linked to a Microsoft account.
 
-PHAEMA asks Microsoft only for the person's name, email address and (if you use them) groups. It does not read
-mail, files or calendars, and keeps no Microsoft password or token.
+PHAEMA asks Microsoft only for the person's name, email address and (if you use them) groups, and keeps no
+Microsoft password or token. Sending email from a shared mailbox and writing to a shared calendar are separate
+options with their own, narrowly limited permissions: see [microsoft-365.md](microsoft-365.md).
 
 ## Step 1: the council's IT team registers PHAEMA in Microsoft Entra
 

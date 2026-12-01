@@ -242,16 +242,18 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=False)
     SECURE_REDIRECT_EXEMPT = [r"^health/$"]
 
-# Email (reminders). Without EMAIL_HOST, emails are written to the log instead of being sent.
+# Email (reminders). Without EMAIL_HOST, emails are written to the log instead of being sent. PHAEMA's own backend
+# sends through the council's Microsoft 365 mailbox when that is switched on, and otherwise through this one.
+EMAIL_BACKEND = "apps.connectors.mail.EmailBackend"
 if env("EMAIL_HOST", default=""):
-    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    PHAEMA_FALLBACK_EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
     EMAIL_HOST = env("EMAIL_HOST")
     EMAIL_PORT = env.int("EMAIL_PORT", default=587)
     EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
     EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
     EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
 else:
-    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+    PHAEMA_FALLBACK_EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="PHAEMA <phaema@localhost>")
 
 # GOV.UK Notify, for emails to tenants (demands). Without a key, emails are recorded in PHAEMA but not sent.
@@ -293,6 +295,17 @@ PHAEMA_SSO_CLIENT_ID = env("PHAEMA_SSO_CLIENT_ID", default="")
 PHAEMA_SSO_CLIENT_SECRET = env("PHAEMA_SSO_CLIENT_SECRET", default="")
 # The name on the sign-in button: "Sign in with Microsoft".
 PHAEMA_SSO_NAME = env("PHAEMA_SSO_NAME", default="Microsoft")
+
+# Microsoft 365 email and calendar (stages 2 and 3), through Microsoft Graph as an app. Tenant, client ID and secret
+# default to the single sign-on app registration (the tenant read from PHAEMA_SSO_ISSUER); set these to use a
+# separate one. PHAEMA_M365_MAILBOX is the shared mailbox emails come from, such as estates@council.gov.uk;
+# PHAEMA_M365_CALENDAR_MAILBOX the mailbox whose calendar gets the key dates (the same one if blank). An
+# administrator then ticks each option in Module settings. See the technical manual, Microsoft 365.
+PHAEMA_M365_TENANT_ID = env("PHAEMA_M365_TENANT_ID", default="")
+PHAEMA_M365_CLIENT_ID = env("PHAEMA_M365_CLIENT_ID", default="")
+PHAEMA_M365_CLIENT_SECRET = env("PHAEMA_M365_CLIENT_SECRET", default="")
+PHAEMA_M365_MAILBOX = env("PHAEMA_M365_MAILBOX", default="")
+PHAEMA_M365_CALENDAR_MAILBOX = env("PHAEMA_M365_CALENDAR_MAILBOX", default="")
 
 # Fetch new monthly price index figures (CPI, CPIH, RPI) from the ONS website for index-linked rent reviews. Turn
 # off where the server cannot reach the internet, and upload the figures under Agreements, Index figures instead.

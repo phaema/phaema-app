@@ -882,11 +882,15 @@ def _new_token():
 
 
 class CalendarFeed(models.Model):
-    """A private web address for a user's lease events, for Outlook or any calendar app."""
+    """A private web address for a user's key dates, for Outlook or any calendar app."""
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="calendar_feed")
     token = models.CharField(max_length=64, unique=True, default=_new_token)
-    include_all = models.BooleanField(default=False, help_text=_("Include everyone's events, not just mine."))
+    include_all = models.BooleanField(default=False, help_text=_("Include everyone's dates, not just mine."))
+    kinds = models.JSONField(
+        default=list, blank=True,
+        help_text=_("Which kinds of date to include (see apps.core.keydates.KINDS). Empty means lease events only, "
+                    "as before this choice existed."))
     created_at = models.DateTimeField(auto_now_add=True)
 
     def regenerate(self):

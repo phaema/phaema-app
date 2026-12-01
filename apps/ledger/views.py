@@ -142,9 +142,9 @@ def run_email(request, pk):
         made = emails.send_run(run, request.user, again="again" in request.POST)
         if not made:
             messages.info(request, _("There were no demands left to email."))
-        elif notify.configured():
+        elif notify.can_send():
             failed = sum(1 for e in made if e.status == "failed")
-            messages.success(request, _("%(n)s demands sent to GOV.UK Notify.") % {"n": len(made) - failed})
+            messages.success(request, _("%(n)s demands sent.") % {"n": len(made) - failed})
             if failed:
                 messages.warning(request, _("%(n)s could not be sent. You can try them again below.") % {"n": failed})
         else:
@@ -158,7 +158,7 @@ def run_email(request, pk):
         subject, body = emails.compose(ready[0], settings)
         preview = {"to": ready[0].to, "subject": subject, "body": body}
     return render(request, "ledger/run_email.html", {
-        "run": run, "items": items, "ready": len(ready), "preview": preview, "configured": notify.configured(),
+        "run": run, "items": items, "ready": len(ready), "preview": preview, "configured": notify.can_send(),
         "no_address": sum(1 for d in items if not d.to),
         "failed": sum(1 for d in items if d.already and d.already.status == "failed"),
         "settings": settings,

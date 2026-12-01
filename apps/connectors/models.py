@@ -51,3 +51,20 @@ class SsoGroupMapping(models.Model):
     def __str__(self):
         gives = " and ".join(str(x) for x in (self.role, self.access_area) if x)
         return f"{self.label or self.group}: {gives or 'nothing'}"
+
+
+class OutlookEntry(models.Model):
+    """A key date PHAEMA has written to the council's shared Outlook calendar (Microsoft 365 stage 3), so the next
+    run can change or remove it instead of adding it again. Entries made by people in Outlook are never touched."""
+
+    key = models.CharField(max_length=80, unique=True, help_text=_("The key date's key, such as case-12."))
+    graph_id = models.CharField(max_length=255)
+    fingerprint = models.CharField(max_length=64, help_text=_("Changes when the date, title or link changes."))
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("shared calendar entry")
+        verbose_name_plural = _("shared calendar entries")
+
+    def __str__(self):
+        return self.key

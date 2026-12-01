@@ -141,6 +141,19 @@ class ModuleSettings(models.Model):
                     "must first put the service's details in the server settings file; until then this does "
                     "nothing. People are matched to their PHAEMA account by email address."))
 
+    m365_mail_enabled = models.BooleanField(
+        _("send emails from the council's Microsoft 365 mailbox"), default=False,
+        help_text=_("Reminders, account emails and tenant emails come from the shared mailbox the installer named "
+                    "(PHAEMA_M365_MAILBOX), and copies are kept in its Sent Items. Until the installer has set up "
+                    "the Microsoft 365 app registration this does nothing."))
+    m365_calendar_enabled = models.BooleanField(
+        _("put key dates in a shared Outlook calendar"), default=False,
+        help_text=_("Every hour, open lease events, case target dates, certificate renewals, remedial actions, "
+                    "planned maintenance, job target dates and document reviews are written to the calendar of "
+                    "the mailbox the installer named, for the next two years. Anyone given access to that "
+                    "calendar in Outlook sees them. Each person can also subscribe to their own feed under "
+                    "Calendar."))
+
     class SsoPasswords(models.TextChoices):
         UNLINKED = "unlinked", _("Only people without a council account (such as outside consultants), "
                                  "and administrators as a fallback")

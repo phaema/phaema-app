@@ -28,6 +28,7 @@ urlpatterns = [
     path("login/code/", two_step_views.login_code, name="login-code"),
     path("login/sso/", connector_views.sso_login, name="sso-login"),
     path("login/sso/callback/", connector_views.sso_callback, name="sso-callback"),
+    path("settings/microsoft-365/", connector_views.microsoft_365, name="microsoft-365"),
     path("account/two-step/", two_step_views.security, name="two-step"),
     path("account/set-password/<uidb64>/<token>/", auth_views.PasswordResetConfirmView.as_view(
         template_name="registration/set_password.html", success_url="/account/set-password/done/",
