@@ -13,7 +13,7 @@ BUILDING_TYPES = ("estate", "site", "building")
 
 
 def buildings():
-    return Property.objects.filter(property_type__in=BUILDING_TYPES).order_by("reference")
+    return Property.objects.filter(property_type__in=BUILDING_TYPES).order_by("reference").only("pk", "reference", "name")
 
 
 def surveyors():

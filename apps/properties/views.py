@@ -291,14 +291,19 @@ OCCUPATION_LABELS = dict(Property.Occupation.choices)
 
 
 def _features(queryset, role_for=None):
-    rows = queryset.annotate(gj=AsGeoJSON(Transform("boundary", 4326), precision=7))
+    from django.contrib.gis.gdal import CoordTransform, SpatialReference
+
+    rows = (queryset.annotate(gj=AsGeoJSON(Transform("boundary", 4326), precision=7))
+            .only("pk", "reference", "name", "property_type", "occupation", "easting", "northing", "parent_id"))
+    # One transformation for every point: setting one up for each property took most of the time on a large estate.
+    to_wgs84 = CoordTransform(SpatialReference(27700), SpatialReference(4326))
     features = []
     for p in rows:
         if p.gj:
             geometry = json.loads(p.gj)
         elif p.easting and p.northing:
             pt = Point(p.easting, p.northing, srid=27700)
-            pt.transform(4326)
+            pt.transform(to_wgs84)
             geometry = {"type": "Point", "coordinates": [round(pt.x, 7), round(pt.y, 7)]}
         else:
             continue

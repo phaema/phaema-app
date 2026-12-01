@@ -157,7 +157,8 @@ def item_action(request, pk):
 def backlog(request):
     """Backlog maintenance across the estate: open survey items by priority, element and year due."""
     get = request.GET
-    qs = surveys.open_items(SurveyItem.objects.select_related("survey__property", "job", "component"))
+    qs = surveys.open_items(SurveyItem.objects.select_related("survey__property", "job", "component")
+                            .defer("survey__property__boundary", "survey__report", "survey__notes"))
     qs = places.apply(qs, get, request.user, "survey__property")
     priority = get.get("priority", "")
     if priority in ("1", "2", "3", "4"):

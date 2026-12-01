@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+import contextvars
+
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
@@ -248,14 +250,37 @@ class ModuleSettings(models.Model):
     def save(self, *args, **kwargs):
         self.pk = 1
         super().save(*args, **kwargs)
+        _settings_cache.set(None)
 
     def delete(self, *args, **kwargs):
         pass  # The settings row cannot be deleted.
 
     @classmethod
     def load(cls):
+        """The council's settings. While a web request is being answered they are read once and kept until it
+        ends (see core.apps): pages asked for them many times over, once per property on the data standard page."""
+        cached = _settings_cache.get()
+        if cached is not None:
+            return cached
         obj, _created = cls.objects.get_or_create(pk=1)
+        if _in_request.get():
+            _settings_cache.set(obj)
         return obj
+
+
+# Per-request copy of the settings (ModuleSettings.load). Context variables keep each request's copy to itself.
+_in_request = contextvars.ContextVar("phaema_in_request", default=False)
+_settings_cache = contextvars.ContextVar("phaema_module_settings", default=None)
+
+
+def request_started(**kwargs):
+    _in_request.set(True)
+    _settings_cache.set(None)
+
+
+def request_finished(**kwargs):
+    _in_request.set(False)
+    _settings_cache.set(None)
 
 
 class AuditEntry(models.Model):

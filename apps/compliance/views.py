@@ -31,13 +31,16 @@ def _date(text, default=None):
 @compliance_view
 def home(request):
     today, get = date.today(), request.GET
-    qs = workflow.requirements()
+    everything = places.apply(workflow.requirements(), get, request.user, "property")
+    qs = everything
     if get.get("kind"):
         qs = qs.filter(kind__code=get["kind"])
     if get.get("responsible"):
         qs = qs.filter(responsible=get["responsible"])
-    qs = places.apply(qs, get, request.user, "property")
-    rows = workflow.statuses(qs, today)
+    # Statuses are worked out once for the summary and the list (twice took most of the time on a large estate).
+    all_rows = workflow.statuses(everything, today)
+    rows = [r for r in all_rows if (not get.get("kind") or r[0].kind.code == get["kind"])
+            and (not get.get("responsible") or r[0].responsible == get["responsible"])]
     show = get.get("show", "problems")
     if show == "problems":
         rows = [r for r in rows if r[1][0] != "green"]
@@ -48,7 +51,7 @@ def home(request):
         export_qs = ds.queryset().filter(pk__in=qs.values("pk")).order_by("property__reference", "kind__order")
         return export.download(request, "Compliance register", ds, export_qs)
     return render(request, "compliance/home.html", {
-        "summary": workflow.summary(today, places.apply(workflow.requirements(), get, request.user, "property")), "rows": rows[:500], "show": show, "today": today,
+        "summary": workflow.summary(today, rows=all_rows), "rows": rows[:500], "show": show, "today": today,
         "kinds": ComplianceType.objects.filter(active=True), "kind": get.get("kind", ""),
         "responsible": get.get("responsible", ""), "responsibles": Requirement.Responsible.choices,
         "place_filters": places.filters(get), "filtered": bool(get.get("building") or get.get("surveyor")),

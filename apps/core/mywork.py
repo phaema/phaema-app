@@ -41,11 +41,25 @@ def viewable(viewer):
 def property_ids(user):
     """Properties the surveyor manages, and every part of them (a surveyor who manages an estate manages its
     units)."""
-    ids = set()
-    for prop in Property.objects.filter(managing_surveyor=user):
-        ids.add(prop.pk)
-        ids.update(prop._descendant_ids())
-    return ids
+    roots = list(Property.objects.filter(managing_surveyor=user).values_list("pk", flat=True))
+    parts = _parts_of(roots)
+    return set(roots).union(*parts.values()) if roots else set()
+
+
+def _parts_of(roots):
+    """{property id: ids of all its parts}, from one read of the property tree (one query, not one per property:
+    on a county's estate My work had run over two hundred)."""
+    children = {}
+    for pk, parent in Property.objects.filter(parent__isnull=False).values_list("pk", "parent_id"):
+        children.setdefault(parent, []).append(pk)
+    found = {}
+    for root in roots:
+        ids, frontier = set(), [root]
+        while frontier:
+            frontier = [c for pk in frontier for c in children.get(pk, ()) if c not in ids and c != root]
+            ids.update(frontier)
+        found[root] = ids
+    return found
 
 
 def build(user, today=None, viewer=None):
@@ -307,10 +321,19 @@ def _properties(user):
     from apps.leases.events import live
     from apps.leases.models import Lease
 
+    props = list(Property.objects.filter(managing_surveyor=user).order_by("reference")[:60])
+    parts = _parts_of([p.pk for p in props])
+    every = {pk for p in props for pk in (p.pk, *parts[p.pk])}
+    # Each let agreement and the properties it covers, in one query.
+    covers, rents = {}, {}
+    for lease_id, prop_id, rent in (Lease.properties.through.objects.filter(
+            property_id__in=every, lease__in=live().filter(direction=Lease.Direction.OUT))
+            .values_list("lease_id", "property_id", "lease__annual_rent")):
+        covers.setdefault(prop_id, set()).add(lease_id)
+        rents[lease_id] = rent or 0
     rows = []
-    for p in Property.objects.filter(managing_surveyor=user).order_by("reference")[:60]:
-        ids = [p.pk, *p._descendant_ids()]
-        let = live().filter(properties__in=ids, direction=Lease.Direction.OUT).distinct()
-        rows.append({"property": p, "parts": len(ids) - 1, "leases": let.count(),
-                     "rent": sum((lease.annual_rent or 0 for lease in let), 0)})
+    for p in props:
+        leases = set().union(*(covers.get(pk, set()) for pk in (p.pk, *parts[p.pk])))
+        rows.append({"property": p, "parts": len(parts[p.pk]), "leases": len(leases),
+                     "rent": sum((rents[i] for i in leases), 0)})
     return rows
