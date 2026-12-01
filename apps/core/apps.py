@@ -10,6 +10,12 @@ class CoreConfig(AppConfig):
 
     def ready(self):
         from django.contrib.auth import get_user_model
+        from django.core import signals
+
+        from . import models as core_models
+
+        signals.request_started.connect(core_models.request_started, dispatch_uid="phaema-settings-start")
+        signals.request_finished.connect(core_models.request_finished, dispatch_uid="phaema-settings-finish")
 
         from .roles import ensure_roles, sync_staff_status
 

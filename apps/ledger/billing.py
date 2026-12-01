@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from django.db import transaction
-from django.db.models import Q, Sum
+from django.db.models import Exists, OuterRef, Sum
 
 from apps.core.models import ModuleSettings
 from apps.leases import workflow
@@ -240,19 +240,39 @@ def account(lease, today=None, charges=None, receipts=None):
                    unallocated=max(paying, Decimal("0")))
 
 
-def accounts(today=None, leases=None):
-    """Accounts for every lease with ledger activity, loaded efficiently."""
+def _has_ledger():
+    """Leases with any charge or receipt. Written as two EXISTS tests: joining both tables at once multiplied each
+    lease by its charges times its receipts, which took over half a minute on a county's ten years of rent."""
+    return (Exists(Charge.objects.filter(lease=OuterRef("pk"))) | Exists(Receipt.objects.filter(lease=OuterRef("pk"))))
+
+
+def accounts(today=None, leases=None, light=False):
+    """Accounts for every lease with ledger activity, loaded efficiently. light=True gives balances and arrears
+    only: each line's obj is then a plain copy of the charge or receipt with just the fields the sums use, which is
+    several times quicker on a large estate (for the arrears figures, not for statements)."""
     today = today or date.today()
-    qs = leases if leases is not None else Lease.objects.filter(Q(charges__isnull=False) | Q(receipts__isnull=False))
+    qs = (leases if leases is not None else Lease.objects.all()).filter(_has_ledger())
+    if light:
+        from types import SimpleNamespace
+
+        qs = list(qs.distinct().select_related("counterparty").prefetch_related("properties"))
+        ids = [lease.pk for lease in qs]
+        charges, receipts = {}, {}
+        for pk, lease_id, due, gross, credit_for in Charge.objects.filter(lease_id__in=ids).values_list(
+                "pk", "lease_id", "due_date", "gross", "credit_for_id"):
+            charges.setdefault(lease_id, []).append(
+                SimpleNamespace(pk=pk, due_date=due, gross=gross, credit_for_id=credit_for))
+        for pk, lease_id, received, amount in Receipt.objects.filter(lease_id__in=ids).values_list(
+                "pk", "lease_id", "received_on", "amount"):
+            receipts.setdefault(lease_id, []).append(SimpleNamespace(pk=pk, received_on=received, amount=amount))
+        return [account(lease, today, charges.get(lease.pk, []), receipts.get(lease.pk, [])) for lease in qs]
     qs = qs.distinct().select_related("counterparty").prefetch_related("charges", "receipts", "properties")
     return [account(lease, today, lease.charges.all(), lease.receipts.all()) for lease in qs]
 
 
 def arrears_summary(today=None, leases=None):
     """Totals across all accounts (or just these leases): overdue debt by age, and the number of leases in arrears."""
-    if leases is not None:
-        leases = leases.filter(Q(charges__isnull=False) | Q(receipts__isnull=False))
-    rows = [a for a in accounts(today, leases) if a.overdue > 0]
+    rows = [a for a in accounts(today, leases, light=True) if a.overdue > 0]
     bands = [(label, sum((dict(a.aged)[label] for a in rows), Decimal("0"))) for _l, label in AGE_BANDS]
     return {"accounts": sorted(rows, key=lambda a: -a.overdue), "total": sum((a.overdue for a in rows), Decimal("0")),
             "bands": bands, "count": len(rows)}

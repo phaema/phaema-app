@@ -21,7 +21,9 @@ def add_requirements(prop, kinds):
 
 
 def requirements(**filters):
+    # The property's boundary is never needed here and was most of the cost on a large estate.
     return (Requirement.objects.filter(active=True, **filters).select_related("property", "kind")
+            .defer("property__boundary")
             .prefetch_related(Prefetch("certificates", queryset=Certificate.objects.order_by("-issued_on", "-pk")
                                        .prefetch_related("actions"))))
 
@@ -42,21 +44,46 @@ def statuses(qs, today=None):
 def _status(req, today):
     cert = req.latest
     if cert is None:
+        return _rule(today, None, None, False)
+    return _rule(today, cert.expires_on, cert.result, any(a.done_on is None for a in cert.actions.all()))
+
+
+def _rule(today, expires_on, result, actions_open):
+    """The status of a requirement from its latest certificate (expires_on None: no certificate): the one rule for
+    the list and the totals."""
+    if expires_on is None:
         return ("red", "Missing", 0)
-    if cert.expires_on < today:
+    if expires_on < today:
         return ("red", "Expired", 1)
-    if cert.result == Certificate.Result.UNSATISFACTORY:
+    if result == Certificate.Result.UNSATISFACTORY:
         return ("red", "Unsatisfactory", 2)
-    if (cert.expires_on - today).days <= 60:
+    if (expires_on - today).days <= 60:
         return ("orange", "Expires soon", 3)
-    if any(a.done_on is None for a in cert.actions.all()):
+    if actions_open:
         return ("orange", "Actions open", 4)
     return ("green", "Valid", 5)
 
 
-def summary(today=None, qs=None):
+def quick_statuses(qs, today=None):
+    """[(requirement id, status)] for every requirement in qs, from one query and without loading the records:
+    for totals on a large estate (the full list loads every requirement, certificate and action)."""
+    from django.db.models import Exists, OuterRef, Subquery
+
     today = today or date.today()
-    rows = statuses(requirements() if qs is None else qs, today)
+    latest = Certificate.objects.filter(requirement=OuterRef("pk")).order_by("-issued_on", "-pk")
+    rows = qs.order_by().annotate(
+        cert=Subquery(latest.values("pk")[:1]), expires=Subquery(latest.values("expires_on")[:1]),
+        result=Subquery(latest.values("result")[:1]),
+        open_actions=Exists(Action.objects.filter(certificate=OuterRef("cert"), done_on__isnull=True)),
+    ).values_list("pk", "cert", "expires", "result", "open_actions")
+    return [(pk, _rule(today, expires if cert else None, result, open_)) for pk, cert, expires, result, open_ in rows]
+
+
+def summary(today=None, qs=None, rows=None):
+    """Totals for the requirements in qs (all of them if None), or for rows already worked out by statuses()."""
+    today = today or date.today()
+    if rows is None:
+        rows = quick_statuses(Requirement.objects.filter(active=True) if qs is None else qs, today)
     count = lambda *labels: sum(1 for _r, s in rows if s[1] in labels)  # noqa: E731
     return {
         "total": len(rows), "valid": count("Valid"), "missing": count("Missing"), "expired": count("Expired"),

@@ -103,6 +103,12 @@ Everything since 0.9.0 (10 to 28 November 2026).
   hold (#47).
 
 ### Changed
+- Faster on a large estate, after a trial on a fictional county (8,000 properties, 3,000 agreements, 100,000
+  rent charges and receipts, 20,000 jobs, 46,500 documents): the register's map data (59 seconds to about 1), the
+  rents home and arrears pages (over 35 seconds to about 5), the compliance overview (8 to about 3), the data
+  standard page (14 to about 2, from 8,000 queries to 13) and My work (243 queries to 43). Settings are now read
+  once per page. `make_large_estate` builds the fictional county in an empty database for anyone to repeat the
+  trial, and a test checks the busiest pages do not run more queries as an estate grows.
 - Minimum versions raised to those PHAEMA is tested with: Django REST framework 3.18.3, drf-spectacular
   0.30.0, python-docx 1.2.0 and pytest-django 4.14.0 (#107). Django stays on 5.2, the long-term support release.
 - The demonstration data is twice the size: two more fictional districts, Westbrook (DM-W, DL-06) and Kingsmere
