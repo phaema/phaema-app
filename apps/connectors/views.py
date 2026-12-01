@@ -75,3 +75,50 @@ def sso_callback(request):
         return _back_to_sign_in(request, str(err))
     login(request, user, backend=sso.BACKEND)
     return redirect(_safe_next(request, pending.get("next")))
+
+
+# ---------------------------------------------------------------- Microsoft 365 email and calendar: a check page
+
+def microsoft_365(request):
+    """For administrators: what the installer has set, the two options, and a way to try each before relying on
+    it. The client secret is never shown."""
+    from django.core.exceptions import PermissionDenied
+    from django.shortcuts import render
+
+    from apps.core.models import ModuleSettings
+    from apps.core.roles import is_administrator
+
+    from . import graph
+
+    if not request.user.is_authenticated:
+        return redirect(reverse("login") + "?next=" + request.path)
+    if not is_administrator(request.user):
+        raise PermissionDenied
+    module_settings = ModuleSettings.load()
+    if request.method == "POST" and graph.configured():
+        try:
+            if "test_email" in request.POST:
+                if not request.user.email:
+                    messages.error(request, "Your PHAEMA account has no email address to send the test to.")
+                else:
+                    graph.send_mail([request.user.email], "PHAEMA test email",
+                                    "This is a test email from PHAEMA, sent through Microsoft 365 from "
+                                    f"{graph.mailbox()}. If you can read it, emails from the shared mailbox work.")
+                    messages.success(request, f"A test email was sent from {graph.mailbox()} to {request.user.email}.")
+            elif "sync_calendar" in request.POST and graph.calendar_on():
+                from .outlook import sync
+
+                done = sync()
+                messages.success(request, "Shared calendar updated: {added} added, {changed} changed, {removed} "
+                                          "removed, {left} left for the next update.".format(**done))
+        except graph.GraphError as err:
+            messages.error(request, str(err))
+        return redirect("microsoft-365")
+    from .models import OutlookEntry
+
+    return render(request, "connectors/microsoft_365.html", {
+        "configured": graph.configured(), "tenant": graph.tenant(), "client_id": graph.client_id(),
+        "has_secret": bool(graph.client_secret()), "mailbox": graph.mailbox(),
+        "calendar_mailbox": graph.calendar_mailbox(), "settings": module_settings,
+        "entries": OutlookEntry.objects.count(),
+    })

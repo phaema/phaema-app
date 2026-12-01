@@ -41,6 +41,21 @@ For each kind of event, list how many days before the date to send reminders, se
 `180,90,30`. Tick or untick **Weekly overdue reminders** to turn
 Monday reminders about overdue events on or off. See [reminders and calendar](reminders.md).
 
+## Microsoft 365 email and calendar
+
+Once the installer has connected PHAEMA to the council's Microsoft 365 (technical manual, Microsoft 365), an
+administrator opens **Manage data**, **Module settings**, and under **Microsoft 365 email and calendar** ticks:
+
+- **send emails from the council's Microsoft 365 mailbox**: reminders, account emails and tenant emails come from
+  the shared mailbox, such as estates@council.gov.uk, with copies in its Sent Items. This replaces GOV.UK Notify for
+  tenant emails while it is on.
+- **put key dates in a shared Outlook calendar**: every hour, the council's key dates for the next two years are
+  written to the shared mailbox's calendar, as all-day entries with a link back to PHAEMA. Give people access to
+  that calendar in Outlook.
+
+Before ticking them, open **Settings, Microsoft 365** (the link is under the options) and select **Send me a test
+email**. The same page has **Update the calendar now**.
+
 ## Welsh (Cymraeg)
 
 Councils in Wales provide Welsh interfaces for software where one exists, under the Welsh Language Standards. To

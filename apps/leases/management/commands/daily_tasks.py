@@ -45,6 +45,16 @@ class Command(BaseCommand):
             from apps.maintenance.workflow import auto_raise
 
             jobs = auto_raise()
+        from apps.connectors import graph
+
+        if graph.calendar_on():
+            from apps.connectors.outlook import sync
+
+            try:
+                calendar = sync()
+                self.stdout.write(f"Shared Outlook calendar: {calendar}.")
+            except graph.GraphError as err:  # logged by graph; the rest of the housekeeping has already run
+                self.stderr.write(f"Shared Outlook calendar not updated: {err}")
         self.stdout.write(f"Rents updated: {rents}. Cases opened: {cases}. Planned jobs raised: {jobs}. "
                           f"Reminder emails sent: {emails}. Accounts closed (access ended): {closed}. "
                           f"Index figures added: {indices}. Arrears cases opened by credit control: {chased}.")

@@ -234,6 +234,8 @@ def rent_step_delete(request, pk):
 
 @login_required
 def calendar_settings(request):
+    from apps.core import keydates
+
     feed, _created = CalendarFeed.objects.get_or_create(user=request.user)
     if request.method == "POST":
         if "regenerate" in request.POST:
@@ -241,11 +243,14 @@ def calendar_settings(request):
             messages.success(request, _("A new calendar address has been made. The old one no longer works."))
         else:
             feed.include_all = request.POST.get("include_all") == "1"
-            feed.save(update_fields=["include_all"])
+            feed.kinds = [k for k in keydates.KINDS if request.POST.get(f"kind_{k}") == "1"] or ["events"]
+            feed.save(update_fields=["include_all", "kinds"])
             messages.success(request, _("Calendar settings saved."))
         return redirect("leases:calendar")
     url = request.build_absolute_uri(f"/calendar/{feed.token}.ics")
-    return render(request, "leases/calendar.html", {"feed": feed, "feed_url": url,
+    chosen = feed.kinds or ["events"]
+    kinds = [(k, _(label), k in chosen) for k, label in keydates.KINDS.items()]
+    return render(request, "leases/calendar.html", {"feed": feed, "feed_url": url, "kinds": kinds,
                                                     "webcal_url": url.replace("https://", "webcal://", 1)
                                                     .replace("http://", "webcal://", 1)})
 
@@ -272,29 +277,29 @@ def _fold(line):
 
 
 def calendar_feed(request, token):
-    """Read-only iCalendar feed of open lease events. The token in the address acts as the password."""
+    """Read-only iCalendar feed of the person's key dates. The token in the address acts as the password."""
+    from apps.core.keydates import key_dates
+
     feed = get_object_or_404(CalendarFeed.objects.select_related("user"), token=token)
     user = feed.user
     if not user.is_active or not has_role(user):
         return HttpResponse(status=404)
-    events = LeaseEvent.objects.filter(status__in=workflow.OPEN).select_related("lease", "lease__counterparty")
-    if not feed.include_all:
-        events = events.filter(assigned_to=user)
+    dates = key_dates(user, include_all=feed.include_all, kinds=feed.kinds or ["events"], limit=2000)
     stamp = datetime.now(dt_timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     host = request.get_host()
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PHAEMA//Lease events//EN", "CALSCALE:GREGORIAN",
-             "METHOD:PUBLISH", f"X-WR-CALNAME:{_ics_escape('PHAEMA lease events')}"]
-    for e in events[:2000]:
-        url = request.build_absolute_uri(e.get_absolute_url())
-        end = e.due_date + timedelta(days=1)
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PHAEMA//Key dates//EN", "CALSCALE:GREGORIAN",
+             "METHOD:PUBLISH", f"X-WR-CALNAME:{_ics_escape('PHAEMA')}"]
+    for k in dates:
+        url = request.build_absolute_uri(k.path)
+        uid = f"phaema-event-{k.key[6:]}" if k.key.startswith("event-") else f"phaema-{k.key}"
         lines += [
             "BEGIN:VEVENT",
-            f"UID:phaema-event-{e.pk}@{host}",
+            f"UID:{uid}@{host}",
             f"DTSTAMP:{stamp}",
-            f"DTSTART;VALUE=DATE:{e.due_date:%Y%m%d}",
-            f"DTEND;VALUE=DATE:{end:%Y%m%d}",
-            f"SUMMARY:{_ics_escape(f'{e.display_title}: {e.lease.counterparty.name} ({e.lease.reference})')}",
-            f"DESCRIPTION:{_ics_escape(f'{e.get_status_display()}. Open in PHAEMA: {url}')}",
+            f"DTSTART;VALUE=DATE:{k.on:%Y%m%d}",
+            f"DTEND;VALUE=DATE:{k.on + timedelta(days=1):%Y%m%d}",
+            f"SUMMARY:{_ics_escape(k.title)}",
+            f"DESCRIPTION:{_ics_escape(f'{k.detail}. Open in PHAEMA: {url}' if k.detail else f'Open in PHAEMA: {url}')}",
             f"URL:{url}",
             "TRANSP:TRANSPARENT",
             "END:VEVENT",

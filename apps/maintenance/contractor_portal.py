@@ -229,7 +229,7 @@ def sign_in(request):
             request.session[PENDING_KEY] = account.pk if may_sign_in(account) else 0
             if request.session[PENDING_KEY] and not _limited(f"contractor-codes:{email}", CODES_PER_HOUR):
                 _email, code = send_code(account)
-                if settings.PHAEMA_PORTAL_SHOW_CODES and not notify.configured():
+                if settings.PHAEMA_PORTAL_SHOW_CODES and not notify.can_send():
                     request.session[SHOWN_KEY] = code
             return redirect("contractor:code")
     return render(request, "contractor/sign_in.html", {"form": form})

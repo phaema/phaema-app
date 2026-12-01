@@ -13,7 +13,15 @@ from .models import OutgoingEmail
 
 
 def configured():
+    """GOV.UK Notify has a key and a template."""
     return bool(settings.PHAEMA_NOTIFY_API_KEY and settings.PHAEMA_NOTIFY_TEMPLATE_ID)
+
+
+def can_send():
+    """Tenant emails really go out: through the council's Microsoft 365 mailbox, or through Notify."""
+    from apps.connectors import graph
+
+    return graph.mail_on() or configured()
 
 
 def _client():
@@ -23,8 +31,21 @@ def _client():
 
 
 def send(email: OutgoingEmail, body=None):
-    """Pass a saved email to Notify, if a key is set, and record what happened. `body` sends different text from the
-    one recorded, for emails such as sign-in codes whose secret part must not be kept."""
+    """Pass a saved email to the council's Microsoft 365 mailbox when that is switched on, otherwise to Notify if a
+    key is set, and record what happened. `body` sends different text from the one recorded, for emails such as
+    sign-in codes whose secret part must not be kept."""
+    from apps.connectors import graph
+
+    if graph.mail_on():
+        try:
+            graph.send_mail([email.to], email.subject, body if body is not None else email.body)
+        except graph.GraphError as exc:
+            email.status, email.error = OutgoingEmail.Status.FAILED, str(exc)[:2000]
+            email.save(update_fields=["status", "error"])
+            return email
+        email.status, email.sent_at = OutgoingEmail.Status.SENT, timezone.now()
+        email.save(update_fields=["status", "sent_at"])
+        return email
     if not configured():
         email.status = OutgoingEmail.Status.RECORDED
         email.save(update_fields=["status"])

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Microsoft 365 email and calendar{% endblock %}
+{% block help_page %}settings{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-l">Microsoft 365 email and calendar</h1>
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">PHAEMA can send its emails from the council's shared mailbox and keep key dates in a shared Outlook calendar. The installer sets up the connection in the server settings file; you then switch each one on in <a class="govuk-link" href="{% url 'admin:core_modulesettings_changelist' %}">Module settings</a>.</p>
+<h2 class="govuk-heading-m">Connection</h2>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Microsoft tenant</dt><dd class="govuk-summary-list__value">{{ tenant|default:"Not set" }}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">App (client) ID</dt><dd class="govuk-summary-list__value">{{ client_id|default:"Not set" }}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Client secret</dt><dd class="govuk-summary-list__value">{% if has_secret %}Set (not shown){% else %}Not set{% endif %}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Emails come from</dt><dd class="govuk-summary-list__value">{{ mailbox|default:"Not set" }}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Calendar of</dt><dd class="govuk-summary-list__value">{{ calendar_mailbox|default:"Not set" }}</dd></div>
+</dl>
+{% if not configured %}
+<div class="govuk-inset-text">Not set up yet. The installer needs to add the Microsoft 365 settings to the server settings file and restart PHAEMA. See the technical manual, Microsoft 365.</div>
+{% else %}
+<h2 class="govuk-heading-m">Email from the shared mailbox</h2>
+<p class="govuk-body">{% if settings.m365_mail_enabled %}<strong class="govuk-tag govuk-tag--green">On</strong> PHAEMA's emails come from {{ mailbox }}.{% else %}<strong class="govuk-tag govuk-tag--grey">Off</strong> PHAEMA's emails are sent the usual way.{% endif %}</p>
+<p class="govuk-body">Try it first: a test email goes from {{ mailbox }} to your own address{% if user.email %}, {{ user.email }}{% endif %}, whether or not the option is on.</p>
+<form method="post">{% csrf_token %}<button class="govuk-button govuk-button--secondary" name="test_email" value="1" data-module="govuk-button" data-prevent-double-click="true">Send me a test email</button></form>
+<h2 class="govuk-heading-m">Shared Outlook calendar</h2>
+{% if settings.m365_calendar_enabled %}
+<p class="govuk-body"><strong class="govuk-tag govuk-tag--green">On</strong> Key dates are written to the calendar of {{ calendar_mailbox }} every hour. PHAEMA is keeping {{ entries }} entr{{ entries|pluralize:"y,ies" }} there.</p>
+<form method="post">{% csrf_token %}<button class="govuk-button govuk-button--secondary" name="sync_calendar" value="1" data-module="govuk-button" data-prevent-double-click="true">Update the calendar now</button></form>
+{% else %}
+<p class="govuk-body"><strong class="govuk-tag govuk-tag--grey">Off</strong> Switch it on in Module settings, then come back here to update the calendar straight away.</p>
+{% endif %}
+{% endif %}
+</div></div>
+{% endblock %}

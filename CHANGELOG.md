@@ -27,6 +27,14 @@ Everything since 0.9.0 (10 to 28 November 2026).
   (Manage data, API tokens), or set `PHAEMA_API_PASSWORD_SIGN_IN=True` while you move them over.
 
 ### Added
+- Microsoft 365 email and calendar (stages 2 and 3, optional, off by default). PHAEMA can send its emails, tenant
+  emails included, from the council's shared mailbox through Microsoft Graph, and keep key dates in a shared
+  Outlook calendar, updated every hour. Permissions are limited to the one mailbox with Exchange Online's
+  role-based access for applications. A Microsoft 365 page lets administrators check the settings, send a test
+  email and update the calendar at once. Setup: `docs/microsoft-365.md`.
+- Calendar feeds now offer case target dates, certificate renewals and remedial actions, planned maintenance and
+  job target dates, and document reviews as well as lease events, each person choosing what to include. Existing
+  feeds keep lease events only until changed, with the same entry IDs.
 - Contractor portal (optional, off by default) at `/contractor/`: people at contractors the council invites sign
   in with an emailed code to see their firm's issued works orders, accept them (with an attendance date) or decline
   them with a reason, add progress notes with photos, and report the work done with the cost, invoice reference

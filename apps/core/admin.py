@@ -36,6 +36,11 @@ class ModuleSettingsAdmin(admin.ModelAdmin):
                             "description": "Sign in with Microsoft 365 or another sign-in service. See Help, "
                                            "Users and roles. Roles and access areas can follow the service's "
                                            "groups: add them under Sign-in group mappings."}),
+        ("Microsoft 365 email and calendar", {
+            "fields": ["m365_mail_enabled", "m365_calendar_enabled"],
+            "description": "Needs the installer to set up the Microsoft 365 app registration first (technical "
+                           "manual, Microsoft 365). <a href=\"/settings/microsoft-365/\">Check the Microsoft 365 "
+                           "settings and send a test email</a>."}),
         ("Reminders", {"fields": ["reminder_days_review", "reminder_days_notice", "reminder_days_break",
                                   "reminder_days_expiry", "reminder_days_option", "reminder_days_other", "overdue_reminders"]}),
     ]
