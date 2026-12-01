@@ -55,6 +55,14 @@ class Command(BaseCommand):
                 self.stdout.write(f"Shared Outlook calendar: {calendar}.")
             except graph.GraphError as err:  # logged by graph; the rest of the housekeeping has already run
                 self.stderr.write(f"Shared Outlook calendar not updated: {err}")
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from apps.core.models import Heartbeat, SecurityEvent
+
+        SecurityEvent.objects.filter(at__lt=timezone.now() - timedelta(days=365)).delete()
+        Heartbeat.beat("housekeeping")
         self.stdout.write(f"Rents updated: {rents}. Cases opened: {cases}. Planned jobs raised: {jobs}. "
                           f"Reminder emails sent: {emails}. Accounts closed (access ended): {closed}. "
                           f"Index figures added: {indices}. Arrears cases opened by credit control: {chased}.")

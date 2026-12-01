@@ -9,10 +9,15 @@ all of them check passwords through the same sign-in backend.
 The counts are kept in the shared cache (a table in the database), so every web worker sees the same numbers.
 """
 import hashlib
+import logging
 import time
 
 from django.conf import settings
 from django.core.cache import cache
+
+# Failed and refused sign-ins go to this logger, so a council can send them to its security monitoring. A pause is
+# also kept as a SecurityEvent, which the hourly health check reports to administrators.
+security_log = logging.getLogger("phaema.security")
 
 
 def client_ip(request):
@@ -42,21 +47,50 @@ def _recent(key):
 def _limits(username, request):
     out = []
     if username:
-        out.append((_key("account", username), settings.PHAEMA_SIGNIN_MAX_PER_ACCOUNT))
+        out.append(("account", _key("account", username), settings.PHAEMA_SIGNIN_MAX_PER_ACCOUNT))
     if request is not None:
-        out.append((_key("ip", client_ip(request)), settings.PHAEMA_SIGNIN_MAX_PER_ADDRESS))
+        out.append(("address", _key("ip", client_ip(request)), settings.PHAEMA_SIGNIN_MAX_PER_ADDRESS))
     return out
 
 
 def blocked(username, request):
     """Whether sign-in for this account, or from this connection, is paused after too many wrong passwords."""
-    return any(len(_recent(key)) >= limit for key, limit in _limits(username, request))
+    if any(len(_recent(key)) >= limit for _kind, key, limit in _limits(username, request)):
+        security_log.warning("Sign-in refused while paused: account %r from %s", _clip(username),
+                             client_ip(request) if request is not None else "unknown")
+        return True
+    return False
 
 
 def record_failure(username, request):
     now = time.time()
-    for key, _limit in _limits(username, request):
-        cache.set(key, [*_recent(key), now][-200:], settings.PHAEMA_SIGNIN_WINDOW_SECONDS)
+    address = client_ip(request) if request is not None else ""
+    security_log.info("Wrong password: account %r from %s", _clip(username), address or "unknown")
+    paused = []
+    for kind, key, limit in _limits(username, request):
+        times = [*_recent(key), now][-200:]
+        cache.set(key, times, settings.PHAEMA_SIGNIN_WINDOW_SECONDS)
+        if len(times) == limit:  # this failure reached the limit, so sign-in is paused from now
+            paused.append(kind)
+    if paused:
+        _record_pause(username, address, paused)
+
+
+def _clip(username):
+    return str(username or "")[:150]
+
+
+def _record_pause(username, address, kinds):
+    from .models import SecurityEvent
+
+    what = " and ".join("this account" if k == "account" else "this address" for k in kinds)
+    security_log.warning("Sign-in paused for %s minutes for %s: account %r from %s", minutes(), what,
+                         _clip(username), address or "unknown")
+    try:
+        SecurityEvent.objects.create(kind=SecurityEvent.Kind.PAUSED, username=_clip(username),
+                                     address=(address or "")[:64], detail=f"Paused for {what}")
+    except Exception:  # never let the record stop the sign-in page answering
+        security_log.exception("Could not record the sign-in pause")
 
 
 def clear(username):

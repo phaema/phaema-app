@@ -575,6 +575,51 @@ class ApiToken(models.Model):
         return not self.resources or resource in self.resources
 
 
+class SecurityEvent(models.Model):
+    """Something the council's security team may want to know about. Kept for a year, then removed by the daily
+    housekeeping; the hourly health check tells administrators about recent ones."""
+
+    class Kind(models.TextChoices):
+        PAUSED = "paused", _("Sign-in paused after repeated wrong passwords")
+
+    at = models.DateTimeField(_("when"), auto_now_add=True, db_index=True)
+    kind = models.CharField(_("what happened"), max_length=20, choices=Kind.choices)
+    username = models.CharField(_("account tried"), max_length=150, blank=True)
+    address = models.CharField(_("from address"), max_length=64, blank=True)
+    detail = models.CharField(_("detail"), max_length=255, blank=True)
+
+    class Meta:
+        ordering = ["-at"]
+        verbose_name = _("security event")
+        verbose_name_plural = _("security events")
+
+    def __str__(self):
+        return f"{self.get_kind_display()} ({self.username or '-'}, {self.address or '-'}) at {self.at:%Y-%m-%d %H:%M}"
+
+
+class Heartbeat(models.Model):
+    """When something that should happen regularly last happened: the hourly housekeeping, a backup, a restore
+    test, the last alert sent. Read by the health check."""
+
+    name = models.CharField(max_length=40, unique=True)
+    at = models.DateTimeField()
+    detail = models.TextField(blank=True)
+
+    def __str__(self):
+        return f"{self.name} at {self.at:%Y-%m-%d %H:%M}"
+
+    @classmethod
+    def beat(cls, name, detail=""):
+        from django.utils import timezone
+
+        obj, _created = cls.objects.update_or_create(name=name, defaults={"at": timezone.now(), "detail": detail})
+        return obj
+
+    @classmethod
+    def last(cls, name):
+        return cls.objects.filter(name=name).first()
+
+
 class OutgoingEmail(models.Model):
     """An email PHAEMA has sent, or recorded for sending, through GOV.UK Notify: kept so the estates team can see
     what each tenant was sent, when, and whether it went."""

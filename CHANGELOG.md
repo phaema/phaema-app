@@ -9,12 +9,20 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
-Everything since 0.9.0 (10 to 28 November 2026).
+Everything since 0.9.0 (10 November to 1 December 2026).
 
 ### Before updating
 - If your proxy or a customisation loads scripts, fonts or map tiles from another address, list it in
   `PHAEMA_CSP_IMG_SOURCES` or `PHAEMA_CSP_CONNECT_SOURCES`, or set `PHAEMA_CSP_REPORT_ONLY=True` first and check the
   browser console.
+- PHAEMA now refuses to start a public site (an `https://` PHAEMA_BASE_URL with DEBUG off) whose database password
+  is missing, short or a published example, whose cookies are not secure, or that shows tenant portal codes
+  without being a test site. The error says what to change. Sites set up by `deploy/install-server.sh` pass.
+- Every setting in `.env` now reaches the web and scheduler containers. Until now only the settings listed in
+  `docker-compose.yml` did, so Microsoft 365, GOV.UK Notify, CSP and some other settings in `.env` had no effect in
+  Docker. Check `.env` for settings you added and no longer want before updating.
+- Servers set up before this release: to have administrators emailed about problems every hour, add the health
+  check to cron (`15 * * * * root cd /opt/phaema && ./phaema.sh health --alert`), as the installer now does.
 - New Python package `notifications-python-client` (GOV.UK Notify): the installer's update script installs it. To
   send emails to tenants, set `PHAEMA_NOTIFY_API_KEY` and `PHAEMA_NOTIFY_TEMPLATE_ID`; without them, emails are
   recorded in PHAEMA but not sent. Never set `PHAEMA_PORTAL_SHOW_CODES` on a live site.
@@ -27,6 +35,17 @@ Everything since 0.9.0 (10 to 28 November 2026).
   (Manage data, API tokens), or set `PHAEMA_API_PASSWORD_SIGN_IN=True` while you move them over.
 
 ### Added
+- Operational checks. `./phaema.sh health` checks the database, the hourly housekeeping, free disk space, the
+  last backup, the last restore test, emails to tenants that were refused and paused sign-ins; with `--alert` it
+  emails administrators (and `PHAEMA_ALERT_EMAILS`) about problems, at most once a day for the same ones.
+  `/health/full/` gives each result to a monitoring service that sends `PHAEMA_HEALTH_TOKEN`.
+- `./phaema.sh restore-test` restores a backup into a separate database, compares it with the live one table by
+  table, checks the change log's lock and that every document and photo is in the files backup, times it, and
+  records the result. The live data is not touched. Run it at least every three months.
+- Sign-in security log: wrong passwords and refusals go to the `phaema.security` logger, and each pause is kept as
+  a security event (Manage data, Security events, administrators only, kept a year).
+- Tests now run on PostgreSQL 17, the version PHAEMA runs on, and every change is checked by a backup-and-restore
+  run in CI.
 - Microsoft 365 email and calendar (stages 2 and 3, optional, off by default). PHAEMA can send its emails, tenant
   emails included, from the council's shared mailbox through Microsoft Graph, and keep key dates in a shared
   Outlook calendar, updated every hour. Permissions are limited to the one mailbox with Exchange Online's

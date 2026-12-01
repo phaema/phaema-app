@@ -3,7 +3,17 @@ from django import forms
 from django.contrib import admin
 
 from .admin_users import PhaemaUserAdmin
-from .models import AccessArea, AccountRequest, ApiToken, AuditEntry, Cover, ModuleSettings, OutgoingEmail, TextCopy
+from .models import (
+    AccessArea,
+    AccountRequest,
+    ApiToken,
+    AuditEntry,
+    Cover,
+    ModuleSettings,
+    OutgoingEmail,
+    SecurityEvent,
+    TextCopy,
+)
 
 
 @admin.register(ModuleSettings)
@@ -329,6 +339,38 @@ class OutgoingEmailAdmin(admin.ModelAdmin):
 
     def has_change_permission(self, request, obj=None):
         return request.method in ("GET", "HEAD") and super().has_view_permission(request, obj)
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(SecurityEvent)
+class SecurityEventAdmin(admin.ModelAdmin):
+    """Sign-in pauses and other security events: a record for administrators only, never changed here."""
+    list_display = ["at", "kind", "username", "address", "detail"]
+    list_filter = ["kind"]
+    search_fields = ["username", "address"]
+    date_hierarchy = "at"
+
+    def get_readonly_fields(self, request, obj=None):
+        return [f.name for f in self.model._meta.fields]
+
+    def _admin(self, request):
+        from .roles import is_administrator
+
+        return is_administrator(request.user)
+
+    def has_module_permission(self, request):
+        return self._admin(request)
+
+    def has_view_permission(self, request, obj=None):
+        return self._admin(request)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
 
     def has_delete_permission(self, request, obj=None):
         return False

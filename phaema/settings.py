@@ -266,6 +266,14 @@ PHAEMA_PORTAL_IDLE_MINUTES = env.int("PHAEMA_PORTAL_IDLE_MINUTES", default=30)
 # The web address of this PHAEMA, used for links in emails, e.g. https://phaema.example.gov.uk
 PHAEMA_BASE_URL = env("PHAEMA_BASE_URL", default="http://localhost:8000")
 
+# Health and alerts. Every hour the server's cron job runs './phaema.sh health --alert', which emails administrators
+# (and anyone listed in PHAEMA_ALERT_EMAILS) when something needs fixing. PHAEMA_HEALTH_TOKEN, if set, lets a
+# monitoring service read /health/full/ by sending it as a bearer token. Below PHAEMA_HEALTH_MIN_FREE_GB of free
+# disk (or 10%), the disk check fails.
+PHAEMA_ALERT_EMAILS = env.list("PHAEMA_ALERT_EMAILS", default=[])
+PHAEMA_HEALTH_TOKEN = env("PHAEMA_HEALTH_TOKEN", default="")
+PHAEMA_HEALTH_MIN_FREE_GB = env.float("PHAEMA_HEALTH_MIN_FREE_GB", default=2.0)
+
 # How long a "forgotten your password" link works for, in minutes.
 PHAEMA_PASSWORD_RESET_MINUTES = env.int("PHAEMA_PASSWORD_RESET_MINUTES", default=60)
 

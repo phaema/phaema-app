@@ -22,6 +22,11 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    # Every setting in .env reaches PHAEMA. The list under 'environment' below adds defaults and wins where both set
+    # a value; DATABASE_URL is always built here from DB_PASSWORD.
+    env_file:
+      - path: .env
+        required: false
     environment:
       DATABASE_URL: postgis://phaema:${DB_PASSWORD:-phaema-local}@db:5432/phaema
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env - ./phaema.sh start makes one}
@@ -44,6 +49,9 @@ services:
       PHAEMA_SIGNIN_MAX_PER_ACCOUNT: ${PHAEMA_SIGNIN_MAX_PER_ACCOUNT:-10}
       PHAEMA_SIGNIN_MAX_PER_ADDRESS: ${PHAEMA_SIGNIN_MAX_PER_ADDRESS:-50}
       PHAEMA_API_PASSWORD_SIGN_IN: ${PHAEMA_API_PASSWORD_SIGN_IN:-False}
+      PHAEMA_ALERT_EMAILS: ${PHAEMA_ALERT_EMAILS:-}
+      PHAEMA_HEALTH_TOKEN: ${PHAEMA_HEALTH_TOKEN:-}
+      PHAEMA_HEALTH_MIN_FREE_GB: ${PHAEMA_HEALTH_MIN_FREE_GB:-2}
       EMAIL_HOST: ${EMAIL_HOST:-}
       EMAIL_PORT: ${EMAIL_PORT:-587}
       EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
@@ -64,10 +72,17 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    # Every setting in .env reaches PHAEMA. The list under 'environment' below adds defaults and wins where both set
+    # a value; DATABASE_URL is always built here from DB_PASSWORD.
+    env_file:
+      - path: .env
+        required: false
     environment:
       DATABASE_URL: postgis://phaema:${DB_PASSWORD:-phaema-local}@db:5432/phaema
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env - ./phaema.sh start makes one}
       PHAEMA_BASE_URL: ${PHAEMA_BASE_URL:-http://localhost:8000}
+      BEHIND_HTTPS_PROXY: ${BEHIND_HTTPS_PROXY:-False}
+      PHAEMA_ALERT_EMAILS: ${PHAEMA_ALERT_EMAILS:-}
       EMAIL_HOST: ${EMAIL_HOST:-}
       EMAIL_PORT: ${EMAIL_PORT:-587}
       EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
