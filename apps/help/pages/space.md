@@ -75,9 +75,12 @@ site. On a site visit sheet, an administrator can include the occupation and its
 equivalent and the **source** (for example the HR establishment list). The latest figure on or before the date
 shown is used.
 
-With hybrid working, people based in a building against desks overstates how much the space is used. Occupancy
-surveys (counts at set times over a week or two) and imported desk booking or door counter figures are later
-stages. PHAEMA records counts only, never named people.
+With hybrid working, people based in a building against desks overstates how much the space is used. **Occupancy
+counts** answer that: a count of the people present at set times over a week or two, made by a department's
+property liaison on their phone (see [Your buildings](occupier-contacts.md)) or by the estates team in **Manage
+data**, **Occupancy counts**. The building page shows the average and peak present over the last four weeks, against
+the places in what was counted. Imported desk booking or door counter figures are a later stage. PHAEMA records
+counts only, never named people.
 
 ## Public use
 

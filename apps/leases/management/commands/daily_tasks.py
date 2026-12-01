@@ -62,6 +62,9 @@ class Command(BaseCommand):
         from apps.core.models import Heartbeat, SecurityEvent
 
         SecurityEvent.objects.filter(at__lt=timezone.now() - timedelta(days=365)).delete()
+        from apps.space.department import send_reminders as confirmation_reminders
+
+        emails += confirmation_reminders(settings.PHAEMA_BASE_URL)
         Heartbeat.beat("housekeeping")
         self.stdout.write(f"Rents updated: {rents}. Cases opened: {cases}. Planned jobs raised: {jobs}. "
                           f"Reminder emails sent: {emails}. Accounts closed (access ended): {closed}. "

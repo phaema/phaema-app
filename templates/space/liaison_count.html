@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block help_page %}occupier-contacts{% endblock %}
+{% block breadcrumbs %}<div class="govuk-breadcrumbs"><ol class="govuk-breadcrumbs__list">
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'occupier:home' %}">{% translate "Your buildings" %}</a></li>
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'occupier:building' object.pk %}">{{ object.name }}</a></li></ol></div>{% endblock %}
+{% block title %}{% translate "Record an occupancy count" %}{% endblock %}
+{% block content %}
+{% if messages %}{% for m in messages %}<div class="govuk-{% if m.tags == 'error' %}error-summary{% else %}notification-banner govuk-notification-banner--success{% endif %}" role="alert"><p class="govuk-body govuk-!-margin-bottom-0">{{ m }}</p></div>{% endfor %}{% endif %}
+{% if errors %}<div class="govuk-error-summary" role="alert" tabindex="-1"><h2 class="govuk-error-summary__title">{% translate "There is a problem" %}</h2><div class="govuk-error-summary__body"><ul class="govuk-list govuk-error-summary__list">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div></div>{% endif %}
+<span class="govuk-caption-l">{{ object.name }}</span>
+<h1 class="govuk-heading-l">{% translate "Record an occupancy count" %}</h1>
+<p class="govuk-body">{% translate "Count everyone present in the space now, including visitors working there. Counts only: no names." %}</p>
+<form method="post" novalidate>{% csrf_token %}
+  {% if occupiers|length > 1 %}<div class="govuk-form-group"><label class="govuk-label" for="occupier">{% translate "Occupier" %}</label>
+    <select class="govuk-select" id="occupier" name="occupier">{% for o in occupiers %}<option value="{{ o.pk }}">{{ o.name }}</option>{% endfor %}</select></div>
+  {% else %}<input type="hidden" name="occupier" value="{{ occupiers.0.pk }}">{% endif %}
+  <div class="govuk-form-group"><label class="govuk-label" for="space">{% translate "Where" %}</label>
+    <select class="govuk-select" id="space" name="space"><option value="">{% translate "All of our space in the building" %}</option>{% for s in spaces %}<option value="{{ s.pk }}">{{ s }}{% if s.capacity %} ({% blocktranslate with n=s.capacity %}{{ n }} places{% endblocktranslate %}){% endif %}</option>{% endfor %}</select></div>
+  <div class="govuk-form-group"><label class="govuk-label govuk-label--m" for="present">{% translate "People present" %}</label>
+    <input class="govuk-input govuk-input--width-4" id="present" name="present" type="text" inputmode="numeric" autocomplete="off" required></div>
+  <div class="govuk-form-group"><label class="govuk-label" for="counted_at">{% translate "When (leave as now unless you are entering an earlier count)" %}</label>
+    <input class="govuk-input govuk-input--width-20" id="counted_at" name="counted_at" type="datetime-local"></div>
+  <div class="govuk-form-group"><label class="govuk-label" for="notes">{% translate "Notes (optional)" %}</label>
+    <input class="govuk-input" id="notes" name="notes" type="text" maxlength="255"></div>
+  <button class="govuk-button" data-module="govuk-button">{% translate "Record count" %}</button>
+</form>
+{% if summaries %}<h2 class="govuk-heading-m">{% blocktranslate %}Last {{ days }} days{% endblocktranslate %}</h2>
+<ul class="govuk-list">{% for c in summaries %}<li><strong>{{ c.label }}</strong>: {% blocktranslate with n=c.counts a=c.average p=c.peak %}{{ n }} counts, average {{ a }}, peak {{ p }}{% endblocktranslate %}{% if c.places %} {% blocktranslate with n=c.places ap=c.average_percent pp=c.peak_percent %}of {{ n }} places ({{ ap }}% and {{ pp }}%){% endblocktranslate %}{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% if recent %}<h2 class="govuk-heading-m">{% translate "Recent counts" %}</h2>
+<ul class="govuk-list">{% for c in recent %}<li>{{ c.counted_at|date:"D j M, H:i" }}: {{ c.space|default:c.occupier.name }}, {{ c.present }}{% if c.percent is not None %} ({{ c.percent }}%){% endif %}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

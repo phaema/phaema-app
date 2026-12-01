@@ -48,6 +48,23 @@
 
 {% if sharing %}{% include "space/_building_costs.html" %}{% endif %}
 
+{% if count_summaries %}
+<h2 class="govuk-heading-m">{% translate "Occupancy counts, last four weeks" %}</h2>
+<table class="govuk-table">
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "Counted" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Counts" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Average present" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Peak" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for c in count_summaries %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell">{{ c.label }}{% if c.places %}<br><span class="govuk-body-s">{% blocktranslate with n=c.places %}{{ n }} places{% endblocktranslate %}</span>{% endif %}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ c.counts }}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ c.average }}{% if c.average_percent is not None %} ({{ c.average_percent }}%){% endif %}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ c.peak }}{% if c.peak_percent is not None %} ({{ c.peak_percent }}%){% endif %}</td></tr>{% endfor %}</tbody>
+</table>
+<p class="govuk-body-s">{% translate "Counts of people present at set times, entered by departments or the estates team (Manage data, Occupancy counts). Unlike headcount, they show how much the space is actually used." %}</p>
+{% endif %}
+
 {% if figures %}
 <h2 class="govuk-heading-m">{% translate "Public use" %}</h2>
 <table class="govuk-table">

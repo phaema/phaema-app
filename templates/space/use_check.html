@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block title %}{% translate "Check a public use figure" %}{% endblock %}
+{% block help_page %}occupier-contacts{% endblock %}
+{% block content %}
+<span class="govuk-caption-l">{{ item.building.reference }} {{ item.building.name }}</span>
+<h1 class="govuk-heading-l">{% translate "Check a public use figure from a department" %}</h1>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Figure" %}</dt><dd class="govuk-summary-list__value">{{ item.measure.name }}: {{ item.value|floatformat:0|intcomma }} {{ item.measure.unit }}{% if item.available %} {% blocktranslate with a=item.available|floatformat:0|intcomma p=item.percent %}out of {{ a }} ({{ p }}%){% endblocktranslate %}{% endif %}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Period" %}</dt><dd class="govuk-summary-list__value">{{ item.period_start|date:"j F Y" }} to {{ item.period_end|date:"j F Y" }}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Before that" %}</dt><dd class="govuk-summary-list__value">{% if earlier %}{{ earlier.value|floatformat:0|intcomma }}, {{ earlier.period_start|date:"j M Y" }} to {{ earlier.period_end|date:"j M Y" }}{% else %}{% translate "No earlier figure" %}{% endif %}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Entered by" %}</dt><dd class="govuk-summary-list__value">{{ item.source }}</dd></div>
+</dl>
+{% if item.checked_on %}<p class="govuk-body">{% blocktranslate with who=item.checked_by.get_full_name d=item.checked_on|date:"j F Y" %}Checked by {{ who }} on {{ d }}.{% endblocktranslate %}</p>
+{% else %}<form method="post">{% csrf_token %}<button class="govuk-button" data-module="govuk-button">{% translate "Mark as checked" %}</button></form>
+<p class="govuk-body-s">{% translate "If the figure looks wrong, contact the person who entered it. An administrator can correct it in Manage data, Public use figures." %}</p>{% endif %}
+{% endblock %}

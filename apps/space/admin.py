@@ -10,11 +10,13 @@ from .models import (
     CostSharing,
     FixedShare,
     Headcount,
+    OccupancyCount,
     Occupation,
     Occupier,
     Space,
     UseFigure,
     UseMeasure,
+    YearlyConfirmation,
 )
 
 
@@ -153,10 +155,18 @@ class UseMeasureAdmin(admin.ModelAdmin):
 @admin.register(UseFigure)
 class UseFigureAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("building", "measure", "period_start", "period_end", "value", "available", "source",
-                    "entered_by")
-    list_filter = ("measure",)
+                    "entered_by", "checked")
+    list_filter = ("measure", "from_department")
     autocomplete_fields = ("building",)
-    fields = ("building", "measure", ("period_start", "period_end"), ("value", "available"), "source")
+    fields = ("building", "measure", ("period_start", "period_end"), ("value", "available"), "source",
+              "from_department", ("checked_by", "checked_on"))
+    readonly_fields = ("from_department", "checked_by", "checked_on")
+
+    @admin.display(description="Checked")
+    def checked(self, obj):
+        if not obj.from_department:
+            return "–"
+        return f"{obj.checked_on:%d %b %Y}" if obj.checked_on else "Waiting"
 
     @admin.display(description="Entered by")
     def entered_by(self, obj):
@@ -253,3 +263,29 @@ class CostSharingAdmin(_CostsOnly, _BuildingChoices, admin.ModelAdmin):
     autocomplete_fields = ("building",)
     fields = ("building", "method", "notes")
     inlines = [FixedShareInline]
+
+
+@admin.register(OccupancyCount)
+class OccupancyCountAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+    list_display = ("building", "space", "occupier", "counted_at", "present", "places", "from_department")
+    list_filter = ("from_department", "occupier")
+    autocomplete_fields = ("building",)
+    date_hierarchy = "counted_at"
+    fields = ("building", "space", "occupier", "counted_at", ("present", "places"), "notes", "from_department")
+    readonly_fields = ("from_department",)
+
+
+@admin.register(YearlyConfirmation)
+class YearlyConfirmationAdmin(admin.ModelAdmin):
+    """Answers from departments: read here, dealt with from the confirmation page (not changed in Manage data)."""
+    list_display = ("occupier", "building", "year_starting", "answer", "confirmed_on", "dealt_with_on")
+    list_filter = ("year_starting", "answer")
+
+    def get_readonly_fields(self, request, obj=None):
+        return [f.name for f in self.model._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return request.method in ("GET", "HEAD") and super().has_view_permission(request, obj)

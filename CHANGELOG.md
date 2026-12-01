@@ -35,6 +35,14 @@ Everything since 0.9.0 (10 November to 1 December 2026).
   (Manage data, API tokens), or set `PHAEMA_API_PASSWORD_SIGN_IN=True` while you move them over.
 
 ### Added
+- Departments' pages, the remaining stages (space module). Property liaisons can record **occupancy counts** on a
+  phone (people present at set times; average and peak shown against the places) and **public use figures** for
+  the managing surveyor to check. Each building page shows **building safety at a glance** (compliance status and
+  open remedial actions, read only). From each April, liaisons are asked whether PHAEMA's details for each building
+  are **still right**; changes go to the managing surveyor, who replies, and Space, Yearly confirmations lists who
+  has answered (one reminder email each April). **Costs to the department** (area, cost per m² and per person, with
+  and without notional rent) show only when an administrator ticks "Show departments their costs" in Module
+  settings.
 - Operational checks. `./phaema.sh health` checks the database, the hourly housekeeping, free disk space, the
   last backup, the last restore test, emails to tenants that were refused and paused sign-ins; with `--alert` it
   emails administrators (and `PHAEMA_ALERT_EMAILS`) about problems, at most once a day for the same ones.

@@ -19,6 +19,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import TimeStampedModel
@@ -302,6 +303,12 @@ class UseFigure(TimeStampedModel):
         _("out of"), max_digits=12, decimal_places=1, null=True, blank=True, validators=[MinValueValidator(0)],
         help_text=_("Optional: the most there could have been, for example hours open, so a percentage is shown."))
     source = models.CharField(_("source"), max_length=200, blank=True)
+    from_department = models.BooleanField(
+        _("entered by the department"), default=False,
+        help_text=_("Entered by an occupier's property liaison; the managing surveyor checks it."))
+    checked_by = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("checked by"), null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name="+")
+    checked_on = models.DateField(_("checked on"), null=True, blank=True)
 
     class Meta:
         ordering = ["building", "measure", "-period_start"]
@@ -321,6 +328,85 @@ class UseFigure(TimeStampedModel):
         if self.available:
             return (Decimal(str(self.value)) / Decimal(str(self.available)) * 100).quantize(Decimal("0.1"))
         return None
+
+
+class OccupancyCount(TimeStampedModel):
+    """An occupancy survey count: how many people were in a space (or an occupier's part of a building) at one
+    moment. A survey is a series of counts over a week or two; the average and the peak show how well the space is
+    used. Counts of people only, never names."""
+
+    building = models.ForeignKey(Property, verbose_name=_("building"), on_delete=models.CASCADE,
+                                 related_name="occupancy_counts")
+    space = models.ForeignKey(Space, verbose_name=_("space"), null=True, blank=True, on_delete=models.CASCADE,
+                              related_name="occupancy_counts",
+                              help_text=_("Leave blank for all of the occupier's space in the building."))
+    occupier = models.ForeignKey(Occupier, verbose_name=_("occupier"), null=True, blank=True,
+                                 on_delete=models.CASCADE, related_name="occupancy_counts")
+    counted_at = models.DateTimeField(_("counted at"), default=timezone.now)
+    present = models.PositiveIntegerField(_("people present"))
+    places = models.PositiveIntegerField(_("places"), null=True, blank=True,
+                                         help_text=_("Desks or places in what was counted, when it was counted."))
+    notes = models.CharField(_("notes"), max_length=255, blank=True)
+    from_department = models.BooleanField(_("entered by the department"), default=False)
+
+    class Meta:
+        ordering = ["building", "-counted_at"]
+        verbose_name = _("occupancy count")
+        verbose_name_plural = _("occupancy counts")
+
+    def __str__(self):
+        where = self.space or self.occupier or self.building
+        return f"{where}: {self.present} at {timezone.localtime(self.counted_at):%d %b %Y %H:%M}"
+
+    def percent(self):
+        if self.places:
+            return (Decimal(self.present) / Decimal(self.places) * 100).quantize(Decimal("1"))
+        return None
+
+
+class YearlyConfirmation(TimeStampedModel):
+    """A department's answer, once each financial year from April, to "is this still right?" for a building."""
+
+    class Answer(models.TextChoices):
+        CORRECT = "correct", _("Still right")
+        CHANGES = "changes", _("Something has changed")
+
+    occupier = models.ForeignKey(Occupier, verbose_name=_("occupier"), on_delete=models.CASCADE,
+                                 related_name="confirmations")
+    building = models.ForeignKey(Property, verbose_name=_("building"), on_delete=models.CASCADE,
+                                 related_name="occupier_confirmations")
+    year_starting = models.PositiveSmallIntegerField(_("financial year starting"))
+    answer = models.CharField(_("answer"), max_length=10, choices=Answer.choices)
+    changes = models.TextField(_("what has changed"), blank=True)
+    confirmed_by = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("answered by"), null=True,
+                                     blank=True, on_delete=models.SET_NULL, related_name="+")
+    confirmed_on = models.DateField(_("answered on"), default=date.today)
+    dealt_with_by = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("dealt with by"), null=True,
+                                      blank=True, on_delete=models.SET_NULL, related_name="+")
+    dealt_with_on = models.DateField(_("dealt with on"), null=True, blank=True)
+    reply = models.TextField(_("reply to the department"), blank=True)
+
+    class Meta:
+        ordering = ["-year_starting", "building", "occupier"]
+        constraints = [models.UniqueConstraint(fields=["occupier", "building", "year_starting"],
+                                               name="one_confirmation_per_year")]
+        verbose_name = _("yearly confirmation")
+        verbose_name_plural = _("yearly confirmations")
+
+    def __str__(self):
+        return f"{self.occupier} at {self.building}, {financial_year_label(self.year_starting)}: " \
+               f"{self.get_answer_display()}"
+
+    def get_absolute_url(self):
+        return reverse("space:confirmation", args=[self.pk])
+
+    @property
+    def year_label(self):
+        return financial_year_label(self.year_starting)
+
+    @property
+    def needs_action(self):
+        return self.answer == self.Answer.CHANGES and self.dealt_with_on is None
 
 
 # ---------------------------------------------------------------- costs (module level 2)

@@ -47,10 +47,45 @@ def _civic_centre():
 
 
 def load(today=None):
+    found = _load(today)
+    _occupancy_counts(today or date.today())
+    return found
+
+
+def _occupancy_counts(today):
+    """A fortnight's occupancy counts by the Housing Services liaison at the civic centre, morning and afternoon."""
+    from datetime import datetime, time, timedelta
+
+    from django.utils import timezone
+
+    from . import department
+    from .models import OccupancyCount
+
+    housing = Occupier.objects.filter(name="Housing Services").first()
+    civic = Property.objects.filter(reference=CIVIC).first()
+    if housing is None or civic is None or OccupancyCount.objects.filter(building=civic).exists():
+        return
+    places = department.places_for(civic, housing)
+    pattern = [31, 38, 44, 36, 22, 29, 41, 46, 39, 18]  # Monday to Friday, two weeks: quiet Fridays
+    day, made = today - timedelta(days=14), 0
+    while made < len(pattern):
+        day += timedelta(days=1)
+        if day.weekday() >= 5:
+            continue
+        for hour, factor in ((10, 1), (14, Decimal("0.85"))):
+            OccupancyCount.objects.create(
+                building=civic, occupier=housing, places=places, from_department=True,
+                counted_at=timezone.make_aware(datetime.combine(day, time(hour, 0))),
+                present=int(pattern[made] * factor), notes="Demonstration count")
+        made += 1
+
+
+def _load(today=None):
     today = today or date.today()
     modules = ModuleSettings.load()
-    if not (modules.space_enabled and modules.space_costing_enabled):
-        modules.space_enabled = modules.space_costing_enabled = True
+    if not (modules.space_enabled and modules.space_costing_enabled and modules.department_costs_visible):
+        # The demonstration shows departments their costs too; a council chooses this in Module settings.
+        modules.space_enabled = modules.space_costing_enabled = modules.department_costs_visible = True
         modules.save()
     ensure_measures()
     ensure_cost_lines()
@@ -169,6 +204,10 @@ def remove():
     get_user_model().objects.filter(username=LIAISON).delete()
     demo = Property.objects.filter(reference__startswith="DM-")
     UseFigure.objects.filter(building__in=demo).delete()
+    from .models import OccupancyCount, YearlyConfirmation
+
+    OccupancyCount.objects.filter(building__in=demo).delete()
+    YearlyConfirmation.objects.filter(building__in=demo).delete()
     BuildingCost.objects.filter(building__in=demo).delete()
     Headcount.objects.filter(building__in=demo).delete()
     Occupation.objects.filter(building__in=demo).delete()
