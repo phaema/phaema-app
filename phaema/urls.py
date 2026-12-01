@@ -46,6 +46,7 @@ urlpatterns = [
         template_name="registration/change_password_done.html"), name="change-password-done"),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("health/", core_views.health, name="health"),
+    path("health/full/", core_views.health_full, name="health-full"),
     path("request-account/", account_requests.request_account, name="request-account"),
     path("changes/", core_views.change_list, name="changes"),
     path("people/hand-over/", handover_views.hand_over, name="hand-over"),

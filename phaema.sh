@@ -17,8 +17,11 @@ Usage: ./phaema.sh <command>
   reminders    Send any lease event reminders that are due now
   logs         Show live logs (press Ctrl+C to stop watching)
   status       Show whether PHAEMA is running
+  health       Check that PHAEMA is working properly (--alert: email administrators about problems)
   backup       Save a copy of the database and uploaded files to the backups folder
   restore FILE Replace ALL data with a database backup (and its matching files backup, if any)
+  restore-test [FILE]  Restore a backup (the newest if none given) into a separate database, check it
+               against the live one and record the result. Live data is not touched.
   prune-backups N  Keep only the newest N backups
   reset-demo   Test sites only: wipe everything, reload the demo data and keep the sign-ins
                (--if-due: only if PHAEMA_DEMO_RESET_HOURS have passed since the last reset)
@@ -66,13 +69,38 @@ case "${1:-}" in
   reminders) compose exec web python manage.py send_reminders "${@:2}" ;;
   logs)    compose logs -f ;;
   status)  compose ps ;;
+  health)  compose exec -T web python manage.py check_health "${@:2}" ;;
   backup)
     mkdir -p backups
     stamp="$(date +%Y%m%d-%H%M%S)"
     file="backups/phaema-$stamp.sql.gz"
     compose exec -T db pg_dump -U phaema phaema | gzip > "$file"
     compose exec -T web tar -czf - -C /app media > "backups/media-$stamp.tar.gz"
+    compose exec -T web python manage.py record_backup "$(basename "$file")"
     echo "Saved $file and backups/media-$stamp.tar.gz" ;;
+  restore-test)
+    file="${2:-$(ls -1t backups/phaema-*.sql.gz 2>/dev/null | head -n 1)}"
+    [ -f "$file" ] || { echo "No backup found. Usage: ./phaema.sh restore-test [backups/phaema-YYYYMMDD-HHMMSS.sql.gz]"; exit 1; }
+    echo "Restoring $file into a separate test database (live data is not touched)..."
+    began=$(date +%s)
+    testdb=phaema_restore_test
+    compose exec -T db psql -U phaema -d postgres -q -c "DROP DATABASE IF EXISTS $testdb WITH (FORCE);" -c "CREATE DATABASE $testdb OWNER phaema;"
+    gunzip -c "$file" | compose exec -T db psql -U phaema -d "$testdb" -q -v ON_ERROR_STOP=1 >/dev/null
+    media="${file/phaema-/media-}"; media="${media%.sql.gz}.tar.gz"
+    list=()
+    if [ -f "$media" ]; then
+      tar -tzf "$media" > backups/.restore-test-files   # also proves the files backup can be read in full
+      compose cp backups/.restore-test-files web:/tmp/restore-test-files
+      list=(--media-list /tmp/restore-test-files)
+    else
+      echo "No matching files backup ($media): only the database is checked."
+    fi
+    secs=$(( $(date +%s) - began ))
+    result=0
+    compose exec -T web python manage.py restore_report --database "$testdb" --seconds "$secs" --record "${list[@]}" || result=$?
+    compose exec -T db psql -U phaema -d postgres -q -c "DROP DATABASE IF EXISTS $testdb WITH (FORCE);"
+    rm -f backups/.restore-test-files
+    exit "$result" ;;
   restore)
     [ -f "${2:-}" ] || { echo "Usage: ./phaema.sh restore backups/phaema-YYYYMMDD-HHMMSS.sql.gz"; exit 1; }
     read -r -p "This REPLACES ALL PHAEMA data with $2. Type RESTORE to confirm: " answer

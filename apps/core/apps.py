@@ -12,6 +12,7 @@ class CoreConfig(AppConfig):
         from django.contrib.auth import get_user_model
         from django.core import signals
 
+        from . import checks  # noqa: F401 - registers the live-settings checks
         from . import models as core_models
 
         signals.request_started.connect(core_models.request_started, dispatch_uid="phaema-settings-start")

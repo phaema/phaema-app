@@ -132,6 +132,12 @@ cat > /etc/cron.d/phaema-backup <<EOF
 EOF
 chmod 644 /etc/cron.d/phaema-backup
 
+step "Hourly health check, emailing administrators about problems"
+cat > /etc/cron.d/phaema-health <<EOF
+15 * * * * root cd $APP_DIR && ./phaema.sh health --alert >> /var/log/phaema-health.log 2>&1
+EOF
+chmod 644 /etc/cron.d/phaema-health
+
 step "Checking the public address"
 for _ in $(seq 1 30); do
   if curl -fs "https://$DOMAIN/health/" >/dev/null 2>&1; then

@@ -303,3 +303,24 @@ def health(request):
     with connection.cursor() as cursor:
         cursor.execute("SELECT 1")
     return JsonResponse({"status": "ok"})
+
+
+def health_full(request):
+    """Each health check's result, for a monitoring service that sends PHAEMA_HEALTH_TOKEN as a bearer token.
+    Only the names and results: the messages can name accounts and stay on the server."""
+    import hmac
+
+    from django.conf import settings
+
+    from . import health as checks
+
+    token = settings.PHAEMA_HEALTH_TOKEN
+    sent = request.META.get("HTTP_AUTHORIZATION", "").removeprefix("Bearer ").strip()
+    if not token or not hmac.compare_digest(sent.encode(), token.encode()):
+        raise Http404
+    results = checks.run()
+    overall = "problem" if checks.problems(results) else "ok"
+    response = JsonResponse({"status": overall, "checks": {r.name: r.status for r in results}},
+                            status=200 if overall == "ok" else 503)
+    response["Cache-Control"] = "no-store"
+    return response
