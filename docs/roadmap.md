@@ -33,8 +33,10 @@ PHAEMA is in alpha (0.9.x). The first eight weeks built the core (below); the fe
 | 26 November 2026 | External review fixes: file access by record, API model checks, bulk changes in the change log | Done |
 | 27 November 2026 | Departments see their own buildings: property liaisons record headcount for the managing surveyor to check | Done |
 | 27 November 2026 | Emailing demands through GOV.UK Notify; tenant portal in three phases (account, demands and documents; repairs, requests, service charges and certificates; messages, insurance, deposit and payment plans); repair reports and requests shared by tenants and departments; procurement pack sections for the portal | Done |
+| 28 November to 1 December 2026 | Migration toolkit (trial runs, control totals, sign-off, saved column matching, documents in bulk); condition surveys and backlog maintenance; contractor portal; Microsoft 365 email and shared calendar; large-estate trial at county and unitary scale with performance fixes; user manual rewritten for readability; operational assurance (sign-in security log, live-settings checks, health checks and alerts, restore tests, PostgreSQL 17 in CI) | Done |
+| 2 December 2026 | Departments' remaining stages: occupancy counts and public use figures, building safety at a glance, the yearly April check, and costs to the department behind a council switch | Done |
 | Before live use of the tenant portal | Pilot with a few tenants; CREST penetration test of `/tenant/`; independent accessibility audit | Planned |
-| Before beta | Microsoft 365 email and calendar; property events pipeline; annual health check; site visit sheet level B; repository mirror | Planned |
+| Before beta | Repository mirror; release 0.10.0; Welsh draft brought up to date; trial council | Planned |
 
 ## Future work
 
@@ -69,4 +71,4 @@ Integrations with other systems are one optional module in the main repository, 
 
 ### Other later releases
 
-Estate casework, live finance/legal/CRM connectors, a contractor portal, more of the departments' stages (occupancy surveys, the yearly April check, a building safety summary, costs to the department), condition surveys and lifecycle planning, full Golden Thread information management (ISO 19650, COBie, IFC), review of the Welsh translation by a qualified translator (see [translating](translating.md)).
+Estate casework, live finance/legal/CRM connectors, imported desk booking and door counter figures, lifecycle planning, full Golden Thread information management (ISO 19650, COBie, IFC), review of the Welsh translation by a qualified translator (see [translating](translating.md)).
