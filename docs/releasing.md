@@ -24,6 +24,12 @@ with notes, and an entry in [CHANGELOG.md](../CHANGELOG.md).
 6. On GitHub, create a release from the tag. Paste the changelog entry as the notes.
 7. Update the test site, then tell early adopters (mailing list or user group) with a link to the notes.
 
+## Support periods
+
+How long each release gets security fixes is in [SECURITY.md](../SECURITY.md#supported-versions). When a release
+comes out, update the table there in the same pull request: the new version becomes current, and the previous one
+gets fixes for critical and high-severity problems for three months (while below 1.0).
+
 ## Security fixes
 
 A fix for a reported vulnerability goes out as a patch release as soon as it is ready, with a short note in the

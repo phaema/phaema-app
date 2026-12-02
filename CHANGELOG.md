@@ -9,9 +9,16 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
-Everything since 0.9.0 (10 November to 1 December 2026).
+Nothing yet.
+
+## 0.10.0 (2 December 2026)
+
+Everything since 0.9.0 (10 November to 2 December 2026): the last alpha release before beta. Supported as set out in
+[SECURITY.md](SECURITY.md#supported-versions).
 
 ### Before updating
+- Take a backup first (`./phaema.sh backup`): this release has many migrations, and they are not reversed
+  automatically. After updating, `./phaema.sh restore-test` proves the backup can be restored.
 - If your proxy or a customisation loads scripts, fonts or map tiles from another address, list it in
   `PHAEMA_CSP_IMG_SOURCES` or `PHAEMA_CSP_CONNECT_SOURCES`, or set `PHAEMA_CSP_REPORT_ONLY=True` first and check the
   browser console.
