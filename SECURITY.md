@@ -4,7 +4,7 @@ PHAEMA holds council property, lease and financial records, and some personal da
 This page says how to report a security problem, what protection is built in today, what is not yet done, and how
 security will be assured before councils use PHAEMA for live work.
 
-PHAEMA is in **alpha**. It has not yet had an independent penetration test or accessibility audit, and it should not
+PHAEMA is in **alpha** (release 0.10.0, the last before beta). It has not yet had an independent penetration test or accessibility audit, and it should not
 be used for live estate management until it has.
 
 ## Reporting a vulnerability
@@ -29,8 +29,24 @@ in the release notes.
 
 ## Supported versions
 
-Fixes are made on the `main` branch. Councils running PHAEMA should update with `./phaema.sh update`. Numbered
-releases with release notes and a security support period for each will start before the first council goes live.
+PHAEMA is released as numbered versions (see [CHANGELOG.md](CHANGELOG.md) and [docs/releasing.md](docs/releasing.md)).
+Run a release, not whatever is on `main`, which is where development happens.
+
+| Version | Security fixes |
+|---|---|
+| 0.10.x (current) | Yes |
+| 0.9.x and earlier | No: update to 0.10 |
+
+While PHAEMA is below 1.0 (alpha and beta):
+
+- Security fixes are released as a patch of the current version (for example 0.10.1) as soon as they are ready.
+- When a new minor version or the first beta comes out, the previous one still gets fixes for critical and
+  high-severity problems for **three months**, so councils trying PHAEMA have time to update.
+- Each release says under **Before updating** what, if anything, has to be done.
+
+From 1.0, the first version a council runs live, each minor version is intended to get security fixes for at least
+**12 months** after it is released. That period will be confirmed with the first live councils and any support
+partner, and set out here before 1.0.
 
 ## Protection built in
 

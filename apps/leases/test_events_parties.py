@@ -39,6 +39,12 @@ def setup(db):
           next_review_date=date(2012, 1, 1), review_basis="om_up")  # ended: never counted
     lease("G", com, party=landlord, direction="in", term_start=date(2004, 1, 1), term_end=date(2100, 1, 1),
           annual_rent=Decimal("750"))
+    # Saving builds the event records as at the real date, which drops events already past (such as D's break
+    # notice on 1 December 2026); build them again as at this test's date.
+    from apps.leases.workflow import sync_events
+
+    for obj in Lease.objects.all():
+        sync_events(obj, TODAY)
     return {"tenant": tenant, "guarantor": guarantor, "review_overdue": review_overdue}
 
 

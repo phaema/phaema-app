@@ -206,7 +206,7 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 50,
 }
 # The release number: keep in step with the release tag on GitHub (v0.9.0 and so on).
-PHAEMA_VERSION = "0.9.0"
+PHAEMA_VERSION = "0.10.0"
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "PHAEMA API",
