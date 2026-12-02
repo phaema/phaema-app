@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block help_page %}occupier-contacts{% endblock %}
+{% block breadcrumbs %}<div class="govuk-breadcrumbs"><ol class="govuk-breadcrumbs__list">
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'occupier:home' %}">{% translate "Your buildings" %}</a></li>
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'occupier:building' object.pk %}">{{ object.name }}</a></li></ol></div>{% endblock %}
+{% block title %}{% translate "Give public use figures" %}{% endblock %}
+{% block content %}
+{% if messages %}{% for m in messages %}<div class="govuk-{% if m.tags == 'error' %}error-summary{% else %}notification-banner govuk-notification-banner--success{% endif %}" role="alert"><p class="govuk-body govuk-!-margin-bottom-0">{{ m }}</p></div>{% endfor %}{% endif %}
+{% if errors %}<div class="govuk-error-summary" role="alert" tabindex="-1"><h2 class="govuk-error-summary__title">{% translate "There is a problem" %}</h2><div class="govuk-error-summary__body"><ul class="govuk-list govuk-error-summary__list">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div></div>{% endif %}
+<span class="govuk-caption-l">{{ object.name }}</span>
+<h1 class="govuk-heading-l">{% translate "Give public use figures" %}</h1>
+<p class="govuk-body">{% translate "For buildings used by the public, such as libraries, leisure centres and community halls: visits, bookings or hours used over a period. Your estates contact checks each figure." %}</p>
+<form method="post" novalidate>{% csrf_token %}
+  {% if occupiers|length > 1 %}<div class="govuk-form-group"><label class="govuk-label" for="occupier">{% translate "Occupier" %}</label>
+    <select class="govuk-select" id="occupier" name="occupier">{% for o in occupiers %}<option value="{{ o.pk }}">{{ o.name }}</option>{% endfor %}</select></div>
+  {% else %}<input type="hidden" name="occupier" value="{{ occupiers.0.pk }}">{% endif %}
+  <div class="govuk-form-group"><label class="govuk-label" for="measure">{% translate "Figure for" %}</label>
+    <select class="govuk-select" id="measure" name="measure"><option value="">{% translate "Choose" %}</option>{% for m in measures %}<option value="{{ m.pk }}"{% if values.measure == m.pk|stringformat:"s" %} selected{% endif %}>{{ m.name }} ({{ m.unit }})</option>{% endfor %}</select></div>
+  <div class="govuk-form-group"><label class="govuk-label" for="period_start">{% translate "From" %}</label>
+    <input class="govuk-input govuk-input--width-10" id="period_start" name="period_start" type="date" value="{{ values.period_start }}"></div>
+  <div class="govuk-form-group"><label class="govuk-label" for="period_end">{% translate "To" %}</label>
+    <input class="govuk-input govuk-input--width-10" id="period_end" name="period_end" type="date" value="{{ values.period_end }}"></div>
+  <div class="govuk-form-group"><label class="govuk-label" for="value">{% translate "Figure" %}</label>
+    <input class="govuk-input govuk-input--width-10" id="value" name="value" type="text" inputmode="decimal" value="{{ values.value }}"></div>
+  <div class="govuk-form-group"><label class="govuk-label" for="available">{% translate "Out of (optional)" %}</label>
+    <div class="govuk-hint">{% translate "The most there could have been, such as hours open, so a percentage can be shown." %}</div>
+    <input class="govuk-input govuk-input--width-10" id="available" name="available" type="text" inputmode="decimal" value="{{ values.available }}"></div>
+  <button class="govuk-button" data-module="govuk-button">{% translate "Record figure" %}</button>
+</form>
+{% if figures %}<h2 class="govuk-heading-m">{% translate "Figures held for this building" %}</h2>
+<ul class="govuk-list">{% for f in figures %}<li>{{ f.measure.name }}, {{ f.period_start|date:"j M Y" }} to {{ f.period_end|date:"j M Y" }}: {{ f.value|floatformat:0|intcomma }} {{ f.measure.unit }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

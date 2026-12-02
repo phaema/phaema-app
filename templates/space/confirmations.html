@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Yearly confirmations" %}{% endblock %}
+{% block help_page %}space{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{% blocktranslate %}Yearly confirmations, {{ year_label }}{% endblocktranslate %}</h1>
+{% include "space/_nav.html" %}
+<p class="govuk-body">{% translate "From the start of each financial year (April), each department's property liaison is asked whether PHAEMA's details for each of its buildings are still right. They are emailed once in April." %}</p>
+<form method="get" class="govuk-!-margin-bottom-4"><label class="govuk-label govuk-!-display-inline-block" for="year">{% translate "Financial year" %}</label>
+  <select class="govuk-select" id="year" name="year">{% for y, label in years %}<option value="{{ y }}"{% if y == year %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">{% translate "Show" %}</button></form>
+<p class="govuk-body">{% blocktranslate with d=counts.done a=counts.action o=counts.outstanding %}{{ d }} confirmed or dealt with, {{ a }} with changes to deal with, {{ o }} not yet answered.{% endblocktranslate %}</p>
+{% if rows %}
+<table class="govuk-table">
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "Occupier" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Building" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Property liaison" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Answer" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for r in rows %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell">{{ r.occupier.name }}</td>
+    <td class="govuk-table__cell"><a class="govuk-link" href="{% url 'space:building' r.building.pk %}">{{ r.building.name }}</a><br><span class="govuk-body-s">{{ r.building.reference }}</span></td>
+    <td class="govuk-table__cell">{{ r.occupier.liaison.get_full_name|default:r.occupier.liaison.get_username }}</td>
+    <td class="govuk-table__cell">{% if r.status == "outstanding" %}<strong class="govuk-tag govuk-tag--grey">{% translate "Not yet" %}</strong>{% else %}<a class="govuk-link" href="{% url 'space:confirmation' r.confirmation.pk %}">{% if r.status == "action" %}<strong class="govuk-tag govuk-tag--yellow">{% translate "Changes to deal with" %}</strong>{% elif r.confirmation.answer == "changes" %}{% translate "Changes dealt with" %}{% else %}{% translate "Confirmed" %}{% endif %}</a> {{ r.confirmation.confirmed_on|date:"j M Y" }}{% endif %}</td></tr>{% endfor %}</tbody>
+</table>
+{% else %}<p class="govuk-body">{% translate "No occupier with a property liaison is recorded in any building." %}</p>{% endif %}
+{% endblock %}

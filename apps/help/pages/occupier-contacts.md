@@ -2,7 +2,7 @@
 title: Your buildings (for departments)
 section: Key dates
 order: 10
-summary: For property liaisons and heads of service in council departments: seeing your department's buildings and recording how many people are based there.
+summary: For property liaisons and heads of service in council departments: your department's buildings, headcount, occupancy counts, public use, safety checks, the yearly check and costs.
 ---
 # Your buildings (for departments)
 
@@ -38,6 +38,50 @@ about it. Until then it shows as **Waiting to be checked**. Every figure records
 
 People who can see, read only, cannot record figures.
 
+## Occupancy counts
+
+Headcount says how many people are based in a building; an occupancy count says how many are actually there. If you
+are the property liaison, choose **Record an occupancy count** on a building page, ideally on your phone while
+walking round. Count everyone present in the space now, choose where (one of your rooms or floors, or all of your
+space in the building), and select **Record count**. Leave the time as now unless you are entering an earlier
+count.
+
+Count at the same times each day (for example 10am and 2pm) for a week or two. The building page then shows the
+**average** and **peak** number present over the last four weeks, and the percentage of the desks or places. Counts
+of people only, never names.
+
+## Public use figures
+
+For buildings the public uses, such as libraries, leisure centres and community halls, choose **Give public use
+figures**: what the figure is for (visits, bookings, hours used and so on), the period, the figure and, if you have
+it, "out of" (such as hours open) for a percentage. Your estates contact checks each figure. Until then it shows as
+**Waiting to be checked**.
+
+## Building safety at a glance
+
+If the council's compliance module is on, each building page shows where its safety checks stand: each check (fire
+risk assessment, gas safety, electrical testing and so on) with its status (**Valid**, **Expires soon**,
+**Actions open**, or **Expired**, **Missing** or **Unsatisfactory**, shown red) and when the next one is due, and
+any remedial actions still open. This is for information: keeping the checks in date is the estates and maintenance
+teams' job. Tell your estates contact if you have a concern.
+
+## The yearly check
+
+From the start of each financial year (1 April), PHAEMA asks each property liaison whether its details for each of
+your buildings are still right. You are emailed once in April, and each building to check shows **Confirm for**
+the year on **Your buildings**. Open the building, look at the summary, and choose **Yes, still right** or
+**Something has changed**, saying what. Your estates contact sees the changes, updates the records and replies;
+their reply shows on the building page under **Yearly checks**. If the number of people has changed, record a new
+headcount as well.
+
+## Your share of the building's costs
+
+If the council chooses to show them (Module settings, **Show departments their costs**), each building page shows
+your department's share of the building's costs for the latest year with figures: your area, running costs, the
+total with notional rent, and the cost per square metre and per person, without and with notional rent. Notional
+rent is what the space would let for: the cost of holding it, not money paid. The council does not charge
+departments through PHAEMA.
+
 ## Making a request
 
 Property liaisons can choose **Make a request** on a building page to ask the estates team for more space, to give
@@ -67,4 +111,14 @@ them access. They see only the occupiers they are named on and those below them.
 to end their access.
 
 When a liaison records headcount, the building's managing surveyor sees **Headcount from a department to check**
-on their dashboard. Open it, compare it with the earlier figure, and select **Mark as checked**.
+on their dashboard. Open it, compare it with the earlier figure, and select **Mark as checked**. Public use figures
+from a department appear the same way, as **Public use figure from a department to check**. Occupancy counts are
+not checked one by one; they show on the building's **Space and occupiers** page.
+
+**Yearly confirmations.** **Space**, **Yearly confirmations** lists, for a financial year, each department with a
+property liaison and each building it uses: **Confirmed**, **Changes to deal with**, or **Not yet**. Where a
+department reports changes, the managing surveyor sees **Changes reported by a department** on their dashboard:
+update the records, write a reply and select **Mark as dealt with**. The liaison sees the reply.
+
+**Costs to departments** are off until an administrator ticks **Show departments their costs** in Module settings
+(with space and costing, and its costs, on).

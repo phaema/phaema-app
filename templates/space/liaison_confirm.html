@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block help_page %}occupier-contacts{% endblock %}
+{% block breadcrumbs %}<div class="govuk-breadcrumbs"><ol class="govuk-breadcrumbs__list">
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'occupier:home' %}">{% translate "Your buildings" %}</a></li>
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'occupier:building' object.pk %}">{{ object.name }}</a></li></ol></div>{% endblock %}
+{% block title %}{% translate "Yearly check" %}{% endblock %}
+{% block content %}
+{% if messages %}{% for m in messages %}<div class="govuk-{% if m.tags == 'error' %}error-summary{% else %}notification-banner govuk-notification-banner--success{% endif %}" role="alert"><p class="govuk-body govuk-!-margin-bottom-0">{{ m }}</p></div>{% endfor %}{% endif %}
+{% if errors %}<div class="govuk-error-summary" role="alert" tabindex="-1"><h2 class="govuk-error-summary__title">{% translate "There is a problem" %}</h2><div class="govuk-error-summary__body"><ul class="govuk-list govuk-error-summary__list">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div></div>{% endif %}
+<span class="govuk-caption-l">{{ object.name }}</span>
+<h1 class="govuk-heading-l">{% blocktranslate %}Are these details still right for {{ year_label }}?{% endblocktranslate %}</h1>
+{% if not due %}<div class="govuk-inset-text">{% translate "You have already answered for this year. Thank you." %}</div>
+{% else %}
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Estates contact" %}</dt><dd class="govuk-summary-list__value">{% if surveyor %}{{ surveyor.get_full_name|default:surveyor.get_username }}{% else %}{% translate "The estates team" %}{% endif %}</dd></div>
+  {% for h in holdings %}<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{{ h.occupier.name }}</dt><dd class="govuk-summary-list__value">{% blocktranslate with a=h.total|floatformat:0|intcomma %}{{ a }} m² including a share of shared space{% endblocktranslate %}{% if h.capacity %}; {% blocktranslate with c=h.capacity|floatformat:0 %}{{ c }} places{% endblocktranslate %}{% endif %}{% if h.people is not None %}; {% blocktranslate with p=h.people d=h.people_on|date:"j M Y" %}{{ p }} people as at {{ d }}{% endblocktranslate %}{% endif %}</dd></div>{% endfor %}
+</dl>
+<p class="govuk-body">{% translate "Check where you are, how much space you have, the places in it and how many people are based here. Record a new headcount on the building page if that has changed." %}</p>
+<form method="post" novalidate>{% csrf_token %}
+  {% if due|length > 1 %}<div class="govuk-form-group"><label class="govuk-label" for="occupier">{% translate "Answering for" %}</label>
+    <select class="govuk-select" id="occupier" name="occupier">{% for o in due %}<option value="{{ o.pk }}">{{ o.name }}</option>{% endfor %}</select></div>
+  {% else %}<input type="hidden" name="occupier" value="{{ due.0.pk }}">{% endif %}
+  <div class="govuk-form-group"><fieldset class="govuk-fieldset"><legend class="govuk-fieldset__legend govuk-fieldset__legend--s">{% translate "Your answer" %}</legend>
+    <div class="govuk-radios" data-module="govuk-radios">
+      <div class="govuk-radios__item"><input class="govuk-radios__input" id="answer-correct" name="answer" type="radio" value="correct"><label class="govuk-label govuk-radios__label" for="answer-correct">{% translate "Yes, still right" %}</label></div>
+      <div class="govuk-radios__item"><input class="govuk-radios__input" id="answer-changes" name="answer" type="radio" value="changes"><label class="govuk-label govuk-radios__label" for="answer-changes">{% translate "Something has changed" %}</label></div>
+    </div></fieldset></div>
+  <div class="govuk-form-group"><label class="govuk-label" for="changes">{% translate "What has changed (if anything)" %}</label>
+    <textarea class="govuk-textarea" id="changes" name="changes" rows="4"></textarea></div>
+  <button class="govuk-button" data-module="govuk-button">{% translate "Send answer" %}</button>
+</form>
+{% endif %}
+{% endblock %}

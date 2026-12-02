@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Yearly confirmation" %}{% endblock %}
+{% block help_page %}occupier-contacts{% endblock %}
+{% block content %}
+{% if messages %}{% for m in messages %}<div class="govuk-notification-banner govuk-notification-banner--success" role="alert"><p class="govuk-body govuk-!-margin-bottom-0">{{ m }}</p></div>{% endfor %}{% endif %}
+<span class="govuk-caption-l">{{ item.building.reference }} {{ item.building.name }}</span>
+<h1 class="govuk-heading-l">{% blocktranslate with o=item.occupier.name %}Yearly confirmation from {{ o }}{% endblocktranslate %}</h1>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Financial year" %}</dt><dd class="govuk-summary-list__value">{{ item.year_label }}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Answer" %}</dt><dd class="govuk-summary-list__value">{{ item.get_answer_display }}</dd></div>
+  {% if item.changes %}<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "What has changed" %}</dt><dd class="govuk-summary-list__value">{{ item.changes|linebreaksbr }}</dd></div>{% endif %}
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Answered by" %}</dt><dd class="govuk-summary-list__value">{{ item.confirmed_by.get_full_name|default:item.confirmed_by.get_username }}, {{ item.confirmed_on|date:"j F Y" }}{% if item.confirmed_by.email %}, <a class="govuk-link" href="mailto:{{ item.confirmed_by.email }}">{{ item.confirmed_by.email }}</a>{% endif %}</dd></div>
+  {% if item.dealt_with_on %}<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Dealt with" %}</dt><dd class="govuk-summary-list__value">{{ item.dealt_with_by.get_full_name|default:item.dealt_with_by.get_username }}, {{ item.dealt_with_on|date:"j F Y" }}{% if item.reply %}<br>{{ item.reply|linebreaksbr }}{% endif %}</dd></div>{% endif %}
+</dl>
+{% if may_act %}
+<p class="govuk-body">{% translate "Update the records the change affects (occupation, spaces, capacity or contacts), then reply and mark it dealt with. The department sees your reply on their building page." %}</p>
+<form method="post">{% csrf_token %}
+  <div class="govuk-form-group"><label class="govuk-label" for="reply">{% translate "Reply to the department" %}</label>
+    <textarea class="govuk-textarea" id="reply" name="reply" rows="4"></textarea></div>
+  <button class="govuk-button" data-module="govuk-button">{% translate "Mark as dealt with" %}</button>
+</form>
+{% endif %}
+{% if can_open_space %}<p class="govuk-body"><a class="govuk-link" href="{% url 'space:building' item.building_id %}">{% translate "Space and occupiers for this building" %}</a> · <a class="govuk-link" href="{% url 'space:confirmations' %}">{% translate "All yearly confirmations" %}</a></p>{% endif %}
+{% endblock %}

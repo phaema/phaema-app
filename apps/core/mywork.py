@@ -183,6 +183,18 @@ def build(user, today=None, viewer=None):
                         f"{count.building.reference} {count.occupier.name}: {count.people}",
                         reverse("space:headcount-check", args=[count.pk]), count.building.name))
 
+    # Public use figures entered by departments, and changes reported in their yearly confirmation.
+    from apps.space import department
+
+    for figure in department.use_to_check(user)[:20]:
+        now.append(Item(None, _("Public use figure from a department to check"), "estate",
+                        f"{figure.building.reference} {figure.measure.name}: {figure.value:,.0f}",
+                        reverse("space:use-check", args=[figure.pk]), figure.building.name))
+    for answer in department.changes_to_deal_with(user)[:20]:
+        now.append(Item(None, _("Changes reported by a department"), "estate",
+                        f"{answer.building.reference} {answer.occupier.name}",
+                        reverse("space:confirmation", args=[answer.pk]), answer.building.name))
+
     # Contact details for demands that tenants asked to change in the tenant portal: for the managing surveyor of
     # the property, or any administrator if no one manages it.
     from apps.portal.models import ContactChange

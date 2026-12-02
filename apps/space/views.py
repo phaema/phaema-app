@@ -80,7 +80,14 @@ def building(request, pk):
         "total_area": sum((h.total for h in held), ZERO),
         "total_people": sum((h.people or 0 for h in held)),
         "has_external": any(h.occupier.is_external for h in held),
+        "count_summaries": _counts(prop),
     })
+
+
+def _counts(prop):
+    from . import department
+
+    return department.count_summaries(prop)
 
 
 @space_view
@@ -194,3 +201,18 @@ def _workbook(ctx):
                             content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
     response["Content-Disposition"] = f'attachment; filename="space-costs-{ctx["label"]}.xlsx"'
     return response
+
+
+@space_view
+def confirmations(request):
+    """Every department's yearly confirmation for a financial year: given, changes reported, or still to come."""
+    from . import department
+
+    year = _year(request)
+    rows = department.confirmation_rows(year=year)
+    counts = {k: sum(1 for r in rows if r.status == k) for k in ("done", "action", "outstanding")}
+    this_year = costs.year_of(date.today())
+    years = [(y, financial_year_label(y)) for y in range(this_year, this_year - 4, -1)]
+    return render(request, "space/confirmations.html", {
+        "rows": rows, "counts": counts, "year": year, "year_label": financial_year_label(year), "years": years,
+        "is_admin": is_administrator(request.user)})

@@ -12,6 +12,14 @@
   <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Estates contact" %}</dt><dd class="govuk-summary-list__value">{% if surveyor %}{{ surveyor.get_full_name|default:surveyor.get_username }}{% if surveyor.email %}, <a class="govuk-link" href="mailto:{{ surveyor.email }}">{{ surveyor.email }}</a>{% endif %}{% else %}{% translate "The estates team" %}{% endif %}</dd></div>
 </dl>
 
+{% if confirm_due %}
+<div class="govuk-notification-banner" role="region" aria-labelledby="confirm-title" data-module="govuk-notification-banner">
+  <div class="govuk-notification-banner__header"><h2 class="govuk-notification-banner__title" id="confirm-title">{% translate "Yearly check" %}</h2></div>
+  <div class="govuk-notification-banner__content"><p class="govuk-notification-banner__heading">{% blocktranslate %}Are these details still right for {{ year_label }}?{% endblocktranslate %}</p>
+    <p class="govuk-body"><a class="govuk-notification-banner__link" href="{% url 'occupier:confirm' object.pk %}">{% translate "Confirm them or tell us what has changed" %}</a></p></div>
+</div>
+{% endif %}
+
 {% include "space/_stacking.html" %}
 
 <h2 class="govuk-heading-m">{% translate "Your space and people" %}</h2>
@@ -51,6 +59,81 @@
   <button class="govuk-button" data-module="govuk-button">{% translate "Record headcount" %}</button>
 </form>
 <p class="govuk-body-s">{% translate "The figure is used at once. Your estates contact checks it and may ask you about it." %}</p>
+{% endif %}
+
+{% if recordable %}
+<h2 class="govuk-heading-m">{% translate "How the space is used" %}</h2>
+<p class="govuk-body">{% translate "Walk round at set times over a week or two and count the people present. Counts of people only, never names." %}</p>
+<p class="govuk-body"><a class="govuk-button govuk-button--secondary" href="{% url 'occupier:count' object.pk %}">{% translate "Record an occupancy count" %}</a>
+  <a class="govuk-button govuk-button--secondary" href="{% url 'occupier:public-use' object.pk %}">{% translate "Give public use figures" %}</a></p>
+{% endif %}
+{% if count_summaries %}
+<table class="govuk-table">
+  <caption class="govuk-table__caption govuk-table__caption--s">{% translate "Occupancy counts, last four weeks" %}</caption>
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "Counted" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Counts" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Average present" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Peak" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for c in count_summaries %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell">{{ c.label }}{% if c.places %}<br><span class="govuk-body-s">{% blocktranslate with n=c.places %}{{ n }} places{% endblocktranslate %}</span>{% endif %}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ c.counts }}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ c.average }}{% if c.average_percent is not None %} ({{ c.average_percent }}%){% endif %}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ c.peak }}{% if c.peak_percent is not None %} ({{ c.peak_percent }}%){% endif %}</td></tr>{% endfor %}</tbody>
+</table>
+{% endif %}
+{% if use_figures %}
+<h3 class="govuk-heading-s">{% translate "Public use" %}</h3>
+<ul class="govuk-list">{% for f in use_figures %}<li>{{ f.measure.name }}, {{ f.period_start|date:"M Y" }} to {{ f.period_end|date:"M Y" }}: {{ f.value|floatformat:0|intcomma }} {{ f.measure.unit }}{% if f.percent is not None %} ({{ f.percent }}%){% endif %}{% if f.from_department and not f.checked_on %} <strong class="govuk-tag govuk-tag--yellow">{% translate "Waiting to be checked" %}</strong>{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if safety %}
+<h2 class="govuk-heading-m">{% translate "Building safety at a glance" %}</h2>
+<p class="govuk-body-s">{% translate "Where the building's safety checks stand, from the estates team's records. Keeping them in date is the estates and maintenance teams' job; tell your estates contact if you have a concern." %}</p>
+{% if safety.rows %}
+<table class="govuk-table">
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "Check" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Status" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Next due" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for req, colour, label in safety.rows %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell">{{ req.kind.name }}{% if req.property_id != object.pk %}<br><span class="govuk-body-s">{{ req.property.name }}</span>{% endif %}</td>
+    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--{% if colour == 'red' %}red{% elif colour == 'orange' %}orange{% else %}green{% endif %}">{% translate label %}</strong></td>
+    <td class="govuk-table__cell">{{ req.latest.expires_on|date:"j M Y"|default:"–" }}</td></tr>{% endfor %}</tbody>
+</table>
+{% else %}<p class="govuk-body">{% translate "No safety checks are recorded for this building." %}</p>{% endif %}
+{% if safety.actions %}
+<p class="govuk-body">{% blocktranslate count n=safety.actions|length %}{{ n }} remedial action is open{% plural %}{{ n }} remedial actions are open{% endblocktranslate %}{% if safety.overdue %}, {% blocktranslate with n=safety.overdue %}{{ n }} past its due date{% endblocktranslate %}{% endif %}.</p>
+<ul class="govuk-list govuk-list--bullet">{% for a in safety.actions|slice:":10" %}<li>{{ a.certificate.requirement.kind.name }}: {{ a.description }} ({% blocktranslate with d=a.due_on|date:"j M Y" %}due {{ d }}{% endblocktranslate %})</li>{% endfor %}</ul>
+{% endif %}
+{% endif %}
+
+{% if dept_costs %}
+<h2 class="govuk-heading-m">{% blocktranslate with y=dept_costs.label %}Your share of the building's costs, {{ y }}{% endblocktranslate %}</h2>
+{% if dept_costs.has_costs and dept_costs.shares %}
+<table class="govuk-table">
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "Occupier" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Area (m²)" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Running costs" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "With notional rent" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Per m² (without / with)" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Per person (without / with)" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for c in dept_costs.shares %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell">{{ c.share.label }}<br><span class="govuk-body-s">{{ c.share.percent }}%</span></td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ c.share.area|floatformat:0|intcomma|default:"–" }}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">£{{ c.share.cash|floatformat:0|intcomma }}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">£{{ c.share.total|floatformat:0|intcomma }}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{% if c.cash_per_sqm is not None %}£{{ c.cash_per_sqm|floatformat:2|intcomma }} / £{{ c.share.per_sqm|floatformat:2|intcomma }}{% else %}–{% endif %}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{% if c.cash_per_person is not None %}£{{ c.cash_per_person|intcomma }} / £{{ c.share.per_person|intcomma }}{% else %}–{% endif %}</td></tr>{% endfor %}</tbody>
+</table>
+<p class="govuk-body-s">{% blocktranslate with method=dept_costs.sharing.method_label|lower %}Shared out {{ method }}. Notional rent is what the space would let for; it shows the cost of holding it, not money paid. These figures are for information: the council does not charge departments through PHAEMA.{% endblocktranslate %}</p>
+{% else %}<p class="govuk-body">{% translate "No costs are recorded for this building for that year yet." %}</p>{% endif %}
+{% endif %}
+
+{% if confirmations %}
+<h2 class="govuk-heading-m">{% translate "Yearly checks" %}</h2>
+<ul class="govuk-list">{% for c in confirmations %}<li>{{ c.occupier.name }}, {{ c.year_label }}: {{ c.get_answer_display }} ({{ c.confirmed_on|date:"j M Y" }}){% if c.changes %}<br><span class="govuk-body-s">{{ c.changes|linebreaksbr }}</span>{% endif %}{% if c.reply %}<br><span class="govuk-body-s"><strong>{% translate "Reply" %}:</strong> {{ c.reply|linebreaksbr }}</span>{% elif c.needs_action %} <strong class="govuk-tag govuk-tag--yellow">{% translate "With the estates team" %}</strong>{% endif %}</li>{% endfor %}</ul>
 {% endif %}
 
 {% if can_ask or requests %}

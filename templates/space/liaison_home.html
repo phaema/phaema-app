@@ -15,7 +15,7 @@
     <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "People" %}</th>
     <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Capacity" %}</th></tr></thead>
   <tbody class="govuk-table__body">{% for r in rows %}<tr class="govuk-table__row">
-    <td class="govuk-table__cell"><a class="govuk-link" href="{% url 'occupier:building' r.building.pk %}">{{ r.building.name }}</a><br><span class="govuk-body-s">{{ r.building.reference }}</span></td>
+    <td class="govuk-table__cell"><a class="govuk-link" href="{% url 'occupier:building' r.building.pk %}">{{ r.building.name }}</a><br><span class="govuk-body-s">{{ r.building.reference }}</span>{% if r.confirm_due %}<br><strong class="govuk-tag govuk-tag--yellow">{% blocktranslate %}Confirm for {{ year_label }}{% endblocktranslate %}</strong>{% endif %}</td>
     <td class="govuk-table__cell">{% for h in r.holdings %}{{ h.occupier.name }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>
     <td class="govuk-table__cell govuk-table__cell--numeric">{% for h in r.holdings %}{{ h.total|floatformat:0|intcomma }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>
     <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.people|default:"–" }}</td>

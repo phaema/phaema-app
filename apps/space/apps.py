@@ -18,15 +18,17 @@ class SpaceConfig(AppConfig):
             CostSharing,
             FixedShare,
             Headcount,
+            OccupancyCount,
             Occupation,
             Occupier,
             Space,
             UseFigure,
             UseMeasure,
+            YearlyConfirmation,
         )
 
         for model in (Occupier, Space, Occupation, Headcount, UseMeasure, UseFigure, CostLine, BuildingCost,
-                      CostSharing, FixedShare):
+                      CostSharing, FixedShare, OccupancyCount, YearlyConfirmation):
             audit.register(model)
 
         def seed(sender, **kwargs):

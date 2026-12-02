@@ -94,6 +94,11 @@ class ModuleSettings(models.Model):
     space_costing_enabled = models.BooleanField(
         _("space and costing: show costs"), default=False,
         help_text=_("Also share each building's costs between its occupiers. Needs space and costing on."))
+    department_costs_visible = models.BooleanField(
+        _("show departments their costs"), default=False,
+        help_text=_("Let each department's property liaison and read-only contacts see their share of each "
+                    "building's costs (area, cost per m² and per person, with and without notional rent). Needs "
+                    "space and costing, with costs, on. Showing only: PHAEMA does not charge departments."))
     contractor_portal_enabled = models.BooleanField(
         _("contractor portal"), default=False,
         help_text=_("Let people at contractors the council invites sign in at /contractor/ to accept or decline works "

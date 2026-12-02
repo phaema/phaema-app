@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Pages for occupier contacts (/occupier/): their department's buildings, and recording headcount."""
-from datetime import date
+from datetime import date, timedelta
+from decimal import Decimal, InvalidOperation
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -8,8 +9,8 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 
-from . import liaison, summary
-from .models import Headcount
+from . import department, liaison, summary
+from .models import Headcount, OccupancyCount, UseFigure, UseMeasure, YearlyConfirmation
 
 
 def _contact_only(view):
@@ -35,8 +36,12 @@ def home(request):
         rows.append({"building": building, "holdings": held,
                      "people": sum(h.people or 0 for h in held),
                      "capacity": sum(h.capacity for h in held)})
+    due = {b.pk for _o, b in department.due_for(request.user)}
+    for row in rows:
+        row["confirm_due"] = row["building"].pk in due
     return render(request, "space/liaison_home.html", {
-        "named": liaison.named_on(request.user), "rows": rows, "can_record": bool(editable)})
+        "named": liaison.named_on(request.user), "rows": rows, "can_record": bool(editable),
+        "year_label": department.financial_year_label(department.current_year())})
 
 
 @_contact_only
@@ -67,6 +72,16 @@ def building(request, pk):
         ctx["can_report"] = bool(recordable)
         ctx["repairs"] = list(RepairReport.objects.filter(occupier_id__in=mine, property__in=_building_parts(prop))
                               .select_related("job").order_by("-created_at")[:20])
+    # Later stages: building safety (read only), yearly confirmation, occupancy counts, public use, costs.
+    ctx["safety"] = department.safety(prop)
+    ctx["confirm_due"] = [o for o, b in department.due_for(request.user) if b.pk == prop.pk]
+    ctx["confirmations"] = list(YearlyConfirmation.objects.filter(building=prop, occupier_id__in=mine)
+                                .select_related("occupier")[:6])
+    ctx["year_label"] = department.financial_year_label(department.current_year())
+    ctx["count_summaries"] = department.count_summaries(prop, mine)
+    ctx["use_figures"] = list(UseFigure.objects.filter(building=prop).select_related("measure")[:10])
+    year = department.cost_year(prop)
+    ctx["dept_costs"] = department.costs_for(request.user, prop, year)
     return render(request, "space/liaison_building.html", ctx)
 
 
@@ -217,3 +232,190 @@ def request_document(request, pk, doc):
     item = get_object_or_404(asks.shared_documents(case), pk=doc)
     return FileResponse(item.file.open("rb"), as_attachment=True,
                         filename=item.original_filename or item.file.name.rsplit("/", 1)[-1])
+
+
+def _own_building(request, pk):
+    """A building this liaison may record figures for, and the occupiers they may record them for."""
+    prop = get_object_or_404(liaison.buildings_for(request.user), pk=pk)
+    recordable = _recordable(request.user, prop)
+    if not recordable:
+        raise Http404
+    return prop, recordable
+
+
+def _chosen(recordable, value):
+    return next((o for o in recordable if str(o.pk) == str(value)), recordable[0])
+
+
+@_contact_only
+def count(request, pk):
+    """An occupancy survey count, made on a phone while walking round: people present in a space right now."""
+    from django.utils import timezone
+
+    prop, recordable = _own_building(request, pk)
+    ids = {o.pk for o in recordable}
+    spaces = department.spaces_held(prop, ids)
+    errors = []
+    if request.method == "POST":
+        occupier = _chosen(recordable, request.POST.get("occupier"))
+        space = next((s for s in spaces if str(s.pk) == request.POST.get("space")), None)
+        try:
+            present = int(request.POST.get("present", ""))
+            if present < 0:
+                raise ValueError
+        except ValueError:
+            errors.append(_("Enter the number of people present, as a whole number."))
+        when = timezone.now()
+        text = request.POST.get("counted_at", "").strip()
+        if text:
+            try:
+                from datetime import datetime
+
+                when = timezone.make_aware(datetime.fromisoformat(text))
+                if when > timezone.now() + timedelta(minutes=5):
+                    errors.append(_("The time cannot be in the future."))
+            except ValueError:
+                errors.append(_("Enter the date and time of the count."))
+        if not errors:
+            OccupancyCount.objects.create(
+                building=prop, space=space, occupier=occupier, counted_at=when, present=present,
+                places=department.places_for(prop, occupier, space), from_department=True,
+                notes=request.POST.get("notes", "").strip()[:255], created_by=request.user)
+            messages.success(request, _("Count recorded: %(n)s people.") % {"n": present})
+            return redirect("occupier:count", pk=prop.pk)
+    recent = (OccupancyCount.objects.filter(building=prop, occupier_id__in=ids)
+              .select_related("space", "occupier")[:15])
+    return render(request, "space/liaison_count.html", {
+        "object": prop, "occupiers": recordable, "spaces": spaces, "errors": errors, "recent": recent,
+        "summaries": department.count_summaries(prop, ids), "days": department.SURVEY_DAYS})
+
+
+@_contact_only
+def public_use(request, pk):
+    """Public use figures for a building (visits, bookings, hours used), from the department that runs it."""
+    prop, recordable = _own_building(request, pk)
+    measures = UseMeasure.objects.filter(active=True)
+    errors, values = [], request.POST if request.method == "POST" else {}
+    if request.method == "POST":
+        measure = measures.filter(pk=request.POST.get("measure") or 0).first()
+        if measure is None:
+            errors.append(_("Choose what you are giving a figure for."))
+        try:
+            start = date.fromisoformat(request.POST.get("period_start", ""))
+            end = date.fromisoformat(request.POST.get("period_end", ""))
+            if end < start:
+                errors.append(_("The period must end after it starts."))
+            if end > date.today():
+                errors.append(_("The period cannot end in the future."))
+        except ValueError:
+            errors.append(_("Enter the start and end of the period."))
+        figures = []
+        for name in ("value", "available"):
+            text = request.POST.get(name, "").strip().replace(",", "")
+            try:
+                figure = Decimal(text) if text else None
+                if figure is not None and figure < 0:
+                    raise InvalidOperation
+            except InvalidOperation:
+                errors.append(_("Enter figures as numbers."))
+                figure = None
+            figures.append(figure)
+        if figures[0] is None and not errors:
+            errors.append(_("Enter the figure."))
+        if not errors:
+            occupier = _chosen(recordable, request.POST.get("occupier"))
+            name = request.user.get_full_name() or request.user.get_username()
+            UseFigure.objects.update_or_create(
+                building=prop, measure=measure, period_start=start,
+                defaults={"period_end": end, "value": figures[0], "available": figures[1],
+                          "source": _("Entered by %(name)s for %(occupier)s") % {"name": name,
+                                                                                  "occupier": occupier.name},
+                          "from_department": True, "checked_by": None, "checked_on": None})
+            messages.success(request, _("Figure recorded. Your estates contact will check it."))
+            return redirect("occupier:building", pk=prop.pk)
+    return render(request, "space/liaison_use.html", {
+        "object": prop, "occupiers": recordable, "measures": measures, "errors": errors, "values": values,
+        "figures": UseFigure.objects.filter(building=prop).select_related("measure")[:20]})
+
+
+@_contact_only
+def confirm(request, pk):
+    """The yearly confirmation: is what PHAEMA holds for this building still right?"""
+    prop, recordable = _own_building(request, pk)
+    due = [o for o, b in department.due_for(request.user) if b.pk == prop.pk]
+    year = department.current_year()
+    if request.method == "POST":
+        occupier = next((o for o in due if str(o.pk) == request.POST.get("occupier")), None)
+        answer = request.POST.get("answer")
+        changes = request.POST.get("changes", "").strip()
+        error = None
+        if occupier is None:
+            raise Http404
+        if answer not in YearlyConfirmation.Answer.values:
+            error = _("Choose whether the details are still right.")
+        elif answer == YearlyConfirmation.Answer.CHANGES and not changes:
+            error = _("Say what has changed.")
+        if error:
+            messages.error(request, error)
+            return redirect("occupier:confirm", pk=prop.pk)
+        YearlyConfirmation.objects.create(
+            occupier=occupier, building=prop, year_starting=year, answer=answer,
+            changes=changes if answer == YearlyConfirmation.Answer.CHANGES else "", confirmed_by=request.user,
+            created_by=request.user)
+        if answer == YearlyConfirmation.Answer.CHANGES:
+            messages.success(request, _("Thank you. Your estates contact will look at the changes and reply."))
+        else:
+            messages.success(request, _("Thank you for confirming."))
+        return redirect("occupier:building", pk=prop.pk)
+    mine = {o.pk for o in liaison.occupiers_for(request.user)}
+    return render(request, "space/liaison_confirm.html", {
+        "object": prop, "due": due, "year_label": department.financial_year_label(year),
+        "holdings": [h for h in summary.holdings(prop) if h.occupier.pk in mine],
+        "surveyor": prop.managing_surveyor})
+
+
+@login_required
+def use_check(request, pk):
+    """The managing surveyor (or an administrator) checks a public use figure a department entered."""
+    from apps.core.access import can_use
+    from apps.core.roles import is_administrator
+
+    item = get_object_or_404(UseFigure.objects.select_related("building", "measure", "created_by"), pk=pk,
+                             from_department=True)
+    if not (is_administrator(request.user) or item.building.managing_surveyor_id == request.user.pk):
+        raise Http404
+    if request.method == "POST":
+        item.checked_by, item.checked_on = request.user, date.today()
+        item.save(update_fields=["checked_by", "checked_on", "updated_at"])
+        messages.success(request, _("Figure marked as checked."))
+        if can_use(request.user, "space"):
+            return redirect("space:building", pk=item.building_id)
+        return redirect(item.building.get_absolute_url())
+    earlier = (UseFigure.objects.filter(building=item.building, measure=item.measure,
+                                        period_start__lt=item.period_start).order_by("-period_start").first())
+    return render(request, "space/use_check.html", {"item": item, "earlier": earlier})
+
+
+@login_required
+def confirmation(request, pk):
+    """A department's yearly confirmation; where it reports changes, the managing surveyor replies and marks it
+    dealt with."""
+    from apps.core.access import can_use
+    from apps.core.roles import is_administrator
+
+    item = get_object_or_404(YearlyConfirmation.objects.select_related("building", "occupier", "confirmed_by",
+                                                                       "dealt_with_by"), pk=pk)
+    may_act = is_administrator(request.user) or item.building.managing_surveyor_id == request.user.pk
+    if not (may_act or can_use(request.user, "space")):
+        raise Http404
+    if request.method == "POST":
+        if not may_act or not item.needs_action:
+            raise Http404
+        item.reply = request.POST.get("reply", "").strip()
+        item.dealt_with_by, item.dealt_with_on = request.user, date.today()
+        item.save(update_fields=["reply", "dealt_with_by", "dealt_with_on", "updated_at"])
+        messages.success(request, _("Marked as dealt with. The department can see your reply."))
+        return redirect("space:confirmation", pk=item.pk)
+    return render(request, "space/confirmation.html", {
+        "item": item, "may_act": may_act and item.needs_action,
+        "can_open_space": can_use(request.user, "space")})
