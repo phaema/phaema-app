@@ -32,6 +32,12 @@ automatically yet: an administrator deletes them, and reports can list what has 
 | Contact changes asked for by tenants | 6 years after the decision | Evidence of who changed billing details |
 | Repair reports and photos | As maintenance jobs: current year plus 6 years | Kept with the job, or on their own if no job was raised |
 | Certificates and insurance documents sent by tenants | As compliance certificates and lease documents above | Same records, sent a different way |
+| Contractor portal accounts | Until the contractor stops working for the council; then remove the account. [Say who does, and how often] | Access control; the change log keeps who did what |
+| Contractors' updates, photos and certificates | As the maintenance job or compliance certificate they belong to | Same records, sent a different way |
+| Occupancy counts | As space records: [for example 6 years] | Evidence for space decisions; numbers only, no names |
+| Yearly confirmations from departments | 6 years | Evidence the occupation records were checked |
+| Security log (sign-in pauses) | 1 year, deleted automatically | Spotting attacks; holds account names and network addresses |
+| Migration runs and their reports | Until the move is accepted and [for example 6 years] after | Evidence of what was moved and who checked it |
 | Backups | 14 days on the server (the installer's default); off-site copies per the council's backup policy | Recovery |
 
 These periods are a starting point, not legal advice.

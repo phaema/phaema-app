@@ -33,7 +33,7 @@ data.
 | Tenants, licensees and other parties to agreements | For individuals and sole traders: name, correspondence address, email, phone, contact name; rent account, arrears, payment plans, deposits; case notes and correspondence | The party, their agents and solicitors, the council's finance system |
 | Guarantors and former tenants still liable (AGAs) | Name, address, the agreement they are liable for | Lease documents |
 | Occupiers of council buildings | Organisation or team names; headcounts (numbers, not names); for named property liaisons and heads of service, their PHAEMA account, the repair reports and requests they make | The council |
-| Contractors | Company and contact names, email, phone, insurance and accreditation details | The contractor |
+| Contractors | Company and contact names, email, phone, insurance and accreditation details. If the contractor portal is switched on: their staff's names, work emails, sign-in records, and the progress notes, photos, costs, invoice references and certificates they send. Annex A's measures (invitation only, one-time codes, own records only) apply to it in the same way | The contractor |
 | People named in documents | Anything in uploaded leases, deeds, emails, photos and site visit records | Staff uploads |
 
 **Special category and criminal offence data.** Not needed for estates work. It may appear in case notes or
@@ -64,7 +64,7 @@ tenant representatives.]
 | Accuracy | Records show who changed them and when; staff correct them on screen |
 | Retention | See the [retention schedule](retention-schedule.md). PHAEMA does not yet delete records automatically; [say who reviews and deletes, and how often] |
 | Individuals' rights | Access requests: search by party name finds their agreements, accounts, cases and documents; reports export to Excel. Rectification on screen. Erasure where retention allows, by an administrator |
-| Processors | [None if the council hosts it; otherwise the hosting or support supplier, under a contract with Article 28 terms] |
+| Processors | [None if the council hosts it; otherwise the hosting or support supplier, under a contract with Article 28 terms (see the [hosting schedule](hosting-schedule.md))]. If switched on: GOV.UK Notify for emails to tenants and contractors (Annex A), and Microsoft 365 for email and calendar entries sent from the council's own tenancy. All connections are in the [integration catalogue](../integrations.md) |
 | International transfers | None: PHAEMA runs where the council installs it. Map tiles are fetched by the user's browser from OpenStreetMap or Ordnance Survey; no personal data is sent |
 
 ## 5. Risks

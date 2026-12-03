@@ -27,6 +27,11 @@ Run `python manage.py migrate` after every update; the installer's update script
   place now; the roadmap shows 0.10.0.
 
 ### Added
+- Data lifecycle (`docs/procurement/data-lifecycle.md`), document control (`docs/procurement/document-control.md`),
+  and in `docs/releasing.md` the versions each release runs on, when and how to update, skipping releases and going
+  back. The DPIA template, record of processing, retention schedule and security answers now cover the contractor
+  portal, departments' counts and confirmations, Microsoft 365 and the security log. The assurance register adds
+  R16 (files left on disk after some deletions) and R17 (`./phaema.sh update` follows a branch, not a release).
 - Backup and recovery guide (`docs/backups.md`): what is backed up and what is not (`.env`), consistency, what the
   host must add (off-server encrypted copies, retention), restoring in place and onto a new server, restore tests and
   who does what. Integration catalogue (`docs/integrations.md`): every connection PHAEMA's server or the browser

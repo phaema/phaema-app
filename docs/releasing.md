@@ -19,10 +19,13 @@ with notes, and an entry in [CHANGELOG.md](../CHANGELOG.md).
 2. Move the **Unreleased** entries in `CHANGELOG.md` under a new heading with the number and date. Keep
    **Before updating** at the top of the entry if anything needs action.
 3. Set `PHAEMA_VERSION` in `phaema/settings.py` to the same number.
-4. Merge those two changes in one pull request titled `Release 0.10.0`.
-5. Tag the merge commit and push the tag: `git tag -a v0.10.0 -m "PHAEMA 0.10.0"` then `git push origin v0.10.0`.
-6. On GitHub, create a release from the tag. Paste the changelog entry as the notes.
-7. Update the test site, then tell early adopters (mailing list or user group) with a link to the notes.
+4. Check the documents in [docs/procurement/document-control.md](procurement/document-control.md) against the
+   release, and update the release they describe and the review date there.
+5. Merge those changes in one pull request titled `Release 0.10.0`.
+6. Tag the merge commit and push the tag: `git tag -a V0.10.0 -m "PHAEMA 0.10.0"` then `git push origin V0.10.0`. Tags use a
+   capital V, as `V0.9.0` and `V0.10.0` do.
+7. On GitHub, create a release from the tag. Paste the changelog entry as the notes.
+8. Update the test site, then tell early adopters (mailing list or user group) with a link to the notes.
 
 ## Support periods
 
@@ -34,3 +37,48 @@ gets fixes for critical and high-severity problems for three months (while below
 
 A fix for a reported vulnerability goes out as a patch release as soon as it is ready, with a short note in the
 release and in SECURITY.md once councils have had time to update. The reporter is credited if they agree.
+
+## What each release runs on
+
+| Part | Version | Notes |
+| --- | --- | --- |
+| Python | 3.12 | In the application image (`python:3.12-slim-trixie`, Debian 13) |
+| Django | 5.2 (long-term support) | Security fixes from the Django project until April 2028; PHAEMA moves to the next long-term release before then |
+| PostgreSQL with PostGIS | 17 with PostGIS 3 | In the database image (`docker/db`); every change is tested on PostgreSQL 17 with PostGIS 3.5 |
+| GDAL, Tesseract | As in Debian 13 | Checked by the image build on every change |
+| Python packages | Pinned to a range in `requirements.txt` | Checked against known vulnerabilities on every change (pip-audit); Dependabot proposes updates monthly |
+
+A council running PHAEMA without Docker should use the same major versions. A new major version of PostgreSQL is
+adopted in a minor release, with the steps to move the database under **Before updating**.
+
+## Updating an installation
+
+**When.** Install a patch release (0.10.1) soon after it comes out, and a security release within days: they change
+nothing that needs action. Plan a minor release (0.11.0): read its **Before updating** notes, update the test site
+first if there is one, and pick a quiet time, as PHAEMA is unavailable for a few minutes while it restarts and
+applies database changes. Stay on a version that still gets security fixes (SECURITY.md).
+
+**How.** Take a backup, check out the release's tag, start PHAEMA, and check it:
+
+```
+./phaema.sh backup
+git fetch --tags
+git checkout V0.10.1
+./phaema.sh start
+./phaema.sh health
+```
+
+Starting rebuilds the image and applies any database changes. Help, "About this installation" then shows the new
+version, and the commit and time it was built. (`./phaema.sh update` pulls the latest code on the branch the
+installation follows. On `main` that is development work, not a release, so a live installation should check out
+tags instead; see the assurance register, R17.)
+
+**Skipping releases.** Each release is tested by upgrading a copy of the previous release, with its demo data, to
+the new one (the `upgrade` job in GitHub Actions). Updating across several releases at once should work, because
+database changes are applied in order, but it is not tested: when more than one minor release behind, update one
+minor release at a time and read each one's **Before updating**.
+
+**Going back.** Database changes are applied forwards only. To go back to the previous version, restore the backup
+taken before updating (`./phaema.sh restore`, see [backup and recovery](backups.md)) and check out the previous
+release's tag; anything entered since the update is lost. That is why the backup comes first. A patch release can
+usually be reversed by checking out the previous tag alone, because it makes no database changes that alter data.
