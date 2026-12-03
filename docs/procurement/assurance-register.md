@@ -37,6 +37,8 @@ Nothing in PHAEMA is yet **independently assessed**. Owners are the **Developer*
 | R13 | Welsh interface reviewed by a qualified translator | Implemented (complete draft) | Developer, with a translator | English is always available; the draft is marked as such | Before 1.0 |
 | R14 | Support: a second maintainer or a support partner | Not yet available | Developer | Open code under AGPL; a council keeps its code, database and files and can hand them to any supplier | Before 1.0 |
 | R15 | Release support periods after 1.0 | Implemented for alpha and beta (SECURITY.md); 12 months from 1.0 intended, not yet confirmed | Developer | Previous minor version gets critical and high fixes for three months | Before 1.0 |
+| R16 | Files left on disk when a case, certificate or other record with documents is deleted (photos, plans and title documents are removed) | Implemented in part | Developer | Files that belong to no record are never served; the host can remove them | Before 1.0 |
+| R17 | `./phaema.sh update` follows a branch, not the latest release | Not yet available | Developer | Live installations check out a release tag (docs/releasing.md); the version and build show in Help | Before beta |
 
 ## Closed items
 
