@@ -15,6 +15,10 @@
     {% endif %}
     {{ page.html|safe }}
     {% if is_index %}
+      <div class="govuk-inset-text" id="about-this-installation">
+        <h2 class="govuk-heading-s govuk-!-margin-bottom-1">{% translate "About this installation" %}</h2>
+        <p class="govuk-body-s govuk-!-margin-bottom-0">{% blocktranslate with v=phaema_version %}PHAEMA version {{ v }}{% endblocktranslate %} (<a class="govuk-link" href="{{ phaema_release_url }}">{% translate "release notes" %}</a>){% if phaema_build_commit %}. {% translate "Built from" %} <a class="govuk-link" href="https://github.com/phaema/phaema-app/commit/{{ phaema_build_commit }}"><code>{{ phaema_build_commit }}</code></a>{% if phaema_build_date %} {% blocktranslate with d=phaema_build_date %}on {{ d }}{% endblocktranslate %}{% endif %}{% endif %}.</p>
+      </div>
       {% for section, pages in contents %}
       <h2 class="govuk-heading-m govuk-!-margin-top-6">{{ section }}</h2>
       <dl class="govuk-summary-list">

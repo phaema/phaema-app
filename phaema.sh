@@ -53,6 +53,10 @@ ensure_secret_key() {
 case "${1:-}" in
   start)
     ensure_secret_key
+    # Record what is being built, for Help, About this installation.
+    PHAEMA_BUILD_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || true)"
+    PHAEMA_BUILD_DATE="$(date -u +%Y-%m-%d)"
+    export PHAEMA_BUILD_COMMIT PHAEMA_BUILD_DATE
     compose up -d --build
     echo "Waiting for PHAEMA to start..."
     # The first start sets up the whole database, which takes a few minutes on a small server.

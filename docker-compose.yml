@@ -18,7 +18,11 @@ services:
     restart: unless-stopped
 
   web:
-    build: .
+    build:
+      context: .
+      args:
+        PHAEMA_BUILD_COMMIT: ${PHAEMA_BUILD_COMMIT:-}
+        PHAEMA_BUILD_DATE: ${PHAEMA_BUILD_DATE:-}
     depends_on:
       db:
         condition: service_healthy
@@ -68,7 +72,11 @@ services:
   # Runs daily housekeeping every hour (stepped rents, lease events and reminder emails), and every five minutes
   # recognises the text in newly added scanned PDFs.
   scheduler:
-    build: .
+    build:
+      context: .
+      args:
+        PHAEMA_BUILD_COMMIT: ${PHAEMA_BUILD_COMMIT:-}
+        PHAEMA_BUILD_DATE: ${PHAEMA_BUILD_DATE:-}
     depends_on:
       db:
         condition: service_healthy

@@ -9,7 +9,10 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
-Nothing yet.
+### Added
+- The version is shown at the foot of every page ("PHAEMA 0.10.0", linking to its release notes), and Help has an
+  "About this installation" box with the version and, for installations started with `./phaema.sh`, the commit and
+  date the running image was built from. That shows whether an update has really reached a server.
 
 ## 0.10.0 (2 December 2026)
 
