@@ -19,11 +19,11 @@ that choice, it says so.
 | Security testing | Automated on every change: tests with a coverage minimum, CodeQL, Ruff security rules and a dependency vulnerability check. Independent CREST penetration test planned before 1.0. Certifications such as Cyber Essentials Plus and ISO 27001 belong to whoever hosts it, usually the council |
 | Accessibility | Built with the GOV.UK Design System and aimed at WCAG 2.2 AA; not yet independently audited. See the [accessibility statement](accessibility-statement.md) |
 | Browsers | Current Edge, Chrome, Firefox and Safari, on desktop, tablet and phone |
-| Integrations | Open REST API with an OpenAPI description, reached with scoped API tokens; spreadsheet import; finance export (CSV or Excel) and receipts import; calendar feed; Government Property Data Standard export; open data publishing |
+| Integrations | Open REST API with an OpenAPI description, reached with scoped API tokens; spreadsheet import; finance export (CSV or Excel) and receipts import; calendar feed; Government Property Data Standard export; open data publishing; OGC API – Features for GIS. Every connection is listed in the [integration catalogue](../integrations.md) |
 | Data export | Every list and report downloads as Excel or CSV; the whole estate exports in the Government Property Data Standard layout; the database is standard PostgreSQL, so a full copy can be taken at any time |
 | Exit | Nothing to hand back: the council already holds the database and files. Exports above, or a database dump, move the data to another system |
 | Availability | Set by the hosting. The installer's single-server set-up suits most councils; a supplier can run it with a service level agreement |
-| Backups | The installer takes a nightly database and files backup, keeping 14 days; councils copy them off the server or use their own backup service |
+| Backups | The installer takes a nightly database and files backup, keeping 14 days; councils copy them off the server or use their own backup service. See [backup and recovery](../backups.md) |
 | Support | Documentation, e-learning and a test site are free. Help for early adopters from the maintainer; paid support, hosting and change from support partners (being arranged). Security reports to stuart@phaema.co.uk |
 | Training | Built-in help on every page, a user manual with worked examples, e-learning for five roles, a self-running tour and a test programme |
 | Welsh | A full Welsh (Cymraeg) interface, chosen by each person once the council offers it. The Welsh is a draft awaiting review by a qualified translator; records, council-kept lists, the manual and letters stay as entered |
