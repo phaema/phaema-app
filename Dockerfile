@@ -21,5 +21,12 @@ USER phaema
 
 RUN PHAEMA_ALLOW_DEV_SECRET_KEY=True python manage.py collectstatic --noinput
 
+# What this image was built from, shown on the Help page (./phaema.sh start and update pass these). Last, so a new
+# commit or date does not rebuild the layers above.
+ARG PHAEMA_BUILD_COMMIT=""
+ARG PHAEMA_BUILD_DATE=""
+ENV PHAEMA_BUILD_COMMIT=$PHAEMA_BUILD_COMMIT \
+    PHAEMA_BUILD_DATE=$PHAEMA_BUILD_DATE
+
 EXPOSE 8000
 CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn phaema.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 300"]

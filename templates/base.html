@@ -133,7 +133,7 @@
   <footer class="govuk-footer" role="contentinfo">
     <div class="govuk-width-container">
       <p class="govuk-body-s">
-        PHAEMA – Property Holding and Estate Management Application.
+        <a class="govuk-footer__link" href="{{ phaema_release_url }}">PHAEMA {{ phaema_version }}</a> – Property Holding and Estate Management Application.
         {% translate "Open-source software licensed under" %} <a class="govuk-footer__link" href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>.
         <a class="govuk-footer__link" href="https://github.com/phaema/phaema-app">{% translate "Source code" %}</a>
         {% if user.is_authenticated %}· <a class="govuk-footer__link" href="{% url 'api-docs' %}">{% translate "API" %}</a>{% endif %}

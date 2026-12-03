@@ -19,6 +19,11 @@ Run `python manage.py migrate` after every update; the installer's update script
   the warning "gis.W001 The installed version of GDAL does not allow blocking file and network access" no longer
   appears on every command. CI checks the GDAL version, the Welsh OCR language and Django's checks inside the image.
 
+### Added
+- The version is shown at the foot of every page ("PHAEMA 0.10.0", linking to its release notes), and Help has an
+  "About this installation" box with the version and, for installations started with `./phaema.sh`, the commit and
+  date the running image was built from. That shows whether an update has really reached a server.
+
 ## 0.10.0 (2 December 2026)
 
 Everything since 0.9.0 (10 November to 2 December 2026): the last alpha release before beta. Supported as set out in
