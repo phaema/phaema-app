@@ -102,13 +102,17 @@ SECURE_NOW = [
     ("Secure servers by default", "The installer sets up HTTPS, a firewall, automatic security updates and nightly "
      "backups."),
     ("Open to inspection", "Every line of code, every automated test and the security policy are public."),
+    ("Numbered releases", "Each release is numbered (0.10.0, 2 December 2026) with notes on what changed and what to do "
+     "before updating, and a published period for security fixes."),
+    ("Health checks and restore tests", "An hourly check emails administrators if housekeeping, backups, disk space "
+     "or sign-ins need attention, and a restore test proves a backup can be brought back without touching live "
+     "data."),
 ]
 
 BEFORE_LIVE = [
     "An independent penetration test by a CREST or CHECK accredited tester, with a summary of the results published",
     "Single sign-on proved against a pilot council's live Microsoft 365 tenant and its conditional access rules",
     "An independent accessibility audit against WCAG 2.2 AA",
-    "Numbered releases, with a security support period for each",
 ]
 
 CAPABILITIES = [
@@ -475,7 +479,7 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
       <path d="M1300 60 L1440 40 M1290 230 L1440 220 M1340 400 L1440 390" stroke-dasharray="6 6"/></g></svg>
     <div class="wrap hero">
       <div class="hero__text">
-        <p class="status-line"><span class="pill">Alpha · in testing</span> Open source, for councils in England and Wales</p>
+        <p class="status-line"><span class="pill">Alpha 0.10 · in testing</span> Open source, for councils in England and Wales</p>
         <h1 id="h-about">One open system for council estates.</h1>
         <p class="lede">Terrier, leases, casework, compliance and valuations in one place, built around the property and the lease. No licence fee, ever.</p>
         <div class="cta">
@@ -1189,7 +1193,7 @@ def build(artifact=False):
             .replace("__WHO_FOR__", titled_list(WHO_FOR))
             .replace("__WAYS__", ways_list())
             .replace("__SECURE_NOW__", cards(SECURE_NOW, ["phone", "lock", "key", "users", "list", "plug", "globe",
-                                                          "server", "shield", "eye"]))
+                                                          "server", "shield", "eye", "layers", "check"]))
             .replace("__BEFORE_LIVE__", plain_list(BEFORE_LIVE))
             .replace("__PILOT__", pilot_href())
             .replace("__SECURITY_LINK__", link("security", "Security policy"))

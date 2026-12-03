@@ -252,7 +252,11 @@ def costs_for(user, building, year):
 
 
 def cost_year(building, today=None):
-    """The latest financial year with costs for the building, else the last complete one."""
+    """The year to show: the last complete financial year if it has costs (the current year's figures are usually
+    part-year estimates), else the latest year with costs, else the last complete year."""
     today = today or date.today()
+    last_complete = costs.year_of(today) - 1
     years = [y for y in costs.years_held(building) if costs.building_costs(building, y)]
-    return years[0] if years else costs.year_of(today) - 1
+    if last_complete in years:
+        return last_complete
+    return years[0] if years else last_complete

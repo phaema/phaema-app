@@ -1,6 +1,6 @@
 # PHAEMA roadmap
 
-PHAEMA is in alpha (0.9.x). The first eight weeks built the core (below); the features agreed for the beta follow it. Beta (`v1.0.0-beta.1`) starts when they are built and a trial council is ready; 1.0 is the first version a council runs live, after an independent security test.
+PHAEMA is in alpha (0.10.x, released 2 December 2026). The first eight weeks built the core (below); the features agreed for the beta follow it. Beta (`v1.0.0-beta.1`) starts when they are built and a trial council is ready; 1.0 is the first version a council runs live, after an independent security test.
 
 ## The first eight weeks
 
@@ -36,7 +36,8 @@ PHAEMA is in alpha (0.9.x). The first eight weeks built the core (below); the fe
 | 28 November to 1 December 2026 | Migration toolkit (trial runs, control totals, sign-off, saved column matching, documents in bulk); condition surveys and backlog maintenance; contractor portal; Microsoft 365 email and shared calendar; large-estate trial at county and unitary scale with performance fixes; user manual rewritten for readability; operational assurance (sign-in security log, live-settings checks, health checks and alerts, restore tests, PostgreSQL 17 in CI) | Done |
 | 2 December 2026 | Departments' remaining stages: occupancy counts and public use figures, building safety at a glance, the yearly April check, and costs to the department behind a council switch | Done |
 | Before live use of the tenant portal | Pilot with a few tenants; CREST penetration test of `/tenant/`; independent accessibility audit | Planned |
-| Before beta | Repository mirror; release 0.10.0; Welsh draft brought up to date; trial council | Planned |
+| 2 December 2026 | Release 0.10.0 published, the last alpha release before beta, with a security support policy | Done |
+| Before beta | Repository mirror; Welsh draft brought up to date; trial council | Planned |
 
 ## Future work
 
