@@ -1,0 +1,59 @@
+# Assurance-status register
+
+Every limitation and assurance gap in PHAEMA that a council should know about before it relies on it, with how far
+each control has been assured, who owns the next step, what reduces the risk meanwhile, and when it is planned. It
+replaces the "known issues" table that used to be in the technical manual. Items stay on this page when they are
+closed, so councils can see what changed.
+
+**Updated:** 3 December 2026, for release 0.10.0. **Owner:** the PHAEMA maintainer (stuart@phaema.co.uk). Reviewed at
+each release.
+
+## How far each item is assured
+
+| Status | Meaning |
+| --- | --- |
+| **Not yet available** | PHAEMA does not do this yet |
+| **Implemented** | Built, but not checked by an automated test, or only partly |
+| **Tested** | Built and checked by the automated tests that run on every change |
+| **Independently assessed** | Checked by someone outside the project, such as a penetration tester or an accessibility auditor |
+
+Nothing in PHAEMA is yet **independently assessed**. Owners are the **Developer** (the PHAEMA project), the
+**Council**, the **Host** and **Council IT**, as in the [responsibility matrix](responsibility-matrix.md).
+
+## Open items
+
+| ID | Item | Status | Owner | Mitigation meanwhile | Milestone |
+| --- | --- | --- | --- | --- | --- |
+| R01 | Independent penetration test (CREST or CHECK), covering staff pages, API, tenant and contractor portals | Not yet available | Developer, with funding from a pilot council or partner | Secure design, automated security testing on every change (CodeQL, Ruff security rules, dependency check), open code. Use test or copied data only | Before 1.0; before any live use |
+| R02 | Independent accessibility audit against WCAG 2.2 AA | Not yet available | Developer, with funding | Built on the GOV.UK Design System; template statement in this pack, which cannot yet be published as conformant | Before 1.0 |
+| R03 | Single sign-on with a live council's Microsoft Entra ID, including conditional access | Tested (against a stand-in sign-in service) | Developer and a pilot council's IT | PHAEMA accounts with two-step sign-in work without it | Beta pilot |
+| R04 | Microsoft 365 email and shared calendar with a live council tenant | Tested (against a stand-in service) | Developer and a pilot council's IT | Ordinary SMTP email and the private calendar feed | Beta pilot |
+| R05 | Off-server encrypted backup copies | Not yet available in PHAEMA (host's task) | Host | Nightly backups on the server, 14 days kept; `restore-test` gives evidence a backup restores | Each installation, before live use |
+| R06 | Recovery point and time objectives | Not yet available (set by the hosting) | Council and Host | The health check raises a backup older than a day and a restore test older than its limit | Each installation, in the hosting contract |
+| R07 | Audit log protected against database administrators | Implemented (protected against change through the application; tested) | Host and Council IT | Restrict and log access to the database server; keep backups and the server's own logs | Not planned: a limit of any application log |
+| R08 | Test matrix of which changes are audited | Implemented (change log across all main records; not every record type has its own audit test) | Developer | Change log covers bulk changes and the database refuses edits to it | Before 1.0 |
+| R09 | Migration workbook and written method for moving from another system | Implemented (import preview, column matching, trial run, control totals and sign-off are tested; the written method is not finished) | Developer | Trial runs save nothing; every run is kept with its report | Before beta |
+| R10 | API governance: versioning, deprecation and change notice | Implemented (OpenAPI description, scoped expiring tokens, tested); policy not written | Developer | Release notes say when the API changes | Before 1.0 |
+| R11 | File store, chat and GIS connectors (SharePoint, Teams, ArcGIS) | Not yet available | Developer, led by pilot councils | Documents are stored in PHAEMA; open data and Government Property Data Standard exports | Roadmap |
+| R12 | Supplier assurance pack: hosting schedule and standard questionnaire answers | Implemented in part (this pack) | Developer | Security answers, service definition and DPIA template here | Before beta |
+| R13 | Welsh interface reviewed by a qualified translator | Implemented (complete draft) | Developer, with a translator | English is always available; the draft is marked as such | Before 1.0 |
+| R14 | Support: a second maintainer or a support partner | Not yet available | Developer | Open code under AGPL; a council keeps its code, database and files and can hand them to any supplier | Before 1.0 |
+| R15 | Release support periods after 1.0 | Implemented for alpha and beta (SECURITY.md); 12 months from 1.0 intended, not yet confirmed | Developer | Previous minor version gets critical and high fixes for three months | Before 1.0 |
+
+## Closed items
+
+| ID | Item | Status | Closed by |
+| --- | --- | --- | --- |
+| C01 | Sign-in throttling, security log and alerts | Tested | #148 (1 December 2026) |
+| C02 | Refusing to start a public site with unsafe settings (weak database password, insecure cookies, portal codes on screen) | Tested | #148 |
+| C03 | Backup restore test command and a restore job in CI | Tested | #148 |
+| C04 | Health checks and hourly alert emails | Tested | #148 |
+| C05 | CI on PostgreSQL 17 | Tested | #148 |
+| C06 | `.env` settings not reaching Docker installations | Tested | #148 |
+| C07 | Releases since 0.9.0 not tagged; no support periods published | Implemented | Release 0.10.0 and SECURITY.md (2 December 2026) |
+| C08 | Image built on an old GDAL, giving a warning at start | Tested (CI image job) | #153, Debian 13 (3 December 2026) |
+| C09 | No way to tell which version is running | Tested | #154: footer and Help, "About this installation" |
+| C10 | Performance at county and unitary scale not known | Tested (large-estate trial, report published) | #139 (1 December 2026) |
+| C11 | Sign-in and forms failing behind an HTTPS proxy | Tested | November 2026 |
+
+To report a security problem, see [SECURITY.md](../../SECURITY.md).
