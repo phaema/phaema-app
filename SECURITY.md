@@ -130,7 +130,8 @@ partner, and set out here before 1.0.
 
 ## Not yet done
 
-These are known gaps, listed so councils can judge the risk. They are on the [roadmap](docs/roadmap.md).
+These are known gaps, listed so councils can judge the risk. They are on the [roadmap](docs/roadmap.md), and the
+[assurance-status register](docs/procurement/assurance-register.md) gives each one's owner, mitigation and milestone.
 
 - **Independent penetration test** by a CREST or CHECK accredited tester, before the first live use. Results and
   fixes will be summarised here.
@@ -140,8 +141,8 @@ These are known gaps, listed so councils can judge the risk. They are on the [ro
 
 ## For councils assessing PHAEMA
 
-The [procurement and information governance pack](docs/procurement/README.md) has a one-page service definition,
-security questionnaire answers, and templates for the accessibility statement, DPIA, record of processing and
+The [procurement and information governance pack](docs/procurement/README.md) has a one-page technical assurance summary, a
+responsibility matrix, an assurance-status register, a one-page service definition, security questionnaire answers, and templates for the accessibility statement, DPIA, record of processing and
 retention schedule.
 
 The [technical manual](https://phaema.co.uk/docs/technical-manual.html) describes the architecture, data model,
