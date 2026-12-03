@@ -37,8 +37,6 @@ Nothing in PHAEMA is yet **independently assessed**. Owners are the **Developer*
 | R13 | Welsh interface reviewed by a qualified translator | Implemented (complete draft) | Developer, with a translator | English is always available; the draft is marked as such | Before 1.0 |
 | R14 | Support: a second maintainer or a support partner | Not yet available | Developer | Open code under AGPL; a council keeps its code, database and files and can hand them to any supplier | Before 1.0 |
 | R15 | Release support periods after 1.0 | Implemented for alpha and beta (SECURITY.md); 12 months from 1.0 intended, not yet confirmed | Developer | Previous minor version gets critical and high fixes for three months | Before 1.0 |
-| R16 | Files left on disk when a case, certificate or other record with documents is deleted (photos, plans and title documents are removed) | Implemented in part | Developer | Files that belong to no record are never served; the host can remove them | Before 1.0 |
-| R17 | `./phaema.sh update` follows a branch, not the latest release | Not yet available | Developer | Live installations check out a release tag (docs/releasing.md); the version and build show in Help | Before beta |
 
 ## Closed items
 
@@ -57,5 +55,7 @@ Nothing in PHAEMA is yet **independently assessed**. Owners are the **Developer*
 | C11 | Sign-in and forms failing behind an HTTPS proxy | Tested | November 2026 |
 | C12 | Written method for moving from another system (was R09) | Implemented: the toolkit (preview, column matching, trial run, control totals, exception report, sign-off) is tested; the method, with a migration log, is in [docs/migration.md](../migration.md) | December 2026 |
 | C13 | Hosting schedule for a supplier contract (was R12) | Implemented: [hosting schedule](hosting-schedule.md) template; standard questionnaire answers are the [security answers](security-answers.md) | December 2026 |
+| C14 | Files left on disk when a record with documents was deleted (was R16) | Tested: a stored file is removed when the last record using it is deleted or given another file; `./phaema.sh orphan-files` lists, and with `--delete` removes, files left from before | December 2026 |
+| C15 | `./phaema.sh update` followed a branch, not the latest release (was R17) | Tested by hand: live sites go to the newest release tag and never back to an older one; test sites follow `main` | December 2026 |
 
 To report a security problem, see [SECURITY.md](../../SECURITY.md).

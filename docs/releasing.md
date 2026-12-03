@@ -58,20 +58,23 @@ nothing that needs action. Plan a minor release (0.11.0): read its **Before upda
 first if there is one, and pick a quiet time, as PHAEMA is unavailable for a few minutes while it restarts and
 applies database changes. Stay on a version that still gets security fixes (SECURITY.md).
 
-**How.** Take a backup, check out the release's tag, start PHAEMA, and check it:
+**How.** Take a backup, update, and check:
 
 ```
 ./phaema.sh backup
-git fetch --tags
-git checkout V0.10.1
-./phaema.sh start
+./phaema.sh update
 ./phaema.sh health
 ```
 
-Starting rebuilds the image and applies any database changes. Help, "About this installation" then shows the new
-version, and the commit and time it was built. (`./phaema.sh update` pulls the latest code on the branch the
-installation follows. On `main` that is development work, not a release, so a live installation should check out
-tags instead; see the assurance register, R17.)
+`./phaema.sh update` goes to the newest release (the newest `V` tag), rebuilds the image and applies any database
+changes on start. Help, "About this installation" then shows the new version, and the commit and time it was built.
+It does nothing if the installation is already on the newest release, and refuses to go back to an older release if
+the installation runs newer code (for example a site that has been following `main`), because the database may
+already have changes that release does not know. To go to a particular release, use `git fetch --tags`,
+`git checkout V0.10.1` and `./phaema.sh start`.
+
+Test sites follow `main` instead: `PHAEMA_DEMO_SITE=True` makes that the default, and `PHAEMA_UPDATE_FROM=main` or
+`releases` in `.env` (or `./phaema.sh update --main` or `--release` once) chooses either way.
 
 **Skipping releases.** Each release is tested by upgrading a copy of the previous release, with its demo data, to
 the new one (the `upgrade` job in GitHub Actions). Updating across several releases at once should work, because

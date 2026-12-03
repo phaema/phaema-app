@@ -45,6 +45,15 @@ class CoreConfig(AppConfig):
 
         post_save.connect(queue_record, dispatch_uid="phaema_ocr_queue", weak=False)
 
+        # A stored file goes when the last record using it is deleted or given another file.
+        from django.db.models.signals import post_delete, pre_save
+
+        from . import stored_files as files
+
+        pre_save.connect(files.remember_old_files, dispatch_uid="phaema_files_old", weak=False)
+        post_save.connect(files.remove_replaced, dispatch_uid="phaema_files_replaced", weak=False)
+        post_delete.connect(files.remove_deleted, dispatch_uid="phaema_files_deleted", weak=False)
+
         # Access areas and cover go in the change log, so it is clear who could see what, and when.
         from . import audit
         from .models import AccessArea, ApiToken, Cover

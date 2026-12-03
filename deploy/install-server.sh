@@ -154,6 +154,6 @@ cat <<EOF
 Done. Next steps:
   1. Create your administrator sign-in:   cd $APP_DIR && ./phaema.sh admin
   2. Sign in at https://$DOMAIN and add accounts for testers under Manage data, Users.
-  3. To update later:                     cd $APP_DIR && ./phaema.sh update
+  3. To update to a new release later:     cd $APP_DIR && ./phaema.sh update
 Backups are saved in $APP_DIR/backups. Copy them off the server from time to time.
 EOF

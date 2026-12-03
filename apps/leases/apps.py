@@ -57,8 +57,3 @@ class LeasesConfig(AppConfig):
         post_save.connect(schedule_changed, sender=RentScheduleEntry, dispatch_uid="phaema_rent_saved", weak=False)
         post_delete.connect(schedule_changed, sender=RentScheduleEntry, dispatch_uid="phaema_rent_del", weak=False)
 
-        def remove_file(sender, instance, **kwargs):
-            if instance.file:
-                instance.file.storage.delete(instance.file.name)
-
-        post_delete.connect(remove_file, sender=LeaseDocument, dispatch_uid="phaema_leasedoc_file", weak=False)
