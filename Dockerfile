@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# PHAEMA application image. Builds natively on Apple Silicon (arm64) and on Intel/AMD servers.
-FROM python:3.12-slim-bookworm
+# PHAEMA application image, on Debian 13 (trixie: GDAL 3.10, Tesseract 5). Builds natively on Apple Silicon (arm64)
+# and on Intel/AMD servers.
+FROM python:3.12-slim-trixie
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
