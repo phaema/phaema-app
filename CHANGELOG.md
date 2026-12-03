@@ -27,6 +27,10 @@ Run `python manage.py migrate` after every update; the installer's update script
   place now; the roadmap shows 0.10.0.
 
 ### Added
+- Assurance documents for councils in `docs/procurement`: a one-page technical assurance summary, a responsibility
+  matrix (developer, council, host, council IT) and an assurance-status register, which replaces the known issues
+  table in the technical manual.
+- Welsh draft brought up to date: about 390 phrases added since late November, marked as awaiting review.
 - The version is shown at the foot of every page ("PHAEMA 0.10.0", linking to its release notes), and Help has an
   "About this installation" box with the version and, for installations started with `./phaema.sh`, the commit and
   date the running image was built from. That shows whether an update has really reached a server.
