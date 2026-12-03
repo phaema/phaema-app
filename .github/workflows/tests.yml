@@ -181,4 +181,15 @@ jobs:
         with:
           persist-credentials: false
       - run: docker build --tag phaema:ci .
+      # The image's GDAL is new enough that Django can block file and network access from spatial references
+      # (no gis.W001), and Tesseract has the English and Welsh languages.
+      - name: Check GDAL, Tesseract and Django's checks inside the image
+        run: |
+          docker run --rm -e SECRET_KEY=ci-only-not-secret-0000000000000000000000000000000000 \
+            -e DATABASE_URL=postgis://phaema:phaema@localhost:5432/phaema phaema:ci sh -c '
+              python manage.py shell -c "from django.contrib.gis.gdal import gdal_version; print(\"GDAL\", gdal_version().decode())" &&
+              tesseract --list-langs &&
+              python manage.py check > /tmp/check.txt 2>&1; cat /tmp/check.txt;
+              if grep -q gis.W001 /tmp/check.txt; then echo "GDAL is too old (gis.W001)"; exit 1; fi
+              tesseract --list-langs 2>&1 | grep -qx cym || { echo "Welsh OCR missing"; exit 1; }'
       - run: docker build --tag phaema-db:ci docker/db

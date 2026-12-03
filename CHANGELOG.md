@@ -9,7 +9,15 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
-Nothing yet.
+### Before updating
+- The first `./phaema.sh update` after this change rebuilds the application image from scratch on Debian 13, so it
+  takes several minutes longer than usual. Take a backup first, as always.
+
+### Changed
+- The application image is now built on Debian 13 (trixie) instead of Debian 12, bringing GDAL 3.10 (was 3.6) and a
+  newer Tesseract. Django can now block file and network access from spatial references in imported map files, and
+  the warning "gis.W001 The installed version of GDAL does not allow blocking file and network access" no longer
+  appears on every command. CI checks the GDAL version, the Welsh OCR language and Django's checks inside the image.
 
 ## 0.10.0 (2 December 2026)
 
