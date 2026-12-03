@@ -9,7 +9,14 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
-Nothing yet.
+### Changed
+- Departments' costs show the last complete financial year when it has costs, rather than the current year's
+  part-year estimate.
+- The demonstration civic centre has three safety checks, one due soon with an action open, so departments'
+  "Building safety at a glance" has something to show.
+- E-learning: six new steps and two quiz questions on occupancy counts, public use, building safety, the yearly
+  check and costs to departments; a new tour scene; the website lists numbered releases and health checks as in
+  place now; the roadmap shows 0.10.0.
 
 ## 0.10.0 (2 December 2026)
 

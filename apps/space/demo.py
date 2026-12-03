@@ -49,7 +49,32 @@ def _civic_centre():
 def load(today=None):
     found = _load(today)
     _occupancy_counts(today or date.today())
+    _civic_safety_checks(today or date.today())
     return found
+
+
+def _civic_safety_checks(today):
+    """A few safety checks at the civic centre, so the departments' Building safety at a glance has something to
+    show: a fire risk assessment in date, and an electrical test due soon with one action open."""
+    from datetime import timedelta
+
+    from apps.compliance.models import Action, Certificate, ComplianceType, Requirement
+
+    civic = Property.objects.filter(reference=CIVIC).first()
+    if civic is None or Requirement.objects.filter(property=civic).exists():
+        return
+    plan = [("fra", 200, 165, None), ("eicr", 1785, 40, "Replace two damaged socket outlets in the second-floor kitchen"),
+            ("emergency_lighting", 300, 65, None)]
+    for code, done_ago, due_in, action in plan:
+        kind = ComplianceType.objects.filter(code=code).first()
+        if kind is None:
+            continue
+        req = Requirement.objects.create(property=civic, kind=kind)
+        cert = Certificate.objects.create(requirement=req, issued_on=today - timedelta(days=done_ago),
+                                          expires_on=today + timedelta(days=due_in))
+        if action:
+            Action.objects.create(certificate=cert, description=action, priority="medium",
+                                  due_on=today + timedelta(days=14))
 
 
 def _occupancy_counts(today):
@@ -207,6 +232,9 @@ def remove():
     from .models import OccupancyCount, YearlyConfirmation
 
     OccupancyCount.objects.filter(building__in=demo).delete()
+    from apps.compliance.models import Requirement
+
+    Requirement.objects.filter(property__reference=CIVIC).delete()
     YearlyConfirmation.objects.filter(building__in=demo).delete()
     BuildingCost.objects.filter(building__in=demo).delete()
     Headcount.objects.filter(building__in=demo).delete()
