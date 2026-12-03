@@ -5,7 +5,7 @@ each control has been assured, who owns the next step, what reduces the risk mea
 replaces the "known issues" table that used to be in the technical manual. Items stay on this page when they are
 closed, so councils can see what changed.
 
-**Updated:** 3 December 2026, for release 0.10.0. **Owner:** the PHAEMA maintainer (stuart@phaema.co.uk). Reviewed at
+**Updated:** 3 December 2026, after release 0.10.0. **Owner:** the PHAEMA maintainer (stuart@phaema.co.uk). Reviewed at
 each release.
 
 ## How far each item is assured
@@ -28,14 +28,12 @@ Nothing in PHAEMA is yet **independently assessed**. Owners are the **Developer*
 | R02 | Independent accessibility audit against WCAG 2.2 AA | Not yet available | Developer, with funding | Built on the GOV.UK Design System; template statement in this pack, which cannot yet be published as conformant | Before 1.0 |
 | R03 | Single sign-on with a live council's Microsoft Entra ID, including conditional access | Tested (against a stand-in sign-in service) | Developer and a pilot council's IT | PHAEMA accounts with two-step sign-in work without it | Beta pilot |
 | R04 | Microsoft 365 email and shared calendar with a live council tenant | Tested (against a stand-in service) | Developer and a pilot council's IT | Ordinary SMTP email and the private calendar feed | Beta pilot |
-| R05 | Off-server encrypted backup copies | Not yet available in PHAEMA (host's task) | Host | Nightly backups on the server, 14 days kept; `restore-test` gives evidence a backup restores | Each installation, before live use |
+| R05 | Off-server encrypted backup copies | Not yet available in PHAEMA (host's task) | Host | Nightly backups on the server, 14 days kept; `restore-test` gives evidence a backup restores; the [hosting schedule](hosting-schedule.md) sets the host's duties | Each installation, before live use |
 | R06 | Recovery point and time objectives | Not yet available (set by the hosting) | Council and Host | The health check raises a backup older than a day and a restore test older than its limit | Each installation, in the hosting contract |
 | R07 | Audit log protected against database administrators | Implemented (protected against change through the application; tested) | Host and Council IT | Restrict and log access to the database server; keep backups and the server's own logs | Not planned: a limit of any application log |
 | R08 | Test matrix of which changes are audited | Implemented (change log across all main records; not every record type has its own audit test) | Developer | Change log covers bulk changes and the database refuses edits to it | Before 1.0 |
-| R09 | Migration workbook and written method for moving from another system | Implemented (import preview, column matching, trial run, control totals and sign-off are tested; the written method is not finished) | Developer | Trial runs save nothing; every run is kept with its report | Before beta |
 | R10 | API governance: versioning, deprecation and change notice | Implemented (OpenAPI description, scoped expiring tokens, tested); policy not written | Developer | Release notes say when the API changes | Before 1.0 |
 | R11 | File store, chat and GIS connectors (SharePoint, Teams, ArcGIS) | Not yet available | Developer, led by pilot councils | Documents are stored in PHAEMA; open data and Government Property Data Standard exports | Roadmap |
-| R12 | Supplier assurance pack: hosting schedule and standard questionnaire answers | Implemented in part (this pack) | Developer | Security answers, service definition and DPIA template here | Before beta |
 | R13 | Welsh interface reviewed by a qualified translator | Implemented (complete draft) | Developer, with a translator | English is always available; the draft is marked as such | Before 1.0 |
 | R14 | Support: a second maintainer or a support partner | Not yet available | Developer | Open code under AGPL; a council keeps its code, database and files and can hand them to any supplier | Before 1.0 |
 | R15 | Release support periods after 1.0 | Implemented for alpha and beta (SECURITY.md); 12 months from 1.0 intended, not yet confirmed | Developer | Previous minor version gets critical and high fixes for three months | Before 1.0 |
@@ -55,5 +53,7 @@ Nothing in PHAEMA is yet **independently assessed**. Owners are the **Developer*
 | C09 | No way to tell which version is running | Tested | #154: footer and Help, "About this installation" |
 | C10 | Performance at county and unitary scale not known | Tested (large-estate trial, report published) | #139 (1 December 2026) |
 | C11 | Sign-in and forms failing behind an HTTPS proxy | Tested | November 2026 |
+| C12 | Written method for moving from another system (was R09) | Implemented: the toolkit (preview, column matching, trial run, control totals, exception report, sign-off) is tested; the method, with a migration log, is in [docs/migration.md](../migration.md) | December 2026 |
+| C13 | Hosting schedule for a supplier contract (was R12) | Implemented: [hosting schedule](hosting-schedule.md) template; standard questionnaire answers are the [security answers](security-answers.md) | December 2026 |
 
 To report a security problem, see [SECURITY.md](../../SECURITY.md).

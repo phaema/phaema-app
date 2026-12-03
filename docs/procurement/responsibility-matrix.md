@@ -48,7 +48,8 @@ information), blank = no part. Where the council hosts PHAEMA itself, read Host 
 
 ## Points to put in a hosting contract
 
-When a supplier hosts PHAEMA, the council's contract should say who does each Host task above, and at least:
+When a supplier hosts PHAEMA, the council's contract should say who does each Host task above, and at least the
+points below. The [hosting schedule](hosting-schedule.md) is a template that covers them:
 
 - the hosting location (UK or EU) and that disks and off-server backups are encrypted;
 - how often backups are copied off the server, where they go, how long they are kept, and who can reach them;

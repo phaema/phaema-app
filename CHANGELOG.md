@@ -27,6 +27,9 @@ Run `python manage.py migrate` after every update; the installer's update script
   place now; the roadmap shows 0.10.0.
 
 ### Added
+- A written method for moving to PHAEMA from another system (`docs/migration.md`): planning decisions, the order of
+  imports, trial runs and control totals, sign-off, cut-over and a migration log. A hosting schedule template for a
+  council's contract with a hosting supplier (`docs/procurement/hosting-schedule.md`).
 - Assurance documents for councils in `docs/procurement`: a one-page technical assurance summary, a responsibility
   matrix (developer, council, host, council IT) and an assurance-status register, which replaces the known issues
   table in the technical manual.
