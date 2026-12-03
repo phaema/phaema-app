@@ -9,7 +9,15 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### Before updating
+- The first `./phaema.sh update` after this change rebuilds the application image from scratch on Debian 13, so it
+  takes several minutes longer than usual. Take a backup first, as always.
+
 ### Changed
+- The application image is now built on Debian 13 (trixie) instead of Debian 12, bringing GDAL 3.10 (was 3.6) and a
+  newer Tesseract. Django can now block file and network access from spatial references in imported map files, and
+  the warning "gis.W001 The installed version of GDAL does not allow blocking file and network access" no longer
+  appears on every command. CI checks the GDAL version, the Welsh OCR language and Django's checks inside the image.
 - Departments' costs show the last complete financial year when it has costs, rather than the current year's
   part-year estimate.
 - The demonstration civic centre has three safety checks, one due soon with an action open, so departments'
@@ -17,6 +25,11 @@ Run `python manage.py migrate` after every update; the installer's update script
 - E-learning: six new steps and two quiz questions on occupancy counts, public use, building safety, the yearly
   check and costs to departments; a new tour scene; the website lists numbered releases and health checks as in
   place now; the roadmap shows 0.10.0.
+
+### Added
+- The version is shown at the foot of every page ("PHAEMA 0.10.0", linking to its release notes), and Help has an
+  "About this installation" box with the version and, for installations started with `./phaema.sh`, the commit and
+  date the running image was built from. That shows whether an update has really reached a server.
 
 ## 0.10.0 (2 December 2026)
 

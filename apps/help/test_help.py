@@ -63,3 +63,22 @@ def test_signed_in_pages_link_to_their_help(client, make_user):
     content = client.get(reverse("leases:events")).content.decode()
     assert 'href="/help/events"' in content and "Help with this page" in content
     assert "Where do these events come from?" in content
+
+
+@pytest.mark.django_db
+def test_footer_shows_the_version_with_a_link_to_its_release(client, settings):
+    settings.PHAEMA_VERSION = "9.8.7"
+    page = client.get("/help/").content.decode()
+    assert "PHAEMA 9.8.7" in page
+    assert "https://github.com/phaema/phaema-app/releases/tag/V9.8.7" in page
+
+
+@pytest.mark.django_db
+def test_help_shows_what_this_installation_was_built_from(client, settings):
+    settings.PHAEMA_BUILD_COMMIT, settings.PHAEMA_BUILD_DATE = "", ""
+    page = client.get("/help/").content.decode()
+    assert "About this installation" in page and "Built from" not in page
+    settings.PHAEMA_BUILD_COMMIT, settings.PHAEMA_BUILD_DATE = "ed3b888", "2026-12-02"
+    page = client.get("/help/").content.decode()
+    assert "Built from" in page and "ed3b888" in page and "2026-12-02" in page
+    assert "https://github.com/phaema/phaema-app/commit/ed3b888" in page
