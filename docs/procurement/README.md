@@ -25,3 +25,7 @@ portal to all tenants, the council should run a pilot with a few tenants and com
 These are templates, not legal advice. Each council's data protection officer decides the lawful bases, retention
 periods and risks for its own use. The [SECURITY.md](../../SECURITY.md) policy and the
 [technical manual](https://phaema.co.uk/docs/technical-manual.html) hold the technical detail behind the answers.
+
+Two technical guides sit beside the pack: [backup and recovery](../backups.md), for whoever runs the server, and the
+[integration catalogue](../integrations.md), listing every connection PHAEMA makes or offers, with its direction,
+authentication, data and limits.

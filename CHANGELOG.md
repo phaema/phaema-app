@@ -27,6 +27,10 @@ Run `python manage.py migrate` after every update; the installer's update script
   place now; the roadmap shows 0.10.0.
 
 ### Added
+- Backup and recovery guide (`docs/backups.md`): what is backed up and what is not (`.env`), consistency, what the
+  host must add (off-server encrypted copies, retention), restoring in place and onto a new server, restore tests and
+  who does what. Integration catalogue (`docs/integrations.md`): every connection PHAEMA's server or the browser
+  makes, every interface other systems use, and every file exchange, with direction, authentication, data and limits.
 - A written method for moving to PHAEMA from another system (`docs/migration.md`): planning decisions, the order of
   imports, trial runs and control totals, sign-off, cut-over and a migration log. A hosting schedule template for a
   council's contract with a hosting supplier (`docs/procurement/hosting-schedule.md`).
