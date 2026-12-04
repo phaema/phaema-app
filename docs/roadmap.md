@@ -1,6 +1,6 @@
 # PHAEMA roadmap
 
-PHAEMA is in alpha (0.10.x, released 2 December 2026). The first eight weeks built the core (below); the features agreed for the beta follow it. Beta (`v1.0.0-beta.1`) starts when they are built and a trial council is ready; 1.0 is the first version a council runs live, after an independent security test.
+PHAEMA is in beta (1.0.0-beta.1, released 5 December 2026). The first eight weeks built the core (below); the features agreed for the beta follow it, and all are built. The main aim of the beta is to find a trial council. 1.0 is the first version a council runs live, after an independent security test.
 
 ## The first eight weeks
 
@@ -37,7 +37,10 @@ PHAEMA is in alpha (0.10.x, released 2 December 2026). The first eight weeks bui
 | 2 December 2026 | Departments' remaining stages: occupancy counts and public use figures, building safety at a glance, the yearly April check, and costs to the department behind a council switch | Done |
 | Before live use of the tenant portal | Pilot with a few tenants; CREST penetration test of `/tenant/`; independent accessibility audit | Planned |
 | 2 December 2026 | Release 0.10.0 published, the last alpha release before beta, with a security support policy | Done |
-| Before beta | Repository mirror; Welsh draft brought up to date; trial council | Planned |
+| 3 to 4 December 2026 | Welsh draft brought up to date; assurance documents for councils (assurance summary, responsibility matrix, assurance-status register, hosting schedule, data lifecycle, backup and recovery, integration catalogue, migration method, document control); updates go to the newest release; files removed with their records | Done |
+| 5 December 2026 | Release 1.0.0-beta.1 published, the first beta; read-only mirror of the code on [GitLab](https://gitlab.com/phaema1/phaema-app) | Done |
+| Beta | Find a trial council; beta checklist (single sign-on and Microsoft 365 on a real account, a clean install by someone following only the guide, a finance officer's check); Welsh reviewed by a qualified translator | In progress |
+| Before 1.0 | A live council; CREST penetration test; independent accessibility audit; single sign-on on a live council tenant; a second maintainer or support partner | Planned |
 
 ## Future work
 

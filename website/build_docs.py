@@ -271,7 +271,7 @@ article > img {{ display:block; margin:1.2em 0; }}
   <div class="foot__cols">
     <div>
       <p class="foot__brand"><span class="brand__mark" aria-hidden="true"></span>PHAEMA</p>
-      <p>Property Holding and Estate Management Application. In alpha and not yet ready for live estate management.</p>
+      <p>Property Holding and Estate Management Application. In beta and not yet ready for live estate management.</p>
     </div>
     <div><h2>Project</h2><ul><li><a href="../index.html#councils">For councils</a></li><li><a href="../index.html#capabilities">What it does</a></li><li><a href="../index.html#security">Security</a></li><li><a href="../index.html#roadmap">Roadmap</a></li><li><a href="../index.html#take-part">Take part</a></li></ul></div>
     <div><h2>Use it</h2><ul><li><a href="https://demo.phaema.co.uk">Test site</a></li><li><a href="../tour.html">Tour</a></li><li><a href="../training/index.html">Training</a></li><li><a href="user-manual.html">User manual</a></li><li><a href="https://github.com/phaema/phaema-app">Code on GitHub</a></li></ul></div>

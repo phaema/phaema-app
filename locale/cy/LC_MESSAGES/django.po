@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PHAEMA 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:41+0000\n"
+"POT-Creation-Date: 2026-12-04 22:32+0000\n"
 "PO-Revision-Date: 2026-11-26 13:00+0000\n"
 "Last-Translator: Draft by Claude, awaiting review\n"
 "Language-Team: Welsh (draft, awaiting review) <stuart@phaema.co.uk>\n"
@@ -2205,22 +2205,18 @@ msgstr "mapio grŵp mewngofnodi"
 msgid "sign-in group mappings"
 msgstr "mapiau grwpiau mewngofnodi"
 
-#. Draft translation awaiting review
 #: apps/connectors/models.py:60
 msgid "The key date's key, such as case-12."
 msgstr "Allwedd y dyddiad allweddol, fel case-12."
 
-#. Draft translation awaiting review
 #: apps/connectors/models.py:62
 msgid "Changes when the date, title or link changes."
 msgstr "Yn newid pan fydd y dyddiad, y teitl neu'r ddolen yn newid."
 
-#. Draft translation awaiting review
 #: apps/connectors/models.py:66
 msgid "shared calendar entry"
 msgstr "cofnod calendr a rennir"
 
-#. Draft translation awaiting review
 #: apps/connectors/models.py:67
 msgid "shared calendar entries"
 msgstr "cofnodion calendr a rennir"
@@ -2727,12 +2723,10 @@ msgstr ""
 "Hefyd rhannu costau pob adeilad rhwng ei feddianwyr. Mae angen i ofod a "
 "chostau fod ymlaen."
 
-#. Draft translation awaiting review
 #: apps/core/models.py:98
 msgid "show departments their costs"
 msgstr "dangos eu costau i adrannau"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:99
 msgid ""
 "Let each department's property liaison and read-only contacts see their "
@@ -2745,12 +2739,10 @@ msgstr ""
 "rhent tybiannol a hebddo). Mae angen gofod a chostio, gyda chostau, ymlaen. "
 "Dangos yn unig: nid yw PHAEMA yn codi tâl ar adrannau."
 
-#. Draft translation awaiting review
 #: apps/core/models.py:103
 msgid "contractor portal"
 msgstr "porth contractwyr"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:104
 msgid ""
 "Let people at contractors the council invites sign in at /contractor/ to "
@@ -2877,12 +2869,10 @@ msgstr ""
 "gweinydd yn gyntaf; tan hynny nid yw hyn yn gwneud dim. Caiff pobl eu paru "
 "â'u cyfrif PHAEMA yn ôl cyfeiriad e-bost."
 
-#. Draft translation awaiting review
 #: apps/core/models.py:152
 msgid "send emails from the council's Microsoft 365 mailbox"
 msgstr "anfon e-byst o flwch post Microsoft 365 y cyngor"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:153
 msgid ""
 "Reminders, account emails and tenant emails come from the shared mailbox the"
@@ -2895,12 +2885,10 @@ msgstr ""
 "Eitemau a Anfonwyd. Nid yw hyn yn gwneud dim nes i'r gosodwr sefydlu "
 "cofrestriad ap Microsoft 365."
 
-#. Draft translation awaiting review
 #: apps/core/models.py:157
 msgid "put key dates in a shared Outlook calendar"
 msgstr "rhoi dyddiadau allweddol mewn calendr Outlook a rennir"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:158
 msgid ""
 "Every hour, open lease events, case target dates, certificate renewals, "
@@ -3517,12 +3505,10 @@ msgstr "tocyn API"
 msgid "API tokens"
 msgstr "tocynnau API"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:588
 msgid "Sign-in paused after repeated wrong passwords"
 msgstr "Mewngofnodi wedi'i oedi ar ôl cyfrineiriau anghywir dro ar ôl tro"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:590
 msgid "when"
 msgstr "pryd"
@@ -3531,27 +3517,22 @@ msgstr "pryd"
 msgid "what happened"
 msgstr "beth ddigwyddodd"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:592
 msgid "account tried"
 msgstr "cyfrif a roddwyd ar brawf"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:593
 msgid "from address"
 msgstr "o gyfeiriad"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:594
 msgid "detail"
 msgstr "manylion"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:598
 msgid "security event"
 msgstr "digwyddiad diogelwch"
 
-#. Draft translation awaiting review
 #: apps/core/models.py:599
 msgid "security events"
 msgstr "digwyddiadau diogelwch"
@@ -3713,12 +3694,10 @@ msgstr "Yn aros am eich cymeradwyaeth"
 msgid "Headcount from a department to check"
 msgstr "Nifer staff gan adran i'w wirio"
 
-#. Draft translation awaiting review
 #: apps/core/mywork.py:190
 msgid "Public use figure from a department to check"
 msgstr "Ffigur defnydd cyhoeddus gan adran i'w wirio"
 
-#. Draft translation awaiting review
 #: apps/core/mywork.py:194
 msgid "Changes reported by a department"
 msgstr "Newidiadau a adroddwyd gan adran"
@@ -3974,7 +3953,6 @@ msgstr "Mae camgymeriad ym meysydd cyfuno'r testun: %(e)s"
 msgid "Use a list of {\"key\": ..., \"label\": ...}."
 msgstr "Defnyddiwch restr o {\"key\": ..., \"label\": ...}."
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:13
 msgid "Trial run (nothing saved)"
 msgstr "Rhediad prawf (dim wedi'i gadw)"
@@ -3984,52 +3962,42 @@ msgstr "Rhediad prawf (dim wedi'i gadw)"
 msgid "Imported"
 msgstr "Wedi'i fewnforio"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:16
 msgid "what was imported"
 msgstr "beth a fewnforiwyd"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:17 apps/imports/models.py:60
 msgid "import"
 msgstr "mewnforio"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:18
 msgid "run"
 msgstr "rhediad"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:20
 msgid "file fingerprint (SHA-256)"
 msgstr "ôl bys y ffeil (SHA-256)"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:22
 msgid "run by"
 msgstr "rhedwyd gan"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:23
 msgid "run at"
 msgstr "rhedwyd am"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:24
 msgid "rows"
 msgstr "rhesi"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:25
 msgid "counts"
 msgstr "cyfrifon"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:26
 msgid "control totals"
 msgstr "cyfansymiau rheoli"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:27
 msgid "rows with warnings"
 msgstr "rhesi â rhybuddion"
@@ -4039,37 +4007,30 @@ msgstr "rhesi â rhybuddion"
 msgid "report"
 msgstr "adroddiad"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:30
 msgid "signed off by"
 msgstr "cymeradwywyd gan"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:31
 msgid "signed off at"
 msgstr "cymeradwywyd am"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:32
 msgid "sign-off note"
 msgstr "nodyn cymeradwyo"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:36
 msgid "migration run"
 msgstr "rhediad mudo"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:37
 msgid "migration runs"
 msgstr "rhediadau mudo"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:61
 msgid "sheet"
 msgstr "dalen"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:62
 msgid "For example \"Old system: lease export\"."
 msgstr "Er enghraifft \"Hen system: allforio lesoedd\"."
@@ -4079,12 +4040,10 @@ msgstr "Er enghraifft \"Hen system: allforio lesoedd\"."
 msgid "columns"
 msgstr "colofnau"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:71
 msgid "saved column matching"
 msgstr "paru colofnau wedi'i gadw"
 
-#. Draft translation awaiting review
 #: apps/imports/models.py:72
 msgid "saved column matchings"
 msgstr "paru colofnau wedi'u cadw"
@@ -4097,7 +4056,6 @@ msgstr "Mae'r mewnforiad hwnnw wedi dod i ben. Llwythwch y ffeil i fyny eto."
 msgid "The records changed since the preview. Please upload the file again."
 msgstr "Newidiodd y cofnodion ers y rhagolwg. Llwythwch y ffeil i fyny eto."
 
-#. Draft translation awaiting review
 #: apps/imports/views.py:152
 msgid ""
 "Trial run finished: nothing was saved. Check the figures below, then import "
@@ -4115,12 +4073,10 @@ msgstr "%(label)s: %(c)s wedi'u hychwanegu, %(u)s wedi'u diweddaru"
 msgid "Import complete. "
 msgstr "Mewnforio wedi'i gwblhau. "
 
-#. Draft translation awaiting review
 #: apps/imports/views.py:160
 msgid "Some control totals do not match. See the import record."
 msgstr "Nid yw rhai cyfansymiau rheoli yn cyfateb. Gweler cofnod y mewnforio."
 
-#. Draft translation awaiting review
 #: apps/imports/views.py:185
 #, python-format
 msgid "The file must be smaller than %(n)s MB."
@@ -4134,34 +4090,28 @@ msgstr "Dewiswch ffeil i'w llwytho i fyny."
 msgid "The file has no rows to import."
 msgstr "Nid oes gan y ffeil resi i'w mewnforio."
 
-#. Draft translation awaiting review
 #: apps/imports/views.py:285
 msgid "Choose what the file holds."
 msgstr "Dewiswch beth sydd yn y ffeil."
 
-#. Draft translation awaiting review
 #: apps/imports/views.py:302
 msgid "Choose PHAEMA columns from the lists."
 msgstr "Dewiswch golofnau PHAEMA o'r rhestrau."
 
-#. Draft translation awaiting review
 #: apps/imports/views.py:304
 #, python-format
 msgid "%(a)s and %(b)s are both matched to the same PHAEMA column."
 msgstr "Mae %(a)s a %(b)s ill dau wedi'u paru â'r un golofn PHAEMA."
 
-#. Draft translation awaiting review
 #: apps/imports/views.py:310
 #, python-format
 msgid "Match a column to each required PHAEMA column: %(m)s."
 msgstr "Parwch golofn â phob colofn PHAEMA ofynnol: %(m)s."
 
-#. Draft translation awaiting review
 #: apps/imports/views.py:408
 msgid "Signed off."
 msgstr "Wedi'i gymeradwyo."
 
-#. Draft translation awaiting review
 #: apps/imports/views.py:421
 msgid "Saved matching deleted."
 msgstr "Dilëwyd y paru a gadwyd."
@@ -5878,12 +5828,10 @@ msgstr "digwyddiadau les"
 msgid "Later"
 msgstr "Yn nes ymlaen"
 
-#. Draft translation awaiting review
 #: apps/leases/models.py:889
 msgid "Include everyone's dates, not just mine."
 msgstr "Cynnwys dyddiadau pawb, nid fy rhai i yn unig."
 
-#. Draft translation awaiting review
 #: apps/leases/models.py:892
 msgid ""
 "Which kinds of date to include (see apps.core.keydates.KINDS). Empty means "
@@ -6380,7 +6328,6 @@ msgstr "Rhediad galwadau wedi'i gwblhau: codwyd %(n)s tâl."
 msgid "There were no demands left to email."
 msgstr "Nid oedd galwadau am daliad ar ôl i’w e-bostio."
 
-#. Draft translation awaiting review
 #: apps/ledger/views.py:147
 #, python-format
 msgid "%(n)s demands sent."
@@ -6470,13 +6417,11 @@ msgstr "Nid oes llog i'w godi hyd at y dyddiad hwnnw."
 msgid "Interest charge %(ref)s for £%(amount)s raised."
 msgstr "Codwyd tâl llog %(ref)s am £%(amount)s."
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:131
 #, python-format
 msgid "%(council)s: your contractor portal account"
 msgstr "%(council)s: eich cyfrif ar y porth contractwyr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:134
 #, python-format
 msgid ""
@@ -6502,7 +6447,6 @@ msgstr ""
 msgid "If you were not expecting this, you can ignore this email."
 msgstr "Os nad oeddech yn disgwyl hyn, gallwch anwybyddu’r e-bost hwn."
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:152
 #, python-format
 msgid "%(council)s contractor portal: your sign-in code"
@@ -6532,32 +6476,26 @@ msgstr "Cyfeiriad e-bost"
 msgid "Sign-in code"
 msgstr "Cod mewngofnodi"
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:181
 msgid "When you expect to attend (optional)"
 msgstr "Pryd rydych yn disgwyl bod yno (dewisol)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:183 templates/imports/run.html:76
 msgid "Note (optional)"
 msgstr "Nodyn (dewisol)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:188
 msgid "Why you cannot take this job"
 msgstr "Pam na allwch gymryd y gwaith hwn"
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:193
 msgid "Progress note"
 msgstr "Nodyn cynnydd"
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:195
 msgid "Photo (optional)"
 msgstr "Llun (dewisol)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:199
 msgid "Date the work was finished"
 msgstr "Y dyddiad y gorffennwyd y gwaith"
@@ -6567,12 +6505,10 @@ msgstr "Y dyddiad y gorffennwyd y gwaith"
 msgid "Work done"
 msgstr "Gwaith a wnaed"
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:202
 msgid "Cost (£, before VAT)"
 msgstr "Cost (£, cyn TAW)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:204
 msgid "Your invoice reference"
 msgstr "Cyfeirnod eich anfoneb"
@@ -6597,13 +6533,11 @@ msgstr ""
 "Nid yw’r cod hwnnw’n gywir, mae wedi’i ddefnyddio neu mae wedi dod i ben. "
 "Gwiriwch yr e-bost diweddaraf, neu gofynnwch am god newydd."
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:327
 #, python-format
 msgid "These files could not be added: %(f)s"
 msgstr "Nid oedd modd ychwanegu'r ffeiliau hyn: %(f)s"
 
-#. Draft translation awaiting review
 #: apps/maintenance/contractor_portal.py:361
 msgid "more than ten files"
 msgstr "mwy na deg ffeil"
@@ -6989,7 +6923,6 @@ msgstr "cost derfynol (£, net)"
 msgid "contractor's invoice"
 msgstr "anfoneb y contractwr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:263
 msgid "contractor's answer"
 msgstr "ateb y contractwr"
@@ -7008,7 +6941,6 @@ msgstr "Gwrthodwyd"
 msgid "answered"
 msgstr "atebwyd"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:266
 msgid "contractor expects to attend"
 msgstr "mae'r contractwr yn disgwyl bod yno"
@@ -7037,7 +6969,6 @@ msgstr "cymeradwywyd"
 msgid "Emergency"
 msgstr "Argyfwng"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:344
 msgid "sent by the contractor"
 msgstr "anfonwyd gan y contractwr"
@@ -7117,7 +7048,6 @@ msgid "Sign-in codes are sent here. Each person needs their own address."
 msgstr ""
 "Anfonir codau mewngofnodi yma. Mae angen cyfeiriad ei hun ar bob person."
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:457
 msgid "Untick to stop this person signing in."
 msgstr "Dad-diciwch i atal y person hwn rhag mewngofnodi."
@@ -7134,22 +7064,18 @@ msgstr "anfonwyd y gwahoddiad"
 msgid "last signed in"
 msgstr "mewngofnodi diwethaf"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:465
 msgid "contractor portal account"
 msgstr "cyfrif porth contractwyr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:466
 msgid "contractor portal accounts"
 msgstr "cyfrifon porth contractwyr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:541
 msgid "Accepted the order"
 msgstr "Derbyniodd yr archeb"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:542
 msgid "Declined the order"
 msgstr "Gwrthododd yr archeb"
@@ -7159,63 +7085,51 @@ msgstr "Gwrthododd yr archeb"
 msgid "Progress"
 msgstr "Cynnydd"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:544
 msgid "Reported the work done"
 msgstr "Rhoddodd wybod bod y gwaith wedi'i wneud"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:548
 msgid "what"
 msgstr "beth"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:555
 msgid "contractor update"
 msgstr "diweddariad contractwr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:556
 msgid "contractor updates"
 msgstr "diweddariadau contractwyr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:577
 msgid "Full condition survey"
 msgstr "Arolwg cyflwr llawn"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:578
 msgid "Visual inspection"
 msgstr "Archwiliad gweledol"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:579
 msgid "Desktop review"
 msgstr "Adolygiad desg"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:580
 msgid "Specialist survey (for example roofs or services)"
 msgstr "Arolwg arbenigol (er enghraifft toeau neu wasanaethau)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:583 templates/maintenance/property.html:36
 #: templates/maintenance/survey_detail.html:8
 msgid "Being entered"
 msgstr "Wrthi'n cael ei gofnodi"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:588
 msgid "kind of survey"
 msgstr "math o arolwg"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:589
 msgid "surveyed on"
 msgstr "arolygwyd ar"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:591
 msgid "The person and firm, or the council's own surveyor."
 msgstr "Y person a'r cwmni, neu syrfëwr y cyngor ei hun."
@@ -7224,12 +7138,10 @@ msgstr "Y person a'r cwmni, neu syrfëwr y cyngor ei hun."
 msgid "overall condition"
 msgstr "cyflwr cyffredinol"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:594
 msgid "next survey due"
 msgstr "yr arolwg nesaf yn ddyledus"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:595
 msgid "Usually five years after this one."
 msgstr "Fel arfer bum mlynedd ar ôl hwn."
@@ -7238,39 +7150,32 @@ msgstr "Fel arfer bum mlynedd ar ôl hwn."
 msgid "summary"
 msgstr "crynodeb"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:597
 msgid "survey report (PDF)"
 msgstr "adroddiad yr arolwg (PDF)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:604
 msgid "condition survey"
 msgstr "arolwg cyflwr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:605
 msgid "condition surveys"
 msgstr "arolygon cyflwr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:631
 msgid ""
 "1 Urgent: health and safety, or to keep the building open (within a year)"
 msgstr ""
 "1 Brys: iechyd a diogelwch, neu i gadw'r adeilad ar agor (o fewn blwyddyn)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:632
 msgid "2 Essential: to stop serious deterioration (within two years)"
 msgstr "2 Hanfodol: i atal dirywiad difrifol (o fewn dwy flynedd)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:633
 msgid "3 Desirable: to stop further deterioration (within five years)"
 msgstr "3 Dymunol: i atal dirywiad pellach (o fewn pum mlynedd)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:634
 msgid "4 Long term: beyond five years"
 msgstr "4 Hirdymor: y tu hwnt i bum mlynedd"
@@ -7283,57 +7188,46 @@ msgstr "4 Hirdymor: y tu hwnt i bum mlynedd"
 msgid "Done"
 msgstr "Wedi'i wneud"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:645
 msgid "element"
 msgstr "elfen"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:647
 msgid "work needed"
 msgstr "gwaith sydd ei angen"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:650
 msgid "estimated cost (£)"
 msgstr "cost amcangyfrifedig (£)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:652
 msgid "capital spending"
 msgstr "gwariant cyfalaf"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:653
 msgid "year due"
 msgstr "blwyddyn yn ddyledus"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:654
 msgid "Left blank, set from the priority."
 msgstr "Gadawyd yn wag, wedi'i osod o'r flaenoriaeth."
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:659
 msgid "state"
 msgstr "cyflwr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:664
 msgid "condition survey item"
 msgstr "eitem arolwg cyflwr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:665
 msgid "condition survey items"
 msgstr "eitemau arolwg cyflwr"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:687
 msgid "Done (job completed)"
 msgstr "Wedi'i wneud (swydd wedi'i chwblhau)"
 
-#. Draft translation awaiting review
 #: apps/maintenance/models.py:689
 msgid "To do (job cancelled)"
 msgstr "I'w wneud (swydd wedi'i chanslo)"
@@ -7380,27 +7274,22 @@ msgstr "Lluniau (dewisol)"
 msgid "Up to 3 photos, JPEG or PNG"
 msgstr "Hyd at 3 llun, JPEG neu PNG"
 
-#. Draft translation awaiting review
 #: apps/maintenance/survey_views.py:30
 msgid "Left blank, five years after the survey."
 msgstr "Gadawyd yn wag, bum mlynedd ar ôl yr arolwg."
 
-#. Draft translation awaiting review
 #: apps/maintenance/survey_views.py:84
 msgid "Survey added. Now add the work it found."
 msgstr "Ychwanegwyd yr arolwg. Nawr ychwanegwch y gwaith a ganfu."
 
-#. Draft translation awaiting review
 #: apps/maintenance/survey_views.py:105
 msgid "Item added."
 msgstr "Ychwanegwyd yr eitem."
 
-#. Draft translation awaiting review
 #: apps/maintenance/survey_views.py:111
 msgid "Survey details saved."
 msgstr "Cadwyd manylion yr arolwg."
 
-#. Draft translation awaiting review
 #: apps/maintenance/survey_views.py:115
 #, python-format
 msgid "Survey finished. %(n)s component grades updated."
@@ -7508,13 +7397,11 @@ msgstr "Cofnodwyd. Yn ddyledus nesaf %(d)s."
 msgid "%(n)s planned tasks added."
 msgstr "Ychwanegwyd %(n)s tasg wedi'i chynllunio."
 
-#. Draft translation awaiting review
 #: apps/maintenance/views.py:522
 #, python-format
 msgid "Account added and invitation sent to %(e)s."
 msgstr "Ychwanegwyd y cyfrif ac anfonwyd gwahoddiad at %(e)s."
 
-#. Draft translation awaiting review
 #: apps/maintenance/views.py:528
 msgid "Invitation sent again."
 msgstr "Anfonwyd y gwahoddiad eto."
@@ -10621,28 +10508,23 @@ msgstr "Nifer staff wedi'i nodi fel un a wiriwyd."
 msgid "Request sent. Your reference is %(ref)s."
 msgstr "Cais wedi’i anfon. Eich cyfeirnod yw %(ref)s."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:267
 msgid "Enter the number of people present, as a whole number."
 msgstr "Rhowch nifer y bobl sy'n bresennol, fel rhif cyfan."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:276
 msgid "The time cannot be in the future."
 msgstr "Ni all yr amser fod yn y dyfodol."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:278
 msgid "Enter the date and time of the count."
 msgstr "Rhowch ddyddiad ac amser y cyfrif."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:284
 #, python-format
 msgid "Count recorded: %(n)s people."
 msgstr "Cofnodwyd y cyfrif: %(n)s o bobl."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:302
 msgid "Choose what you are giving a figure for."
 msgstr "Dewiswch beth rydych yn rhoi ffigur ar ei gyfer."
@@ -10652,58 +10534,47 @@ msgstr "Dewiswch beth rydych yn rhoi ffigur ar ei gyfer."
 msgid "The period must end after it starts."
 msgstr "Rhaid i'r cyfnod ddod i ben ar ôl iddo ddechrau."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:309
 msgid "The period cannot end in the future."
 msgstr "Ni all y cyfnod ddod i ben yn y dyfodol."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:311
 msgid "Enter the start and end of the period."
 msgstr "Rhowch ddechrau a diwedd y cyfnod."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:320
 msgid "Enter figures as numbers."
 msgstr "Rhowch ffigurau fel rhifau."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:324
 msgid "Enter the figure."
 msgstr "Rhowch y ffigur."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:334
 msgid "Figure recorded. Your estates contact will check it."
 msgstr "Cofnodwyd y ffigur. Bydd eich cyswllt ystadau yn ei wirio."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:355
 msgid "Choose whether the details are still right."
 msgstr "Dewiswch a yw'r manylion yn dal yn gywir."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:357
 msgid "Say what has changed."
 msgstr "Dywedwch beth sydd wedi newid."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:366
 msgid "Thank you. Your estates contact will look at the changes and reply."
 msgstr ""
 "Diolch. Bydd eich cyswllt ystadau yn edrych ar y newidiadau ac yn ateb."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:368
 msgid "Thank you for confirming."
 msgstr "Diolch am gadarnhau."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:390
 msgid "Figure marked as checked."
 msgstr "Nodwyd bod y ffigur wedi'i wirio."
 
-#. Draft translation awaiting review
 #: apps/space/liaison_views.py:417
 msgid "Marked as dealt with. The department can see your reply."
 msgstr "Nodwyd ei fod wedi'i ddelio ag ef. Gall yr adran weld eich ateb."
@@ -11070,7 +10941,6 @@ msgstr ""
 "Dewisol: y mwyaf y gallai fod wedi bod, er enghraifft oriau ar agor, fel bod"
 " canran yn cael ei dangos."
 
-#. Draft translation awaiting review
 #: apps/space/models.py:308
 msgid ""
 "Entered by an occupier's property liaison; the managing surveyor checks it."
@@ -11086,52 +10956,42 @@ msgstr "ffigur defnydd cyhoeddus"
 msgid "public use figures"
 msgstr "ffigurau defnydd cyhoeddus"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:342
 msgid "Leave blank for all of the occupier's space in the building."
 msgstr "Gadewch yn wag ar gyfer holl ofod y meddiannydd yn yr adeilad."
 
-#. Draft translation awaiting review
 #: apps/space/models.py:345
 msgid "counted at"
 msgstr "cyfrifwyd am"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:346
 msgid "people present"
 msgstr "pobl yn bresennol"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:347
 msgid "places"
 msgstr "lleoedd"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:348
 msgid "Desks or places in what was counted, when it was counted."
 msgstr "Desgiau neu leoedd yn yr hyn a gyfrifwyd, pan gafodd ei gyfrif."
 
-#. Draft translation awaiting review
 #: apps/space/models.py:354
 msgid "occupancy count"
 msgstr "cyfrif deiliadaeth"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:355
 msgid "occupancy counts"
 msgstr "cyfrifon deiliadaeth"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:371
 msgid "Still right"
 msgstr "Yn dal yn gywir"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:372 templates/space/liaison_confirm.html:26
 msgid "Something has changed"
 msgstr "Mae rhywbeth wedi newid"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:380
 msgid "what has changed"
 msgstr "beth sydd wedi newid"
@@ -11144,27 +11004,22 @@ msgstr "atebwyd gan"
 msgid "answered on"
 msgstr "atebwyd ar"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:384
 msgid "dealt with by"
 msgstr "deliwyd ag ef gan"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:386
 msgid "dealt with on"
 msgstr "deliwyd ag ef ar"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:387
 msgid "reply to the department"
 msgstr "ateb i'r adran"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:393
 msgid "yearly confirmation"
 msgstr "cadarnhad blynyddol"
 
-#. Draft translation awaiting review
 #: apps/space/models.py:394
 msgid "yearly confirmations"
 msgstr "cadarnhadau blynyddol"
@@ -12304,9 +12159,10 @@ msgstr "Allgofnodi"
 msgid "Your buildings"
 msgstr "Eich adeiladau"
 
+#. Draft translation awaiting review
 #: templates/base.html:80
-msgid "Alpha"
-msgstr "Alffa"
+msgid "Beta"
+msgstr "Beta"
 
 #: templates/base.html:81
 #, python-format
@@ -12322,12 +12178,14 @@ msgstr ""
 msgid "Request a test account"
 msgstr "Gofyn am gyfrif prawf"
 
+#. Draft translation awaiting review
 #: templates/base.html:81
 msgid ""
-"This is a development version. Do not rely on it for live estate management."
+"This is a beta version for testing. Do not rely on it for live estate "
+"management yet."
 msgstr ""
-"Fersiwn datblygu yw hon. Peidiwch â dibynnu arni ar gyfer rheoli ystadau go "
-"iawn."
+"Fersiwn beta i'w phrofi yw hon. Peidiwch â dibynnu arni ar gyfer rheoli "
+"ystadau byw eto."
 
 #: templates/base.html:85
 msgid "Help with this page"
@@ -14432,17 +14290,14 @@ msgstr "Ffeil"
 msgid "PDF, photo, Word or Excel, up to 25 MB"
 msgstr "PDF, llun, Word neu Excel, hyd at 25 MB"
 
-#. Draft translation awaiting review
 #: templates/contractor/_jobs.html:4
 msgid "Order"
 msgstr "Archeb"
 
-#. Draft translation awaiting review
 #: templates/contractor/_jobs.html:5
 msgid "Where and what"
 msgstr "Ble a beth"
 
-#. Draft translation awaiting review
 #: templates/contractor/base.html:6 templates/contractor/base.html:18
 #: templates/maintenance/contractor_detail.html:23
 msgid "Contractor portal"
@@ -14452,7 +14307,6 @@ msgstr "Porth contractwyr"
 msgid "Account"
 msgstr "Cyfrif"
 
-#. Draft translation awaiting review
 #: templates/contractor/base.html:32
 msgid ""
 "For contractors working for the council. Ask the officer named on the works "
@@ -14500,33 +14354,27 @@ msgstr "Mewngofnodi"
 msgid "Ask for a new code"
 msgstr "Gofyn am god newydd"
 
-#. Draft translation awaiting review
 #: templates/contractor/home.html:2 templates/contractor/home.html:4
 #: templates/contractor/job.html:4
 msgid "Your works orders"
 msgstr "Eich archebion gwaith"
 
-#. Draft translation awaiting review
 #: templates/contractor/home.html:5
 msgid "Waiting for your answer"
 msgstr "Yn aros am eich ateb"
 
-#. Draft translation awaiting review
 #: templates/contractor/home.html:6
 msgid "No new orders."
 msgstr "Dim archebion newydd."
 
-#. Draft translation awaiting review
 #: templates/contractor/home.html:7
 msgid "In hand"
 msgstr "Ar y gweill"
 
-#. Draft translation awaiting review
 #: templates/contractor/home.html:8
 msgid "Nothing in hand."
 msgstr "Dim byd ar y gweill."
 
-#. Draft translation awaiting review
 #: templates/contractor/home.html:9
 msgid "Done recently"
 msgstr "Wedi'u gwneud yn ddiweddar"
@@ -14537,12 +14385,10 @@ msgstr "Wedi'u gwneud yn ddiweddar"
 msgid "Works order"
 msgstr "Archeb waith"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:7
 msgid "This order has been cancelled. Do not carry out the work."
 msgstr "Mae'r archeb hon wedi'i chanslo. Peidiwch â gwneud y gwaith."
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:8
 msgid "You declined this order."
 msgstr "Fe wnaethoch wrthod yr archeb hon."
@@ -14566,12 +14412,10 @@ msgstr "Blaenoriaeth"
 msgid "Target date"
 msgstr "Dyddiad targed"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:13
 msgid "Order value"
 msgstr "Gwerth yr archeb"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:13
 msgid "before VAT"
 msgstr "cyn TAW"
@@ -14584,22 +14428,18 @@ msgstr "cyn TAW"
 msgid "Details"
 msgstr "Manylion"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:15
 msgid "Council officer"
 msgstr "Swyddog y cyngor"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:16
 msgid "You expect to attend"
 msgstr "Rydych yn disgwyl bod yno"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:20
 msgid "No site hazards recorded."
 msgstr "Dim peryglon safle wedi'u cofnodi."
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:21
 msgid ""
 "The council holds asbestos information for this building. Ask the officer "
@@ -14609,7 +14449,6 @@ msgstr ""
 "i'r swyddog am y gofrestr cyn unrhyw waith sy'n tarfu ar wneuthuriad yr "
 "adeilad."
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:21
 msgid ""
 "No asbestos information is held. Assume asbestos may be present in buildings"
@@ -14618,42 +14457,34 @@ msgstr ""
 "Nid oes gwybodaeth am asbestos. Cymerwch y gall fod asbestos mewn adeiladau "
 "a godwyd cyn 2000 nes iddo gael ei wirio."
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:25
 msgid "Can you take this job?"
 msgstr "Allwch chi gymryd y gwaith hwn?"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:28
 msgid "Accept the order"
 msgstr "Derbyn yr archeb"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:30
 msgid "Decline the order"
 msgstr "Gwrthod yr archeb"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:33
 msgid "Decline"
 msgstr "Gwrthod"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:37
 msgid "Updates"
 msgstr "Diweddariadau"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:41
 msgid "Photo with this update"
 msgstr "Llun gyda'r diweddariad hwn"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:45
 msgid "Add a progress note or photo"
 msgstr "Ychwanegu nodyn cynnydd neu lun"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:52
 msgid ""
 "When the work is finished, tell us what was done, the cost and your invoice "
@@ -14664,27 +14495,22 @@ msgstr ""
 "chyfeirnod eich anfoneb, ac ychwanegwch unrhyw dystysgrifau (er enghraifft "
 "cofnod diogelwch nwy neu dystysgrif drydanol)."
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:56
 msgid "Certificates and other documents (optional)"
 msgstr "Tystysgrifau a dogfennau eraill (dewisol)"
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:57
 msgid "Up to ten files: PDF, Word, Excel or photos."
 msgstr "Hyd at ddeg ffeil: PDF, Word, Excel neu luniau."
 
-#. Draft translation awaiting review
 #: templates/contractor/job.html:60
 msgid "Send: the work is done"
 msgstr "Anfon: mae'r gwaith wedi'i wneud"
 
-#. Draft translation awaiting review
 #: templates/contractor/sign_in.html:6
 msgid "Sign in to the contractor portal"
 msgstr "Mewngofnodi i'r porth contractwyr"
 
-#. Draft translation awaiting review
 #: templates/contractor/sign_in.html:7
 msgid ""
 "For contractors the council has given an account. Enter your email address "
@@ -14699,7 +14525,6 @@ msgstr ""
 msgid "Continue"
 msgstr "Parhau"
 
-#. Draft translation awaiting review
 #: templates/contractor/sign_in.html:16
 msgid "No account? Ask the council officer who sends you works orders."
 msgstr ""
@@ -16093,23 +15918,19 @@ msgstr "Llawlyfr PHAEMA"
 msgid "On this page"
 msgstr "Ar y dudalen hon"
 
-#. Draft translation awaiting review
 #: templates/help/page.html:19
 msgid "About this installation"
 msgstr "Am y gosodiad hwn"
 
-#. Draft translation awaiting review
 #: templates/help/page.html:20
 #, python-format
 msgid "PHAEMA version %(v)s"
 msgstr "PHAEMA fersiwn %(v)s"
 
-#. Draft translation awaiting review
 #: templates/help/page.html:20
 msgid "release notes"
 msgstr "nodiadau'r fersiwn"
 
-#. Draft translation awaiting review
 #: templates/help/page.html:20
 msgid "Built from"
 msgstr "Wedi'i adeiladu o"
@@ -16136,19 +15957,16 @@ msgstr[3] "Mae %(n)s tudalen yn sôn am “%(q)s”"
 msgid "Try a different word, or browse the contents."
 msgstr "Rhowch gynnig ar air gwahanol, neu porwch y cynnwys."
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:3
 msgid "Download this check as Excel"
 msgstr "Lawrlwytho'r gwiriad hwn fel Excel"
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:3
 msgid "(every row, with what would happen to it, its problems and warnings)."
 msgstr ""
 "(pob rhes, gyda'r hyn a fyddai'n digwydd iddi, ei phroblemau a'i "
 "rhybuddion)."
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:7
 #, python-format
 msgid ""
@@ -16170,12 +15988,10 @@ msgstr[3] ""
 "Mae gan %(n)s rhes rybuddion, fel dyblygiadau posibl. Nid yw rhybuddion yn "
 "atal y mewnforio, ond gwiriwch nhw yn gyntaf."
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:13
 msgid "Check the totals against the old system"
 msgstr "Gwirio'r cyfansymiau yn erbyn yr hen system"
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:14
 msgid ""
 "Optional. Type in the figures from the old system's own reports. PHAEMA "
@@ -16186,22 +16002,18 @@ msgstr ""
 "yn eu cymharu â'r ffeil, ac â'r hyn sydd ganddo ar ôl y mewnforio, ac yn "
 "cadw'r canlyniad gyda chofnod y mewnforio."
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:17
 msgid "Control total"
 msgstr "Cyfanswm rheoli"
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:18 templates/imports/run.html:40
 msgid "In the file"
 msgstr "Yn y ffeil"
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:19
 msgid "In the old system"
 msgstr "Yn yr hen system"
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:31
 msgid ""
 "A trial run imports the file and then undoes it, so you can see exactly what"
@@ -16210,7 +16022,6 @@ msgstr ""
 "Mae rhediad prawf yn mewnforio'r ffeil ac yna'n ei dadwneud, fel y gallwch "
 "weld yn union beth fyddai gan PHAEMA, heb gadw dim. "
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:31
 msgid ""
 "Each import is kept under Migration runs with its report, for an "
@@ -16223,47 +16034,38 @@ msgstr ""
 msgid "Import these records"
 msgstr "Mewnforio'r cofnodion hyn"
 
-#. Draft translation awaiting review
 #: templates/imports/_run_form.html:34
 msgid "Trial run first"
 msgstr "Rhediad prawf yn gyntaf"
 
-#. Draft translation awaiting review
 #: templates/imports/_runs_table.html:7 templates/imports/run.html:18
 msgid "Rows"
 msgstr "Rhesi"
 
-#. Draft translation awaiting review
 #: templates/imports/_runs_table.html:8
 msgid "Totals"
 msgstr "Cyfansymiau"
 
-#. Draft translation awaiting review
 #: templates/imports/_runs_table.html:9
 msgid "Signed off"
 msgstr "Wedi'i gymeradwyo"
 
-#. Draft translation awaiting review
 #: templates/imports/_runs_table.html:15
 msgid "Trial"
 msgstr "Prawf"
 
-#. Draft translation awaiting review
 #: templates/imports/_runs_table.html:18
 msgid "Do not match"
 msgstr "Ddim yn cyfateb"
 
-#. Draft translation awaiting review
 #: templates/imports/_runs_table.html:18
 msgid "Match the old system"
 msgstr "Cyfateb i'r hen system"
 
-#. Draft translation awaiting review
 #: templates/imports/_runs_table.html:18
 msgid "File matches PHAEMA"
 msgstr "Mae'r ffeil yn cyfateb i PHAEMA"
 
-#. Draft translation awaiting review
 #: templates/imports/_upload_form.html:2
 #, python-format
 msgid ""
@@ -16271,12 +16073,10 @@ msgid ""
 msgstr ""
 "Parwyd eich colofnau â rhai PHAEMA gan ddefnyddio'r paru a gadwyd “%(n)s”."
 
-#. Draft translation awaiting review
 #: templates/imports/_upload_form.html:7
 msgid "Zip file of documents, with index.xlsx or index.csv"
 msgstr "Ffeil zip o ddogfennau, gyda index.xlsx neu index.csv"
 
-#. Draft translation awaiting review
 #: templates/imports/_upload_form.html:8
 msgid "Up to 500 documents and 50 MB in one zip."
 msgstr "Hyd at 500 o ddogfennau a 50 MB mewn un zip."
@@ -16285,7 +16085,6 @@ msgstr "Hyd at 500 o ddogfennau a 50 MB mewn un zip."
 msgid "Spreadsheet (.xlsx or .csv)"
 msgstr "Taenlen (.xlsx neu .csv)"
 
-#. Draft translation awaiting review
 #: templates/imports/_upload_form.html:11
 msgid ""
 "A CSV file holds one sheet only. Use Excel to import several sheets "
@@ -16296,12 +16095,10 @@ msgstr ""
 "dalen gyda'i gilydd. Gellir defnyddio ffeil a allforiwyd o system arall fel "
 "y mae: os nad colofnau PHAEMA yw ei cholofnau, rydych yn eu paru nesaf."
 
-#. Draft translation awaiting review
 #: templates/imports/_upload_form.html:18
 msgid "Saved column matching"
 msgstr "Paru colofnau wedi'i gadw"
 
-#. Draft translation awaiting review
 #: templates/imports/_upload_form.html:19
 msgid ""
 "Left as it is, PHAEMA uses a saved matching that fits the file's columns, if"
@@ -16310,7 +16107,6 @@ msgstr ""
 "Os gadewch ef fel y mae, mae PHAEMA yn defnyddio paru a gadwyd sy'n addas i "
 "golofnau'r ffeil, os oes un."
 
-#. Draft translation awaiting review
 #: templates/imports/_upload_form.html:20
 msgid "Choose automatically"
 msgstr "Dewis yn awtomatig"
@@ -16319,7 +16115,6 @@ msgstr "Dewis yn awtomatig"
 msgid "Upload and check"
 msgstr "Llwytho i fyny a gwirio"
 
-#. Draft translation awaiting review
 #: templates/imports/_upload_form.html:26
 msgid "Saved column matchings"
 msgstr "Paru colofnau wedi'u cadw"
@@ -16377,7 +16172,6 @@ msgstr ""
 msgid "Excel template"
 msgstr "Templed Excel"
 
-#. Draft translation awaiting review
 #: templates/imports/hub.html:29
 msgid ""
 "Documents from another system in bulk: a zip file of PDFs and drawings with "
@@ -16386,7 +16180,6 @@ msgstr ""
 "Dogfennau o system arall mewn swmp: ffeil zip o PDFs a lluniadau gyda "
 "mynegai sy'n dweud i ba gytundeb, teitl neu eiddo y mae pob un yn perthyn."
 
-#. Draft translation awaiting review
 #: templates/imports/hub.html:30
 msgid "Index template"
 msgstr "Templed mynegai"
@@ -16403,14 +16196,12 @@ msgstr ""
 "Polygonau Mynegai INSPIRE Cofrestrfa Tir EF (GML), i ddangos ffiniau teitlau"
 " ar y map."
 
-#. Draft translation awaiting review
 #: templates/imports/hub.html:39 templates/imports/run.html:7
 #: templates/imports/runs.html:2 templates/imports/runs.html:7
 #: templates/imports/runs.html:11
 msgid "Migration runs"
 msgstr "Rhediadau mudo"
 
-#. Draft translation awaiting review
 #: templates/imports/hub.html:40
 msgid ""
 "Every trial run and import is kept with its report and control totals, so "
@@ -16420,7 +16211,6 @@ msgstr ""
 "rheoli, fel y gallwch ddangos beth a symudwyd o'r hen system a phwy a'i "
 "gwiriodd."
 
-#. Draft translation awaiting review
 #: templates/imports/hub.html:40
 msgid "See all migration runs"
 msgstr "Gweld pob rhediad mudo"
@@ -16436,17 +16226,14 @@ msgstr ""
 msgid "build a report"
 msgstr "adeiladu adroddiad"
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:2
 msgid "Match your columns"
 msgstr "Paru eich colofnau"
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:12
 msgid "Match your columns to PHAEMA's"
 msgstr "Paru eich colofnau â rhai PHAEMA"
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:20
 msgid ""
 "This file's columns are not named as in the PHAEMA template, which is usual "
@@ -16459,38 +16246,31 @@ msgstr ""
 "pob un o'ch colofnau yn ei llenwi. Gadewch golofn heb ei pharu i'w "
 "hanwybyddu. Rhaid paru colofnau sydd wedi'u nodi â *."
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:25
 msgid "The file holds"
 msgstr "Mae'r ffeil yn dal"
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:29
 msgid "If you change this, select Check the file to see that sheet's columns."
 msgstr ""
 "Os newidiwch hyn, dewiswch Gwirio'r ffeil i weld colofnau'r ddalen honno."
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:34
 msgid "Your column"
 msgstr "Eich colofn"
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:35
 msgid "PHAEMA column"
 msgstr "Colofn PHAEMA"
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:42
 msgid "Ignore this column"
 msgstr "Anwybyddu'r golofn hon"
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:50
 msgid "Save this matching as (optional)"
 msgstr "Cadw'r paru hwn fel (dewisol)"
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:51
 msgid ""
 "For example “Old system: lease export”. The next file with the same columns "
@@ -16499,17 +16279,14 @@ msgstr ""
 "Er enghraifft “Hen system: allforio lesoedd”. Mae'r ffeil nesaf gyda'r un "
 "colofnau yn cael ei pharu i chi."
 
-#. Draft translation awaiting review
 #: templates/imports/mapping.html:55
 msgid "Check the file"
 msgstr "Gwirio'r ffeil"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:13
 msgid "Trial run"
 msgstr "Rhediad prawf"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:14
 msgid ""
 "Nothing was saved. These are the figures PHAEMA would hold if this file were"
@@ -16518,22 +16295,18 @@ msgstr ""
 "Ni chadwyd dim. Dyma'r ffigurau a fyddai gan PHAEMA pe bai'r ffeil hon yn "
 "cael ei mewnforio."
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:16
 msgid "Run by"
 msgstr "Rhedwyd gan"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:17
 msgid "File fingerprint"
 msgstr "Ôl bys y ffeil"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:17
 msgid "SHA-256: proves which file was imported."
 msgstr "SHA-256: yn profi pa ffeil a fewnforiwyd."
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:18
 #, python-format
 msgid "%(n)s with a warning"
@@ -16555,7 +16328,6 @@ msgstr[3] "%(n)s gyda rhybuddion"
 msgid "Report"
 msgstr "Adroddiad"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:19
 msgid "Download the report (Excel)"
 msgstr "Lawrlwytho'r adroddiad (Excel)"
@@ -16579,7 +16351,6 @@ msgstr "Wedi'i ddiweddaru"
 msgid "Unchanged"
 msgstr "Heb newid"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:36
 msgid "Control totals"
 msgstr "Cyfansymiau rheoli"
@@ -16596,32 +16367,26 @@ msgstr "Cyfansymiau rheoli"
 msgid "Total"
 msgstr "Cyfanswm"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:39
 msgid "Old system"
 msgstr "Hen system"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:41
 msgid "PHAEMA would hold"
 msgstr "Byddai gan PHAEMA"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:41
 msgid "In PHAEMA"
 msgstr "Yn PHAEMA"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:51
 msgid "Matches"
 msgstr "Yn cyfateb"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:51
 msgid "Does not match"
 msgstr "Ddim yn cyfateb"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:56
 msgid ""
 "Where the file and PHAEMA differ, a value was changed on the way in (for "
@@ -16634,12 +16399,10 @@ msgstr ""
 "mae'r hen system yn wahanol, nid yw'r ffeil yn cynnwys holl gofnodion yr hen"
 " system. Gwiriwch y rhesi yn yr adroddiad."
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:59
 msgid "Import this file"
 msgstr "Mewnforio'r ffeil hon"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:60
 msgid ""
 "The file you tried is still waiting. Import it for real, with the same old-"
@@ -16648,18 +16411,15 @@ msgstr ""
 "Mae'r ffeil y rhoesoch gynnig arni yn dal i aros. Mewnforiwch hi go iawn, "
 "gyda'r un ffigurau o'r hen system."
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:68
 msgid "Sign-off"
 msgstr "Cymeradwyo"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:70
 #, python-format
 msgid "Signed off by %(who)s on %(when)s."
 msgstr "Cymeradwywyd gan %(who)s ar %(when)s."
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:73
 msgid ""
 "Sign off when you have checked the control totals and the report, and are "
@@ -16670,19 +16430,16 @@ msgstr ""
 "yn fodlon bod y cofnodion yn gywir. Mae'n cofnodi eich enw a'r dyddiad, ac "
 "ni ellir ei ddadwneud."
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:77
 msgid "For example which reports you checked against, or what was corrected."
 msgstr ""
 "Er enghraifft pa adroddiadau y gwnaethoch wirio yn eu herbyn, neu beth a "
 "gywirwyd."
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:80
 msgid "Sign off this run"
 msgstr "Cymeradwyo'r rhediad hwn"
 
-#. Draft translation awaiting review
 #: templates/imports/run.html:83
 msgid ""
 "Not signed off yet. An administrator other than the person who ran it signs "
@@ -16691,7 +16448,6 @@ msgstr ""
 "Heb ei gymeradwyo eto. Mae gweinyddwr heblaw'r person a'i rhedodd yn ei "
 "gymeradwyo."
 
-#. Draft translation awaiting review
 #: templates/imports/runs.html:12
 msgid ""
 "Trial runs and imports, newest first, with their control totals and sign-"
@@ -16700,7 +16456,6 @@ msgstr ""
 "Rhediadau prawf a mewnforion, y diweddaraf yn gyntaf, gyda'u cyfansymiau "
 "rheoli a'u cymeradwyaeth."
 
-#. Draft translation awaiting review
 #: templates/imports/runs.html:13
 msgid "No trial runs or imports yet."
 msgstr "Dim rhediadau prawf na mewnforion eto."
@@ -16761,7 +16516,6 @@ msgstr "Gwirio"
 msgid "Upload a different file"
 msgstr "Llwytho ffeil wahanol i fyny"
 
-#. Draft translation awaiting review
 #: templates/imports/upload.html:69
 msgid "Download the index template"
 msgstr "Lawrlwytho'r templed mynegai"
@@ -16770,12 +16524,10 @@ msgstr "Lawrlwytho'r templed mynegai"
 msgid "Download the Excel template"
 msgstr "Lawrlwytho'r templed Excel"
 
-#. Draft translation awaiting review
 #: templates/imports/upload.html:69
 msgid "(it includes a Guidance sheet)."
 msgstr "(mae'n cynnwys dalen Canllawiau)."
 
-#. Draft translation awaiting review
 #: templates/imports/upload.html:70
 msgid ""
 "List each document on the index, save it as index.xlsx, and zip it up with "
@@ -16948,12 +16700,10 @@ msgstr ""
 msgid "Calendar"
 msgstr "Calendr"
 
-#. Draft translation awaiting review
 #: templates/leases/calendar.html:5
 msgid "See key dates in Outlook or another calendar"
 msgstr "Gweld dyddiadau allweddol yn Outlook neu galendr arall"
 
-#. Draft translation awaiting review
 #: templates/leases/calendar.html:7
 msgid ""
 "Subscribe to this private address and your key dates appear in your calendar"
@@ -16984,12 +16734,10 @@ msgstr "Gludwch y cyfeiriad uchod a rhowch enw i'r calendr, megis PHAEMA."
 msgid "Or open it directly in your calendar app"
 msgstr "Neu ei agor yn uniongyrchol yn eich ap calendr"
 
-#. Draft translation awaiting review
 #: templates/leases/calendar.html:18
 msgid "What to include"
 msgstr "Beth i'w gynnwys"
 
-#. Draft translation awaiting review
 #: templates/leases/calendar.html:29
 msgid ""
 "Certificate renewals and maintenance appear only if you can open those "
@@ -17000,12 +16748,10 @@ msgstr ""
 " agor y modiwlau hynny. Eich dyddiadau chi yw'r rhai a gedwir yn erbyn eiddo"
 " pan fyddwch yn rheoli'r eiddo."
 
-#. Draft translation awaiting review
 #: templates/leases/calendar.html:33
 msgid "Include everyone's dates, not just mine"
 msgstr "Cynnwys dyddiadau pawb, nid fy rhai i yn unig"
 
-#. Draft translation awaiting review
 #: templates/leases/calendar.html:39
 msgid ""
 "Anyone with this address can see the dates in it. Do not share it. If it has"
@@ -18813,7 +18559,6 @@ msgstr "Swyddi"
 msgid "Repair reports"
 msgstr "Adroddiadau atgyweirio"
 
-#. Draft translation awaiting review
 #: templates/maintenance/_nav.html:7 templates/maintenance/property.html:32
 #: templates/maintenance/survey_detail.html:4
 #: templates/maintenance/survey_form.html:4
@@ -18821,7 +18566,6 @@ msgstr "Adroddiadau atgyweirio"
 msgid "Condition surveys"
 msgstr "Arolygon cyflwr"
 
-#. Draft translation awaiting review
 #: templates/maintenance/_nav.html:8
 msgid "Backlog"
 msgstr "Ôl-groniad"
@@ -18880,12 +18624,10 @@ msgstr "Dyddiad ei wneud"
 msgid "Raise a job"
 msgstr "Codi swydd"
 
-#. Draft translation awaiting review
 #: templates/maintenance/backlog.html:2 templates/maintenance/backlog.html:5
 msgid "Backlog maintenance"
 msgstr "Ôl-groniad cynnal a chadw"
 
-#. Draft translation awaiting review
 #: templates/maintenance/backlog.html:7
 msgid ""
 "Work found by condition surveys that is still to do. Backlog maintenance is "
@@ -18898,7 +18640,6 @@ msgstr ""
 "mlynedd; dangosir blaenoriaeth 4 wrth ei ochr. Mae eitem yn diflannu pan "
 "nodir ei bod wedi'i gwneud neu nad oes ei hangen, neu pan gwblheir ei swydd."
 
-#. Draft translation awaiting review
 #: templates/maintenance/backlog.html:10
 msgid "1 to 3 (backlog)"
 msgstr "1 i 3 (ôl-groniad)"
@@ -18915,23 +18656,19 @@ msgstr "Blynyddoedd"
 msgid "Download to Excel"
 msgstr "Lawrlwytho i Excel"
 
-#. Draft translation awaiting review
 #: templates/maintenance/backlog.html:17
 #, python-format
 msgid "£%(t)s of backlog maintenance"
 msgstr "£%(t)s o ôl-groniad cynnal a chadw"
 
-#. Draft translation awaiting review
 #: templates/maintenance/backlog.html:21
 msgid "By priority"
 msgstr "Fesul blaenoriaeth"
 
-#. Draft translation awaiting review
 #: templates/maintenance/backlog.html:29
 msgid "Backlog by element"
 msgstr "Ôl-groniad fesul elfen"
 
-#. Draft translation awaiting review
 #: templates/maintenance/backlog.html:37
 msgid "By year due (overdue work counts in this year)"
 msgstr ""
@@ -18947,7 +18684,6 @@ msgstr[1] "%(n)s eitem"
 msgstr[2] "%(n)s eitem"
 msgstr[3] "%(n)s eitem"
 
-#. Draft translation awaiting review
 #: templates/maintenance/backlog.html:45
 #: templates/maintenance/survey_detail.html:29
 msgid "Element and work"
@@ -18972,12 +18708,10 @@ msgstr "Cyflwr"
 msgid "Year"
 msgstr "Blwyddyn"
 
-#. Draft translation awaiting review
 #: templates/maintenance/backlog.html:60
 msgid "No work outstanding."
 msgstr "Dim gwaith yn weddill."
 
-#. Draft translation awaiting review
 #: templates/maintenance/backlog.html:62
 msgid "The first 500 are shown. Download to Excel for all of them."
 msgstr "Dangosir y 500 cyntaf. Lawrlwythwch i Excel i gael y cyfan."
@@ -19055,7 +18789,6 @@ msgstr "Newid y manylion hyn"
 msgid "No jobs yet."
 msgstr "Dim swyddi eto."
 
-#. Draft translation awaiting review
 #: templates/maintenance/contractor_detail.html:24
 msgid ""
 "People at this firm who can sign in at /contractor/ to accept or decline "
@@ -19065,37 +18798,30 @@ msgstr ""
 "wrthod archebion gwaith, ychwanegu nodiadau cynnydd a lluniau, a rhoi gwybod"
 " bod gwaith wedi'i wneud."
 
-#. Draft translation awaiting review
 #: templates/maintenance/contractor_detail.html:28
 msgid "Last signed in"
 msgstr "Mewngofnodi diwethaf"
 
-#. Draft translation awaiting review
 #: templates/maintenance/contractor_detail.html:28
 msgid "Not signed in yet"
 msgstr "Heb fewngofnodi eto"
 
-#. Draft translation awaiting review
 #: templates/maintenance/contractor_detail.html:30
 msgid "Send the invitation again"
 msgstr "Anfon y gwahoddiad eto"
 
-#. Draft translation awaiting review
 #: templates/maintenance/contractor_detail.html:31
 msgid "Stop access"
 msgstr "Atal mynediad"
 
-#. Draft translation awaiting review
 #: templates/maintenance/contractor_detail.html:32
 msgid "Allow access again"
 msgstr "Caniatáu mynediad eto"
 
-#. Draft translation awaiting review
 #: templates/maintenance/contractor_detail.html:37
 msgid "Add a person"
 msgstr "Ychwanegu person"
 
-#. Draft translation awaiting review
 #: templates/maintenance/contractor_detail.html:40
 msgid "Add and send the invitation"
 msgstr "Ychwanegu ac anfon y gwahoddiad"
@@ -19441,23 +19167,19 @@ msgstr "Nid oes blwyddyn tâl gwasanaeth yn cwmpasu'r eiddo a'r dyddiad hwn."
 msgid "Close the job"
 msgstr "Cau'r swydd"
 
-#. Draft translation awaiting review
 #: templates/maintenance/job_detail.html:106
 msgid "From the contractor"
 msgstr "Gan y contractwr"
 
-#. Draft translation awaiting review
 #: templates/maintenance/job_detail.html:107
 #, python-format
 msgid "Expects to attend on %(d)s."
 msgstr "Yn disgwyl bod yno ar %(d)s."
 
-#. Draft translation awaiting review
 #: templates/maintenance/job_detail.html:108
 msgid "Choose another contractor and issue the order again."
 msgstr "Dewiswch gontractwr arall a rhoi'r archeb eto."
 
-#. Draft translation awaiting review
 #: templates/maintenance/job_detail.html:109
 msgid "Photo"
 msgstr "Llun"
@@ -19600,28 +19322,24 @@ msgstr "Atgyweiriadau i"
 msgid "No components recorded yet."
 msgstr "Dim cydrannau wedi'u cofnodi eto."
 
-#. Draft translation awaiting review
 #: templates/maintenance/property.html:33
 #: templates/maintenance/survey_form.html:2
 #: templates/maintenance/survey_form.html:7
 msgid "Add a condition survey"
 msgstr "Ychwanegu arolwg cyflwr"
 
-#. Draft translation awaiting review
 #: templates/maintenance/property.html:38
 #: templates/maintenance/surveys.html:24
 #: templates/space/liaison_building.html:98
 msgid "Next due"
 msgstr "Yn ddyledus nesaf"
 
-#. Draft translation awaiting review
 #: templates/maintenance/property.html:40
 #, python-format
 msgid "%(n)s items still to do; backlog (priorities 1 to 3) £%(t)s."
 msgstr ""
 "%(n)s o eitemau i'w gwneud o hyd; ôl-groniad (blaenoriaethau 1 i 3) £%(t)s."
 
-#. Draft translation awaiting review
 #: templates/maintenance/property.html:41
 msgid "No condition survey recorded."
 msgstr "Dim arolwg cyflwr wedi'i gofnodi."
@@ -19748,69 +19466,56 @@ msgstr "Risg"
 msgid "No repair reports here."
 msgstr "Dim adroddiadau atgyweirio yma."
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:2
 msgid "Condition survey"
 msgstr "Arolwg cyflwr"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:12
 msgid "Next survey due"
 msgstr "Yr arolwg nesaf yn ddyledus"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:14
 msgid "Open the survey report (PDF)"
 msgstr "Agor adroddiad yr arolwg (PDF)"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:17
 msgid "Change the survey details"
 msgstr "Newid manylion yr arolwg"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:24
 msgid "Work found"
 msgstr "Gwaith a ganfuwyd"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:25
 #, python-format
 msgid "Backlog still to do (priorities 1 to 3): £%(t)s."
 msgstr "Ôl-groniad i'w wneud o hyd (blaenoriaethau 1 i 3): £%(t)s."
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:43
 msgid "capital"
 msgstr "cyfalaf"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:48
 msgid "Not needed"
 msgstr "Dim angen"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:49
 msgid "Back to do"
 msgstr "Yn ôl i'w wneud"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:56
 msgid "No work recorded yet."
 msgstr "Dim gwaith wedi'i gofnodi eto."
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:59
 msgid "Add work found"
 msgstr "Ychwanegu gwaith a ganfuwyd"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:66
 #: templates/maintenance/survey_detail.html:72
 msgid "Finish the survey"
 msgstr "Gorffen yr arolwg"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:68
 msgid ""
 "The property takes the survey's overall condition and date, unless a later "
@@ -19819,7 +19524,6 @@ msgstr ""
 "Mae'r eiddo yn cymryd cyflwr cyffredinol a dyddiad yr arolwg, oni bai bod "
 "arolwg diweddarach wedi'i orffen."
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:71
 #, python-format
 msgid "Also update the condition grade of the component named on %(n)s item"
@@ -19830,12 +19534,10 @@ msgstr[1] "Hefyd diweddaru graddau cyflwr y cydrannau a enwir ar %(n)s eitem"
 msgstr[2] "Hefyd diweddaru graddau cyflwr y cydrannau a enwir ar %(n)s eitem"
 msgstr[3] "Hefyd diweddaru graddau cyflwr y cydrannau a enwir ar %(n)s eitem"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_detail.html:75
 msgid "Reopen to add or remove items"
 msgstr "Ailagor i ychwanegu neu ddileu eitemau"
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_form.html:9
 msgid ""
 "Record the survey first, then add the work it found, element by element. "
@@ -19847,12 +19549,10 @@ msgstr ""
 "cymryd ei radd gyffredinol, ac mae cydrannau a enwir ar eitemau yn cymryd y "
 "graddau a ganfuwyd."
 
-#. Draft translation awaiting review
 #: templates/maintenance/survey_form.html:13
 msgid "Add the survey"
 msgstr "Ychwanegu'r arolwg"
 
-#. Draft translation awaiting review
 #: templates/maintenance/surveys.html:7
 msgid ""
 "When each building and site was last surveyed, and when the next survey is "
@@ -19863,37 +19563,30 @@ msgstr ""
 " nesaf yn ddyledus (fel arfer bob pum mlynedd). Agorwch dudalen cynnal a "
 "chadw eiddo i ychwanegu arolwg."
 
-#. Draft translation awaiting review
 #: templates/maintenance/surveys.html:7
 msgid "See the backlog"
 msgstr "Gweld yr ôl-groniad"
 
-#. Draft translation awaiting review
 #: templates/maintenance/surveys.html:10
 msgid "Never surveyed"
 msgstr "Erioed wedi'i arolygu"
 
-#. Draft translation awaiting review
 #: templates/maintenance/surveys.html:12
 msgid "Due within a year"
 msgstr "Yn ddyledus o fewn blwyddyn"
 
-#. Draft translation awaiting review
 #: templates/maintenance/surveys.html:13
 msgid "Up to date"
 msgstr "Yn gyfredol"
 
-#. Draft translation awaiting review
 #: templates/maintenance/surveys.html:22
 msgid "Last survey"
 msgstr "Arolwg diwethaf"
 
-#. Draft translation awaiting review
 #: templates/maintenance/surveys.html:30
 msgid "Never"
 msgstr "Erioed"
 
-#. Draft translation awaiting review
 #: templates/maintenance/surveys.html:34
 msgid "Nothing to show."
 msgstr "Dim i'w ddangos."
@@ -22937,7 +22630,6 @@ msgstr "£ fesul person"
 msgid "No costs recorded for this year."
 msgstr "Dim costau wedi'u cofnodi ar gyfer y flwyddyn hon."
 
-#. Draft translation awaiting review
 #: templates/space/_nav.html:1 templates/space/confirmations.html:2
 msgid "Yearly confirmations"
 msgstr "Cadarnhadau blynyddol"
@@ -23081,39 +22773,32 @@ msgstr ""
 "Mae sefydliadau allanol sy'n rhannu'r adeilad hwn yn cyfrif tuag at Un Ystad"
 " Gyhoeddus."
 
-#. Draft translation awaiting review
 #: templates/space/building.html:52 templates/space/liaison_building.html:72
 msgid "Occupancy counts, last four weeks"
 msgstr "Cyfrifon deiliadaeth, y pedair wythnos diwethaf"
 
-#. Draft translation awaiting review
 #: templates/space/building.html:55 templates/space/liaison_building.html:74
 msgid "Counted"
 msgstr "Cyfrifwyd"
 
-#. Draft translation awaiting review
 #: templates/space/building.html:56 templates/space/liaison_building.html:75
 msgid "Counts"
 msgstr "Cyfrifon"
 
-#. Draft translation awaiting review
 #: templates/space/building.html:57 templates/space/liaison_building.html:76
 msgid "Average present"
 msgstr "Cyfartaledd yn bresennol"
 
-#. Draft translation awaiting review
 #: templates/space/building.html:58 templates/space/liaison_building.html:77
 msgid "Peak"
 msgstr "Uchafbwynt"
 
-#. Draft translation awaiting review
 #: templates/space/building.html:60 templates/space/liaison_building.html:79
 #: templates/space/liaison_count.html:18
 #, python-format
 msgid "%(n)s places"
 msgstr "%(n)s o leoedd"
 
-#. Draft translation awaiting review
 #: templates/space/building.html:65
 msgid ""
 "Counts of people present at set times, entered by departments or the estates"
@@ -23151,38 +22836,31 @@ msgstr "%(p)s%% o %(a)s"
 msgid "%(name)s, %(d)s"
 msgstr "%(name)s, %(d)s"
 
-#. Draft translation awaiting review
 #: templates/space/confirmation.html:2
 msgid "Yearly confirmation"
 msgstr "Cadarnhad blynyddol"
 
-#. Draft translation awaiting review
 #: templates/space/confirmation.html:7
 #, python-format
 msgid "Yearly confirmation from %(o)s"
 msgstr "Cadarnhad blynyddol gan %(o)s"
 
-#. Draft translation awaiting review
 #: templates/space/confirmation.html:10 templates/space/confirmations.html:18
 msgid "Answer"
 msgstr "Ateb"
 
-#. Draft translation awaiting review
 #: templates/space/confirmation.html:11
 msgid "What has changed"
 msgstr "Beth sydd wedi newid"
 
-#. Draft translation awaiting review
 #: templates/space/confirmation.html:12
 msgid "Answered by"
 msgstr "Atebwyd gan"
 
-#. Draft translation awaiting review
 #: templates/space/confirmation.html:13
 msgid "Dealt with"
 msgstr "Deliwyd ag ef"
 
-#. Draft translation awaiting review
 #: templates/space/confirmation.html:16
 msgid ""
 "Update the records the change affects (occupation, spaces, capacity or "
@@ -23193,12 +22871,10 @@ msgstr ""
 "gofodau, capasiti neu gysylltiadau), yna atebwch a nodwch ei fod wedi'i "
 "ddelio ag ef. Mae'r adran yn gweld eich ateb ar dudalen eu hadeilad."
 
-#. Draft translation awaiting review
 #: templates/space/confirmation.html:18
 msgid "Reply to the department"
 msgstr "Ateb i'r adran"
 
-#. Draft translation awaiting review
 #: templates/space/confirmation.html:20
 msgid "Mark as dealt with"
 msgstr "Nodi ei fod wedi'i ddelio ag ef"
@@ -23208,18 +22884,15 @@ msgstr "Nodi ei fod wedi'i ddelio ag ef"
 msgid "Space and occupiers for this building"
 msgstr "Gofod a meddianwyr yr adeilad hwn"
 
-#. Draft translation awaiting review
 #: templates/space/confirmation.html:23
 msgid "All yearly confirmations"
 msgstr "Pob cadarnhad blynyddol"
 
-#. Draft translation awaiting review
 #: templates/space/confirmations.html:5
 #, python-format
 msgid "Yearly confirmations, %(year_label)s"
 msgstr "Cadarnhadau blynyddol, %(year_label)s"
 
-#. Draft translation awaiting review
 #: templates/space/confirmations.html:7
 msgid ""
 "From the start of each financial year (April), each department's property "
@@ -23230,7 +22903,6 @@ msgstr ""
 "adran a yw manylion PHAEMA ar gyfer pob un o'i adeiladau yn dal yn gywir. "
 "Anfonir e-bost atynt unwaith ym mis Ebrill."
 
-#. Draft translation awaiting review
 #: templates/space/confirmations.html:11
 #, python-format
 msgid ""
@@ -23244,22 +22916,18 @@ msgstr ""
 msgid "Property liaison"
 msgstr "Cyswllt eiddo"
 
-#. Draft translation awaiting review
 #: templates/space/confirmations.html:23
 msgid "Changes to deal with"
 msgstr "Newidiadau i ddelio â nhw"
 
-#. Draft translation awaiting review
 #: templates/space/confirmations.html:23
 msgid "Changes dealt with"
 msgstr "Newidiadau wedi delio â nhw"
 
-#. Draft translation awaiting review
 #: templates/space/confirmations.html:23
 msgid "Confirmed"
 msgstr "Wedi'i gadarnhau"
 
-#. Draft translation awaiting review
 #: templates/space/confirmations.html:25
 msgid "No occupier with a property liaison is recorded in any building."
 msgstr ""
@@ -23384,20 +23052,17 @@ msgstr ""
 msgid "Estates contact"
 msgstr "Cyswllt ystadau"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:17
 #: templates/space/liaison_confirm.html:6
 msgid "Yearly check"
 msgstr "Gwiriad blynyddol"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:18
 #: templates/space/liaison_confirm.html:11
 #, python-format
 msgid "Are these details still right for %(year_label)s?"
 msgstr "A yw'r manylion hyn yn dal yn gywir ar gyfer %(year_label)s?"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:19
 msgid "Confirm them or tell us what has changed"
 msgstr "Cadarnhewch nhw neu dywedwch wrthym beth sydd wedi newid"
@@ -23447,12 +23112,10 @@ msgstr ""
 "Defnyddir y ffigur ar unwaith. Mae eich cyswllt ystadau yn ei wirio a gall "
 "ofyn i chi amdano."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:65
 msgid "How the space is used"
 msgstr "Sut y defnyddir y gofod"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:66
 msgid ""
 "Walk round at set times over a week or two and count the people present. "
@@ -23461,24 +23124,20 @@ msgstr ""
 "Cerddwch o gwmpas ar adegau penodol dros wythnos neu ddwy a chyfrif y bobl "
 "sy'n bresennol. Cyfrif pobl yn unig, byth enwau."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:67
 #: templates/space/liaison_count.html:6 templates/space/liaison_count.html:11
 msgid "Record an occupancy count"
 msgstr "Cofnodi cyfrif deiliadaeth"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:68 templates/space/liaison_use.html:6
 #: templates/space/liaison_use.html:11
 msgid "Give public use figures"
 msgstr "Rhoi ffigurau defnydd cyhoeddus"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:91
 msgid "Building safety at a glance"
 msgstr "Diogelwch yr adeilad yn gryno"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:92
 msgid ""
 "Where the building's safety checks stand, from the estates team's records. "
@@ -23489,12 +23148,10 @@ msgstr ""
 " timau ystadau a chynnal a chadw yw eu cadw'n gyfredol; dywedwch wrth eich "
 "cyswllt ystadau os oes gennych bryder."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:104
 msgid "No safety checks are recorded for this building."
 msgstr "Nid oes gwiriadau diogelwch wedi'u cofnodi ar gyfer yr adeilad hwn."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:106
 #, python-format
 msgid "%(n)s remedial action is open"
@@ -23504,40 +23161,33 @@ msgstr[1] "Mae %(n)s gam unioni ar agor"
 msgstr[2] "Mae %(n)s cam unioni ar agor"
 msgstr[3] "Mae %(n)s cam unioni ar agor"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:106
 #, python-format
 msgid "%(n)s past its due date"
 msgstr "%(n)s wedi pasio eu dyddiad dyledus"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:107
 #, python-format
 msgid "due %(d)s"
 msgstr "yn ddyledus %(d)s"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:112
 #, python-format
 msgid "Your share of the building's costs, %(y)s"
 msgstr "Eich cyfran o gostau'r adeilad, %(y)s"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:118
 msgid "Running costs"
 msgstr "Costau rhedeg"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:120
 msgid "Per m² (without / with)"
 msgstr "Fesul m² (heb / gyda)"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:121
 msgid "Per person (without / with)"
 msgstr "Fesul person (heb / gyda)"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:130
 #, python-format
 msgid ""
@@ -23549,19 +23199,16 @@ msgstr ""
 "osod amdano; mae'n dangos cost ei ddal, nid arian a dalwyd. Er gwybodaeth y "
 "mae'r ffigurau hyn: nid yw'r cyngor yn codi tâl ar adrannau drwy PHAEMA."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:131
 msgid "No costs are recorded for this building for that year yet."
 msgstr ""
 "Nid oes costau wedi'u cofnodi ar gyfer yr adeilad hwn ar gyfer y flwyddyn "
 "honno eto."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:135
 msgid "Yearly checks"
 msgstr "Gwiriadau blynyddol"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_building.html:136
 msgid "With the estates team"
 msgstr "Gyda'r tîm ystadau"
@@ -23570,30 +23217,25 @@ msgstr "Gyda'r tîm ystadau"
 msgid "Earlier headcounts"
 msgstr "Niferoedd staff cynharach"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_confirm.html:12
 msgid "You have already answered for this year. Thank you."
 msgstr "Rydych eisoes wedi ateb ar gyfer y flwyddyn hon. Diolch."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_confirm.html:16
 #, python-format
 msgid "%(a)s m² including a share of shared space"
 msgstr "%(a)s m² gan gynnwys cyfran o ofod a rennir"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_confirm.html:16
 #, python-format
 msgid "%(c)s places"
 msgstr "%(c)s o leoedd"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_confirm.html:16
 #, python-format
 msgid "%(p)s people as at %(d)s"
 msgstr "%(p)s o bobl ar %(d)s"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_confirm.html:18
 msgid ""
 "Check where you are, how much space you have, the places in it and how many "
@@ -23604,32 +23246,26 @@ msgstr ""
 "o bobl sydd wedi'u lleoli yma. Cofnodwch nifer staff newydd ar dudalen yr "
 "adeilad os yw hynny wedi newid."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_confirm.html:20
 msgid "Answering for"
 msgstr "Yn ateb ar ran"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_confirm.html:23
 msgid "Your answer"
 msgstr "Eich ateb"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_confirm.html:25
 msgid "Yes, still right"
 msgstr "Ydyn, yn dal yn gywir"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_confirm.html:28
 msgid "What has changed (if anything)"
 msgstr "Beth sydd wedi newid (os unrhyw beth)"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_confirm.html:30
 msgid "Send answer"
 msgstr "Anfon ateb"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_count.html:12
 msgid ""
 "Count everyone present in the space now, including visitors working there. "
@@ -23638,50 +23274,41 @@ msgstr ""
 "Cyfrifwch bawb sy'n bresennol yn y gofod nawr, gan gynnwys ymwelwyr sy'n "
 "gweithio yno. Cyfrif yn unig: dim enwau."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_count.html:18
 msgid "All of our space in the building"
 msgstr "Ein holl ofod yn yr adeilad"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_count.html:19
 msgid "People present"
 msgstr "Pobl yn bresennol"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_count.html:21
 msgid "When (leave as now unless you are entering an earlier count)"
 msgstr "Pryd (gadewch fel nawr oni bai eich bod yn cofnodi cyfrif cynharach)"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_count.html:23
 msgid "Notes (optional)"
 msgstr "Nodiadau (dewisol)"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_count.html:25
 msgid "Record count"
 msgstr "Cofnodi cyfrif"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_count.html:27
 #, python-format
 msgid "Last %(days)s days"
 msgstr "Y %(days)s diwrnod diwethaf"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_count.html:28
 #, python-format
 msgid "%(n)s counts, average %(a)s, peak %(p)s"
 msgstr "%(n)s o gyfrifon, cyfartaledd %(a)s, uchafbwynt %(p)s"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_count.html:28
 #, python-format
 msgid "of %(n)s places (%(ap)s%% and %(pp)s%%)"
 msgstr "o %(n)s o leoedd (%(ap)s%% a %(pp)s%%)"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_count.html:29
 msgid "Recent counts"
 msgstr "Cyfrifon diweddar"
@@ -23707,7 +23334,6 @@ msgstr ""
 msgid "Space (m²)"
 msgstr "Gofod (m²)"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_home.html:18
 #, python-format
 msgid "Confirm for %(year_label)s"
@@ -23738,7 +23364,6 @@ msgstr ""
 "Gofynnwch i’r tîm ystadau am fwy o le, i roi lle yn ôl, symud neu addasiad. "
 "Byddant yn ei gydnabod a gallwch ei ddilyn ar dudalen yr adeilad."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_use.html:12
 msgid ""
 "For buildings used by the public, such as libraries, leisure centres and "
@@ -23749,17 +23374,14 @@ msgstr ""
 "canolfannau hamdden a neuaddau cymunedol: ymweliadau, archebion neu oriau a "
 "ddefnyddiwyd dros gyfnod. Mae eich cyswllt ystadau yn gwirio pob ffigur."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_use.html:17
 msgid "Figure for"
 msgstr "Ffigur ar gyfer"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_use.html:25
 msgid "Out of (optional)"
 msgstr "Allan o (dewisol)"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_use.html:26
 msgid ""
 "The most there could have been, such as hours open, so a percentage can be "
@@ -23768,12 +23390,10 @@ msgstr ""
 "Yr uchafswm a allai fod wedi bod, fel oriau ar agor, fel y gellir dangos "
 "canran."
 
-#. Draft translation awaiting review
 #: templates/space/liaison_use.html:28
 msgid "Record figure"
 msgstr "Cofnodi ffigur"
 
-#. Draft translation awaiting review
 #: templates/space/liaison_use.html:30
 msgid "Figures held for this building"
 msgstr "Ffigurau a gedwir ar gyfer yr adeilad hwn"
@@ -23872,23 +23492,19 @@ msgstr ""
 "I'w droi ymlaen, ewch i Rheoli data, yna Gosodiadau modiwlau, a thiciwch "
 "Gofod a chostau."
 
-#. Draft translation awaiting review
 #: templates/space/use_check.html:2
 msgid "Check a public use figure"
 msgstr "Gwirio ffigur defnydd cyhoeddus"
 
-#. Draft translation awaiting review
 #: templates/space/use_check.html:6
 msgid "Check a public use figure from a department"
 msgstr "Gwirio ffigur defnydd cyhoeddus gan adran"
 
-#. Draft translation awaiting review
 #: templates/space/use_check.html:8
 #, python-format
 msgid "out of %(a)s (%(p)s%%)"
 msgstr "allan o %(a)s (%(p)s%%)"
 
-#. Draft translation awaiting review
 #: templates/space/use_check.html:15
 msgid ""
 "If the figure looks wrong, contact the person who entered it. An "
@@ -24731,6 +24347,9 @@ msgstr "Neu ei ddychwelyd at y prisiwr gyda sylwadau"
 #: templates/valuations/valuation.html:86
 msgid "Return"
 msgstr "Dychwelyd"
+
+#~ msgid "Alpha"
+#~ msgstr "Alffa"
 
 #~ msgid "The file must be smaller than 10 MB."
 #~ msgstr "Rhaid i'r ffeil fod yn llai na 10 MB."

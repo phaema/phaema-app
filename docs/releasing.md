@@ -7,11 +7,11 @@ with notes, and an entry in [CHANGELOG.md](../CHANGELOG.md).
 
 `MAJOR.MINOR.PATCH`, as in [semantic versioning](https://semver.org/):
 
-- **Patch** (0.10.1): fixes only, no migrations that change data, nothing to do but update.
-- **Minor** (0.11.0): new features. Below 1.0 a minor release may also need action when updating; say so under
-  **Before updating**.
-- **1.0.0**: the first version a council runs live, after the independent security test. Betas are
-  `1.0.0-beta.1` and so on.
+- **Beta** (1.0.0-beta.1, 1.0.0-beta.2): the releases before 1.0. Each may add features and fixes and may need
+  action when updating; say so under **Before updating**.
+- **1.0.0**: the first version a council runs live, after the independent security test.
+- After 1.0, **patch** (1.0.1): fixes only, no migrations that change data, nothing to do but update; **minor**
+  (1.1.0): new features, without breaking anything that worked.
 
 ## Steps
 
@@ -20,18 +20,36 @@ with notes, and an entry in [CHANGELOG.md](../CHANGELOG.md).
    **Before updating** at the top of the entry if anything needs action.
 3. Set `PHAEMA_VERSION` in `phaema/settings.py` to the same number.
 4. Check the documents in [docs/procurement/document-control.md](procurement/document-control.md) against the
-   release, and update the release they describe and the review date there.
-5. Merge those changes in one pull request titled `Release 0.10.0`.
-6. Tag the merge commit and push the tag: `git tag -a V0.10.0 -m "PHAEMA 0.10.0"` then `git push origin V0.10.0`. Tags use a
-   capital V, as `V0.9.0` and `V0.10.0` do.
+   release, and update the release they describe and the review date there. Update the support table in SECURITY.md
+   (below).
+5. Merge those changes in one pull request titled `Release 1.0.0-beta.1` (with the release's number).
+6. Tag the merge commit and push the tag: `git tag -a V1.0.0-beta.1 -m "PHAEMA 1.0.0-beta.1"` then
+   `git push origin V1.0.0-beta.1`. Tags use a capital V, as `V0.9.0`, `V0.10.0` and `V1.0.0-beta.1` do:
+   `./phaema.sh update` only looks for tags that start with V. A beta or other pre-release is marked as a
+   pre-release on GitHub.
 7. On GitHub, create a release from the tag. Paste the changelog entry as the notes.
-8. Update the test site, then tell early adopters (mailing list or user group) with a link to the notes.
+8. Reissue the user manual, technical manual and test programme for the release: set the release they describe and
+   their date, write in the changes since the last release, and publish them on the website (HTML and A4 PDF).
+9. Update the test site, then tell early adopters (mailing list or user group) with a link to the notes.
+
+The GitLab mirror (https://gitlab.com/phaema1/phaema-app) picks up `main` and the new tag by itself (below).
+
+## The GitLab mirror
+
+A read-only copy of the repository is kept at https://gitlab.com/phaema1/phaema-app, so the code is still available if GitHub is not. The
+`mirror` workflow in GitHub Actions pushes `main` and every `V` tag there after each change. It needs the repository
+secret `GITLAB_MIRROR_TOKEN`: a project access token made in the GitLab project (Settings, Access tokens) with the
+Maintainer role and only the `write_repository` scope. The token expires after at most a year: make a new one
+before then and replace the secret, or the mirror stops updating (the workflow's runs fail and GitHub emails the
+repository's owners). Changes are never made on GitLab; issues and merge requests are turned off there.
 
 ## Support periods
 
 How long each release gets security fixes is in [SECURITY.md](../SECURITY.md#supported-versions). When a release
 comes out, update the table there in the same pull request: the new version becomes current, and the previous one
 gets fixes for critical and high-severity problems for three months (while below 1.0).
+
+During the beta a security fix goes out as the next beta (for example 1.0.0-beta.2).
 
 ## Security fixes
 
@@ -53,8 +71,8 @@ adopted in a minor release, with the steps to move the database under **Before u
 
 ## Updating an installation
 
-**When.** Install a patch release (0.10.1) soon after it comes out, and a security release within days: they change
-nothing that needs action. Plan a minor release (0.11.0): read its **Before updating** notes, update the test site
+**When.** Install a security release within days. Plan any other release (a new beta, or after 1.0 a minor release):
+read its **Before updating** notes, update the test site
 first if there is one, and pick a quiet time, as PHAEMA is unavailable for a few minutes while it restarts and
 applies database changes. Stay on a version that still gets security fixes (SECURITY.md).
 
@@ -71,7 +89,7 @@ changes on start. Help, "About this installation" then shows the new version, an
 It does nothing if the installation is already on the newest release, and refuses to go back to an older release if
 the installation runs newer code (for example a site that has been following `main`), because the database may
 already have changes that release does not know. To go to a particular release, use `git fetch --tags`,
-`git checkout V0.10.1` and `./phaema.sh start`.
+`git checkout V1.0.0-beta.1` and `./phaema.sh start`.
 
 Test sites follow `main` instead: `PHAEMA_DEMO_SITE=True` makes that the default, and `PHAEMA_UPDATE_FROM=main` or
 `releases` in `.env` (or `./phaema.sh update --main` or `--release` once) chooses either way.
