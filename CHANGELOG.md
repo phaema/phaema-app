@@ -1,13 +1,20 @@
 # Changelog
 
 What changed in each PHAEMA release, for the people who run and use it. Numbers follow
-[semantic versioning](https://semver.org/): while PHAEMA is below 1.0, a new minor number (0.10.0) can include
-changes that need action when updating, and these are listed under **Before updating**. How releases are made is in
+[semantic versioning](https://semver.org/): while PHAEMA is below 1.0 (alpha and beta), a new release can include
+changes that need action when updating, and these are listed under **Before updating**. Beta releases are numbered
+1.0.0-beta.1, 1.0.0-beta.2 and so on; 1.0.0 is the first release a council runs live. How releases are made is in
 [docs/releasing.md](docs/releasing.md).
 
 Run `python manage.py migrate` after every update; the installer's update script does this for you.
 
 ## Unreleased
+
+## 1.0.0-beta.1 (5 December 2026)
+
+The first beta release: everything since 0.10.0 (3 to 5 December 2026). PHAEMA now has every feature agreed
+for the beta; the aim of the beta is to find a trial council. 1.0.0 follows a live council and an independent security test.
+Supported as set out in [SECURITY.md](SECURITY.md#supported-versions).
 
 ### Before updating
 - `./phaema.sh update` now goes to the newest **release** rather than the latest code on `main`. Test sites
@@ -31,6 +38,8 @@ Run `python manage.py migrate` after every update; the installer's update script
   place now; the roadmap shows 0.10.0.
 
 ### Added
+- A read-only mirror of the code on GitLab, https://gitlab.com/phaema1/phaema-app, kept up to date from GitHub
+  after every change and release, so the code stays available if GitHub is not.
 - `./phaema.sh orphan-files` lists stored files that no record uses, and `--delete` removes them. From now on a
   stored file is removed when the last record using it is deleted or given another file (before, only property
   photos, plans, title documents and lease documents were).

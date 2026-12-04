@@ -1,0 +1,39 @@
+# Keeps the read-only mirror at https://gitlab.com/phaema1/phaema-app up to date: pushes main and every V tag there
+# after each change. Needs the repository secret GITLAB_MIRROR_TOKEN (see docs/releasing.md, "The GitLab mirror").
+name: mirror
+
+on:
+  push:
+    branches: [main]
+    tags: ["V*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  gitlab:
+    if: github.repository == 'phaema/phaema-app'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Push main and the release tags to GitLab
+        env:
+          TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::The GITLAB_MIRROR_TOKEN secret is not set, so the GitLab mirror was not updated."
+            exit 1
+          fi
+          git fetch --quiet --tags origin
+          remote="https://oauth2:${TOKEN}@gitlab.com/phaema1/phaema-app.git"
+          git push "$remote" "refs/remotes/origin/main:refs/heads/main"
+          git push "$remote" "refs/tags/V*:refs/tags/V*"

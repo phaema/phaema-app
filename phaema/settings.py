@@ -206,7 +206,7 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 50,
 }
 # The release number: keep in step with the release tag on GitHub (V0.10.0 and so on).
-PHAEMA_VERSION = "0.10.0"
+PHAEMA_VERSION = "1.0.0-beta.1"
 # What this installation was built from: set in the image by ./phaema.sh start and update (git commit and date).
 # Empty when PHAEMA runs outside Docker.
 PHAEMA_BUILD_COMMIT = env("PHAEMA_BUILD_COMMIT", default="")[:12]

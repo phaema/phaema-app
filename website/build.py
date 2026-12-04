@@ -19,6 +19,7 @@ LINKS = {
     "test_site": "https://demo.phaema.co.uk",
     "contact": "stuart@phaema.co.uk",  # an email address for enquiries; leave empty to point people to GitHub
     "repo": "https://github.com/phaema/phaema-app",
+    "mirror": "https://gitlab.com/phaema1/phaema-app",
     "issues": "https://github.com/phaema/phaema-app/issues",
     "new_issue": "https://github.com/phaema/phaema-app/issues/new",
     "roadmap": "https://github.com/phaema/phaema-app/blob/main/docs/roadmap.md",
@@ -102,7 +103,7 @@ SECURE_NOW = [
     ("Secure servers by default", "The installer sets up HTTPS, a firewall, automatic security updates and nightly "
      "backups."),
     ("Open to inspection", "Every line of code, every automated test and the security policy are public."),
-    ("Numbered releases", "Each release is numbered (0.10.0, 2 December 2026) with notes on what changed and what to do "
+    ("Numbered releases", "Each release is numbered (1.0.0-beta.1, 5 December 2026) with notes on what changed and what to do "
      "before updating, and a published period for security fixes."),
     ("Health checks and restore tests", "An hourly check emails administrators if housekeeping, backups, disk space "
      "or sign-ins need attention, and a restore test proves a backup can be brought back without touching live "
@@ -235,15 +236,17 @@ ROADMAP = [
         "A contractor portal for works orders: accept, attend, photos, certificates and completion",
         "Map layers for QGIS, ArcGIS and other GIS (OGC API - Features), by API token",
         "A migration toolkit: trial runs, column mapping, control totals, documents and sign-off",
+        "Assurance documents for councils: summary, responsibilities, assurance register, hosting schedule, data lifecycle",
+        "Release 1.0.0-beta.1, with a read-only mirror of the code on GitLab",
     ]),
-    ("now", "Now: testing", [
+    ("now", "Now: beta", [
+        "Finding a trial council to use PHAEMA on a copy of its own records",
         "A major test programme run by council staff",
         "Feedback from testers on the public test site",
         "Fixing what testing finds, and preparing for an independent penetration test and accessibility audit",
         "A pilot of the tenant portal with a few tenants",
     ]),
     ("next", "Next: connectors", [
-        "Email sent through the council's own mailbox",
         "Ordnance Survey address, UPRN and EPC lookups",
         "Texts and letters to tenants through GOV.UK Notify (email is built)",
         "Notifications in Teams, Matrix or Nextcloud Talk",
@@ -479,7 +482,7 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
       <path d="M1300 60 L1440 40 M1290 230 L1440 220 M1340 400 L1440 390" stroke-dasharray="6 6"/></g></svg>
     <div class="wrap hero">
       <div class="hero__text">
-        <p class="status-line"><span class="pill">Alpha 0.10 · in testing</span> Open source, for councils in England and Wales</p>
+        <p class="status-line"><span class="pill">Beta 1.0 · looking for a trial council</span> Open source, for councils in England and Wales</p>
         <h1 id="h-about">One open system for council estates.</h1>
         <p class="lede">Terrier, leases, casework, compliance and valuations in one place, built around the property and the lease. No licence fee, ever.</p>
         <div class="cta">
@@ -852,7 +855,7 @@ __INVOLVE__
   <div class="foot__cols">
     <div>
       <p class="foot__brand"><span class="brand__mark" aria-hidden="true"></span>PHAEMA</p>
-      <p>Property Holding and Estate Management Application. In alpha and not yet ready for live estate management. Updated __ASOF__.</p>
+      <p>Property Holding and Estate Management Application. In beta and not yet ready for live estate management. Updated __ASOF__.</p>
     </div>
     <div><h2>Project</h2><ul><li><a href="#councils">For councils</a></li><li><a href="#capabilities">What it does</a></li><li><a href="#security">Security</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#take-part">Take part</a></li></ul></div>
     <div><h2>Use it</h2><ul><li>__FOOT_TEST__</li><li><a href="tour.html">Tour</a></li><li>__FOOT_TRAINING__</li><li>__FOOT_MANUAL__</li><li>__FOOT_REPO__</li></ul></div>
@@ -1205,7 +1208,7 @@ def build(artifact=False):
             .replace("__FOOT_TEST__", link("test_site", "Test site"))
             .replace("__FOOT_TRAINING__", link("training", "Training"))
             .replace("__FOOT_MANUAL__", link("user_manual", "User manual"))
-            .replace("__FOOT_REPO__", link("repo", "Code on GitHub"))
+            .replace("__FOOT_REPO__", link("repo", "Code on GitHub") + " (" + link("mirror", "mirror on GitLab") + ")")
             .replace("__FOOT_EMAIL__", f'<a href="mailto:{esc(LINKS["contact"])}">{esc(LINKS["contact"])}</a>'
                      if LINKS["contact"] else link("new_issue", "Raise an issue"))
             .replace("__FOOT_LICENCE__", link("licence", "GNU AGPL v3.0 licence"))
