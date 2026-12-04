@@ -10,6 +10,10 @@ Run `python manage.py migrate` after every update; the installer's update script
 ## Unreleased
 
 ### Before updating
+- `./phaema.sh update` now goes to the newest **release** rather than the latest code on `main`. Test sites
+  (`PHAEMA_DEMO_SITE=True`) still follow `main`. A live site that has been following `main` is newer than the latest
+  release, so `update` will say so and change nothing until the next release; set `PHAEMA_UPDATE_FROM=main` in `.env`
+  to keep following `main` until then.
 - The first `./phaema.sh update` after this change rebuilds the application image from scratch on Debian 13, so it
   takes several minutes longer than usual. Take a backup first, as always.
 
@@ -27,6 +31,9 @@ Run `python manage.py migrate` after every update; the installer's update script
   place now; the roadmap shows 0.10.0.
 
 ### Added
+- `./phaema.sh orphan-files` lists stored files that no record uses, and `--delete` removes them. From now on a
+  stored file is removed when the last record using it is deleted or given another file (before, only property
+  photos, plans, title documents and lease documents were).
 - Data lifecycle (`docs/procurement/data-lifecycle.md`), document control (`docs/procurement/document-control.md`),
   and in `docs/releasing.md` the versions each release runs on, when and how to update, skipping releases and going
   back. The DPIA template, record of processing, retention schedule and security answers now cover the contractor

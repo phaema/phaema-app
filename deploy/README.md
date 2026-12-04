@@ -46,7 +46,7 @@ All commands are run in `/opt/phaema`:
 
 | Task | Command |
 |---|---|
-| Update to the latest version | `./phaema.sh update` |
+| Update to the newest release | `./phaema.sh update` (test sites follow `main`; see `PHAEMA_UPDATE_FROM` in `.env.example`) |
 | See whether it is running | `./phaema.sh status` |
 | Watch the logs | `./phaema.sh logs` |
 | Back up now | `./phaema.sh backup` |

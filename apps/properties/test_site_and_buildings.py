@@ -99,14 +99,15 @@ def test_plan_files_are_checked(name, data, ok):
             validate_plan(upload)
 
 
-def test_plan_keeps_its_name_and_goes_with_the_record(site):
+def test_plan_keeps_its_name_and_goes_with_the_record(site, django_capture_on_commit_callbacks):
     plan = PropertyPlan.objects.create(property=site["block"], title="Site layout",
                                        file=SimpleUploadedFile("Mill Yard layout.pdf", PDF))
     assert plan.original_filename == "Mill Yard layout.pdf" and plan.file.name.endswith(".pdf")
     assert plan.file_type() == "PDF"
     storage, name = plan.file.storage, plan.file.name
     assert storage.exists(name)
-    plan.delete()
+    with django_capture_on_commit_callbacks(execute=True):  # files go once the deletion is committed
+        plan.delete()
     assert not storage.exists(name)
 
 

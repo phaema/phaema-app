@@ -99,7 +99,7 @@ def test_dashboard_sections(client, make_user, setup):
     assert "Lease events" in html and "Rent roll" in html and "window=overdue" in html and "WAULT to expiry" in html
 
 
-def test_lease_documents(client, make_user, db, tmp_path):
+def test_lease_documents(client, make_user, db, tmp_path, django_capture_on_commit_callbacks):
     call_command("load_demo_data", verbosity=0)
     lease = Lease.objects.get(reference="DL-0003")
     assert lease.documents.count() == 1
@@ -124,7 +124,8 @@ def test_lease_documents(client, make_user, db, tmp_path):
     with pytest.raises(Exception):
         bad.full_clean()
     path = doc.file.path
-    doc.delete()
+    with django_capture_on_commit_callbacks(execute=True):  # files go once the deletion is committed
+        doc.delete()
     import os
     assert not os.path.exists(path)
 

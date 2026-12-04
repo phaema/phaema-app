@@ -57,15 +57,16 @@ for each kind of record, with the reason, to compare with the council's own sche
 | Tenant and contractor portal sign-in codes | The day after they are made (they are valid 15 minutes) |
 | Security log entries (sign-in pauses and similar) | After a year |
 | Backups on the server | After 14 nights (the installer's default) |
+| Stored files | When the last record using the file is deleted or given another file |
 | Access for tenant portal users | Stops 12 months after the last agreement they can see ends (the account itself stays until removed) |
 | Access for outside users and API tokens | Stops on their end date |
 
 **What people delete.** Everything else stays until someone deletes it. Administrators delete records in PHAEMA or
 its admin site; reports can list records past a date (for example agreements ended more than 15 years ago) to work
-from. Deleting a record also deletes the records that belong only to it. Property photos, plans and title documents are
-removed from disk with their records. Other files (such as case documents and certificates) stay in the files folder
-after their record is deleted: they are never served, because they belong to no record, but they remain until the
-host removes them (assurance register R16). Leavers' accounts are made
+from. Deleting a record also deletes the records that belong only to it, and the stored files no other record uses
+(after the deletion is saved). Replacing a record's file removes the old one the same way. Files left over from
+before this was in place, or from uploads that were never finished, are listed by `./phaema.sh orphan-files` and
+removed with `--delete`. Leavers' accounts are made
 inactive, not deleted, so their names stay on the records they changed; delete them after the period the council
 sets.
 

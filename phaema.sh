@@ -10,7 +10,8 @@ Usage: ./phaema.sh <command>
 
   start        Build (if needed) and start PHAEMA at http://localhost:8000
   stop         Stop PHAEMA (your data is kept)
-  update       Download the latest code from GitHub, rebuild and restart
+  update       Go to the newest PHAEMA release, rebuild and restart (test sites: the latest code on main)
+               (--main or --release to choose; PHAEMA_UPDATE_FROM=main|releases in .env sets the default)
   admin        Create a user who can sign in and manage data
   demo-data    Load the fictional Exampleton demonstration estate
   import-inspire FILE  Import HM Land Registry INSPIRE parcels from a zip file
@@ -23,6 +24,7 @@ Usage: ./phaema.sh <command>
   restore-test [FILE]  Restore a backup (the newest if none given) into a separate database, check it
                against the live one and record the result. Live data is not touched.
   prune-backups N  Keep only the newest N backups
+  orphan-files [--delete]  List stored files that no record uses (older than a day); --delete removes them
   reset-demo   Test sites only: wipe everything, reload the demo data and keep the sign-ins
                (--if-due: only if PHAEMA_DEMO_RESET_HOURS have passed since the last reset)
   reset-data   DELETE all data and start with an empty database
@@ -39,7 +41,7 @@ wait_ready() {
   return 1
 }
 
-env_value() { grep -E "^$1=" .env 2>/dev/null | tail -n 1 | cut -d= -f2-; }
+env_value() { { grep -E "^$1=" .env 2>/dev/null || true; } | tail -n 1 | cut -d= -f2-; }
 
 # PHAEMA will not start without a long random secret key. Make one in .env the first time.
 ensure_secret_key() {
@@ -63,7 +65,36 @@ case "${1:-}" in
     if wait_ready; then echo "PHAEMA is running: open http://localhost:8000"; exit 0; fi
     echo "PHAEMA has not started yet. Check './phaema.sh logs'." ; exit 1 ;;
   stop)    compose down ;;
-  update)  git pull --ff-only && "$0" start ;;
+  update)
+    # Live sites run releases; test sites (PHAEMA_DEMO_SITE=True) follow main. .env or an option can change that.
+    from="$(env_value PHAEMA_UPDATE_FROM)"
+    if [ -z "$from" ]; then
+      case "$(env_value PHAEMA_DEMO_SITE)" in [Tt]rue|1|[Yy]es) from=main ;; *) from=releases ;; esac
+    fi
+    case "${2:-}" in --main) from=main ;; --release) from=releases ;; "") ;; *) usage; exit 1 ;; esac
+    if [ "$from" = main ]; then
+      git fetch --quiet origin main
+      git checkout --quiet main
+      git merge --ff-only --quiet origin/main
+      echo "Updating to the latest code on main ($(git rev-parse --short HEAD))."
+    else
+      git fetch --quiet --tags origin
+      # Newest release tag; versionsort.suffix puts 1.0.0-beta.1 before 1.0.0.
+      tag="$(git -c versionsort.suffix=- tag --list 'V[0-9]*' --sort=-v:refname | head -n 1)"
+      [ -n "$tag" ] || { echo "No PHAEMA release found. Check the internet connection, or use './phaema.sh update --main'."; exit 1; }
+      if [ "$(git rev-parse HEAD)" = "$(git rev-parse "$tag^{commit}")" ]; then
+        echo "Already on the newest release, $tag. Nothing to do."; exit 0
+      fi
+      if ! git merge-base --is-ancestor HEAD "$tag"; then
+        echo "This installation runs newer code than the newest release, $tag (it has been following main)."
+        echo "Going back to $tag could break the database, so nothing was changed. Either wait for the next"
+        echo "release and run this again, or keep following main with PHAEMA_UPDATE_FROM=main in .env."
+        exit 1
+      fi
+      git checkout --quiet "$tag"
+      echo "Updating to release $tag."
+    fi
+    "$0" start ;;
   admin)   compose exec web python manage.py createsuperuser ;;
   demo-data) compose exec web python manage.py load_demo_data "${@:2}" ;;
   import-inspire)
@@ -143,6 +174,7 @@ case "${1:-}" in
     compose exec -T web python manage.py demo_accounts import < backups/demo-accounts.json
     touch "$stamp"
     echo "$(date '+%F %T') Test site reset" ;;
+  orphan-files) compose exec -T web python manage.py orphan_files "${@:2}" ;;
   prune-backups)
     keep="${2:-14}"
     ls -1t backups/phaema-*.sql.gz 2>/dev/null | tail -n +"$((keep + 1))" | xargs -r rm -f

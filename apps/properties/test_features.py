@@ -99,7 +99,7 @@ def test_area_breakdown(demo):
     assert Property.objects.get(reference="DM-E01-U01").area_breakdown() is None
 
 
-def test_photo_upload_is_resized_and_location_removed(db):
+def test_photo_upload_is_resized_and_location_removed(db, django_capture_on_commit_callbacks):
     p = Property.objects.create(reference="P1", name="Test", property_type="building")
     photo = PropertyPhoto(property=p, image=SimpleUploadedFile("site.jpg", _jpeg_with_gps(), "image/jpeg"))
     photo.full_clean()
@@ -108,7 +108,8 @@ def test_photo_upload_is_resized_and_location_removed(db):
         assert max(img.size) == 2000
         assert not img.getexif().get(0x8825) and not img.getexif().get(0x010F)
     path = photo.image.path
-    photo.delete()
+    with django_capture_on_commit_callbacks(execute=True):  # files go once the deletion is committed
+        photo.delete()
     import os
     assert not os.path.exists(path)
 

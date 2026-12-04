@@ -19,9 +19,9 @@ A document read on `main` describes the latest development work, which may inclu
 | [Pack index](README.md) | 26 November 2026 | 3 December 2026 | Everyone |
 | [Technical assurance summary](assurance-summary.md) | 3 December 2026 | 3 December 2026 | IT security, procurement |
 | [Responsibility matrix](responsibility-matrix.md) | 3 December 2026 | 3 December 2026 | IT, procurement, hosting supplier |
-| [Assurance-status register](assurance-register.md) | 3 December 2026 | 3 December 2026 | IT security, risk owners |
+| [Assurance-status register](assurance-register.md) | 3 December 2026 | 4 December 2026 | IT security, risk owners |
 | [Hosting schedule](hosting-schedule.md) | 3 December 2026 | 3 December 2026 | Procurement, legal, hosting supplier |
-| [Data lifecycle](data-lifecycle.md) | 3 December 2026 | 3 December 2026 | Data protection officer, records manager |
+| [Data lifecycle](data-lifecycle.md) | 3 December 2026 | 4 December 2026 | Data protection officer, records manager |
 | [Service definition](service-definition.md) | 26 November 2026 | 3 December 2026 | Procurement, IT |
 | [Security answers](security-answers.md) | 26 November 2026 | 3 December 2026 | IT security |
 | [Data protection impact assessment](dpia-template.md) | 26 November 2026 | 3 December 2026 | Data protection officer |
@@ -38,7 +38,7 @@ A document read on `main` describes the latest development work, which may inclu
 | [Backup and recovery](../backups.md) | 3 December 2026 | 3 December 2026 | Whoever runs the server |
 | [Integration catalogue](../integrations.md) | 3 December 2026 | 3 December 2026 | IT, security, information governance |
 | [Moving to PHAEMA from another system](../migration.md) | 3 December 2026 | 3 December 2026 | Whoever leads a migration |
-| [Making a release, and updating](../releasing.md) | 26 November 2026 | 3 December 2026 | Maintainers, whoever runs the server |
+| [Making a release, and updating](../releasing.md) | 26 November 2026 | 4 December 2026 | Maintainers, whoever runs the server |
 
 ## Manuals
 
