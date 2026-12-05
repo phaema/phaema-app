@@ -10,6 +10,15 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### Added
+- **AI assistant, first stage (experimental, switched off).** An MCP server at `/mcp` lets an AI the council
+  chooses (Microsoft 365 Copilot through Copilot Studio, a local model, or another MCP client) answer questions from
+  PHAEMA's records with seven read-only tools: help, properties, agreements, lease events, compliance status and
+  cases. Off unless `PHAEMA_AI_ASSISTANT` is set; API tokens need the new AI assistant part ticked on its own; each
+  call runs as one member of staff with their access areas, returns at most 200 records, and is logged for a year.
+  Individuals' names and free text are withheld unless `PHAEMA_AI_PERSONAL_DATA=full`. For testing on demonstration
+  data: per-person sign-in comes next. See `docs/ai-assistant.md`.
+
 ## 1.0.0-beta.1 (5 December 2026)
 
 The first beta release: everything since 0.10.0 (3 to 5 December 2026). PHAEMA now has every feature agreed

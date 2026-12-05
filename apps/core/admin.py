@@ -200,7 +200,8 @@ class TextCopyAdmin(admin.ModelAdmin):
 class ApiTokenForm(forms.ModelForm):
     resources = forms.MultipleChoiceField(
         label="Parts of the API", choices=ApiToken.RESOURCES, required=False, widget=forms.CheckboxSelectMultiple,
-        help_text="Tick only what the other system needs. Leave all unticked for every part.")
+        help_text="Tick only what the other system needs. Leave all unticked for every part of the REST API. The AI "
+                  "assistant is never included unless it is ticked.")
 
     class Meta:
         model = ApiToken
