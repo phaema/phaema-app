@@ -62,6 +62,9 @@ class Command(BaseCommand):
         from apps.core.models import Heartbeat, SecurityEvent
 
         SecurityEvent.objects.filter(at__lt=timezone.now() - timedelta(days=365)).delete()
+        from apps.ai.models import ToolCall
+
+        ToolCall.objects.filter(at__lt=timezone.now() - timedelta(days=365)).delete()
         from apps.space.department import send_reminders as confirmation_reminders
 
         emails += confirmation_reminders(settings.PHAEMA_BASE_URL)

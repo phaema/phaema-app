@@ -523,7 +523,11 @@ class ApiToken(models.Model):
         ("title", _("Titles")),
         ("lease", _("Leases and licences")),
         ("party", _("Parties")),
+        # Not part of the REST API: the AI assistant's MCP endpoint (apps/ai), when the installation switches it
+        # on. It is never included in "every part": it must be ticked on its own.
+        ("assistant", _("AI assistant (MCP), if switched on")),
     ]
+    ASSISTANT = "assistant"
     MAX_DAYS = 731  # two years
 
     name = models.CharField(_("name"), max_length=80,
@@ -577,6 +581,8 @@ class ApiToken(models.Model):
         return self.revoked_at is None and self.expires_on >= (today or date.today())
 
     def allows(self, resource):
+        if resource == self.ASSISTANT:
+            return resource in self.resources
         return not self.resources or resource in self.resources
 
 

@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "apps.core",
     "apps.connectors",
+    "apps.ai",
     "apps.properties",
     "apps.leases",
     "apps.reports",
@@ -224,6 +225,17 @@ SPECTACULAR_SETTINGS = {
         "AlienationTermsEnum": "apps.leases.models.Lease.AlienationTerms",
     },
 }
+
+# The AI assistant (apps/ai): an MCP server at /mcp so that a council's own AI (Microsoft 365 Copilot through
+# Copilot Studio, or a model on its own server) can answer questions from PHAEMA's records. Off unless switched on
+# here; even then it answers only API tokens with the "AI assistant" part ticked. Read only. See docs/ai-assistant.md.
+PHAEMA_AI_ASSISTANT = env.bool("PHAEMA_AI_ASSISTANT", default=False)
+# "withheld" (the default) keeps individuals' names and free text from the AI; "full" sends what the person could
+# see on screen, for when the council's DPIA covers its AI platform.
+PHAEMA_AI_PERSONAL_DATA = env("PHAEMA_AI_PERSONAL_DATA", default="withheld")
+PHAEMA_AI_CALLS_PER_HOUR = env.int("PHAEMA_AI_CALLS_PER_HOUR", default=60)
+# Browser pages allowed to call /mcp besides PHAEMA itself (for example a local MCP Inspector, for testing).
+PHAEMA_AI_ALLOWED_ORIGINS = env.list("PHAEMA_AI_ALLOWED_ORIGINS", default=[])
 
 # Content-Security-Policy (apps/core/security_headers.py): on by default. Report-only mode sends the policy without
 # enforcing it, to find anything it would block; extra map tile or API addresses can be listed.
