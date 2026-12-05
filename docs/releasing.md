@@ -38,8 +38,9 @@ The GitLab mirror (https://gitlab.com/phaema1/phaema-app) picks up `main` and th
 
 A read-only copy of the repository is kept at https://gitlab.com/phaema1/phaema-app, so the code is still available if GitHub is not. The
 `mirror` workflow in GitHub Actions pushes `main` and every `V` tag there after each change. It needs the repository
-secret `GITLAB_MIRROR_TOKEN`: a project access token made in the GitLab project (Settings, Access tokens) with the
-Maintainer role and only the `write_repository` scope. The token expires after at most a year: make a new one
+secret `GITLAB_MIRROR_TOKEN`: a GitLab personal access token (avatar, Edit profile, Access tokens) with only the
+`write_repository` scope, made by an owner of the GitLab project. (GitLab.com offers project access tokens only on
+paid plans.) The token expires after at most a year: make a new one
 before then and replace the secret, or the mirror stops updating (the workflow's runs fail and GitHub emails the
 repository's owners). Changes are never made on GitLab; issues and merge requests are turned off there.
 
