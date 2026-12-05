@@ -10,6 +10,10 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### Documentation
+- The roadmap now includes a planned, optional AI assistant for staff, to be designed and built with a trial council.
+  Nothing is built yet.
+
 ## 1.0.0-beta.1 (5 December 2026)
 
 The first beta release: everything since 0.10.0 (3 to 5 December 2026). PHAEMA now has every feature agreed
