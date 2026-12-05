@@ -19,6 +19,10 @@ Run `python manage.py migrate` after every update; the installer's update script
   Individuals' names and free text are withheld unless `PHAEMA_AI_PERSONAL_DATA=full`. For testing on demonstration
   data: per-person sign-in comes next. See `docs/ai-assistant.md`.
 
+### Documentation
+- The roadmap now includes a planned, optional AI assistant for staff, to be finished and tried with a trial council.
+  The first stage is in PHAEMA, switched off, for testing on demonstration data.
+
 ## 1.0.0-beta.1 (5 December 2026)
 
 The first beta release: everything since 0.10.0 (3 to 5 December 2026). PHAEMA now has every feature agreed
