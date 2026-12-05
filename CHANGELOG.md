@@ -18,9 +18,9 @@ Supported as set out in [SECURITY.md](SECURITY.md#supported-versions).
 
 ### Before updating
 - `./phaema.sh update` now goes to the newest **release** rather than the latest code on `main`. Test sites
-  (`PHAEMA_DEMO_SITE=True`) still follow `main`. A live site that has been following `main` is newer than the latest
-  release, so `update` will say so and change nothing until the next release; set `PHAEMA_UPDATE_FROM=main` in `.env`
-  to keep following `main` until then.
+  (`PHAEMA_DEMO_SITE=True`) still follow `main`, and `PHAEMA_UPDATE_FROM=main` or `releases` in `.env` chooses either
+  way. The update to this release still uses the old command, which pulls the latest code; to be sure of running the
+  release itself, run `git fetch --tags`, `git checkout V1.0.0-beta.1` and `./phaema.sh start`.
 - The first `./phaema.sh update` after this change rebuilds the application image from scratch on Debian 13, so it
   takes several minutes longer than usual. Take a backup first, as always.
 
@@ -35,7 +35,7 @@ Supported as set out in [SECURITY.md](SECURITY.md#supported-versions).
   "Building safety at a glance" has something to show.
 - E-learning: six new steps and two quiz questions on occupancy counts, public use, building safety, the yearly
   check and costs to departments; a new tour scene; the website lists numbered releases and health checks as in
-  place now; the roadmap shows 0.10.0.
+  place now; the roadmap shows 1.0.0-beta.1.
 
 ### Added
 - A read-only mirror of the code on GitLab, https://gitlab.com/phaema1/phaema-app, kept up to date from GitHub
@@ -46,8 +46,9 @@ Supported as set out in [SECURITY.md](SECURITY.md#supported-versions).
 - Data lifecycle (`docs/procurement/data-lifecycle.md`), document control (`docs/procurement/document-control.md`),
   and in `docs/releasing.md` the versions each release runs on, when and how to update, skipping releases and going
   back. The DPIA template, record of processing, retention schedule and security answers now cover the contractor
-  portal, departments' counts and confirmations, Microsoft 365 and the security log. The assurance register adds
-  R16 (files left on disk after some deletions) and R17 (`./phaema.sh update` follows a branch, not a release).
+  portal, departments' counts and confirmations, Microsoft 365 and the security log. The assurance register records
+  and closes R16 (files left on disk after some deletions) and R17 (`./phaema.sh update` followed a branch, not a
+  release).
 - Backup and recovery guide (`docs/backups.md`): what is backed up and what is not (`.env`), consistency, what the
   host must add (off-server encrypted copies, retention), restoring in place and onto a new server, restore tests and
   who does what. Integration catalogue (`docs/integrations.md`): every connection PHAEMA's server or the browser
@@ -59,7 +60,7 @@ Supported as set out in [SECURITY.md](SECURITY.md#supported-versions).
   matrix (developer, council, host, council IT) and an assurance-status register, which replaces the known issues
   table in the technical manual.
 - Welsh draft brought up to date: about 390 phrases added since late November, marked as awaiting review.
-- The version is shown at the foot of every page ("PHAEMA 0.10.0", linking to its release notes), and Help has an
+- The version is shown at the foot of every page ("PHAEMA 1.0.0-beta.1", linking to its release notes), and Help has an
   "About this installation" box with the version and, for installations started with `./phaema.sh`, the commit and
   date the running image was built from. That shows whether an update has really reached a server.
 
