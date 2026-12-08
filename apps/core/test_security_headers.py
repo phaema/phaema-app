@@ -24,6 +24,23 @@ def test_pages_carry_a_content_security_policy_with_a_nonce(client):
     assert response["Permissions-Policy"].startswith("camera=()")
 
 
+def test_static_html_pages_cannot_be_framed_and_get_their_own_policy(rf):
+    from django.http import HttpResponse
+
+    from apps.core.security_headers import STATIC_HTML_POLICY, SecurityHeadersMiddleware
+
+    def static_file(content_type):
+        return SecurityHeadersMiddleware(lambda request: HttpResponse("x", content_type=content_type))(
+            rf.get("/static/training/index.html"))
+
+    page = static_file("text/html; charset=utf-8")
+    assert page["X-Frame-Options"] == "DENY"
+    assert page["Content-Security-Policy"] == STATIC_HTML_POLICY
+    assert "frame-ancestors 'none'" in STATIC_HTML_POLICY and "object-src 'none'" in STATIC_HTML_POLICY
+    stylesheet = static_file("text/css")
+    assert "Content-Security-Policy" not in stylesheet and "X-Frame-Options" not in stylesheet
+
+
 def test_each_request_gets_a_new_nonce(client):
     first = client.get("/login/")["Content-Security-Policy"]
     second = client.get("/login/")["Content-Security-Policy"]

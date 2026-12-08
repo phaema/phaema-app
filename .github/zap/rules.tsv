@@ -1,5 +1,29 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # ZAP baseline rules for .github/workflows/zap.yml: one line per alert, tab-separated: id, IGNORE / WARN / FAIL, name.
-# Alerts not listed are warnings, which do not fail the run. Once the first reports have been reviewed, set real
-# problems that must never come back to FAIL, and false positives to IGNORE with a note saying why.
-# Alert ids: https://www.zaproxy.org/docs/alerts/
+# Alerts not listed are warnings, which do not fail the run. FAIL: problems that must never come back. IGNORE:
+# reviewed and accepted, with the reason in a comment above. Alert ids: https://www.zaproxy.org/docs/alerts/
+#
+# Must never come back: every page carries framing protection and a Content-Security-Policy (fixed for the static
+# e-learning page in December 2026).
+10020	FAIL	Missing Anti-clickjacking Header
+10038	FAIL	Content Security Policy (CSP) Header Not Set
+# Reviewed after the first run (PR 172) and accepted:
+# csrftoken is Django's default; phaema_dashboard and similar cookies hold display choices. The session cookie is HttpOnly.
+10010	IGNORE	Cookie No HttpOnly Flag
+# The dashboard cookie is set from ?view= only after checking it against the known dashboards (core/views.py).
+10029	IGNORE	Cookie Poisoning
+# Filter values are echoed into form fields, escaped by Django's templates. Passive heuristic only.
+10031	IGNORE	User Controllable HTML Element Attribute (Potential XSS)
+# Words in help text and vendor scripts (Django admin JS), not real error messages, source code or comments.
+10023	IGNORE	Information Disclosure - Debug Error Messages
+10099	IGNORE	Source Code Disclosure - ActiveVFP
+10027	IGNORE	Information Disclosure - Suspicious Comments
+# WhiteNoise sends Access-Control-Allow-Origin: * on public static files (CSS, JS, images); no data.
+10098	IGNORE	Cross-Domain Misconfiguration
+# Inline style attributes are allowed on purpose (security_headers.py): a style cannot run code.
+10055	IGNORE	CSP: style-src unsafe-inline
+# Informational: ZAP noting a sign-in form, session responses, caching and a script-driven page.
+10111	IGNORE	Authentication Request Identified
+10112	IGNORE	Session Management Response Identified
+10049	IGNORE	Non-Storable / Storable and Cacheable Content
+10109	IGNORE	Modern Web Application
