@@ -39,12 +39,12 @@ def _policy(nonce):
 PERMISSIONS = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=()"
 
 # HTML served as a static file (the e-learning course in static/training/) shows no one's data and has no nonce, so
-# it gets a policy of its own: its inline script, its fonts, and never inside another site's frame.
+# it gets a policy of its own: its inline script, nothing from other sites, and never inside another site's frame.
 STATIC_HTML_POLICY = "; ".join((
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline'",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' data: https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:",
     "img-src 'self' data:",
     "object-src 'none'",
     "base-uri 'self'",

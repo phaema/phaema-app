@@ -27,6 +27,8 @@ Run `python manage.py migrate` after every update; the installer's update script
   replace the independent penetration test planned before 1.0. Reports are kept for 30 days with each run.
 - The e-learning course page (`/static/training/`) now cannot be shown inside another site's frame and has its own
   Content-Security-Policy, like every other page. Found by the first ZAP scan.
+- The e-learning course no longer loads its fonts from Google Fonts: they are served by PHAEMA, so opening the
+  course sends nothing to Google.
 
 ### Documentation
 - The roadmap now includes a planned, optional AI assistant for staff, to be finished and tried with a trial council.
