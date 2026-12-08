@@ -24,7 +24,7 @@ Nothing in PHAEMA is yet **independently assessed**. Owners are the **Developer*
 
 | ID | Item | Status | Owner | Mitigation meanwhile | Milestone |
 | --- | --- | --- | --- | --- | --- |
-| R01 | Independent penetration test (CREST or CHECK), covering staff pages, API, tenant and contractor portals | Not yet available | Developer, with funding from a pilot council or partner | Secure design, automated security testing on every change (CodeQL, Ruff security rules, dependency check), open code. Use test or copied data only | Before 1.0; before any live use |
+| R01 | Independent penetration test (CREST or CHECK), covering staff pages, API, tenant and contractor portals | Not yet available | Developer, with funding from a pilot council or partner | Secure design, automated security testing on every change (CodeQL, Ruff security rules, dependency check) and a weekly OWASP ZAP scan of the running application as each role, open code. Use test or copied data only | Before 1.0; before any live use |
 | R02 | Independent accessibility audit against WCAG 2.2 AA | Not yet available | Developer, with funding | Built on the GOV.UK Design System; template statement in this pack, which cannot yet be published as conformant | Before 1.0 |
 | R03 | Single sign-on with a live council's Microsoft Entra ID, including conditional access | Tested (against a stand-in sign-in service) | Developer and a pilot council's IT | PHAEMA accounts with two-step sign-in work without it | Beta pilot |
 | R04 | Microsoft 365 email and shared calendar with a live council tenant | Tested (against a stand-in service) | Developer and a pilot council's IT | Ordinary SMTP email and the private calendar feed | Beta pilot |

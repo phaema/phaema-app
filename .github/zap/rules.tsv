@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# ZAP baseline rules for .github/workflows/zap.yml: one line per alert, tab-separated: id, IGNORE / WARN / FAIL, name.
+# Alerts not listed are warnings, which do not fail the run. Once the first reports have been reviewed, set real
+# problems that must never come back to FAIL, and false positives to IGNORE with a note saying why.
+# Alert ids: https://www.zaproxy.org/docs/alerts/
