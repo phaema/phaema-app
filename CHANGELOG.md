@@ -19,6 +19,13 @@ Run `python manage.py migrate` after every update; the installer's update script
   Individuals' names and free text are withheld unless `PHAEMA_AI_PERSONAL_DATA=full`. For testing on demonstration
   data: per-person sign-in comes next. See `docs/ai-assistant.md`.
 
+### Security
+- **Weekly scan of the running application with OWASP ZAP.** PHAEMA is started in production mode on the demo data
+  and scanned signed out, as each staff role (administrator, surveyor, contributor, viewer), and as a tenant and a
+  contractor in their portals. The scan is passive (it follows links and checks headers, cookies, error pages and
+  information leaks; it submits no forms), adds to the automated checks already run on every change, and does not
+  replace the independent penetration test planned before 1.0. Reports are kept for 30 days with each run.
+
 ### Documentation
 - The roadmap now includes a planned, optional AI assistant for staff, to be finished and tried with a trial council.
   The first stage is in PHAEMA, switched off, for testing on demonstration data.

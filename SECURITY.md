@@ -111,6 +111,9 @@ partner, and set out here before 1.0.
 - Every pull request runs the tests, a coverage minimum, Ruff (including its security rules), CodeQL code scanning
   and a check of the Python packages against known vulnerabilities. The actions are pinned to commit hashes and
   Dependabot proposes updates.
+- Every week, OWASP ZAP scans the running application on demonstration data: signed out, as each staff role, and
+  as a tenant and a contractor in their portals. The scan is passive (headers, cookies, error pages, information
+  leaks); it is not a penetration test.
 - The code is open, so any council, supplier or security tester can review it.
 - Data stays where the council chooses: its own servers, or UK or EU hosting. PHAEMA sends nothing to the project or
   to third parties, except emails to tenants through GOV.UK Notify if the council switches on emailing demands or

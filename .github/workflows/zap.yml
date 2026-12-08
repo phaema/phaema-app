@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# OWASP ZAP scans the running application, signed out and signed in as each role (administrator, surveyor,
+# contributor, viewer, and a tenant and a contractor in their portals), and reports what it finds. It runs PHAEMA in production mode on a
+# throwaway database with the demo data, so nothing outside this run is touched.
+#
+# Passive ("baseline") scans only: ZAP follows links and reads the answers (security headers, cookies, information
+# leaks, error pages), and does not submit forms or attack. It does not fail the run yet: the first reports set a
+# baseline. Once they are reviewed, alerts can be ignored or made to fail the run in .github/zap/rules.tsv.
+# Not a substitute for an independent penetration test (SECURITY.md, "Not yet done").
+name: ZAP scan
+
+on:
+  schedule:
+    - cron: "41 3 * * 2"  # weekly, Tuesday early morning
+  workflow_dispatch:
+  pull_request:  # only when the scan itself changes
+    paths:
+      - ".github/workflows/zap.yml"
+      - ".github/zap/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zap
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      db:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_DB: phaema
+          POSTGRES_USER: phaema
+          POSTGRES_PASSWORD: phaema
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U phaema" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgis://phaema:phaema@localhost:5432/phaema
+      SECRET_KEY: ci-only-not-secret-0000000000000000000000000000000000
+      # Production mode, as a council runs it, except over plain HTTP on this machine.
+      DEBUG: "False"
+      SECURE_COOKIES: "False"
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      PHAEMA_FETCH_INDICES: "False"
+      # The sessions are made directly (.github/zap/sessions.py), so two-step sign-in is not asked for.
+      PHAEMA_ENFORCE_TWO_STEP: "False"
+      ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:2.17.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y gdal-bin
+      - run: pip install -r requirements.txt
+      - run: python manage.py migrate --verbosity 0 && python manage.py load_demo_data
+      - run: python manage.py collectstatic --noinput --verbosity 0
+      - name: Start PHAEMA
+        run: |
+          nohup gunicorn phaema.wsgi --bind 127.0.0.1:8000 --workers 3 > /tmp/gunicorn.log 2>&1 &
+          for i in $(seq 60); do curl -fsS http://localhost:8000/health/ >/dev/null && exit 0; sleep 2; done
+          cat /tmp/gunicorn.log; exit 1
+      - run: python .github/zap/sessions.py
+      - run: docker pull --quiet "$ZAP_IMAGE"
+      - name: Scan signed out, then as each role
+        run: |
+          mkdir -p reports && chmod 777 reports
+          scan() {  # name, start address, Cookie header ("" when signed out)
+            name=$1; target=$2; cookie=$3
+            config="-config spider.postform=false"  # follow links and GET forms only: no changes, no signing out
+            if [ -n "$cookie" ]; then
+              config="$config -config replacer.full_list(0).description=session"
+              config="$config -config replacer.full_list(0).enabled=true"
+              config="$config -config replacer.full_list(0).matchtype=REQ_HEADER"
+              config="$config -config replacer.full_list(0).matchstr=Cookie"
+              config="$config -config replacer.full_list(0).regex=false"
+              config="$config -config replacer.full_list(0).replacement=$cookie"
+            fi
+            echo "::group::$name"
+            set +e
+            docker run --rm --network host -v "$PWD/reports:/zap/wrk:rw" -v "$PWD/.github/zap:/zap/rules:ro" \
+              "$ZAP_IMAGE" zap-baseline.py -t "$target" -m 5 -I -c /zap/rules/rules.tsv \
+              -r "$name.html" -J "$name.json" -z "$config"
+            status=$?
+            set -e
+            echo "::endgroup::"
+            # 0 clean, 2 warnings only (allowed with -I); 1 is an alert set to FAIL in rules.tsv; 3 means ZAP itself failed.
+            if [ "$status" -eq 1 ] || [ "$status" -eq 3 ]; then failed="$failed $name"; fi
+          }
+          failed=""
+          scan signed-out http://localhost:8000/ ""
+          while read -r role cookie; do
+            case "$role" in
+              tenant) start=http://localhost:8000/tenant/ ;;
+              contractor) start=http://localhost:8000/contractor/ ;;
+              *) start=http://localhost:8000/ ;;
+            esac
+            scan "$role" "$start" "$cookie"
+          done < zap-sessions.txt
+          if [ -n "$failed" ]; then echo "::error::ZAP failed or found alerts set to FAIL for:$failed"; exit 1; fi
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## ZAP baseline scan"
+            echo
+            echo "| Scan | High | Medium | Low | Informational |"
+            echo "|---|--:|--:|--:|--:|"
+            for f in reports/*.json; do
+              [ -e "$f" ] || continue
+              counts=$(jq -r '[.site[].alerts[].riskcode] as $r
+                | [("3","2","1","0") as $c | ($r | map(select(. == $c)) | length)] | join(" | ")' "$f")
+              echo "| $(basename "$f" .json) | $counts |"
+            done
+            echo
+            echo "Each row counts kinds of alert, not pages. The full reports are in the zap-reports artifact."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: zap-reports
+          path: |
+            reports/
+            /tmp/gunicorn.log
+          retention-days: 30
