@@ -12,11 +12,11 @@ roadmap, links to the test site, training, manuals, technical information and co
   export each doc as HTML and as an A4 PDF into `docs/source/` (`<slug>.html` and `<slug>.pdf`), then run
   `python3 website/build_docs.py`. It takes the diagrams and screenshots from the PDF and also copies the
   e-learning from `static/training` into `training/`.
-- To publish, upload `index.html`, `tour.html` and the `img/`, `docs/` and `training/` folders (not
+- To publish, upload `index.html`, `tour.html` and the `img/`, `fonts/`, `docs/` and `training/` folders (not
   `docs/source/`, which is only the input).
 - Host it anywhere that serves static files, for example GitHub Pages (Settings, Pages, deploy the `/website`
   folder) or phaema.co.uk.
 - `tour.html` is the self-running, clickable tour; it uses the screenshots in `img/` and links back to `index.html`.
 - Screenshots in `img/` show the fictional demonstration data.
-- Fonts load from Google Fonts. For a site that makes no third-party requests, download Atkinson Hyperlegible
-  and Bricolage Grotesque (both under the SIL Open Font License) into `website/fonts/` and replace the link.
+- Fonts are served from the site itself (`fonts/`: Atkinson Hyperlegible and Bricolage Grotesque, both under the
+  SIL Open Font License), so the pages make no requests to Google Fonts or any other font service.
