@@ -7,9 +7,31 @@ PHAEMA helps a council's estates team manage its land and property: the property
 > **Status: beta (1.0.0-beta.1).** PHAEMA has the features agreed for the beta and is looking for a trial council. It is
 > not yet ready for live use: that follows a trial and an independent security test.
 >
+> **Try it online:** the test site at https://demo.phaema.co.uk holds fictional data and is reset every 48 hours.
+> Select **Request a test account** there to get a sign-in.
+>
+> **Councils interested in a trial:** email stuart@phaema.co.uk.
+>
 > A read-only mirror of this repository is kept on GitLab: https://gitlab.com/phaema1/phaema-app
 
-## What works so far
+## What it does
+
+- **Property register:** estates, sites, buildings, units and land, with maps, HM Land Registry boundaries, titles,
+  floor areas to the RICS Code and IPMS, and the Government Property Data Standard
+- **Leases and agreements:** let out and held by the council, with 1954 Act status, rent reviews (including
+  index-linked), breaks, key dates and reminders, dealings, and an IFRS 16 data pack for finance
+- **Income:** rent ledger, service charges, credit control and arrears recovery (optional modules)
+- **Casework:** about 30 case types with stages, targets, supervisor approval and a library of 30 letter and notice
+  templates
+- **Buildings:** maintenance, compliance certificates, higher-risk buildings and the Golden Thread, space and
+  occupying departments (optional modules)
+- **Valuations:** the yearly asset valuation programme with the Red Book fields (optional module)
+- **Tenants:** a tenant portal and emails through GOV.UK Notify (optional)
+- **Reporting and data:** a report builder, Excel and CSV downloads, Transparency Code open data and a REST API
+- **For everyone:** English and Welsh, roles and a full audit trail, and a built-in user manual
+
+<details>
+<summary>Full feature list</summary>
 
 - Property register: estates, sites, buildings, lettable units and land parcels in a hierarchy, with UPRN, address, classification, areas, grid reference and boundary
 - Managing surveyor for each property, with a "My properties" and per-surveyor filter
@@ -61,15 +83,15 @@ PHAEMA helps a council's estates team manage its land and property: the property
 - Optional modules that each council switches on or off (rent ledger, service charges, maintenance, compliance, Golden Thread, space and occupiers, tenant portal)
 - An open REST API with OpenAPI documentation at `/api/docs/`, reached by other systems with scoped API tokens that administrators make and cancel
 
+</details>
+
 See the [roadmap](docs/roadmap.md) for what is coming next. Councils assessing PHAEMA: the [procurement and information governance pack](docs/procurement/README.md) has a service definition, security answers and templates for the accessibility statement, DPIA, record of processing and retention schedule.
+
+See [how PHAEMA is run](GOVERNANCE.md) for who maintains it and what happens if the maintainer stops.
 
 ## Contact
 
 Questions, offers of help and councils interested in trying PHAEMA: email stuart@phaema.co.uk, or [raise an issue](https://github.com/phaema/phaema-app/issues). See [contributing](CONTRIBUTING.md) to take part, and [security](SECURITY.md) to report a vulnerability.
-
-## Try it online
-
-The test site at https://demo.phaema.co.uk holds fictional data and is reset every 48 hours. Select **Request a test account** there to get a sign-in.
 
 ## Try it on your computer
 

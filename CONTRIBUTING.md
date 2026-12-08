@@ -1,6 +1,7 @@
 # Contributing to PHAEMA
 
-Thank you for helping. Councils, suppliers and individuals are all welcome to contribute.
+Thank you for helping. Councils, suppliers and individuals are all welcome to contribute. [How PHAEMA is run](GOVERNANCE.md)
+explains who maintains it and how decisions are made.
 
 ## How to contribute
 
