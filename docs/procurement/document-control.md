@@ -34,6 +34,7 @@ A document read on `main` describes the latest development work, which may inclu
 
 | Document | First published | Last changed | Audience |
 | --- | --- | --- | --- |
+| [How PHAEMA is run (GOVERNANCE.md)](../../GOVERNANCE.md) | 8 December 2026 | 8 December 2026 | Procurement, IT, anyone assessing the project |
 | [Security policy (SECURITY.md)](../../SECURITY.md) | 10 November 2026 | 5 December 2026 | Security researchers, IT security |
 | [Backup and recovery](../backups.md) | 3 December 2026 | 3 December 2026 | Whoever runs the server |
 | [Integration catalogue](../integrations.md) | 3 December 2026 | 3 December 2026 | IT, security, information governance |
