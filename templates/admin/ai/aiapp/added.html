@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block title %}{% translate "AI assistant app added" %} | {{ site_title }}{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate "Home" %}</a> &rsaquo; <a href="{% url 'admin:ai_aiapp_changelist' %}">{% translate "AI assistant apps" %}</a> &rsaquo; {{ app.name }}</div>{% endblock %}
+{% block content %}
+<div id="content-main">
+  <h1>{% blocktranslate with name=app.name %}“{{ name }}” can now ask people to sign in{% endblocktranslate %}</h1>
+  <p>{% translate "Enter these in the AI app's OAuth settings (in Copilot Studio: the MCP tool's authentication, OAuth 2.0, Manual)." %}</p>
+  <table>
+    <tr><th>{% translate "Client ID" %}</th><td><input type="text" readonly value="{{ app.client_id }}" size="60" style="font-family:monospace"></td></tr>
+    {% if secret %}<tr><th>{% translate "Client secret" %}</th><td><input type="text" readonly value="{{ secret }}" size="60" spellcheck="false" autocomplete="off" style="font-family:monospace"><br>
+      <strong>{% translate "Shown only now. PHAEMA keeps only a scrambled copy. If it is lost, block this app and add it again." %}</strong></td></tr>{% endif %}
+    <tr><th>{% translate "Authorisation URL" %}</th><td><code>{{ endpoints.authorization_endpoint }}</code></td></tr>
+    <tr><th>{% translate "Token URL (and refresh URL)" %}</th><td><code>{{ endpoints.token_endpoint }}</code></td></tr>
+    <tr><th>{% translate "Scope" %}</th><td><code>ai.read</code></td></tr>
+    <tr><th>{% translate "MCP server address" %}</th><td><code>{{ resource }}</code></td></tr>
+  </table>
+  <p>{% translate "Give the secret to the person setting up the app by a secure route, such as your password manager, not by email or chat." %}</p>
+  <p><a class="button" href="{% url 'admin:ai_aiapp_changelist' %}">{% translate "Done" %}</a></p>
+</div>
+{% endblock %}

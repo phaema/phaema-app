@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Let an AI app use PHAEMA as you?" %}{% endblock %}
+{% block help_page %}users-and-roles{% endblock %}
+{% block content %}
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+<h1 class="govuk-heading-l">{% blocktranslate with app=app.name %}Let “{{ app }}” use PHAEMA's AI assistant as you?{% endblocktranslate %}</h1>
+{% if app.added == "self" %}
+<div class="govuk-warning-text"><span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+  <strong class="govuk-warning-text__text"><span class="govuk-visually-hidden">{% translate "Warning" %}</span>
+  {% translate "This app registered itself and chose its own name: PHAEMA cannot confirm who made it. Only agree if you have just started connecting it yourself." %}</strong></div>
+{% endif %}
+<p class="govuk-body">{% blocktranslate with user=user.get_full_name|default:user.get_username %}It will act as you ({{ user }}), and can:{% endblocktranslate %}</p>
+<ul class="govuk-list govuk-list--bullet">
+  {% for scope in scopes %}<li>{{ scope }}</li>{% endfor %}
+</ul>
+<p class="govuk-body">{% translate "It cannot change, send or delete anything. It sees only what you could see on screen, and individuals' names may be withheld by your council's settings." %}</p>
+<p class="govuk-body">{% blocktranslate count hours=hours %}It can do this for up to {{ hours }} hour, then you must sign in again.{% plural %}It can do this for up to {{ hours }} hours, then you must sign in again.{% endblocktranslate %}
+  {% url 'ai-connections' as mine %}{% blocktranslate %}You can stop it sooner under <a class="govuk-link" href="{{ mine }}">AI assistant</a>.{% endblocktranslate %}</p>
+<p class="govuk-body">{% blocktranslate with host=redirect_host %}After you choose, you will go back to <strong>{{ host }}</strong>.{% endblocktranslate %}</p>
+<p class="govuk-body">{% translate "What you ask and what PHAEMA returns are passed to the AI app and its AI service. Use it only as your council's AI policy allows." %}</p>
+<form method="post" action="{% url 'ai-authorize' %}">
+  {% csrf_token %}
+  {% for name, value in fields.items %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+  <div class="govuk-button-group">
+    <button type="submit" name="decision" value="allow" class="govuk-button" data-module="govuk-button">{% translate "Allow" %}</button>
+    <button type="submit" name="decision" value="deny" class="govuk-button govuk-button--secondary" data-module="govuk-button">{% translate "Do not allow" %}</button>
+  </div>
+</form>
+</div></div>
+{% endblock %}

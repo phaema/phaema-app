@@ -5,6 +5,7 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework.routers import DefaultRouter
 
+from apps.ai import oauth_views as ai_oauth
 from apps.ai import views as ai_views
 from apps.connectors import views as connector_views
 from apps.core import account_requests, cover_views, handover_views, password_reset, two_step_views
@@ -48,6 +49,15 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("health/", core_views.health, name="health"),
     path("mcp", ai_views.endpoint, name="mcp"),
+    # Signing in to the AI assistant (OAuth 2.1). All answer 404 while the assistant is off.
+    path(".well-known/oauth-protected-resource", ai_oauth.protected_resource),
+    path(".well-known/oauth-protected-resource/mcp", ai_oauth.protected_resource, name="ai-resource-metadata"),
+    path(".well-known/oauth-authorization-server", ai_oauth.authorization_server, name="ai-server-metadata"),
+    path("oauth/authorize", ai_oauth.authorize, name="ai-authorize"),
+    path("oauth/token", ai_oauth.token, name="ai-token"),
+    path("oauth/register", ai_oauth.register, name="ai-register"),
+    path("oauth/revoke", ai_oauth.revoke, name="ai-revoke"),
+    path("account/ai-assistant/", ai_oauth.my_connections, name="ai-connections"),
     path("health/full/", core_views.health_full, name="health-full"),
     path("request-account/", account_requests.request_account, name="request-account"),
     path("changes/", core_views.change_list, name="changes"),

@@ -34,8 +34,9 @@ def error(message_id, code, message):
     return {"jsonrpc": "2.0", "id": message_id, "error": {"code": code, "message": message}}
 
 
-def handle(message, user, token=None):
-    """One JSON-RPC message in, the reply out (None for a notification)."""
+def handle(message, caller):
+    """One JSON-RPC message in, the reply out (None for a notification). caller is views.Caller: the person, and
+    how they signed in."""
     if not isinstance(message, dict) or message.get("jsonrpc") != "2.0" or not isinstance(message.get("method"), str):
         return error(message.get("id") if isinstance(message, dict) else None, INVALID_REQUEST,
                      "Send one JSON-RPC 2.0 request.")
@@ -53,7 +54,7 @@ def handle(message, user, token=None):
         if method == "tools/list":
             return reply(message_id, {"tools": [tool.schema() for tool in tools.TOOLS]})
         if method == "tools/call":
-            return reply(message_id, call_tool(params, user, token))
+            return reply(message_id, call_tool(params, caller))
         raise RpcError(METHOD_NOT_FOUND, f"PHAEMA does not offer {method}.")
     except RpcError as problem:
         return error(message_id, problem.code, problem.message)
@@ -100,7 +101,8 @@ def _result(payload, is_error=False):
             "structuredContent": payload, "isError": False}
 
 
-def call_tool(params, user, token=None):
+def call_tool(params, caller):
+    user = caller.user
     name = params.get("name")
     arguments = params.get("arguments") or {}
     tool = tools.BY_NAME.get(name) if isinstance(name, str) else None
@@ -110,8 +112,8 @@ def call_tool(params, user, token=None):
         raise RpcError(INVALID_PARAMS, "arguments must be an object.")
     unknown = set(arguments) - set(tool.properties)
     started = time.monotonic()
-    log = ToolCall(user=user, token=token, tool=name, arguments=_logged_arguments(arguments),
-                   personal_data=privacy.mode())
+    log = ToolCall(user=user, via=caller.via, token=caller.token, connection=caller.connection, tool=name,
+                   arguments=_logged_arguments(arguments), personal_data=privacy.mode())
 
     def finish(outcome, rows=0, truncated=False):
         log.outcome, log.rows, log.truncated = outcome, rows, truncated

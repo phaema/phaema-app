@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "AI assistant" %}{% endblock %}
+{% block help_page %}users-and-roles{% endblock %}
+{% block content %}
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+<h1 class="govuk-heading-xl">{% translate "AI assistant" %}</h1>
+<p class="govuk-body">{% translate "AI apps you have signed in to PHAEMA's AI assistant. Each can read, as you, what you could see on screen, until its sign-in ends. Ending one here stops it at once." %}</p>
+{% if refusal %}<div class="govuk-inset-text">{{ refusal }}</div>{% endif %}
+{% if connections %}
+<table class="govuk-table">
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "App" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Signed in" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Last used" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Ends" %}</th>
+    <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">{% translate "Action" %}</span></th>
+  </tr></thead>
+  <tbody class="govuk-table__body">
+  {% for c in connections %}
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">{{ c.app.name }}</td>
+      <td class="govuk-table__cell">{{ c.started_at|date:"j M Y H:i" }}</td>
+      <td class="govuk-table__cell">{{ c.last_used_at|date:"j M Y H:i"|default:"–" }}</td>
+      <td class="govuk-table__cell">{{ c.ends_at|date:"j M Y H:i" }}</td>
+      <td class="govuk-table__cell"><form method="post">{% csrf_token %}<input type="hidden" name="connection" value="{{ c.pk }}">
+        <button type="submit" class="govuk-button govuk-button--warning govuk-!-margin-bottom-0" data-module="govuk-button">{% translate "End" %}<span class="govuk-visually-hidden"> {{ c.app.name }}</span></button></form></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="govuk-body">{% translate "No AI apps are signed in as you." %}</p>
+{% endif %}
+</div></div>
+{% endblock %}

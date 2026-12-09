@@ -255,7 +255,7 @@ ROADMAP = [
     ("later", "Later", [
         "An optional AI assistant for staff: plain-English questions answered from PHAEMA's records, "
         "and drafts for a person to approve, using the council's own AI (Microsoft 365 Copilot or a local model). "
-        "First stage in testing; to be finished with a trial council",
+        "First two stages in testing; to be finished with a trial council",
         "Full Golden Thread information management",
         "Live finance, legal and CRM connectors",
         "Welsh translation reviewed by a qualified translator",
