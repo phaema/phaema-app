@@ -11,7 +11,8 @@ is merged and when releases are made, and answers security reports.
 
 Much of the code and documentation is written with an AI coding assistant. Every change goes through a pull request,
 the automated checks (tests, linting, CodeQL code analysis and dependency audits) and the maintainer's
-review before it is merged. Pull requests say when an AI assistant wrote them.
+review before it is merged. Pull requests say when an AI assistant wrote them. Each week an OWASP ZAP scan also
+checks the running application, signed out and signed in as each role (a passive scan, not a penetration test).
 
 One maintainer is a risk, and it is recorded as one (R14 in the
 [assurance register](docs/procurement/assurance-register.md)). Before release 1.0 the project aims to have a second
