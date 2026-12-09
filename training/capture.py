@@ -3,9 +3,11 @@
 
     DATABASE_URL=... python training/capture.py http://localhost:8000 shots.json
     DATABASE_URL=... python training/capture.py http://localhost:8000 course   (every step in course.py)
+    DATABASE_URL=... python training/capture.py http://localhost:8000 training/website-shots.json   (the website)
 
-shots.json is a list of {"name", "user", "url", "selector", "dest"} and an optional "click" (a part to click first,
-such as a details summary to open): dest is "training" (saved as
+shots.json is a list of {"name", "user", "url", "selector", "dest"}, an optional "click" (a part to click first,
+such as a details summary to open) and an optional "scale" (1.5 for the sharper 1920 by 1200 pictures on the
+website's home page); an empty selector keeps the top of the page. dest is "training" (saved as
 static/training/img/<name>.jpg, with the highlight box in training/boxes.json) or "website" (website/img/<name>.jpg).
 The script signs each user in by making a Django session for them (so it needs the same DATABASE_URL and settings as
 the server), opens the page at 1280 by 800, scrolls the selected part into view and records where it is.
@@ -158,7 +160,10 @@ def session_for(username):
 
 
 def main(base, spec_path):
-    shots = course_shots() if spec_path == "course" else json.loads(Path(spec_path).read_text())
+    if spec_path == "course":
+        shots = course_shots()
+    else:  # a list such as training/website-shots.json, whose addresses can name records as course.py does
+        shots = [dict(shot, url=resolve(shot["url"])) for shot in json.loads(Path(spec_path).read_text())]
     problems = []
     boxes_path = ROOT / "training" / "boxes.json"
     boxes = json.loads(boxes_path.read_text())
@@ -167,7 +172,8 @@ def main(base, spec_path):
         browser = p.chromium.launch(channel=os.environ.get("CAPTURE_CHANNEL", "chrome"))
         for shot in shots:
             user = shot["user"]
-            context = browser.new_context(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
+            context = browser.new_context(viewport={"width": WIDTH, "height": HEIGHT},
+                                          device_scale_factor=shot.get("scale", 1))
             context.add_cookies([{"name": settings.SESSION_COOKIE_NAME, "value": sessions[user], "url": base}])
             page = context.new_page()
             response = page.goto(base + shot["url"], wait_until="networkidle")
