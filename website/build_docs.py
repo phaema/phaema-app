@@ -131,9 +131,7 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title} · PHAEMA</title>
 <meta name="description" content="{description}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* The PHAEMA house style (claude/design-website-home-page.md): navy header and bands, one green action colour,
    red only in the logo mark. Shares its header, pilot band and footer with the website. */
@@ -307,7 +305,9 @@ def build():
     index = training / "index.html"
     index.write_text(index.read_text(encoding="utf-8").replace(
         '<a href="/help/">Back to the PHAEMA manual</a>', '<a href="../docs/user-manual.html">The PHAEMA user manual</a>'
-        ' · <a href="../index.html">PHAEMA website</a>'), encoding="utf-8")
+        ' · <a href="../index.html">PHAEMA website</a>')
+        # The fonts PHAEMA serves from static/vendor/fonts are in the website's own fonts/ folder.
+        .replace('url("../vendor/fonts/', 'url("../fonts/'), encoding="utf-8")
     print(f"Copied the training to {training}")
 
 

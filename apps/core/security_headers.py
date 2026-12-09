@@ -38,6 +38,20 @@ def _policy(nonce):
 
 PERMISSIONS = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=()"
 
+# HTML served as a static file (the e-learning course in static/training/) shows no one's data and has no nonce, so
+# it gets a policy of its own: its inline script, nothing from other sites, and never inside another site's frame.
+STATIC_HTML_POLICY = "; ".join((
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:",
+    "img-src 'self' data:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+))
+
 
 class SecurityHeadersMiddleware:
     def __init__(self, get_response):
@@ -48,10 +62,16 @@ class SecurityHeadersMiddleware:
         response = self.get_response(request)
         # Static files carry no one's data; the e-learning page among them has its own inline script.
         static = request.path.startswith("/" + (settings.STATIC_URL or "static/").lstrip("/"))
-        if getattr(settings, "PHAEMA_CSP_ENABLED", True) and not static and "Content-Security-Policy" not in response:
-            header = "Content-Security-Policy-Report-Only" if getattr(settings, "PHAEMA_CSP_REPORT_ONLY", False) \
-                else "Content-Security-Policy"
+        csp_on = getattr(settings, "PHAEMA_CSP_ENABLED", True)
+        header = "Content-Security-Policy-Report-Only" if getattr(settings, "PHAEMA_CSP_REPORT_ONLY", False) \
+            else "Content-Security-Policy"
+        if csp_on and not static and "Content-Security-Policy" not in response:
             response[header] = _policy(request.csp_nonce)
+        if static and response.get("Content-Type", "").startswith("text/html"):
+            # Static files are answered before the clickjacking middleware runs, so the page needs this here.
+            response.setdefault("X-Frame-Options", "DENY")
+            if csp_on and "Content-Security-Policy" not in response:
+                response[header] = STATIC_HTML_POLICY
         response.setdefault("Permissions-Policy", PERMISSIONS)
         response.setdefault("Referrer-Policy", "same-origin")
         response.setdefault("Cross-Origin-Opener-Policy", "same-origin")

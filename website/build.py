@@ -902,9 +902,7 @@ __INVOLVE__
 
 STYLE = r'''<title>PHAEMA</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: an estates "terrier" page in the PHAEMA house style (see claude/design-website-home-page.md):
    navy bands, one green action colour, screenshots in browser frames. Red is kept for the logo mark only. */
