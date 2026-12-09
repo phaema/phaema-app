@@ -1,0 +1,201 @@
+[
+ {
+  "name": "backlog",
+  "user": "demo.trainer",
+  "url": "/maintenance/backlog/",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "case",
+  "user": "demo.trainer",
+  "url": "/cases/{case:Consultation room and new shop front, 1 The Precinct}/",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "compliance",
+  "user": "demo.trainer",
+  "url": "/compliance/",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "compliance-2",
+  "user": "demo.trainer",
+  "url": "/compliance/property/{property:DM-N04}/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "credit-control",
+  "user": "demo.trainer",
+  "url": "/rents/credit-control/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "estate",
+  "user": "demo.trainer",
+  "url": "/?view=estate",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "health-check",
+  "user": "demo.head",
+  "url": "/strategy/health/{health:2026}/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "ifrs16",
+  "user": "demo.trainer",
+  "url": "/leases/rents-payable/",
+  "selector": "",
+  "dest": "website",
+  "click": "#ifrs16 summary"
+ },
+ {
+  "name": "itza",
+  "user": "demo.trainer",
+  "url": "/properties/{property:DM-N02-U02}/itza/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "leases-2",
+  "user": "demo.trainer",
+  "url": "/leases/{lease:DL-0502}/",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "my-work",
+  "user": "demo.lchen",
+  "url": "/?view=mine",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "pipeline",
+  "user": "demo.trainer",
+  "url": "/strategy/pipeline/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "project",
+  "user": "demo.trainer",
+  "url": "/projects/{project:PRJ-2026-001}/",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "projects-2",
+  "user": "demo.trainer",
+  "url": "/projects/{project:PRJ-2026-001}/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "properties-2",
+  "user": "demo.trainer",
+  "url": "/properties/{property:DM-N01}/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "property",
+  "user": "demo.trainer",
+  "url": "/properties/{property:DM-N01}/",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "repairs-3",
+  "user": "demo.trainer",
+  "url": "/maintenance/jobs/{job:JOB-2026-0014}/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "reports-3",
+  "user": "demo.trainer",
+  "url": "/reports/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "site-visit",
+  "user": "demo.trainer",
+  "url": "/cases/{case:CAS-2026-0002}/site-visit/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "site-visits",
+  "user": "demo.amorgan",
+  "url": "/cases/{case:CAS-2026-0002}/visits/{visit:CAS-2026-0002}/record/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "space-costs",
+  "user": "demo.trainer",
+  "url": "/space/costs/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "space",
+  "user": "demo.trainer",
+  "url": "/space/building/{property:DM-S30}/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "strategy-plan",
+  "user": "demo.trainer",
+  "url": "/strategy/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "tour-departments",
+  "user": "demo.liaison",
+  "url": "/occupier/building/{property:DM-S30}/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "tour-two-step",
+  "user": "demo.jreid",
+  "url": "/account/two-step/",
+  "selector": "",
+  "dest": "website",
+  "click": "button[name=action][value=start]"
+ },
+ {
+  "name": "users-4",
+  "user": "demo.trainer",
+  "url": "/people/hand-over/?from={user:demo.lchen}",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "valuation-1",
+  "user": "demo.trainer",
+  "url": "/valuations/",
+  "selector": "",
+  "dest": "website"
+ }
+]
