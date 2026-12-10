@@ -53,6 +53,7 @@
         <span class="phaema-header__user">{{ user.get_full_name|default:user.get_username }} ({{ role_label }})</span>
         <a href="{% url 'change-password' %}">{% translate "Change password" %}</a>
         <a href="{% url 'two-step' %}">{% translate "Two-step sign-in" %}</a>
+        {% if modules.ai_assistant_enabled %}<a href="{% url 'ai-connections' %}">{% translate "AI assistant" %}</a>{% endif %}
         <form method="post" action="{% url 'logout' %}" class="phaema-header__logout">
           {% csrf_token %}<button type="submit">{% translate "Sign out" %}</button>
         </form>

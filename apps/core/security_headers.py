@@ -16,7 +16,9 @@ from django.conf import settings
 MAP_TILES = ("https://tile.openstreetmap.org", "https://*.tile.openstreetmap.org", "https://api.os.uk")
 
 
-def _policy(nonce):
+def _policy(nonce, form_actions=()):
+    """The page policy. form_actions adds addresses a form on this page may lead to (the AI assistant's agree page
+    returns the person to their AI app)."""
     img = ["'self'", "data:", "blob:", *MAP_TILES, *getattr(settings, "PHAEMA_CSP_IMG_SOURCES", [])]
     connect = ["'self'", *MAP_TILES, *getattr(settings, "PHAEMA_CSP_CONNECT_SOURCES", [])]
     parts = {
@@ -30,7 +32,7 @@ def _policy(nonce):
         "frame-src": ["'self'"],
         "object-src": ["'none'"],
         "base-uri": ["'self'"],
-        "form-action": ["'self'", *getattr(settings, "PHAEMA_CSP_FORM_ACTIONS", [])],
+        "form-action": ["'self'", *getattr(settings, "PHAEMA_CSP_FORM_ACTIONS", []), *form_actions],
         "frame-ancestors": ["'none'"],
     }
     return "; ".join(f"{name} {' '.join(values)}" for name, values in parts.items())

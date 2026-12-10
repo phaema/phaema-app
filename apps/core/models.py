@@ -201,6 +201,23 @@ class ModuleSettings(models.Model):
         help_text=_("When someone is marked as an outside user (for example a consultant or a tenant's agent) "
                     "and no end date is given, their access ends this many months later. An administrator can "
                     "change the date for each person."))
+    ai_assistant_enabled = models.BooleanField(
+        _("AI assistant"), default=False,
+        help_text=_("Let the council's own AI (Microsoft 365 Copilot, or a model on the council's server) answer "
+                    "questions from PHAEMA's records, as the person asking and only with what they could see on "
+                    "screen. It only reads. Needs the installer to switch it on in the server settings first "
+                    "(PHAEMA_AI_ASSISTANT); until then this does nothing. Experimental: demonstration data only "
+                    "until the council's DPIA covers its AI platform."))
+    ai_assistant_roles = models.JSONField(
+        _("AI assistant for everyone in these roles"), default=list, blank=True,
+        help_text=_("Administrators can always use it. Anyone else needs one of these roles, or an access area "
+                    "with the AI assistant ticked."))
+    ai_dynamic_clients = models.BooleanField(
+        _("let AI apps register themselves"), default=False,
+        help_text=_("AI apps such as Claude Desktop and the MCP Inspector register with PHAEMA on their own the "
+                    "first time they connect (OAuth dynamic client registration). Each person still signs in and "
+                    "agrees before an app can do anything. Off: only apps an administrator adds under Manage "
+                    "data, AI assistant apps, can connect."))
     sso_create_accounts = models.BooleanField(
         _("create a PHAEMA account at first council sign-in"), default=False,
         help_text=_("Off: only people an administrator has already added can sign in. On: anyone the sign-in "
@@ -373,7 +390,7 @@ class AccessArea(models.Model):
     MODULES = [("ledger", _("Rent ledger")), ("servicecharges", _("Service charges")),
                ("maintenance", _("Maintenance")), ("compliance", _("Compliance")),
                ("valuations", _("Asset valuation")), ("space", _("Space and costing")),
-               ("spacecosts", _("Space costs: costs by occupier"))]
+               ("spacecosts", _("Space costs: costs by occupier")), ("assistant", _("AI assistant"))]
 
     code = models.SlugField(_("code"), max_length=30, unique=True)
     name = models.CharField(_("name"), max_length=60)

@@ -41,7 +41,7 @@ PHAEMA is in beta (1.0.0-beta.1, released 5 December 2026). The first eight week
 | 5 December 2026 | Release 1.0.0-beta.1 published, the first beta; read-only mirror of the code on [GitLab](https://gitlab.com/phaema1/phaema-app) | Done |
 | Beta | Find a trial council; beta checklist (single sign-on and Microsoft 365 on a real account, a clean install by someone following only the guide, a finance officer's check); Welsh reviewed by a qualified translator | In progress |
 | Before 1.0 | A live council; CREST penetration test; independent accessibility audit; single sign-on on a live council tenant; a second maintainer or support partner | Planned |
-| With a trial council | Optional AI assistant for staff (see below) | First stage in testing, switched off |
+| With a trial council | Optional AI assistant for staff (see below) | First two stages in testing, switched off |
 
 ## Future work
 
@@ -76,7 +76,7 @@ Integrations with other systems are one optional module in the main repository, 
 
 ### AI assistant: planned, with a trial council
 
-Staff ask questions in plain English ("which leases have a break in the next 18 months?", "which buildings have overdue fire risk assessments?") and get an answer worked out from PHAEMA's records, with links to the records used. The assistant can also draft letters, case notes and report text from the council's templates, saved as drafts for a person to check and approve. It is being built in stages, each switched off until an installation chooses it. The first stage, read-only questions, is in PHAEMA for testing on demonstration data ([AI assistant](ai-assistant.md)); it will be finished and tried with a trial council's IT and information governance teams before any council uses it with real records.
+Staff ask questions in plain English ("which leases have a break in the next 18 months?", "which buildings have overdue fire risk assessments?") and get an answer worked out from PHAEMA's records, with links to the records used. The assistant can also draft letters, case notes and report text from the council's templates, saved as drafts for a person to check and approve. It is being built in stages, each switched off until an installation chooses it. The first two stages, read-only questions and each person signing in as themselves, are in PHAEMA for testing on demonstration data ([AI assistant](ai-assistant.md)); it will be finished and tried with a trial council's IT and information governance teams before any council uses it with real records.
 
 - **The council chooses the AI.** PHAEMA adds a Model Context Protocol (MCP) server, a standard interface with a fixed list of tools. Councils connect Microsoft 365 Copilot through Copilot Studio, or run an open-weight model on their own server with an optional add-on and an "Ask PHAEMA" page. No PHAEMA data goes to an AI service the council has not chosen.
 - **Off by default**, like every connector, and only for council staff an administrator gives the AI permission to.
@@ -84,7 +84,7 @@ Staff ask questions in plain English ("which leases have a break in the next 18 
 - **Personal data withheld by default.** Names and contact details are replaced by references before anything reaches the AI, until the council's DPIA covers its AI platform. Document contents and scanned lease text are not given to the AI in the first version.
 - **Assurance:** a prompt-injection test set, an accuracy test set for each supported model, the AI endpoint in the penetration test, and templates for the DPIA and an Algorithmic Transparency Recording Standard record.
 
-Built in stages: help and read-only questions (in testing), then sign-in for each person with their own council account, then the local-model page, then drafts, each signed off by the trial council.
+Built in stages: help and read-only questions, and sign-in for each person with their own account (both in testing), then the local-model page, then drafts, each signed off by the trial council.
 
 ### Other later releases
 

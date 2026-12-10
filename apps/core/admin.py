@@ -16,8 +16,25 @@ from .models import (
 )
 
 
+class ModuleSettingsForm(forms.ModelForm):
+    ai_assistant_roles = forms.MultipleChoiceField(
+        label="AI assistant for everyone in these roles", required=False, widget=forms.CheckboxSelectMultiple,
+        help_text=ModuleSettings._meta.get_field("ai_assistant_roles").help_text)
+
+    class Meta:
+        model = ModuleSettings
+        fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        from .roles import ADMINISTRATORS, ROLES
+
+        super().__init__(*args, **kwargs)
+        self.fields["ai_assistant_roles"].choices = [(r, r) for r in ROLES if r != ADMINISTRATORS]
+
+
 @admin.register(ModuleSettings)
 class ModuleSettingsAdmin(admin.ModelAdmin):
+    form = ModuleSettingsForm
     fieldsets = [
         (None, {"fields": ["organisation_name", "brand_colour"]}),
         ("Modules", {"fields": ["rent_ledger_enabled", "service_charges_enabled", "maintenance_enabled",
@@ -52,6 +69,12 @@ class ModuleSettingsAdmin(admin.ModelAdmin):
             "description": "Needs the installer to set up the Microsoft 365 app registration first (technical "
                            "manual, Microsoft 365). <a href=\"/settings/microsoft-365/\">Check the Microsoft 365 "
                            "settings and send a test email</a>."}),
+        ("AI assistant (experimental)", {
+            "fields": ["ai_assistant_enabled", "ai_assistant_roles", "ai_dynamic_clients"],
+            "description": "Council staff only. Each person signs in to it as themselves and it can only read what "
+                           "they could see. Give it to individual people with an access area that has the AI "
+                           "assistant ticked. Requests are listed under AI assistant requests; sign-ins under AI "
+                           "assistant connections. Technical manual: AI assistant."}),
         ("Reminders", {"fields": ["reminder_days_review", "reminder_days_notice", "reminder_days_break",
                                   "reminder_days_expiry", "reminder_days_option", "reminder_days_other", "overdue_reminders"]}),
     ]

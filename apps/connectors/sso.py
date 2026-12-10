@@ -271,7 +271,9 @@ def find_user(claims):
     link.last_sign_in = timezone.now()
     if email:
         link.email = email
-    link.save(update_fields=["last_sign_in", "email"])
+    if claims.get("oid"):
+        link.object_id = str(claims["oid"])[:64]  # the AI assistant matches Entra ID access tokens by it
+    link.save(update_fields=["last_sign_in", "email", "object_id"])
     return user
 
 

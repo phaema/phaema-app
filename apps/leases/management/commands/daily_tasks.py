@@ -65,6 +65,9 @@ class Command(BaseCommand):
         from apps.ai.models import ToolCall
 
         ToolCall.objects.filter(at__lt=timezone.now() - timedelta(days=365)).delete()
+        from apps.ai import oauth as ai_oauth
+
+        ai_oauth.housekeeping()
         from apps.space.department import send_reminders as confirmation_reminders
 
         emails += confirmation_reminders(settings.PHAEMA_BASE_URL)

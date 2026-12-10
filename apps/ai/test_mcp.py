@@ -13,14 +13,21 @@ from apps.cases.models import CaseNote, CaseType
 from apps.compliance import workflow as compliance_workflow
 from apps.compliance.models import ComplianceType
 from apps.core.models import ApiToken, ModuleSettings, StaffProfile
-from apps.core.roles import ADMINISTRATORS, SURVEYORS
+from apps.core.roles import ADMINISTRATORS, CONTRIBUTORS, SURVEYORS, VIEWERS
 from apps.leases.models import Lease, LeaseEvent, Party
 from apps.properties.models import Property
 
 
 @pytest.fixture(autouse=True)
-def _switched_on(settings):
+def _switched_on(settings, db):
+    """Stage 1's tests sign in with API tokens (a testing route, off by default since stage 2), and every staff
+    role may use the assistant. Sign-in per person is tested in test_oauth.py."""
     settings.PHAEMA_AI_ASSISTANT = True
+    settings.PHAEMA_AI_API_TOKENS = True
+    module = ModuleSettings.load()
+    module.ai_assistant_enabled = True
+    module.ai_assistant_roles = [SURVEYORS, CONTRIBUTORS, VIEWERS]
+    module.save()
     settings.PHAEMA_AI_PERSONAL_DATA = "withheld"
     settings.PHAEMA_AI_CALLS_PER_HOUR = 60
     settings.PHAEMA_AI_ALLOWED_ORIGINS = []

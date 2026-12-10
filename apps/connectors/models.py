@@ -18,6 +18,10 @@ class SsoIdentity(models.Model):
     issuer = models.CharField(_("sign-in service"), max_length=255)
     subject = models.CharField(_("their ID in the sign-in service"), max_length=255)
     email = models.CharField(_("email address at last sign-in"), max_length=254, blank=True)
+    object_id = models.CharField(
+        _("object ID"), max_length=64, blank=True, db_index=True,
+        help_text=_("Microsoft Entra ID's fixed ID for the person (oid), noted at each sign-in. The AI assistant "
+                    "uses it to recognise the person's Entra ID tokens from Microsoft 365 Copilot."))
     linked_at = models.DateTimeField(_("linked"), auto_now_add=True)
     last_sign_in = models.DateTimeField(_("last signed in this way"), null=True, blank=True)
 

@@ -10,6 +10,11 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### Before updating
+- **AI assistant testers:** the assistant now also needs turning on in Module settings, and only people given the AI
+  assistant permission can use it. API tokens are no longer accepted by `/mcp` unless `PHAEMA_AI_API_TOKENS=True`
+  (testing only); sign in as yourself instead (see `docs/ai-assistant.md`).
+
 ### Added
 - **AI assistant, first stage (experimental, switched off).** An MCP server at `/mcp` lets an AI the council
   chooses (Microsoft 365 Copilot through Copilot Studio, a local model, or another MCP client) answer questions from
@@ -18,6 +23,19 @@ Run `python manage.py migrate` after every update; the installer's update script
   call runs as one member of staff with their access areas, returns at most 200 records, and is logged for a year.
   Individuals' names and free text are withheld unless `PHAEMA_AI_PERSONAL_DATA=full`. For testing on demonstration
   data: per-person sign-in comes next. See `docs/ai-assistant.md`.
+- **AI assistant, second stage: each person signs in as themselves (still experimental and switched off).** PHAEMA
+  is now an OAuth 2.1 authorisation server for its MCP server: an AI app sends the person to PHAEMA to sign in
+  (password and two-step code, or the council's own sign-in) and agree, then gets tokens that act only for that
+  person (PKCE required; access tokens last an hour; the sign-in lasts `PHAEMA_AI_SESSION_HOURS`, 10 by default;
+  refresh tokens work once; tokens are stored only as hashes). For Microsoft 365 Copilot, Microsoft Entra ID access
+  tokens are accepted too, from the council's own tenant and for the audience in `PHAEMA_AI_ENTRA_AUDIENCES`, and
+  matched to the person's PHAEMA account by their Entra object ID (noted at their council sign-in, never by email).
+  New **AI assistant** switch in Module settings (needed as well as `PHAEMA_AI_ASSISTANT`), and a new **AI assistant
+  permission**: administrators always, everyone in the roles ticked in Module settings, or people given it through
+  an access area. Checked on every request, so a closed account, an ended access date or a removed permission
+  stops at once. Administrators add AI apps under *Manage data > AI assistant apps* (a client secret is shown once),
+  can let apps register themselves (off by default), and can see and end sign-ins; each person sees and ends their
+  own under *AI assistant* in the header.
 
 ### Security
 - **Weekly scan of the running application with OWASP ZAP.** PHAEMA is started in production mode on the demo data

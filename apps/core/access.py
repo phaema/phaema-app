@@ -21,7 +21,7 @@ from .roles import ADMINISTRATORS, SURVEYORS, role_of
 FLAGS = {"ledger": "rent_ledger_enabled", "servicecharges": "service_charges_enabled",
          "maintenance": "maintenance_enabled", "compliance": "compliance_enabled",
          "valuations": "valuation_enabled", "space": "space_enabled",
-         "spacecosts": "space_costing_enabled"}
+         "spacecosts": "space_costing_enabled", "assistant": "ai_assistant_enabled"}
 PATCH_MODULES = ("ledger", "servicecharges")
 
 
@@ -43,6 +43,11 @@ def switched_on(module, settings=None):
     settings = settings or _settings()
     if module == "spacecosts" and not settings.space_enabled:
         return False  # costs are part of the space module
+    if module == "assistant":
+        from django.conf import settings as server
+
+        if not server.PHAEMA_AI_ASSISTANT:
+            return False  # the installer must switch it on in the server settings first
     return bool(getattr(settings, FLAGS[module]))
 
 
@@ -54,6 +59,8 @@ def scope(user, module, settings=None):
     if role is None:
         return None
     if role == ADMINISTRATORS:
+        return "full"
+    if module == "assistant" and role in ((settings or _settings()).ai_assistant_roles or []):
         return "full"
     mine = areas(user)
     if any(module in (a.modules or []) for a in mine):

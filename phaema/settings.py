@@ -227,9 +227,21 @@ SPECTACULAR_SETTINGS = {
 }
 
 # The AI assistant (apps/ai): an MCP server at /mcp so that a council's own AI (Microsoft 365 Copilot through
-# Copilot Studio, or a model on its own server) can answer questions from PHAEMA's records. Off unless switched on
-# here; even then it answers only API tokens with the "AI assistant" part ticked. Read only. See docs/ai-assistant.md.
+# Copilot Studio, or a model on its own server) can answer questions from PHAEMA's records. Off unless the installer
+# switches it on here AND an administrator turns it on in Module settings. Each person signs in to it as themselves
+# (OAuth: PHAEMA's own sign-in, or Microsoft Entra ID tokens), and only people given the AI assistant permission can
+# use it. Read only. See docs/ai-assistant.md.
 PHAEMA_AI_ASSISTANT = env.bool("PHAEMA_AI_ASSISTANT", default=False)
+# Testing only: also accept API tokens with the "AI assistant" part ticked. Everyone using such a token acts as one
+# account, so leave this off wherever real records are held.
+PHAEMA_AI_API_TOKENS = env.bool("PHAEMA_AI_API_TOKENS", default=False)
+# How long one AI sign-in lasts before the person must sign in again (hours; access tokens last an hour and are
+# renewed within this).
+PHAEMA_AI_SESSION_HOURS = env.int("PHAEMA_AI_SESSION_HOURS", default=10)
+# Microsoft Entra ID access tokens (for Microsoft 365 Copilot). Accepted only when single sign-on is set up and on,
+# and only for these audiences: the Application (client) ID of the app registration that exposes the scope below.
+PHAEMA_AI_ENTRA_AUDIENCES = env.list("PHAEMA_AI_ENTRA_AUDIENCES", default=[])
+PHAEMA_AI_ENTRA_SCOPE = env("PHAEMA_AI_ENTRA_SCOPE", default="ai.read")
 # "withheld" (the default) keeps individuals' names and free text from the AI; "full" sends what the person could
 # see on screen, for when the council's DPIA covers its AI platform.
 PHAEMA_AI_PERSONAL_DATA = env("PHAEMA_AI_PERSONAL_DATA", default="withheld")
