@@ -184,7 +184,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Open-source estate management for councils</p>' +
       '<h1>PHAEMA</h1><p class="lede">Property Holding and Estate Management Application: one open system for a council&#8217;s property, leases, casework, projects, rents, repairs, compliance, valuations and the use of its buildings, with a portal for its tenants.</p>' +
       '<p>No licence fee, built in the open, and designed by a chartered surveyor around how estates teams actually work.</p>' +
-      '<div class="cta"><a class="button" href="#hub">Explore the modules</a><a class="button button--quiet" href="#for-councils">For councils</a></div></div>' +
+      '<div class="cta"><a class="button" href="#hub">Explore the modules</a><a class="button button--quiet" href="#for-councils">For councils</a><a class="button button--quiet" href="overview.html">Five-minute overview</a></div></div>' +
       shot("my-work", "A surveyor&#8217;s My work page: overdue items, events in the next 90 days, open cases and managed properties.", "My work: each surveyor&#8217;s day on one page.") + '</div>'},
     {id: "problem", ch: "intro", t: 10, html:
       '<div class="scene scene--text"><div class="scene__text"><p class="eyebrow">Why it exists</p><h2>Most council estates are run from separate systems and spreadsheets.</h2>' +
@@ -353,7 +353,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       shot("repairs-3", "A repair job showing the Before you visit panel with site hazards.", "Before you visit: hazards first.") + '</div>'},
     {id: "compliance", ch: "buildings", t: 10, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Compliance &middot; optional</p><h2>Every certificate, worst first</h2>' +
-      '<p>Fire, gas, electrical, water, asbestos, lift and EPC certificates, each with remedial actions. Higher-risk buildings are screened for their Golden Thread tier and keep building information with versions.</p>' +
+      '<p>Fire, gas, electrical, water, asbestos, lift and EPC certificates, each with remedial actions. Higher-risk buildings are screened for their Golden Thread tier and keep building information with versions; full Golden Thread information management is planned.</p>' +
       rel([["repairs", "Raise a repair"], ["register", "The building"]]) + '</div>' +
       shot("compliance-2", "A building&#8217;s certificates with their status and remedial actions.", "A building&#8217;s certificates.") + '</div>'},
     {id: "space", ch: "buildings", t: 11, html:
@@ -383,7 +383,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
     {id: "reports", ch: "control", t: 10, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Reports and open data</p><h2>Your data, out whenever you want it</h2>' +
       '<p>Ready-made and custom reports to Excel and CSV, the Transparency Code land and assets list in one click, imports from spreadsheets, an open API and a change log of every edit.</p>' +
-      rel([["why-open", "No lock-in"], ["people", "Who sees what"]]) + '</div>' +
+      rel([["why-open", "No proprietary lock-in"], ["people", "Who sees what"]]) + '</div>' +
       shot("reports-3", "Building a custom report by choosing records, columns and filters.", "Build your own report.") + '</div>'},
     {id: "people", ch: "control", t: 10, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">People and access</p><h2>The right people see the right things</h2>' +
@@ -393,13 +393,13 @@ p { margin: 0 0 .9em; max-width: 60ch; }
     {id: "security", ch: "assurance", t: 13, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Security and assurance</p><h2>Secure by design, and open to check</h2>' +
       '<p><strong>In place now:</strong> two-step sign-in with an authenticator app, required for administrators by default; optional single sign-on with council accounts such as Microsoft 365; access by role and area, checked on the server; a log of every change; hosting in the UK or EU, with HTTPS, a firewall, security updates and nightly backups set up by the installer.</p>' +
-      '<p><strong>Before live use:</strong> an independent penetration test, single sign-on proved on a council&#8217;s live Microsoft 365 and an accessibility audit. DPIA and other templates are ready in the procurement pack; all published in the security policy.</p>' +
+      '<p><strong>Before live use:</strong> an independent penetration test, single sign-on proved on a council&#8217;s live Microsoft 365 and an accessibility audit. DPIA and other templates are ready in the <a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/README.md">procurement and assurance pack</a>, and the gaps are published in the <a href="https://github.com/phaema/phaema-app/blob/main/SECURITY.md">security policy</a>.</p>' +
       rel([["people", "Who sees what"], ["why-open", "Open to inspection"], ["roadmap", "The roadmap"]]) + '</div>' +
       shot("tour-two-step", "Setting up two-step sign-in: a QR code to scan with an authenticator app.", "Two-step sign-in: scan, then enter a code.") + '</div>'},
     {id: "why-open", ch: "open", t: 11, html:
-      '<div class="scene scene--text"><div class="scene__text"><p class="eyebrow">Why open source</p><h2>Pay once, together, and own the result</h2>' +
+      '<div class="scene scene--text"><div class="scene__text"><p class="eyebrow">Why open source</p><h2>No licence fees, shared development</h2>' +
       '<div class="big"><div><strong>&pound;0</strong><span>licence fee</span></div><div><strong>AGPL</strong><span>improvements stay shared</span></div><div><strong>UK / EU</strong><span>hosting of your choice</span></div></div>' +
-      '<div class="cols"><div><h3>No lock-in</h3><p>An open database and open formats: any supplier, or your own IT team, can run it.</p></div>' +
+      '<div class="cols"><div><h3>No proprietary lock-in</h3><p>An open database and open formats: any supplier, or your own IT team, can run it. Your data and code stay yours.</p></div>' +
       '<div><h3>Open to inspection</h3><p>Every line of code can be read and security-reviewed by anyone the council trusts.</p></div>' +
       '<div><h3>Built once, shared</h3><p>When one council funds a feature, every council gets it.</p></div></div>' +
       rel([["roadmap", "What comes next"], ["try", "Try it"]]) + '</div></div>'},
@@ -422,7 +422,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       '<div class="scene scene--text"><div class="scene__text"><p class="eyebrow">For councils</p><h2>Three ways to use PHAEMA</h2>' +
       '<div class="cols"><div><h3>Run it yourselves</h3><p>Your IT team installs it with one command, on your own servers or UK or EU cloud hosting.</p></div>' +
       '<div><h3>Have a supplier host it</h3><p>Any supplier can host and support it, so changing supplier never means changing system.</p></div>' +
-      '<div><h3>Become a pilot council</h3><p>Run the test programme with your own staff and data, get help setting up, and decide what comes next.</p></div></div>' +
+      '<div><h3>Become a pilot council</h3><p>Try PHAEMA on a copy of your own records with your own staff, with help setting up, importing a sample of records and training, then decide what comes next. <a href="index.html#councils-pilot">What a pilot involves</a>.</p></div></div>' +
       '<div class="cta"><a class="button" href="mailto:stuart@phaema.co.uk?subject=PHAEMA%20pilot%20council">Become a pilot council</a><a class="button button--quiet" href="#try">Try it first</a></div>' +
       rel([["for-councils", "Who it is for"], ["why-open", "Why open source"]]) + '</div></div>'},
     {id: "try", ch: "councils", t: 13, html:
