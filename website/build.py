@@ -37,6 +37,7 @@ LINKS = {
     "overview": "overview.html",
     "security": "https://github.com/phaema/phaema-app/blob/main/SECURITY.md",
     "procurement": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/README.md",
+    "lgr": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/local-government-reorganisation.md",
 }
 
 PILOT_SUBJECT = "PHAEMA pilot council"
@@ -65,8 +66,9 @@ BRINGS_TOGETHER = [
 
 WHO_FOR = [
     ("Councils merging under local government reorganisation", "Which must bring two or more estates' records "
-     "together. The new council gets one system it owns, without taking on each predecessor's licences, and the "
-     "migration toolkit brings each council's records across with trial runs and control totals."),
+     "together. Nothing needs to change on vesting day: try PHAEMA as a pilot in the shadow year, then bring each "
+     "predecessor council's records into one system after vesting day, as old contracts end. No licences to "
+     "inherit, and trial runs and control totals for every import."),
     ("District and borough councils", "With a small estates team and an ageing terrier or spreadsheets."),
     ("Smaller unitary authorities", "That want one system without enterprise licence costs."),
     ("Combined authorities and development bodies", "Running acquisitions, disposals and regeneration programmes."),
@@ -625,9 +627,9 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
     <div class="panel panel--link">
       <div>
         <h3>Merging councils</h3>
-        <p>Local government reorganisation means bringing two or more estates' records together. PHAEMA gives the new council one system it owns, without inheriting each predecessor's licences, and brings each council's records across with trial runs and control totals.</p>
+        <p>Local government reorganisation means bringing two or more estates' records together. Nothing needs to change on vesting day: try PHAEMA as a pilot in the shadow year, then bring each predecessor council's records into one system it owns after vesting day, as the old contracts end. No licences to inherit, and trial runs and control totals for every import.</p>
       </div>
-      <div class="cta"><a class="button button--quiet" href="#councils">PHAEMA for councils</a></div>
+      <div class="cta"><a class="button button--quiet" href="__LGR_URL__">PHAEMA and reorganisation</a></div>
     </div>
   </div>
 
@@ -1343,6 +1345,7 @@ def build(artifact=False):
             .replace("__PILOT__", pilot_href())
             .replace("__SECURITY_LINK__", link("security", "Security policy"))
             .replace("__PROCUREMENT_LINK__", link("procurement", "Procurement and assurance pack"))
+            .replace("__LGR_URL__", esc(LINKS["lgr"]))
             .replace("__TECH_LINK__", link("technical_manual", "Technical manual"))
             .replace("__EMAIL_LINK__", f'<a href="mailto:{esc(LINKS["contact"])}">{esc(LINKS["contact"])}</a>'
                      if LINKS["contact"] else link("new_issue", "the project"))
