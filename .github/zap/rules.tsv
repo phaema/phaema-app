@@ -3,6 +3,9 @@
 # Alerts not listed are warnings, which do not fail the run. FAIL: problems that must never come back. IGNORE:
 # reviewed and accepted, with the reason in a comment above. Alert ids: https://www.zaproxy.org/docs/alerts/
 #
+# Not followed: links that only change how pages look and come straight back. They were half of every scan.
+*	OUTOFSCOPE	.*/(theme|style|text-size|language)/.*
+#
 # Must never come back: every page carries framing protection and a Content-Security-Policy (fixed for the static
 # e-learning page in December 2026).
 10020	FAIL	Missing Anti-clickjacking Header
