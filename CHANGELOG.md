@@ -60,6 +60,11 @@ Run `python manage.py migrate` after every update; the installer's update script
 - Website tour: the roadmap slide matches the current roadmap (beta, looking for a pilot council; contractor
   portal, condition surveys and Microsoft 365 email are built), and the security slide notes the DPIA template is
   ready. "Pilot council" is used throughout instead of "trial council".
+- Website, after two outside reviews: a ten-slide overview for council decision-makers (`overview.html`); on the
+  councils page, what a pilot involves, what adoption costs (cost types, self-hosted or supplier-hosted) and which
+  connections to other systems are available now or planned; local government reorganisation and strategic estate
+  information more prominent on the home page; beta status stated beside the headline; clearer wording on roles,
+  accessibility, the draft Welsh interface, Golden Thread and lock-in. The README lists all four roles.
 
 ## 1.0.0-beta.1 (5 December 2026)
 

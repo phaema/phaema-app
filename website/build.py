@@ -12,7 +12,7 @@ import html
 import sys
 from pathlib import Path
 
-AS_OF = "November 2026"
+AS_OF = "December 2026"
 
 # Where things live. An empty string shows "coming soon" instead of a link.
 LINKS = {
@@ -34,6 +34,7 @@ LINKS = {
     "test_programme": "docs/test-programme.html",
     "integrations": "docs/integrations-review.html",
     "tour": "tour.html",
+    "overview": "overview.html",
     "security": "https://github.com/phaema/phaema-app/blob/main/SECURITY.md",
     "procurement": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/README.md",
 }
@@ -63,11 +64,11 @@ BRINGS_TOGETHER = [
 ]
 
 WHO_FOR = [
+    ("Councils merging under local government reorganisation", "Which must bring two or more estates' records "
+     "together. The new council gets one system it owns, without taking on each predecessor's licences, and the "
+     "migration toolkit brings each council's records across with trial runs and control totals."),
     ("District and borough councils", "With a small estates team and an ageing terrier or spreadsheets."),
     ("Smaller unitary authorities", "That want one system without enterprise licence costs."),
-    ("Councils merging under local government reorganisation", "Which must combine two or more estates systems. "
-     "PHAEMA gives the new council one system it owns, with spreadsheet imports to bring each council's records "
-     "across."),
     ("Combined authorities and development bodies", "Running acquisitions, disposals and regeneration programmes."),
 ]
 
@@ -78,6 +79,65 @@ WAYS = [
      "can change supplier without changing system."),
     ("Become a pilot council", "Pilot councils run the test programme with their own staff and their own data, and "
      "decide which connectors come first. The project helps with setting up, bringing data across and training."),
+]
+
+PILOT_STEPS = [
+    ("Assess", "Look together at the council's current systems, records and priorities, and agree what the pilot "
+     "should show."),
+    ("Bring records across", "Import a representative sample of properties and leases with the migration toolkit, "
+     "checked against control totals."),
+    ("Test with staff", "Estates staff do real tasks in PHAEMA and work through the parts of the test programme "
+     "that matter to the council."),
+    ("Evaluate", "Look at what worked, what did not, and what the council would need before going further."),
+    ("Decide", "Go ahead, widen the pilot, or stop. The council keeps its data and the code either way."),
+]
+
+PILOT_OFFER = [
+    "Help setting up, by video call and email",
+    "Help bringing a sample of records across with the migration toolkit",
+    "Training sessions for estates staff, alongside the e-learning",
+    "Some visits in person, by arrangement",
+    "A say in what is built next, starting with which connectors come first",
+]
+
+PILOT_COUNCIL = [
+    "A lead officer in the estates team",
+    "Staff time to test, and to say what works and what does not",
+    "A sample of the council's property and lease records",
+    "Somewhere to run PHAEMA: the council's own server, a hosting supplier, or the project's help to set one up",
+    "An IT contact, and the council's own data protection checks (the procurement pack has templates)",
+]
+
+# (cost, run it yourselves, a supplier hosts it)
+COSTS = [
+    ("Software licence", "None", "None"),
+    ("Hosting", "A server on the council's own infrastructure or cloud account", "Part of the supplier's charge"),
+    ("Setting up", "The council's IT team installs and configures it", "The supplier installs and configures it"),
+    ("Bringing records across", "Estates and IT staff time, with the migration toolkit; tidying old records is "
+     "often the largest part", "As for running it yourselves, or bought from the supplier"),
+    ("Training", "Staff time; the e-learning and manuals are free", "Staff time, plus any training the supplier "
+     "offers"),
+    ("Support and updates", "The council's IT team applies updates; support can be bought from any supplier",
+     "Part of the supplier's charge"),
+    ("Changes and connectors", "Optional: paid for by the council, then shared with every council",
+     "Optional: as for running it yourselves"),
+]
+
+SYSTEMS_NOW = [
+    "Finance: an export file of demands and credit notes for the finance system, and receipts imported back",
+    "Email and calendars: Microsoft 365 mailboxes and a shared calendar, or ordinary email and a calendar feed",
+    "Sign-in: single sign-on with Microsoft 365 (Entra ID) or another OpenID Connect service",
+    "GIS: map layers for QGIS, ArcGIS and other GIS (OGC API - Features)",
+    "Tenants: emails through GOV.UK Notify, and Pay now links to the council's own payment page",
+    "Everything else: an open REST API with scoped tokens, and Excel and CSV downloads of every list",
+]
+
+SYSTEMS_PLANNED = [
+    "Ordnance Survey address, UPRN and EPC lookups",
+    "Texts and letters through GOV.UK Notify",
+    "Notifications in Teams, Matrix or Nextcloud Talk",
+    "Documents kept in SharePoint or Nextcloud",
+    "Live finance, legal and CRM connectors",
 ]
 
 SECURE_NOW = [
@@ -159,8 +219,10 @@ CAPABILITIES = [
      "queue until estates decide what becomes a job. Condition surveys record what each building needs and when, "
      "building a costed backlog by priority and element, and an optional contractor portal lets contractors see "
      "their works orders, accept them, give a date to attend, add photos and certificates, and report completion."),
-    ("Compliance", "Fire, gas, electrical, water, asbestos, lift and EPC certificates with remedial actions, Golden "
-     "Thread information and site hazards shown before every visit."),
+    ("Compliance", "Fire, gas, electrical, water, asbestos, lift and EPC certificates with remedial actions, and site "
+     "hazards shown before every visit. For the Golden Thread, higher-risk buildings are screened into tiers an "
+     "officer confirms, and building information is kept by category with every version. Full Golden Thread "
+     "information management is on the roadmap."),
     ("Asset valuation", "The rolling valuation programme, internal or external valuers, Red Book records, impairment "
      "prompts, an initial valuation report drawn from the property record, and the year-end schedule for finance."),
     ("Estate strategy", "Holding purposes with the council's own sub-categories; an asset strategy for each property "
@@ -172,7 +234,7 @@ CAPABILITIES = [
      "and room, with a stacking plan, headcount and use of space, and each occupier's share of the building's "
      "costs, including a notional rent for freehold buildings. The property report sets it out for checking on "
      "site."),
-    ("People and access", "Four roles, access areas that decide who sees each module, supervision chains, cover for "
+    ("People and access", "Four roles (administrator, surveyor, contributor and viewer) decide what people can change; access areas decide who sees each module. Supervision chains, cover for "
      "absence, accounts for outside consultants that end on a set date, and a hand-over of a leaver's work in one "
      "step."),
     ("Reports and open data", "Ready-made and custom reports to Excel and CSV, the Transparency Code land and assets "
@@ -185,14 +247,15 @@ CAPABILITIES = [
 OPEN_SOURCE = [
     ("No licence fees", "Any council can download and run PHAEMA. Money goes on hosting, support and improvements "
      "that every council then shares."),
-    ("No lock-in", "Data sits in an open PostgreSQL database with exports to CSV, Excel and GeoJSON. Any supplier, or "
+    ("No proprietary lock-in", "Data sits in an open PostgreSQL database with exports to CSV, Excel and GeoJSON. Any supplier, or "
      "the council's own IT team, can host and support it, so changing supplier does not mean changing system."),
     ("Open to inspection", "Every line of code can be read, tested and security-reviewed by the council or anyone it "
      "trusts. Nothing is hidden behind a vendor's contract."),
     ("Build once, share everywhere", "When one council pays for a feature, every council gets it. Improvements come "
      "back to the shared code under the AGPL licence, so nobody can take it private."),
     ("Follows government guidance", "The Technology Code of Practice asks the public sector to be open, use open "
-     "standards and make code reusable. PHAEMA is built on the GOV.UK Design System and aims for WCAG 2.2 AA."),
+     "standards and make code reusable. PHAEMA is built on the GOV.UK Design System and aims for WCAG 2.2 AA; an "
+     "independent accessibility audit comes before live use."),
     ("Your data, your hosting", "Councils choose where PHAEMA runs: their own servers or UK or EU hosting. Planned "
      "connectors use open standards, so they work with Microsoft 365 or with open-source alternatives."),
 ]
@@ -204,7 +267,7 @@ ROADMAP = [
         "Leases, key dates, reminders and calendar feed",
         "Cases, approvals and the document library",
         "Rent ledger and service charges",
-        "Maintenance, compliance and the Golden Thread",
+        "Maintenance and compliance, with Golden Thread building tiers and versioned building information",
         "Asset valuation",
         "Space, occupation and costs by occupier",
         "Estate strategy: asset strategies, the Asset Challenge and suitability",
@@ -212,7 +275,7 @@ ROADMAP = [
         "Projects with gateways, budgets, risks and completion",
         "Access areas, cover and hand-over of work",
         "Reports, imports, open data and API",
-        "Help, user and technical manuals, and e-learning for five roles",
+        "Help, user and technical manuals, and e-learning courses for surveyors, finance, maintenance, administrators and viewers",
         "One-step server installation with HTTPS and nightly backups",
         "A public test site, reset every 48 hours",
         "Two-step sign-in (multi-factor authentication) and a published security policy",
@@ -269,6 +332,8 @@ RESOURCES = [
     ("Procurement pack", "A service definition, answers to common security questions, and templates for the "
      "accessibility statement, DPIA, record of processing and retention schedule.",
      "procurement", "Read the procurement pack"),
+    ("Five-minute overview", "Ten slides for council decision-makers: the problem, what PHAEMA does, what it costs "
+     "and how a pilot works.", "overview", "See the overview"),
     ("Tour", "A self-running, clickable tour of every part of PHAEMA, for a first look or a screen at an event.",
      "tour", "Watch the tour"),
     ("Test site", "Try PHAEMA with fictional data: a council estate, leases, cases and projects to explore. "
@@ -407,7 +472,7 @@ def roadmap_columns():
     return "\n".join(out)
 
 
-RESOURCE_ICONS = ["shield", "clipboard", "play", "globe", "cap", "book", "help", "doc", "check", "code", "route",
+RESOURCE_ICONS = ["shield", "clipboard", "chart", "play", "globe", "cap", "book", "help", "doc", "check", "code", "route",
                   "plug"]
 
 
@@ -438,6 +503,16 @@ def pilot_href():
     if LINKS["contact"]:
         return esc(f"mailto:{LINKS['contact']}?subject={quote(PILOT_SUBJECT)}")
     return esc(LINKS["new_issue"])
+
+
+def pilot_steps():
+    return "\n".join(f'      <li><span class="ways__n" aria-hidden="true">{n}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>'
+                     for n, (t, d) in enumerate(PILOT_STEPS, 1))
+
+
+def cost_rows():
+    return "\n".join(f'        <tr><th scope="row">{esc(c)}</th><td>{esc(a)}</td><td>{esc(b)}</td></tr>'
+                     for c, a, b in COSTS)
 
 
 def involve_list():
@@ -487,11 +562,12 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
       <div class="hero__text">
         <p class="status-line"><span class="pill">Beta 1.0 · looking for a pilot council</span> Open source, for councils in England and Wales</p>
         <h1 id="h-about">One open system for council estates.</h1>
-        <p class="lede">Terrier, leases, casework, compliance and valuations in one place, built around the property and the lease. No licence fee, ever.</p>
+        <p class="lede">Terrier, leases, casework, compliance and valuations in one place, built around the property and the lease. Designed by a chartered surveyor, with no software licence fee.</p>
+        <p class="beta-note"><strong>Beta:</strong> built and ready for councils to test with their own staff and data. An independent penetration test and accessibility audit come before live use.</p>
         <div class="cta">
           <a class="button" href="__PILOT__">Become a pilot council</a>
           __TEST_CTA__
-          <a class="textlink" href="tour.html">Watch the tour <span aria-hidden="true">→</span></a>
+          <a class="textlink" href="overview.html">Five-minute overview <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="browser">
@@ -506,8 +582,8 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
 
   <div class="navy-band"><ul class="wrap numbers" aria-label="PHAEMA in numbers">
     <li><span class="num">15</span><span>modules built and documented</span></li>
-    <li><span class="num">700+</span><span>automated tests on every change</span></li>
-    <li><span class="num">5</span><span>roles with their own e-learning</span></li>
+    <li><span class="num">850+</span><span>automated tests on every change</span></li>
+    <li><span class="num">5</span><span>e-learning courses, one for each kind of job</span></li>
     <li><span class="num num--go">£0</span><span>licence fee, now or later</span></li>
   </ul></div>
 
@@ -537,6 +613,21 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
         <p><a class="strong" href="tour.html#portal">See the tenant portal in the tour</a></p>
       </div>
       <div class="shot"><img src="img/tour-portal.jpg" width="1920" height="1200" loading="lazy" alt="The tenant portal showing a tenant's balance, the amount overdue, the next step and a button to pay."></div>
+    </div>
+    <div class="feature feature--flip">
+      <div class="feature__text">
+        <h3>Decide what the estate needs, before it is urgent</h3>
+        <p>The same records that run the day-to-day work show senior managers the whole estate: vacancy, lease events and income over the next five years, the maintenance backlog, compliance, and which properties to keep, invest in or release, with the council's asset strategy and an annual health check.</p>
+        <p><a class="strong" href="tour.html#pipeline">See the five-year pipeline in the tour</a></p>
+      </div>
+      <div class="shot"><img src="img/pipeline.jpg" width="1920" height="1200" loading="lazy" alt="The property events pipeline: lease events and rent received for each of the next five financial years, with overdue items first."></div>
+    </div>
+    <div class="panel panel--link">
+      <div>
+        <h3>Merging councils</h3>
+        <p>Local government reorganisation means bringing two or more estates' records together. PHAEMA gives the new council one system it owns, without inheriting each predecessor's licences, and brings each council's records across with trial runs and control totals.</p>
+      </div>
+      <div class="cta"><a class="button button--quiet" href="#councils">PHAEMA for councils</a></div>
     </div>
   </div>
 
@@ -579,8 +670,8 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
     <h2>Safe to adopt</h2>
     <div class="four">
       <div><h3>Free to use</h3><p>No licence fee, ever. Councils pay only for hosting and any support they choose, and can run it themselves or have any supplier host it.</p></div>
-      <div><h3>Your data, your servers</h3><p>Hosted by the council or a UK or EU supplier. Open code, open standards and exports in open formats, so there is no lock-in.</p></div>
-      <div><h3>Accessible by design</h3><p>Built on the GOV.UK Design System and aiming for WCAG 2.2 AA, with dark, high-contrast and large-text settings, and a Welsh (Cymraeg) interface.</p></div>
+      <div><h3>Your data, your servers</h3><p>Hosted by the council or a UK or EU supplier. Open code, open standards and exports in open formats: no proprietary lock-in, and your data and code stay yours.</p></div>
+      <div><h3>Designed for accessibility</h3><p>Built on the GOV.UK Design System and aiming for WCAG 2.2 AA, with dark, high-contrast and large-text settings. An independent audit comes before live use. A Welsh (Cymraeg) interface is in draft, awaiting review by a qualified translator.</p></div>
       <div><h3>Secure by design</h3><p>Two-step sign-in, optional single sign-on, access by role and area, and a log of every change. <a href="#security">What is done, and what comes before live use</a>.</p></div>
     </div>
   </div>
@@ -589,7 +680,7 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
     <h2>Where the project is</h2>
     <ol class="steps">
       <li class="step step--done"><span class="step__when">Done</span><span class="step__what">Built</span><p>All fifteen modules, a contractor portal, condition surveys, GIS map layers, manuals, e-learning and a public test site.</p></li>
-      <li class="step step--now"><span class="step__when">Now</span><span class="step__what">Testing</span><p>Pilot councils, a pilot of the tenant portal, an independent penetration test and accessibility audit.</p></li>
+      <li class="step step--now"><span class="step__when">Now</span><span class="step__what">Beta</span><p>Finding pilot councils, a pilot of the tenant portal, and preparing for an independent penetration test and accessibility audit.</p></li>
       <li class="step"><span class="step__when">Next</span><span class="step__what">Connectors</span><p>Council mailboxes, Ordnance Survey, GOV.UK Notify texts and letters, Teams and SharePoint.</p></li>
       <li class="step"><span class="step__when">Later</span><span class="step__what">Wider reach</span><p>Full Golden Thread information management, and finance, legal and CRM connectors.</p></li>
     </ol>
@@ -635,13 +726,44 @@ __WAYS__
     <div class="panel panel--go">
       <div>
         <h3>What it costs</h3>
-        <p>No licence fee, now or later. The costs are a modest server, the staff time to bring records across and train people, and any support the council chooses to buy.</p>
+        <p>No software licence fee, now or later. Hosting, the staff time to bring records across and train people, and any support the council buys still cost money: see <a href="#councils-costs">what adoption costs</a>.</p>
       </div>
       <div class="cta">
         <a class="button" href="__PILOT__">Become a pilot council</a>
         <a class="button button--quiet" href="#security">Read about security</a>
       </div>
     </div>
+  </div>
+  <div class="tint-band" id="councils-pilot"><div class="wrap section">
+    <h2>What a pilot involves</h2>
+    <p class="lede">A pilot lets a council try PHAEMA on a copy of its own records, with its own staff, before deciding anything. How long it runs is agreed with each council.</p>
+    <ol class="pilot-steps">
+__PILOT_STEPS__
+    </ol>
+    <div class="split split--panels">
+      <div class="panel panel--go"><div><h3>What the project offers</h3><ul class="ticks">__PILOT_OFFER__</ul></div></div>
+      <div class="panel panel--link"><div><h3>What the council provides</h3><ul class="ticks">__PILOT_COUNCIL__</ul></div></div>
+    </div>
+    <p class="cta"><a class="button" href="__PILOT__">Talk about a pilot</a></p>
+  </div></div>
+  <div class="wrap section" id="councils-costs">
+    <h2>What adoption costs</h2>
+    <p class="lede">There is no licence fee, but adopting any system takes money and time. These are the costs to plan for; what they come to depends on the size of the estate and the state of the records.</p>
+    <div class="table-wrap" tabindex="0"><table class="costs">
+      <thead><tr><th scope="col">Cost</th><th scope="col">Run it yourselves</th><th scope="col">A supplier hosts it</th></tr></thead>
+      <tbody>
+__COSTS__
+      </tbody>
+    </table></div>
+  </div>
+  <div class="tint-band" id="councils-systems"><div class="wrap section">
+    <h2>Working with the council's other systems</h2>
+    <p class="lede">PHAEMA runs alongside the systems a council already has. The finance system keeps the general ledger, and the optional modules can be left switched off where another system does the job.</p>
+    <div class="split split--panels">
+      <div class="panel panel--go"><div><h3>Available now</h3><ul class="ticks">__SYSTEMS_NOW__</ul></div></div>
+      <div class="panel panel--amber"><div><h3>Planned</h3><ul class="ticks">__SYSTEMS_PLANNED__</ul></div></div>
+    </div>
+  </div></div>
   </div>
 </section>
 
@@ -738,7 +860,7 @@ __SECURE_NOW__
         <div>
           <h3>Check it yourself</h3>
           <p>Councils and their suppliers are welcome to review the code or test their own installation. Please report security problems privately to __EMAIL_LINK__.</p>
-          <p class="links">__SECURITY_LINK__ · __TECH_LINK__</p>
+          <p class="links">__SECURITY_LINK__ · __TECH_LINK__ · __PROCUREMENT_LINK__</p>
         </div>
       </div>
     </div>
@@ -751,8 +873,8 @@ __SECURE_NOW__
     <div class="wrap page-head__inner">
       <div>
         <p class="eyebrow">Why open source</p>
-        <h2 class="page-title" id="h-open-source">Pay once, together, and own the result</h2>
-        <p class="lede">Councils already pay, separately, for estates systems that do much the same job. Open source lets them pay once, together, and own the result.</p>
+        <h2 class="page-title" id="h-open-source">No licence fees, shared development</h2>
+        <p class="lede">Councils already pay, separately, for estates systems that do much the same job. With open source there is no licence fee, improvements one council pays for reach every council, and each council keeps the code and its data. Hosting, support and the time to adopt it still cost money: see <a href="#councils-costs">what adoption costs</a>.</p>
       </div>
     </div>
   </div>
@@ -846,7 +968,7 @@ __INVOLVE__
 <aside class="navy-band pilot-band" aria-labelledby="h-pilot"><div class="wrap pilot">
   <div>
     <h2 id="h-pilot">Help shape PHAEMA as a pilot council</h2>
-    <p>Run the test programme with your own staff and data, decide which connectors come first, and get help setting up and bringing records across.</p>
+    <p>Run the test programme with your own staff and data, decide which connectors come first, and get help setting up and bringing records across. <a href="#councils-pilot">What a pilot involves</a>.</p>
   </div>
   <div class="cta">
     <a class="button button--onnavy" href="__PILOT__">Become a pilot council</a>
@@ -861,7 +983,7 @@ __INVOLVE__
       <p>Property Holding and Estate Management Application. In beta and not yet ready for live estate management. Updated __ASOF__.</p>
     </div>
     <div><h2>Project</h2><ul><li><a href="#councils">For councils</a></li><li><a href="#capabilities">What it does</a></li><li><a href="#security">Security</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#take-part">Take part</a></li></ul></div>
-    <div><h2>Use it</h2><ul><li>__FOOT_TEST__</li><li><a href="tour.html">Tour</a></li><li>__FOOT_TRAINING__</li><li>__FOOT_MANUAL__</li><li>__FOOT_REPO__</li></ul></div>
+    <div><h2>Use it</h2><ul><li>__FOOT_TEST__</li><li><a href="overview.html">Five-minute overview</a></li><li><a href="tour.html">Tour</a></li><li>__FOOT_TRAINING__</li><li>__FOOT_MANUAL__</li><li>__FOOT_REPO__</li></ul></div>
     <div><h2>Contact</h2><ul><li>__FOOT_EMAIL__</li><li>__FOOT_LICENCE__</li></ul></div>
   </div>
   <p class="foot__fine">PHAEMA is free software under the GNU Affero General Public License v3.0. Screenshots show fictional demonstration data.</p>
@@ -873,9 +995,11 @@ __INVOLVE__
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
   function show() {
     var id = (location.hash || '#about').slice(1);
-    var el = document.getElementById(id);
+    var el = document.getElementById(id), target = null;
+    if (el && !el.classList.contains('view') && el.closest('.view')) { target = el; el = el.closest('.view'); id = el.id; }
     if (!el || !el.classList.contains('view')) id = 'about';
     views.forEach(function (v) { v.hidden = v.id !== id; });
+    return target;
     links.forEach(function (a) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var band = document.querySelector('.pilot-band');
     if (band) band.hidden = id === 'take-part';
@@ -893,9 +1017,9 @@ __INVOLVE__
     links.forEach(function (a) { a.addEventListener('click', function () {
       menu.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); }); });
   }
-  window.addEventListener('hashchange', function () { show(); window.scrollTo(0, 0); });
-  show();
-  window.scrollTo(0, 0);
+  function go() { var t = show(); if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }
+  window.addEventListener('hashchange', go);
+  go();
 })();
 </script>
 '''
@@ -1133,6 +1257,17 @@ pre { font: .95rem/1.5 var(--mono); background: var(--sheet); border: 1px solid 
 .panel--amber { --tone: var(--amber); }
 .panel--ink { --tone: var(--ink); }
 .split--panels { margin-top: 40px; gap: 20px; }
+.beta-note { max-width: 34em; margin: 0 0 1em; padding: 8px 12px; border-left: 4px solid var(--amber); background: rgba(0,0,0,.03); font-size: .95rem; }
+.pilot-steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.pilot-steps li { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
+.pilot-steps p { font-size: .97rem; color: var(--muted); margin: 0; }
+.table-wrap { overflow-x: auto; margin-top: 24px; }
+.costs { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.costs th, .costs td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.costs thead th { border-bottom: 2px solid var(--ink); }
+.costs tbody th { font-weight: 700; width: 22%; }
+@media (max-width: 1000px) { .pilot-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pilot-steps { grid-template-columns: minmax(0, 1fr); } }
 .split--panels .panel { margin-top: 0; align-items: flex-start; height: 100%; }
 .links { font-weight: 700; }
 .navy-band .lede { color: var(--on-navy-muted); }
@@ -1195,12 +1330,19 @@ def build(artifact=False):
             .replace("__BRINGS__", cards(BRINGS_TOGETHER, ["pin", "calendar", "shield", "pound", "clipboard", "chart",
                                                            "building", "doc", "users"]))
             .replace("__WHO_FOR__", titled_list(WHO_FOR))
+            .replace("__PILOT_STEPS__", pilot_steps())
+            .replace("__PILOT_OFFER__", plain_list(PILOT_OFFER))
+            .replace("__PILOT_COUNCIL__", plain_list(PILOT_COUNCIL))
+            .replace("__COSTS__", cost_rows())
+            .replace("__SYSTEMS_NOW__", plain_list(SYSTEMS_NOW))
+            .replace("__SYSTEMS_PLANNED__", plain_list(SYSTEMS_PLANNED))
             .replace("__WAYS__", ways_list())
             .replace("__SECURE_NOW__", cards(SECURE_NOW, ["phone", "lock", "key", "users", "list", "plug", "globe",
                                                           "server", "shield", "eye", "layers", "check"]))
             .replace("__BEFORE_LIVE__", plain_list(BEFORE_LIVE))
             .replace("__PILOT__", pilot_href())
             .replace("__SECURITY_LINK__", link("security", "Security policy"))
+            .replace("__PROCUREMENT_LINK__", link("procurement", "Procurement and assurance pack"))
             .replace("__TECH_LINK__", link("technical_manual", "Technical manual"))
             .replace("__EMAIL_LINK__", f'<a href="mailto:{esc(LINKS["contact"])}">{esc(LINKS["contact"])}</a>'
                      if LINKS["contact"] else link("new_issue", "the project"))

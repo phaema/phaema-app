@@ -77,7 +77,7 @@ PHAEMA helps a council's estates team manage its land and property: the property
 - Emails to tenants through GOV.UK Notify: demands with a Pay now link, portal invitations and codes, reply notices and certificate reminders, each kept as a record; recorded but not sent until the council adds its Notify key
 - Repair reports from tenants and departments into a triage queue, where estates decide what becomes a job; requests from tenants and departments open a case at once, and the person who asked follows its stage, target and decision
 - Departments occupying council buildings: their property liaison and read-only people (such as the head of service) see their own buildings, stacking plan, space and people, record headcount, report repairs and make space requests, with no PHAEMA role
-- Four roles: Administrators (change anything), Surveyors (change the properties they manage) and Viewers (read only), applied on every screen, in data entry and in the API. See [users and roles](docs/roles.md)
+- Four roles: Administrators (change anything), Surveyors (change the properties they manage), Contributors (add notes, documents and correspondence to the cases they are added to) and Viewers (read only), applied on every screen, in data entry and in the API. See [users and roles](docs/roles.md)
 - Adjustable text size (smaller, standard, large, largest) and colour themes: standard, dark, high contrast, or match the device; plus a council brand colour for the header
 - Photos and documents are only available to signed-in users; photos are stripped of location data on upload
 - Optional modules that each council switches on or off (rent ledger, service charges, maintenance, compliance, Golden Thread, space and occupiers, tenant portal)
