@@ -28,7 +28,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180  # usually under an hour; more when roles are retried
     env:
       DATABASE_URL: postgis://phaema:phaema@localhost:5432/phaema
       SECRET_KEY: ci-only-not-secret-0000000000000000000000000000000000
