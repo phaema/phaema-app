@@ -12,12 +12,14 @@ audit come first (see the [assurance register](assurance-register.md)).
 
 The playbook treats vesting day as a "minimum viable council": safe, legal and operational, with line-of-business
 systems left as they are at first, and the work of bringing systems together following in the months after. PHAEMA
-fits that pattern. It is not a vesting-day change.
+fits that pattern: it can be piloted in the shadow year and adopted as existing contracts end, rather than
+changed on vesting day. When and how a new council adopts it still depends on its own procurement, data governance and
+readiness.
 
 | Phase | What a council can do with PHAEMA |
 | --- | --- |
 | Before the decision, and in the shadow authority | Try PHAEMA as a pilot council on a copy of each predecessor council's records, using the migration toolkit's trial runs and control totals. Nothing changes in the systems the councils use day to day |
-| Vesting day | Keep the existing estates systems running. Nothing about PHAEMA needs to be in place on day one |
+| Vesting day | Keep the existing estates systems running. PHAEMA does not need to be in place on day one |
 | After vesting day | Bring the predecessor councils' estates records into one PHAEMA as their estates contracts come up for renewal, or sooner if the new council chooses. Each import is a trial run first, checked against the old system's totals and signed off by a second administrator |
 
 Because PHAEMA has no licence, adopting it does not depend on a contract end date lining up, and the new council can
