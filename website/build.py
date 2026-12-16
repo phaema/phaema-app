@@ -240,7 +240,7 @@ ROADMAP = [
         "Release 1.0.0-beta.1, with a read-only mirror of the code on GitLab",
     ]),
     ("now", "Now: beta", [
-        "Finding a trial council to use PHAEMA on a copy of its own records",
+        "Finding a pilot council to use PHAEMA on a copy of its own records",
         "A major test programme run by council staff",
         "Feedback from testers on the public test site",
         "Fixing what testing finds, and preparing for an independent penetration test and accessibility audit",
@@ -255,7 +255,7 @@ ROADMAP = [
     ("later", "Later", [
         "An optional AI assistant for staff: plain-English questions answered from PHAEMA's records, "
         "and drafts for a person to approve, using the council's own AI (Microsoft 365 Copilot or a local model). "
-        "First two stages in testing; to be finished with a trial council",
+        "First two stages in testing; to be finished with a pilot council",
         "Full Golden Thread information management",
         "Live finance, legal and CRM connectors",
         "Welsh translation reviewed by a qualified translator",
@@ -485,7 +485,7 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
       <path d="M1300 60 L1440 40 M1290 230 L1440 220 M1340 400 L1440 390" stroke-dasharray="6 6"/></g></svg>
     <div class="wrap hero">
       <div class="hero__text">
-        <p class="status-line"><span class="pill">Beta 1.0 · looking for a trial council</span> Open source, for councils in England and Wales</p>
+        <p class="status-line"><span class="pill">Beta 1.0 · looking for a pilot council</span> Open source, for councils in England and Wales</p>
         <h1 id="h-about">One open system for council estates.</h1>
         <p class="lede">Terrier, leases, casework, compliance and valuations in one place, built around the property and the lease. No licence fee, ever.</p>
         <div class="cta">

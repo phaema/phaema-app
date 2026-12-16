@@ -2,7 +2,7 @@
 
 **Status: experimental, switched off.** The AI assistant lets an AI the council chooses answer questions from
 PHAEMA's records through the Model Context Protocol (MCP). It is in PHAEMA so that it can be tried, on test data, by
-the people designing it with a trial council. **It is not for use with real records yet:** the council's DPIA must
+the people designing it with a pilot council. **It is not for use with real records yet:** the council's DPIA must
 cover the AI platform it chooses, and the prompt-injection and accuracy tests and the independent penetration test
 (later stages) come first.
 

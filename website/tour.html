@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PHAEMA Tour</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="A self-running, clickable tour of PHAEMA, the open-source estate management system for councils.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -394,7 +393,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
     {id: "security", ch: "assurance", t: 13, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Security and assurance</p><h2>Secure by design, and open to check</h2>' +
       '<p><strong>In place now:</strong> two-step sign-in with an authenticator app, required for administrators by default; optional single sign-on with council accounts such as Microsoft 365; access by role and area, checked on the server; a log of every change; hosting in the UK or EU, with HTTPS, a firewall, security updates and nightly backups set up by the installer.</p>' +
-      '<p><strong>Before live use:</strong> an independent penetration test, single sign-on proved on a council&#8217;s live Microsoft 365, an accessibility audit, and DPIA templates. All published in the security policy.</p>' +
+      '<p><strong>Before live use:</strong> an independent penetration test, single sign-on proved on a council&#8217;s live Microsoft 365 and an accessibility audit. DPIA and other templates are ready in the procurement pack; all published in the security policy.</p>' +
       rel([["people", "Who sees what"], ["why-open", "Open to inspection"], ["roadmap", "The roadmap"]]) + '</div>' +
       shot("tour-two-step", "Setting up two-step sign-in: a QR code to scan with an authenticator app.", "Two-step sign-in: scan, then enter a code.") + '</div>'},
     {id: "why-open", ch: "open", t: 11, html:
@@ -404,11 +403,12 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       '<div><h3>Open to inspection</h3><p>Every line of code can be read and security-reviewed by anyone the council trusts.</p></div>' +
       '<div><h3>Built once, shared</h3><p>When one council funds a feature, every council gets it.</p></div></div>' +
       rel([["roadmap", "What comes next"], ["try", "Try it"]]) + '</div></div>'},
-    {id: "roadmap", ch: "open", t: 11, html:
-      '<div class="scene scene--text"><div class="scene__text"><p class="eyebrow">Where it is going</p><h2>Built, in testing, then connectors</h2>' +
-      '<div class="cols"><div><h3>Now: testing</h3><ul><li>Pilot councils run the test programme</li><li>Public test site, reset every 48 hours</li><li>A pilot of the tenant portal with a few tenants</li><li>Independent penetration test and accessibility audit</li></ul></div>' +
-      '<div><h3>Next: connectors</h3><ul><li>Email through the council&#8217;s mailbox</li><li>Ordnance Survey, UPRN and EPC lookups</li><li>Map layers for QGIS and other GIS</li><li>Texts and letters through GOV.UK Notify (email is built)</li></ul></div>' +
-      '<div><h3>Later</h3><ul><li>A contractor portal</li><li>Condition surveys</li><li>Welsh translation reviewed</li></ul></div></div>' +
+    {id: "roadmap", ch: "open", t: 12, html:
+      '<div class="scene scene--text"><div class="scene__text"><p class="eyebrow">Where it is going</p><h2>In beta, looking for a pilot council</h2>' +
+      '<p>Built and in the beta: everything in this tour, including the contractor portal, condition surveys and email through the council&#8217;s Microsoft 365 mailbox.</p>' +
+      '<div class="cols"><div><h3>Now: beta</h3><ul><li>Finding a pilot council to use PHAEMA on a copy of its own records</li><li>A test programme run by council staff</li><li>Public test site, reset every 48 hours</li><li>A pilot of the tenant portal with a few tenants</li><li>Preparing for an independent penetration test and accessibility audit</li></ul></div>' +
+      '<div><h3>Next: connectors</h3><ul><li>Ordnance Survey address, UPRN and EPC lookups</li><li>Texts and letters through GOV.UK Notify (email is built)</li><li>Notifications in Teams, Matrix or Nextcloud Talk</li><li>Documents kept in SharePoint or Nextcloud</li></ul></div>' +
+      '<div><h3>Later</h3><ul><li>An optional AI assistant for staff, using the council&#8217;s own AI (first stages in testing)</li><li>Full Golden Thread information management</li><li>Live finance, legal and CRM connectors</li><li>Welsh translation reviewed</li></ul></div></div>' +
       '<p>Connectors use open standards, so they work with Microsoft 365 or with open-source alternatives such as Nextcloud.</p>' +
       rel([["for-councils", "For councils"], ["hub", "Back to the modules"]]) + '</div></div>'},
     {id: "for-councils", ch: "councils", t: 13, html:

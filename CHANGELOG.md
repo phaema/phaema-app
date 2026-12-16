@@ -55,8 +55,11 @@ Run `python manage.py migrate` after every update; the installer's update script
   course sends nothing to Google.
 
 ### Documentation
-- The roadmap now includes a planned, optional AI assistant for staff, to be finished and tried with a trial council.
+- The roadmap now includes a planned, optional AI assistant for staff, to be finished and tried with a pilot council.
   The first stage is in PHAEMA, switched off, for testing on demonstration data.
+- Website tour: the roadmap slide matches the current roadmap (beta, looking for a pilot council; contractor
+  portal, condition surveys and Microsoft 365 email are built), and the security slide notes the DPIA template is
+  ready. "Pilot council" is used throughout instead of "trial council".
 
 ## 1.0.0-beta.1 (5 December 2026)
 
