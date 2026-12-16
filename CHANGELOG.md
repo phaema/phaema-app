@@ -37,6 +37,12 @@ Run `python manage.py migrate` after every update; the installer's update script
   can let apps register themselves (off by default), and can see and end sign-ins; each person sees and ends their
   own under *AI assistant* in the header.
 
+### Fixed
+- **Six demonstration cases could not be opened.** The land purchase and wayleave cases in Northfield, Westbrook and
+  Kingsmere gave a server error, because the demonstration data put them at a stage that does not exist. Councils' own
+  cases are not affected. Test sites are put right the next time the demonstration data is reset. Found by the weekly
+  ZAP scan.
+
 ### Security
 - **Weekly scan of the running application with OWASP ZAP.** PHAEMA is started in production mode on the demo data
   and scanned signed out, as each staff role (administrator, surveyor, contributor, viewer), and as a tenant and a

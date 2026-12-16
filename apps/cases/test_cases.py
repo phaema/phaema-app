@@ -215,10 +215,15 @@ def test_new_case_form(client, setup):
     assert response.status_code == 302 and case.property == setup["unit"]
 
 
-def test_demo_cases(db):
+def test_demo_cases(client, make_user):
     from django.core.management import call_command
 
     call_command("load_demo_data", verbosity=0)
+    client.force_login(make_user("boss", "Administrators"))
+    client.raise_request_exception = False
+    broken = [(c.crm_reference, c.title, c.stage) for c in Case.objects.all()
+              if client.get(c.get_absolute_url()).status_code != 200]
+    assert broken == []  # every demo case opens
     assert Case.objects.filter(crm_reference__startswith="DEMO").count() == 42  # 7 Exampleton, 10 each in Northfield, Westbrook and Kingsmere, 1 Asset Challenge, 3 in the Hangar block project, 1 marketing
     assert Case.objects.filter(how_received="event").exists()
     assert Case.objects.get(crm_reference="DEMO-1").approvals.filter(status="pending").exists()

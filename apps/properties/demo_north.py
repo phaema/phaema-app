@@ -635,7 +635,7 @@ def load_district_cases(d, today):
     # 5. A request to buy a strip of the former bus depot.
     c = case("land_purchase", "Request to buy a strip of the former bus depot for garden land", 70, 5,
              property=P[f"{p}06"], how_received=Case.Received.EMAIL)
-    c.acknowledged_on, c.stage = c.received_on + timedelta(days=6), "gathering"
+    c.acknowledged_on, c.stage = c.received_on + timedelta(days=6), "information"
     c.save()
     CaseNote.objects.create(case=c, text="Neighbour at 14 Depot Road. Check whether a sale would prejudice the wider "
                                          "disposal and whether the strip is in the contaminated area.")
@@ -643,7 +643,7 @@ def load_district_cases(d, today):
     c = case("wayleave", "Wayleave for a fibre cable across the business park verge", 18, 6,
              property=P[f"{p}01-L01"],
              party=Party.objects.filter(name="Example Mobile Networks Ltd").first(), how_received=Case.Received.EMAIL)
-    c.acknowledged_on, c.stage = c.received_on + timedelta(days=1), "gathering"
+    c.acknowledged_on, c.stage = c.received_on + timedelta(days=1), "information"
     c.save()
     # 7. A breach of the user clause at the market hall: past target.
     c = case("breach", "Market hall used for late-night events without consent", 75, 7, lease=lease[L(24)],
