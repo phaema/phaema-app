@@ -37,6 +37,8 @@ LINKS = {
     "overview": "overview.html",
     "security": "https://github.com/phaema/phaema-app/blob/main/SECURITY.md",
     "procurement": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/README.md",
+    "matrix": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/responsibility-matrix.md",
+    "governance": "https://github.com/phaema/phaema-app/blob/main/GOVERNANCE.md",
     "lgr": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/local-government-reorganisation.md",
 }
 
@@ -66,9 +68,9 @@ BRINGS_TOGETHER = [
 
 WHO_FOR = [
     ("Councils merging under local government reorganisation", "Which must bring two or more estates' records "
-     "together. Nothing needs to change on vesting day: try PHAEMA as a pilot in the shadow year, then bring each "
-     "predecessor council's records into one system after vesting day, as old contracts end. No licences to "
-     "inherit, and trial runs and control totals for every import."),
+     "together. PHAEMA can be piloted in the shadow year, giving the new council the chance to bring its "
+     "predecessors' records into one system as their existing contracts end. No licences to inherit, and trial "
+     "runs and control totals for every import."),
     ("District and borough councils", "With a small estates team and an ageing terrier or spreadsheets."),
     ("Smaller unitary authorities", "That want one system without enterprise licence costs."),
     ("Combined authorities and development bodies", "Running acquisitions, disposals and regeneration programmes."),
@@ -100,6 +102,28 @@ PILOT_OFFER = [
     "Training sessions for estates staff, alongside the e-learning",
     "Some visits in person, by arrangement",
     "A say in what is built next, starting with which connectors come first",
+]
+
+PILOT_RESULTS = [
+    "A sample of the council's property register, reconciled with its current records",
+    "A sample of its leases and key dates in PHAEMA",
+    "Results from the agreed parts of the test programme",
+    "A list of defects and of what the council would still need",
+    "An estimate of the work to bring all its records across",
+    "A recommendation on hosting and how to go further, if it wants to",
+]
+
+# (who, what they do)
+SUPPORT = [
+    ("The PHAEMA project", "Maintains the code: fixes defects, publishes numbered releases with notes, and fixes "
+     "security problems to the targets in the security policy. It does not run councils' installations."),
+    ("The council's IT team, or a supplier it chooses", "Runs the installation: hosting, applying releases, "
+     "backups and recovery, monitoring, and first-line help for staff. Any supplier can do this, because the "
+     "code is open."),
+    ("The council's estates team", "Owns the records and decides how PHAEMA is set up: roles, access areas, "
+     "which modules are switched on, and checking data brought across."),
+    ("If the maintainer stops", "The code stays open for any council or supplier to carry on, with a public "
+     "mirror. The plan for a second maintainer or support partner is in the governance page."),
 ]
 
 PILOT_COUNCIL = [
@@ -155,15 +179,18 @@ SECURE_NOW = [
     ("Access by role and area", "Roles decide what people can change and access areas decide what they can open, "
      "checked on the server for every page, download, report and API call."),
     ("A log of every change", "Who changed what and when, across properties, leases, cases, finance, access and "
-     "sign-in. The database refuses changes to the log made through the application."),
+     "sign-in. The database refuses changes to the log made through the application; someone with direct access "
+     "to the database server could still alter it, so that access is kept to the host's administrators."),
     ("API tokens for other systems", "Each system gets its own key, limited to reading or changing, to the parts "
      "of the API it needs and to an end date, and cancelled on its own. No passwords in scripts."),
     ("Browser protections", "A strict Content Security Policy, HSTS and other headers on every page limit what a "
      "malicious script or link could do."),
-    ("Your data, your hosting", "PHAEMA runs on the council's own servers or UK or EU hosting, and sends nothing to "
-     "the project."),
+    ("Your data, your hosting", "PHAEMA runs on the council's own servers or UK or EU hosting, and sends no estate "
+     "data or usage data to the project. The only outside services it contacts are map tiles from Ordnance Survey "
+     "or OpenStreetMap (fetched by the browser), and any the council switches on, such as Microsoft 365, GOV.UK "
+     "Notify or Ordnance Survey lookups."),
     ("Secure servers by default", "The installer sets up HTTPS, a firewall, automatic security updates and nightly "
-     "backups."),
+     "backups. Keeping the server secure after that is the job of the council's IT team or its hosting supplier."),
     ("Open to inspection", "Every line of code, every automated test and the security policy are public."),
     ("Numbered releases", "Each release is numbered (1.0.0-beta.1, 5 December 2026) with notes on what changed and what to do "
      "before updating, and a published period for security fixes."),
@@ -320,7 +347,8 @@ ROADMAP = [
     ("later", "Later", [
         "An optional AI assistant for staff: plain-English questions answered from PHAEMA's records, "
         "and drafts for a person to approve, using the council's own AI (Microsoft 365 Copilot or a local model). "
-        "First two stages in testing; to be finished with a pilot council",
+        "Experimental: the first two stages are built but switched off, and are not available for live use; to be "
+        "finished with a pilot council",
         "Full Golden Thread information management",
         "Live finance, legal and CRM connectors",
         "Welsh translation reviewed by a qualified translator",
@@ -584,8 +612,8 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
 
   <div class="navy-band"><ul class="wrap numbers" aria-label="PHAEMA in numbers">
     <li><span class="num">15</span><span>modules built and documented</span></li>
-    <li><span class="num">850+</span><span>automated tests on every change</span></li>
-    <li><span class="num">5</span><span>e-learning courses, one for each kind of job</span></li>
+    <li><span class="num">850+</span><span>automated tests on every change (December 2026)</span></li>
+    <li><span class="num">5</span><span>e-learning courses: surveyors, finance, maintenance, administrators and viewers</span></li>
     <li><span class="num num--go">£0</span><span>licence fee, now or later</span></li>
   </ul></div>
 
@@ -627,7 +655,7 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
     <div class="panel panel--link">
       <div>
         <h3>Merging councils</h3>
-        <p>Local government reorganisation means bringing two or more estates' records together. Nothing needs to change on vesting day: try PHAEMA as a pilot in the shadow year, then bring each predecessor council's records into one system it owns after vesting day, as the old contracts end. No licences to inherit, and trial runs and control totals for every import.</p>
+        <p>Local government reorganisation means bringing two or more estates' records together. PHAEMA can be piloted in the shadow year, giving the new council the chance to bring its predecessors' records into one system it owns as their existing contracts end. No licences to inherit, and trial runs and control totals for every import.</p>
       </div>
       <div class="cta"><a class="button button--quiet" href="__LGR_URL__">PHAEMA and reorganisation</a></div>
     </div>
@@ -746,6 +774,8 @@ __PILOT_STEPS__
       <div class="panel panel--go"><div><h3>What the project offers</h3><ul class="ticks">__PILOT_OFFER__</ul></div></div>
       <div class="panel panel--link"><div><h3>What the council provides</h3><ul class="ticks">__PILOT_COUNCIL__</ul></div></div>
     </div>
+    <h3 class="subhead">What the council has at the end</h3>
+    <ul class="ticks ticks--cols">__PILOT_RESULTS__</ul>
     <p class="cta"><a class="button" href="__PILOT__">Talk about a pilot</a></p>
   </div></div>
   <div class="wrap section" id="councils-costs">
@@ -757,6 +787,14 @@ __PILOT_STEPS__
 __COSTS__
       </tbody>
     </table></div>
+  </div>
+  <div class="wrap section" id="councils-support">
+    <h2>Who supports what</h2>
+    <p class="lede">Open source separates looking after the code from running it. The responsibility matrix in the procurement pack sets out each task in detail.</p>
+    <div class="who">
+__SUPPORT__
+    </div>
+    <p class="links">__MATRIX_LINK__ · __GOVERNANCE_LINK__ · __SECURITY_LINK__</p>
   </div>
   <div class="tint-band" id="councils-systems"><div class="wrap section">
     <h2>Working with the council's other systems</h2>
@@ -1264,6 +1302,10 @@ pre { font: .95rem/1.5 var(--mono); background: var(--sheet); border: 1px solid 
 .pilot-steps li { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
 .pilot-steps p { font-size: .97rem; color: var(--muted); margin: 0; }
 .table-wrap { overflow-x: auto; margin-top: 24px; }
+.subhead { margin: 40px 0 12px; }
+.ticks--cols { columns: 2; column-gap: 40px; max-width: none; }
+.ticks--cols li { break-inside: avoid; }
+@media (max-width: 760px) { .ticks--cols { columns: 1; } }
 .costs { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .costs th, .costs td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .costs thead th { border-bottom: 2px solid var(--ink); }
@@ -1335,6 +1377,10 @@ def build(artifact=False):
             .replace("__PILOT_STEPS__", pilot_steps())
             .replace("__PILOT_OFFER__", plain_list(PILOT_OFFER))
             .replace("__PILOT_COUNCIL__", plain_list(PILOT_COUNCIL))
+            .replace("__PILOT_RESULTS__", plain_list(PILOT_RESULTS))
+            .replace("__SUPPORT__", titled_list(SUPPORT))
+            .replace("__MATRIX_LINK__", link("matrix", "Responsibility matrix"))
+            .replace("__GOVERNANCE_LINK__", link("governance", "How PHAEMA is run"))
             .replace("__COSTS__", cost_rows())
             .replace("__SYSTEMS_NOW__", plain_list(SYSTEMS_NOW))
             .replace("__SYSTEMS_PLANNED__", plain_list(SYSTEMS_PLANNED))

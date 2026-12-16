@@ -68,6 +68,10 @@ Run `python manage.py migrate` after every update; the installer's update script
 - Procurement pack: "PHAEMA and local government reorganisation", following MHCLG's LGR Digital and Cyber
   Playbook (when PHAEMA fits in, answers to the contract baseline, a Cyber Assessment Framework mapping, and merging
   or splitting estates). The website, tour and overview say that nothing needs to change on vesting day.
+- Website, after a further outside review: "Who supports what" (the project, the council's IT team or supplier,
+  the estates team, and if the maintainer stops); what a council has at the end of a pilot; more careful wording on
+  reorganisation timing, the change log, server security after installation and outside services contacted; the
+  five e-learning courses named; the test count dated; the AI assistant called experimental.
 
 ## 1.0.0-beta.1 (5 December 2026)
 
