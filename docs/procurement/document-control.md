@@ -28,6 +28,7 @@ A document read on `main` describes the latest development work, which may inclu
 | [Record of processing](record-of-processing.md) | 26 November 2026 | 3 December 2026 | Data protection officer |
 | [Retention schedule](retention-schedule.md) | 26 November 2026 | 3 December 2026 | Records manager |
 | [Accessibility statement](accessibility-statement.md) | 26 November 2026 | 27 November 2026 | Digital or web team |
+| [PHAEMA and local government reorganisation](local-government-reorganisation.md) | 16 December 2026 | 16 December 2026 | LGR digital and estates leads, procurement, IT security |
 | This page | 3 December 2026 | 5 December 2026 | Everyone |
 
 ## Technical guides

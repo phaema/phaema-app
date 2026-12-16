@@ -65,6 +65,9 @@ Run `python manage.py migrate` after every update; the installer's update script
   connections to other systems are available now or planned; local government reorganisation and strategic estate
   information more prominent on the home page; beta status stated beside the headline; clearer wording on roles,
   accessibility, the draft Welsh interface, Golden Thread and lock-in. The README lists all four roles.
+- Procurement pack: "PHAEMA and local government reorganisation", following MHCLG's LGR Digital and Cyber
+  Playbook (when PHAEMA fits in, answers to the contract baseline, a Cyber Assessment Framework mapping, and merging
+  or splitting estates). The website, tour and overview say that nothing needs to change on vesting day.
 
 ## 1.0.0-beta.1 (5 December 2026)
 

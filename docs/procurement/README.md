@@ -17,6 +17,7 @@ hosting PHAEMA itself or through a supplier; the parts in **[square brackets]** 
 | [Record of processing](record-of-processing.md) | Data protection officer | Article 30 entries for the processing PHAEMA supports |
 | [Retention schedule](retention-schedule.md) | Records manager | Suggested retention periods for PHAEMA's records, to align with the council's own schedule |
 | [Security answers](security-answers.md) | IT security | Short answers to the questions council security questionnaires usually ask |
+| [PHAEMA and local government reorganisation](local-government-reorganisation.md) | LGR digital and estates leads, procurement, IT security | When PHAEMA fits in a reorganisation, its answers to the contract baseline in MHCLG's LGR Digital and Cyber Playbook, how it maps to the Cyber Assessment Framework, and merging or splitting estates |
 
 **If the council switches on the tenant portal or emailing demands**, complete Annex A of the DPIA, the tenant portal
 rows of the record of processing and retention schedule, and the second accessibility statement. Emails to tenants
