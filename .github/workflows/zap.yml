@@ -4,8 +4,8 @@
 # throwaway database with the demo data, so nothing outside this run is touched.
 #
 # Passive ("baseline") scans only: ZAP follows links and reads the answers (security headers, cookies, information
-# leaks, error pages), and does not submit forms or attack. It does not fail the run yet: the first reports set a
-# baseline. Once they are reviewed, alerts can be ignored or made to fail the run in .github/zap/rules.tsv.
+# leaks, error pages), and does not submit forms or attack. .github/zap/rules.tsv says which alerts fail the run and
+# which have been reviewed and accepted; the rest are warnings. The run also fails if ZAP itself fails twice for a role.
 # Not a substitute for an independent penetration test (SECURITY.md, "Not yet done").
 name: ZAP scan
 
@@ -29,16 +29,6 @@ jobs:
   scan:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    services:
-      db:
-        image: postgis/postgis:17-3.5
-        env:
-          POSTGRES_DB: phaema
-          POSTGRES_USER: phaema
-          POSTGRES_PASSWORD: phaema
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U phaema" --health-interval 5s --health-timeout 5s --health-retries 20
     env:
       DATABASE_URL: postgis://phaema:phaema@localhost:5432/phaema
       SECRET_KEY: ci-only-not-secret-0000000000000000000000000000000000
@@ -49,8 +39,24 @@ jobs:
       PHAEMA_FETCH_INDICES: "False"
       # The sessions are made directly (.github/zap/sessions.py), so two-step sign-in is not asked for.
       PHAEMA_ENFORCE_TWO_STEP: "False"
+      # The portal sessions are made before the first scan and must last until theirs, even if others are retried.
+      PHAEMA_PORTAL_IDLE_MINUTES: "120"
+      DB_IMAGE: postgis/postgis:17-3.5
       ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:2.17.1
     steps:
+      # A step rather than a service container, which gives up within seconds when Docker Hub refuses a download.
+      - name: Start the database
+        run: |
+          for wait in 15 30 60 120 0; do
+            docker pull --quiet "$DB_IMAGE" && break
+            if [ "$wait" -eq 0 ]; then echo "::error::Could not download $DB_IMAGE from Docker Hub"; exit 1; fi
+            echo "Download refused; trying again in $wait seconds"; sleep "$wait"
+          done
+          docker run -d --name db -p 5432:5432 -e POSTGRES_DB=phaema -e POSTGRES_USER=phaema \
+            -e POSTGRES_PASSWORD=phaema "$DB_IMAGE"
+          # Over TCP: the image answers on its socket only while it is still setting itself up.
+          for i in $(seq 60); do docker exec db pg_isready -h 127.0.0.1 -U phaema && exit 0; sleep 2; done
+          docker logs db; exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -70,41 +76,7 @@ jobs:
       - run: python .github/zap/sessions.py
       - run: docker pull --quiet "$ZAP_IMAGE"
       - name: Scan signed out, then as each role
-        run: |
-          mkdir -p reports && chmod 777 reports
-          scan() {  # name, start address, Cookie header ("" when signed out)
-            name=$1; target=$2; cookie=$3
-            config="-config spider.postform=false"  # follow links and GET forms only: no changes, no signing out
-            if [ -n "$cookie" ]; then
-              config="$config -config replacer.full_list(0).description=session"
-              config="$config -config replacer.full_list(0).enabled=true"
-              config="$config -config replacer.full_list(0).matchtype=REQ_HEADER"
-              config="$config -config replacer.full_list(0).matchstr=Cookie"
-              config="$config -config replacer.full_list(0).regex=false"
-              config="$config -config replacer.full_list(0).replacement=$cookie"
-            fi
-            echo "::group::$name"
-            set +e
-            docker run --rm --network host -v "$PWD/reports:/zap/wrk:rw" -v "$PWD/.github/zap:/zap/rules:ro" \
-              "$ZAP_IMAGE" zap-baseline.py -t "$target" -m 5 -I -c /zap/rules/rules.tsv \
-              -r "$name.html" -J "$name.json" -z "$config"
-            status=$?
-            set -e
-            echo "::endgroup::"
-            # 0 clean, 2 warnings only (allowed with -I); 1 is an alert set to FAIL in rules.tsv; 3 means ZAP itself failed.
-            if [ "$status" -eq 1 ] || [ "$status" -eq 3 ]; then failed="$failed $name"; fi
-          }
-          failed=""
-          scan signed-out http://localhost:8000/ ""
-          while read -r role cookie; do
-            case "$role" in
-              tenant) start=http://localhost:8000/tenant/ ;;
-              contractor) start=http://localhost:8000/contractor/ ;;
-              *) start=http://localhost:8000/ ;;
-            esac
-            scan "$role" "$start" "$cookie"
-          done < zap-sessions.txt
-          if [ -n "$failed" ]; then echo "::error::ZAP failed or found alerts set to FAIL for:$failed"; exit 1; fi
+        run: .github/zap/scan.sh
       - name: Summary
         if: always()
         run: |
