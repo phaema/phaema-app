@@ -141,8 +141,9 @@ people use, because tokens are tied to it.
 ## Trying it on a Mac
 
 Set PHAEMA up as in [Running PHAEMA on a Mac](setup-mac.md) and load the demonstration estate
-(`./phaema.sh demo-data`). The assistant is on `main` until it is in a release, so add `PHAEMA_UPDATE_FROM=main` to
-`.env` and run `./phaema.sh update`. Switch it on as above, with *let AI apps register themselves* ticked.
+(`./phaema.sh demo-data`). The assistant is in PHAEMA from release 1.0.0-beta.2. To try later work before it is in a
+release, add `PHAEMA_UPDATE_FROM=main` to `.env` and run `./phaema.sh update`. Switch it on as above, with *let AI
+apps register themselves* ticked.
 
 Use **only demonstration data** for all of these.
 
