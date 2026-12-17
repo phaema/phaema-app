@@ -1,6 +1,6 @@
 # PHAEMA roadmap
 
-PHAEMA is in beta (1.0.0-beta.1, released 5 December 2026). The first eight weeks built the core (below); the features agreed for the beta follow it, and all are built. The main aim of the beta is to find a pilot council. 1.0 is the first version a council runs live, after an independent security test.
+PHAEMA is in beta (1.0.0-beta.2, released 17 December 2026). The first eight weeks built the core (below); the features agreed for the beta follow it, and all are built. The main aim of the beta is to find a pilot council. 1.0 is the first version a council runs live, after an independent security test.
 
 ## The first eight weeks
 
@@ -39,6 +39,7 @@ PHAEMA is in beta (1.0.0-beta.1, released 5 December 2026). The first eight week
 | 2 December 2026 | Release 0.10.0 published, the last alpha release before beta, with a security support policy | Done |
 | 3 to 4 December 2026 | Welsh draft brought up to date; assurance documents for councils (assurance summary, responsibility matrix, assurance-status register, hosting schedule, data lifecycle, backup and recovery, integration catalogue, migration method, document control); updates go to the newest release; files removed with their records | Done |
 | 5 December 2026 | Release 1.0.0-beta.1 published, the first beta; read-only mirror of the code on [GitLab](https://gitlab.com/phaema1/phaema-app) | Done |
+| 17 December 2026 | Release 1.0.0-beta.2 published: demonstration data fix, weekly OWASP ZAP scan, e-learning page protections, and the AI assistant's first two stages, switched off | Done |
 | Beta | Find a pilot council; beta checklist (single sign-on and Microsoft 365 on a real account, a clean install by someone following only the guide, a finance officer's check); Welsh reviewed by a qualified translator | In progress |
 | Before 1.0 | A live council; CREST penetration test; independent accessibility audit; single sign-on on a live council tenant; a second maintainer or support partner | Planned |
 | With a pilot council | Optional AI assistant for staff (see below) | First two stages in testing, switched off |

@@ -5,8 +5,8 @@ it was last reviewed and when it is next due. The full change history of every d
 (the "History" button on each file), which records every change, who made it and why.
 
 **Owner of all documents:** the PHAEMA maintainer (stuart@phaema.co.uk). **Describes:** PHAEMA
-[1.0.0-beta.1](https://github.com/phaema/phaema-app/releases/tag/V1.0.0-beta.1) (tag `V1.0.0-beta.1`). **Reviewed:**
-all documents below on 5 December 2026, except the accessibility statement (27 November 2026), which a council completes after
+[1.0.0-beta.2](https://github.com/phaema/phaema-app/releases/tag/V1.0.0-beta.2) (tag `V1.0.0-beta.2`). **Reviewed:**
+all documents below on 17 December 2026, except the accessibility statement (27 November 2026), which a council completes after
 its own check. **Next review:** at each release, and whenever a change to PHAEMA makes a document wrong.
 
 A document taken from a release (the files at the tag, or the release's source zip) describes exactly that release.
@@ -16,31 +16,31 @@ A document read on `main` describes the latest development work, which may inclu
 
 | Document | First published | Last changed | Audience |
 | --- | --- | --- | --- |
-| [Pack index](README.md) | 26 November 2026 | 3 December 2026 | Everyone |
-| [Technical assurance summary](assurance-summary.md) | 3 December 2026 | 5 December 2026 | IT security, procurement |
+| [Pack index](README.md) | 26 November 2026 | 16 December 2026 | Everyone |
+| [Technical assurance summary](assurance-summary.md) | 3 December 2026 | 17 December 2026 | IT security, procurement |
 | [Responsibility matrix](responsibility-matrix.md) | 3 December 2026 | 3 December 2026 | IT, procurement, hosting supplier |
-| [Assurance-status register](assurance-register.md) | 3 December 2026 | 5 December 2026 | IT security, risk owners |
+| [Assurance-status register](assurance-register.md) | 3 December 2026 | 17 December 2026 | IT security, risk owners |
 | [Hosting schedule](hosting-schedule.md) | 3 December 2026 | 3 December 2026 | Procurement, legal, hosting supplier |
 | [Data lifecycle](data-lifecycle.md) | 3 December 2026 | 4 December 2026 | Data protection officer, records manager |
-| [Service definition](service-definition.md) | 26 November 2026 | 5 December 2026 | Procurement, IT |
-| [Security answers](security-answers.md) | 26 November 2026 | 3 December 2026 | IT security |
+| [Service definition](service-definition.md) | 26 November 2026 | 17 December 2026 | Procurement, IT |
+| [Security answers](security-answers.md) | 26 November 2026 | 17 December 2026 | IT security |
 | [Data protection impact assessment](dpia-template.md) | 26 November 2026 | 3 December 2026 | Data protection officer |
-| [Record of processing](record-of-processing.md) | 26 November 2026 | 3 December 2026 | Data protection officer |
-| [Retention schedule](retention-schedule.md) | 26 November 2026 | 3 December 2026 | Records manager |
+| [Record of processing](record-of-processing.md) | 26 November 2026 | 17 December 2026 | Data protection officer |
+| [Retention schedule](retention-schedule.md) | 26 November 2026 | 17 December 2026 | Records manager |
 | [Accessibility statement](accessibility-statement.md) | 26 November 2026 | 27 November 2026 | Digital or web team |
-| [PHAEMA and local government reorganisation](local-government-reorganisation.md) | 16 December 2026 | 16 December 2026 | LGR digital and estates leads, procurement, IT security |
-| This page | 3 December 2026 | 5 December 2026 | Everyone |
+| [PHAEMA and local government reorganisation](local-government-reorganisation.md) | 16 December 2026 | 17 December 2026 | LGR digital and estates leads, procurement, IT security |
+| This page | 3 December 2026 | 17 December 2026 | Everyone |
 
 ## Technical guides
 
 | Document | First published | Last changed | Audience |
 | --- | --- | --- | --- |
-| [How PHAEMA is run (GOVERNANCE.md)](../../GOVERNANCE.md) | 8 December 2026 | 8 December 2026 | Procurement, IT, anyone assessing the project |
-| [Security policy (SECURITY.md)](../../SECURITY.md) | 10 November 2026 | 5 December 2026 | Security researchers, IT security |
+| [How PHAEMA is run (GOVERNANCE.md)](../../GOVERNANCE.md) | 8 December 2026 | 9 December 2026 | Procurement, IT, anyone assessing the project |
+| [Security policy (SECURITY.md)](../../SECURITY.md) | 10 November 2026 | 17 December 2026 | Security researchers, IT security |
 | [Backup and recovery](../backups.md) | 3 December 2026 | 3 December 2026 | Whoever runs the server |
-| [Integration catalogue](../integrations.md) | 3 December 2026 | 3 December 2026 | IT, security, information governance |
+| [Integration catalogue](../integrations.md) | 3 December 2026 | 10 December 2026 | IT, security, information governance |
 | [Moving to PHAEMA from another system](../migration.md) | 3 December 2026 | 3 December 2026 | Whoever leads a migration |
-| [Making a release, and updating](../releasing.md) | 26 November 2026 | 5 December 2026 | Maintainers, whoever runs the server |
+| [Making a release, and updating](../releasing.md) | 26 November 2026 | 17 December 2026 | Maintainers, whoever runs the server |
 
 ## Manuals
 

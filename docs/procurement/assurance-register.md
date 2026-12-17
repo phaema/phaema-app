@@ -5,7 +5,7 @@ each control has been assured, who owns the next step, what reduces the risk mea
 replaces the "known issues" table that used to be in the technical manual. Items stay on this page when they are
 closed, so councils can see what changed.
 
-**Updated:** 5 December 2026, for release 1.0.0-beta.1. **Owner:** the PHAEMA maintainer (stuart@phaema.co.uk). Reviewed at
+**Updated:** 17 December 2026, for release 1.0.0-beta.2. **Owner:** the PHAEMA maintainer (stuart@phaema.co.uk). Reviewed at
 each release.
 
 ## How far each item is assured
@@ -37,6 +37,7 @@ Nothing in PHAEMA is yet **independently assessed**. Owners are the **Developer*
 | R13 | Welsh interface reviewed by a qualified translator | Implemented (complete draft) | Developer, with a translator | English is always available; the draft is marked as such | Before 1.0 |
 | R14 | Support: a second maintainer or a support partner | Not yet available | Developer | Open code under AGPL; a council keeps its code, database and files and can hand them to any supplier | Before 1.0 |
 | R15 | Release support periods after 1.0 | Implemented for alpha and beta (SECURITY.md); 12 months from 1.0 intended, not yet confirmed | Developer | Previous minor version gets critical and high fixes for three months | Before 1.0 |
+| R18 | AI assistant (experimental): tests against prompt injection and of how accurate its answers are, and templates for a council's DPIA and transparency record | Not yet available (sign-in, permissions and limits are built and tested) | Developer, with a pilot council | Switched off unless both the installer and an administrator turn it on; read only; individuals' names and free text withheld by default; every request logged. Use demonstration data only | Before any council uses it with real records |
 
 ## Closed items
 
