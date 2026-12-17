@@ -10,32 +10,44 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+Nothing yet.
+
+## 1.0.0-beta.2 (17 December 2026)
+
+The second beta: everything since 1.0.0-beta.1 (5 to 17 December 2026). It puts right six demonstration cases that
+could not be opened, adds a weekly security scan and tighter protection for the e-learning pages, and includes the
+first two stages of an experimental AI assistant, which is switched off. The aim of the beta is still to find a pilot
+council. Supported as set out in [SECURITY.md](SECURITY.md#supported-versions).
+
 ### Before updating
-- **AI assistant testers:** the assistant now also needs turning on in Module settings, and only people given the AI
-  assistant permission can use it. API tokens are no longer accepted by `/mcp` unless `PHAEMA_AI_API_TOKENS=True`
-  (testing only); sign in as yourself instead (see `docs/ai-assistant.md`).
+- Most installations need do nothing but back up and run `./phaema.sh update`. The update adds database tables for the
+  AI assistant, which stay empty while it is switched off.
+- **Test sites with the demonstration data:** run `./phaema.sh reset-demo` after updating (or wait for the next reset) to
+  put the six cases right.
+- **Only if you have been testing the AI assistant from `main`:** it now also needs turning on in Module settings, and
+  only people given the AI assistant permission can use it. API tokens are no longer accepted by `/mcp` unless
+  `PHAEMA_AI_API_TOKENS=True` (testing only); sign in as yourself instead (see `docs/ai-assistant.md`).
 
 ### Added
-- **AI assistant, first stage (experimental, switched off).** An MCP server at `/mcp` lets an AI the council
-  chooses (Microsoft 365 Copilot through Copilot Studio, a local model, or another MCP client) answer questions from
-  PHAEMA's records with seven read-only tools: help, properties, agreements, lease events, compliance status and
-  cases. Off unless `PHAEMA_AI_ASSISTANT` is set; API tokens need the new AI assistant part ticked on its own; each
+- **AI assistant (experimental, switched off).** An MCP server at `/mcp` lets an AI the council chooses (Microsoft
+  365 Copilot through Copilot Studio, a local model, or another MCP client) answer questions from PHAEMA's records with
+  seven read-only tools: help, property search, property details, agreements, lease events, compliance status and cases.
+  It is off unless the installer sets `PHAEMA_AI_ASSISTANT` and an administrator turns it on in Module settings. Each
   call runs as one member of staff with their access areas, returns at most 200 records, and is logged for a year.
   Individuals' names and free text are withheld unless `PHAEMA_AI_PERSONAL_DATA=full`. For testing on demonstration
-  data: per-person sign-in comes next. See `docs/ai-assistant.md`.
-- **AI assistant, second stage: each person signs in as themselves (still experimental and switched off).** PHAEMA
-  is now an OAuth 2.1 authorisation server for its MCP server: an AI app sends the person to PHAEMA to sign in
-  (password and two-step code, or the council's own sign-in) and agree, then gets tokens that act only for that
-  person (PKCE required; access tokens last an hour; the sign-in lasts `PHAEMA_AI_SESSION_HOURS`, 10 by default;
-  refresh tokens work once; tokens are stored only as hashes). For Microsoft 365 Copilot, Microsoft Entra ID access
-  tokens are accepted too, from the council's own tenant and for the audience in `PHAEMA_AI_ENTRA_AUDIENCES`, and
-  matched to the person's PHAEMA account by their Entra object ID (noted at their council sign-in, never by email).
-  New **AI assistant** switch in Module settings (needed as well as `PHAEMA_AI_ASSISTANT`), and a new **AI assistant
-  permission**: administrators always, everyone in the roles ticked in Module settings, or people given it through
-  an access area. Checked on every request, so a closed account, an ended access date or a removed permission
-  stops at once. Administrators add AI apps under *Manage data > AI assistant apps* (a client secret is shown once),
-  can let apps register themselves (off by default), and can see and end sign-ins; each person sees and ends their
-  own under *AI assistant* in the header.
+  data only. See `docs/ai-assistant.md`.
+- **Signing in to the AI assistant: each person as themselves.** PHAEMA is an OAuth 2.1 authorisation server for its
+  MCP server: an AI app sends the person to PHAEMA to sign in (password and two-step code, or the council's own
+  sign-in) and agree, then gets tokens that act only for that person (PKCE required; access tokens last an hour; the
+  sign-in lasts `PHAEMA_AI_SESSION_HOURS`, 10 by default; refresh tokens work once; tokens are stored only as hashes).
+  For Microsoft 365 Copilot, Microsoft Entra ID access tokens are accepted too, from the council's own tenant and for
+  the audience in `PHAEMA_AI_ENTRA_AUDIENCES`, and matched to the person's PHAEMA account by their Entra object ID
+  (noted at their council sign-in, never by email). A new **AI assistant permission** decides who can use it:
+  administrators always, everyone in the roles ticked in Module settings, or people given it through an access area.
+  Checked on every request, so a closed account, an ended access date or a removed permission stops at once.
+  Administrators add AI apps under *Manage data > AI assistant apps* (a client secret is shown once), can let apps
+  register themselves (off by default), and can see and end sign-ins; each person sees and ends their own under *AI
+  assistant* in the header.
 
 ### Fixed
 - **Six demonstration cases could not be opened.** The land purchase and wayleave cases in Northfield, Westbrook and
@@ -56,7 +68,7 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ### Documentation
 - The roadmap now includes a planned, optional AI assistant for staff, to be finished and tried with a pilot council.
-  The first stage is in PHAEMA, switched off, for testing on demonstration data.
+  The first two stages are in PHAEMA, switched off, for testing on demonstration data.
 - Website tour: the roadmap slide matches the current roadmap (beta, looking for a pilot council; contractor
   portal, condition surveys and Microsoft 365 email are built), and the security slide notes the DPIA template is
   ready. "Pilot council" is used throughout instead of "trial council".
@@ -72,6 +84,8 @@ Run `python manage.py migrate` after every update; the installer's update script
   the estates team, and if the maintainer stops); what a council has at the end of a pilot; more careful wording on
   reorganisation timing, the change log, server security after installation and outside services contacted; the
   five e-learning courses named; the test count dated; the AI assistant called experimental.
+- The assurance register has a new entry, R18, for the AI assistant, and the security answers, record of processing
+  and retention schedule cover its request log and sign-ins.
 
 ## 1.0.0-beta.1 (5 December 2026)
 

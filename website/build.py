@@ -192,7 +192,7 @@ SECURE_NOW = [
     ("Secure servers by default", "The installer sets up HTTPS, a firewall, automatic security updates and nightly "
      "backups. Keeping the server secure after that is the job of the council's IT team or its hosting supplier."),
     ("Open to inspection", "Every line of code, every automated test and the security policy are public."),
-    ("Numbered releases", "Each release is numbered (1.0.0-beta.1, 5 December 2026) with notes on what changed and what to do "
+    ("Numbered releases", "Each release is numbered (1.0.0-beta.2, 17 December 2026) with notes on what changed and what to do "
      "before updating, and a published period for security fixes."),
     ("Health checks and restore tests", "An hourly check emails administrators if housekeeping, backups, disk space "
      "or sign-ins need attention, and a restore test proves a backup can be brought back without touching live "
@@ -329,7 +329,7 @@ ROADMAP = [
         "Map layers for QGIS, ArcGIS and other GIS (OGC API - Features), by API token",
         "A migration toolkit: trial runs, column mapping, control totals, documents and sign-off",
         "Assurance documents for councils: summary, responsibilities, assurance register, hosting schedule, data lifecycle",
-        "Release 1.0.0-beta.1, with a read-only mirror of the code on GitLab",
+        "Release 1.0.0-beta.2, with a read-only mirror of the code on GitLab",
     ]),
     ("now", "Now: beta", [
         "Finding a pilot council to use PHAEMA on a copy of its own records",

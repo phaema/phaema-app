@@ -37,6 +37,8 @@ automatically yet: an administrator deletes them, and reports can list what has 
 | Occupancy counts | As space records: [for example 6 years] | Evidence for space decisions; numbers only, no names |
 | Yearly confirmations from departments | 6 years | Evidence the occupation records were checked |
 | Security log (sign-in pauses) | 1 year, deleted automatically | Spotting attacks; holds account names and network addresses |
+| AI assistant request log (only if switched on) | 1 year, deleted automatically | Checking what the AI asked for and on whose behalf |
+| AI assistant sign-ins (only if switched on) | 30 days after they end, deleted automatically | Access control; tokens kept only as hashes |
 | Migration runs and their reports | Until the move is accepted and [for example 6 years] after | Evidence of what was moved and who checked it |
 | Backups | 14 days on the server (the installer's default); off-site copies per the council's backup policy | Recovery |
 
