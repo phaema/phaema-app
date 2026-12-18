@@ -144,7 +144,7 @@ def _send_welcome(req, user, link, role):
             f"Your role: {role[:-1] if role.endswith('s') else role}\n\n"
             f"Choose your password here (the link works once, within {days} days):\n{link}\n\n"
             f"Then sign in at {settings.PHAEMA_BASE_URL.rstrip('/')}/login/\n\n"
-            f"The test site holds fictional data for two demonstration districts. Everything you enter is reset "
+            f"The test site holds fictional data for four demonstration districts. Everything you enter is reset "
             f"every {getattr(settings, 'PHAEMA_DEMO_RESET_HOURS', 48)} hours, so please do not enter real or personal "
             f"information. Your sign-in is kept when the data is reset.\n\n"
             f"To find your way around, try the training courses and the user manual at https://phaema.co.uk, "

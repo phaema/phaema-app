@@ -10,7 +10,8 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
-Nothing yet.
+### Fixed
+- The email that gives someone their test site sign-in now says the site has four demonstration districts, not two.
 
 ## 1.0.0-beta.2 (17 December 2026)
 
