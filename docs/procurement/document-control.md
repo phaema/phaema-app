@@ -47,8 +47,9 @@ A document read on `main` describes the latest development work, which may inclu
 The user manual, technical manual and test programme are published on [phaema.co.uk](https://phaema.co.uk/docs/)
 as web pages and A4 PDFs. Each is issued for one release: it says at the top which release it describes, and is reissued
 when the next release comes out. What changed between releases is in [CHANGELOG.md](../../CHANGELOG.md), not in the
-manuals. Changes made on `main` after a release are written into the manuals when they are reissued for the next
-one.
+manuals. Changes made on `main` after a release are normally written into the manuals when they are reissued for the
+next one; where one is added sooner, the manual says so at the top (for example reinstatement costs for insurance,
+added on 19 December 2026 to the manuals for 1.0.0-beta.2).
 
 ## Keeping this page right
 

@@ -52,7 +52,8 @@ BRINGS_TOGETHER = [
      "deadlines that remind the right people."),
     ("Buildings and compliance", "Repairs and works orders, condition surveys and the backlog they find, "
      "certificates, remedial actions and Golden Thread information for every building."),
-    ("Asset valuation", "The rolling programme, Red Book records and the year-end schedule for finance."),
+    ("Asset valuation", "The rolling programme, Red Book records, the year-end schedule for finance, and "
+     "reinstatement costs for buildings insurance."),
     ("Projects, acquisitions and disposals", "Gateways, budgets, risks and the register changes completion needs."),
     ("Estate strategy", "Each property's holding purpose, asset strategy and suitability, the Asset Challenge, the "
      "strategy's objectives and action plan, a five-year pipeline of property events and an annual health check, "
@@ -253,7 +254,9 @@ CAPABILITIES = [
      "officer confirms, and building information is kept by category with every version. Full Golden Thread "
      "information management is on the roadmap."),
     ("Asset valuation", "The rolling valuation programme, internal or external valuers, Red Book records, impairment "
-     "prompts, an initial valuation report drawn from the property record, and the year-end schedule for finance."),
+     "prompts, an initial valuation report drawn from the property record, and the year-end schedule for finance. "
+     "Reinstatement costs for buildings insurance, indexed each year, with a schedule for the insurer and each "
+     "recharged lease's share."),
     ("Estate strategy", "Holding purposes with the council's own sub-categories; an asset strategy for each property "
      "(retain, invest, remodel or share, release, dispose) with who decided and the minute reference; the Asset "
      "Challenge run as a case; suitability grades; strategy reviews prompted on My work; an estate-wide overview; the "

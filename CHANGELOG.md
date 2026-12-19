@@ -22,6 +22,8 @@ Run `python manage.py migrate` after every update; the installer's update script
 - The email that gives someone their test site sign-in now says the site has four demonstration districts, not two.
 
 ### Documentation
+- The user manual, technical manual and test programme (still for 1.0.0-beta.2) now cover reinstatement costs for
+  insurance; the website's features, tour and overview mention them.
 - Roadmap: service level agreements with departments, for councils running a corporate landlord model, planned with
   a pilot council (roadmap, website and tour).
 
