@@ -349,6 +349,8 @@ ROADMAP = [
         "and drafts for a person to approve, using the council's own AI (Microsoft 365 Copilot or a local model). "
         "Experimental: the first two stages are built but switched off, and are not available for live use; to be "
         "finished with a pilot council",
+        "Service level agreements with departments, for councils with a corporate landlord model: standards for "
+        "repairs, space requests and compliance, reported for each department",
         "Full Golden Thread information management",
         "Live finance, legal and CRM connectors",
         "Welsh translation reviewed by a qualified translator",
