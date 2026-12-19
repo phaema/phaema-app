@@ -87,6 +87,26 @@ Staff ask questions in plain English ("which leases have a break in the next 18 
 
 Built in stages: help and read-only questions, and sign-in for each person with their own account (both in testing), then the local-model page, then drafts, each signed off by the pilot council.
 
+### Service level agreements with departments: planned, with a pilot council
+
+For councils running a corporate landlord model, where services occupy buildings the council holds centrally (see
+"PHAEMA and the corporate landlord model"). PHAEMA already records each department's buildings, repair reports,
+space requests and the targets on repair jobs and cases; this adds the agreement and the report against it.
+
+- **An agreement for each occupying department,** or one council-wide agreement with variations: which buildings it
+  covers, what the corporate landlord provides, the standards, start date and review date.
+- **Standards measured from records PHAEMA already keeps:** repair response and completion by priority, space
+  request decisions within the case target, compliance certificates in date in the department's buildings, planned
+  maintenance done when due, and replies to its yearly confirmation. A department can have its own repair targets
+  where the agreement says so.
+- **A report for each department,** by quarter and year: each standard met or missed, with the items behind it,
+  shown on the corporate landlord's dashboard and, if the council chooses, on the department's own page; exported for
+  review meetings.
+- **Yearly review** of the agreement alongside the April confirmation, recorded with who agreed any change.
+- Charging for property stays in the finance system, as now.
+
+Designed and tested with a pilot council that runs, or is moving to, a corporate landlord model.
+
 ### Other later releases
 
 Estate casework, live finance/legal/CRM connectors, imported desk booking and door counter figures, lifecycle planning, full Golden Thread information management (ISO 19650, COBie, IFC), review of the Welsh translation by a qualified translator (see [translating](translating.md)).
