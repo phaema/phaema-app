@@ -247,7 +247,7 @@
   <ul class="govuk-list">
     {% if modules.maintenance_enabled %}<li><a class="govuk-link" href="{% url 'maintenance:property' object.pk %}">{% translate "Maintenance: components, planned maintenance, jobs and who pays for repairs" %}</a></li>{% endif %}
     {% if modules.compliance_enabled %}<li><a class="govuk-link" href="{% url 'compliance:property' object.pk %}">{% translate "Compliance: certificates, Golden Thread screening and building information" %}</a></li>{% endif %}
-    {% if modules.valuation_enabled %}<li><a class="govuk-link" href="{% url 'valuations:property' object.pk %}">{% translate "Asset valuation: asset class and valuations for the accounts" %}</a></li>{% endif %}
+    {% if modules.valuation_enabled %}<li><a class="govuk-link" href="{% url 'valuations:property' object.pk %}">{% translate "Asset valuation: asset class and valuations for the accounts" %}</a></li>{% if object.property_type == "building" or object.property_type == "unit" %}<li><a class="govuk-link" href="{% url 'valuations:property' object.pk %}#reinstatement">{% translate "Reinstatement cost for buildings insurance" %}</a></li>{% endif %}{% endif %}
     {% if modules.space_enabled %}<li><a class="govuk-link" href="{% url 'space:building' object.pk %}">{% translate "Space and occupiers: floors, departments, headcount and public use" %}</a></li>{% endif %}
   </ul>{% endif %}
 

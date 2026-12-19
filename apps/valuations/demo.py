@@ -7,7 +7,16 @@ from apps.core.models import ModuleSettings
 from apps.properties.models import Property
 
 from . import programme, workflow
-from .models import AssetClass, Classification, IndexPoint, Valuation, ValuationComponent, ValuationSettings, Valuer
+from .models import (
+    AssetClass,
+    Classification,
+    IndexPoint,
+    ReinstatementCost,
+    Valuation,
+    ValuationComponent,
+    ValuationSettings,
+    Valuer,
+)
 from .seed import FROM_PURPOSE
 
 MARK = "DEMO"
@@ -117,13 +126,54 @@ def load(today=None):
                         on=date(last_end.year, 7, 20))
         if state == "closed":
             workflow.close(review, head, "no_change", "Auditor confirmed no further questions.")
+    load_reinstatement(today, internal)
     return Valuation.objects.count()
+
+
+REINSTATEMENT_NOTE = "Demonstration figure (fictional)."
+
+
+def load_reinstatement(today=None, internal=None):
+    """Reinstatement costs for the demonstration buildings: most assessed in the last three years, a few due or
+    overdue for a full assessment, and every seventh building left without a figure."""
+    today = today or date.today()
+    settings = ValuationSettings.load()
+    index = settings.reinstatement_index or "BCIS General Building Cost Index"
+    for n, value in enumerate((300, 318, 341, 352, 361, 370)):
+        IndexPoint.objects.get_or_create(index=index, on=date(today.year - 5 + n, 1, 1), defaults={
+            "value": D(value), "source": "Fictional demonstration values, not the published index"})
+    buildings = Property.objects.filter(property_type=Property.PropertyType.BUILDING, reference__startswith="DM-",
+                                        disposed_on__isnull=True).order_by("reference")
+    for i, b in enumerate(buildings):
+        if i % 7 == 6:
+            continue
+        area = b.gia_sqm
+        if not area:
+            units = Property.objects.filter(pk__in=b._descendant_ids(), property_type=Property.PropertyType.UNIT)
+            nia = sum((u.nia_sqm or D("0") for u in units), D("0"))
+            area = (nia * D("1.15")).quantize(D("1")) if nia else None
+        if not area:
+            continue
+        rate = D("2650") if b.holding_purpose in ("operational", "community") else D("2050")
+        years_ago = i % 4  # 3 years ago: due now
+        assessed = date(today.year - years_ago, 4, 1)
+        if assessed > today:
+            assessed = date(assessed.year - 1, 4, 1)
+        survey = i % 3 == 0
+        ReinstatementCost.objects.create(
+            property=b, assessed_on=assessed, amount=(area * rate).quantize(D("1000")),
+            method=ReinstatementCost.Method.SURVEY if survey else ReinstatementCost.Method.DESKTOP,
+            valuer=internal if survey and internal else None,
+            assessed_by="" if survey and internal else "Example Building Surveyors LLP (fictional)",
+            floor_area_sqm=area, includes_vat=b.holding_purpose in ("operational", "community"),
+            notes=REINSTATEMENT_NOTE)
 
 
 def remove():
     from apps.cases.models import Case
 
     refs = Property.objects.filter(reference__startswith="DM-")
+    ReinstatementCost.objects.filter(notes=REINSTATEMENT_NOTE).delete()
     cases = list(Valuation.objects.filter(property__in=refs).values_list("case_id", flat=True))
     Valuation.objects.filter(property__in=refs).delete()
     Case.objects.filter(pk__in=[c for c in cases if c]).delete()

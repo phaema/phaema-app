@@ -10,6 +10,14 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### Added
+- Reinstatement costs for buildings insurance (Asset valuation). Record the reinstatement cost of each building, or
+  each unit, with the method, assessor and what it includes; it is brought up to date each year with an index, and a
+  full assessment is flagged when due (every three years by default). A unit without its own figure takes a share of
+  its building's figure by floor area. Download a schedule for the council's insurer, and each recharged lease's share
+  of the sum insured for sharing out the premium. Existing insurance schedules can be imported. Buildings with no
+  figure are listed.
+
 ### Fixed
 - The email that gives someone their test site sign-in now says the site has four demonstration districts, not two.
 

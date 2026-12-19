@@ -12,4 +12,7 @@ urlpatterns = [
     path("schedule/", views.schedule, name="schedule"),
     path("audit/", views.audit, name="audit"),
     path("data-pack/", views.data_pack, name="data-pack"),
+    path("reinstatement/", views.reinstatement_home, name="reinstatement"),
+    path("reinstatement/insurer-schedule/", views.reinstatement_schedule, name="reinstatement-schedule"),
+    path("reinstatement/recharges/", views.reinstatement_recharges, name="reinstatement-recharges"),
 ]

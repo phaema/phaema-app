@@ -119,6 +119,12 @@ def _estate(request):
         context["valuations"] = {
             "mine": Valuation.objects.filter(valuer__user=request.user).exclude(status="accepted").count(),
             "audits": AuditReview.objects.filter(assigned_to=request.user, status="open").count()}
+        from apps.core.roles import is_administrator
+
+        if is_administrator(request.user) or request.user.managed_properties.exists():
+            from apps.valuations.reinstatement import due as reinstatement_due
+
+            context["valuations"]["reinstatement_due"] = len(reinstatement_due())
     if access.can_use(request.user, "compliance", settings):
         from apps.compliance.workflow import summary as compliance_summary
 

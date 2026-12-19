@@ -73,6 +73,13 @@ class ValuationSettings(models.Model):
     rotation_years = models.PositiveSmallIntegerField(
         _("rotate the external valuer every (years)"), null=True, blank=True, default=5)
     finance_contact = models.CharField(_("finance contact"), max_length=150, blank=True)
+    reinstatement_index = models.CharField(
+        _("index for reinstatement costs"), max_length=100, blank=True, default="BCIS General Building Cost Index",
+        help_text=_("Reinstatement costs are brought up to date each year with this index. Enter its values under "
+                    "Index values, with the same name."))
+    reinstatement_review_years = models.PositiveSmallIntegerField(
+        _("full reinstatement assessment every (years)"), default=3,
+        help_text=_("Between full assessments the figure is indexed. Three to five years is usual."))
 
     class Meta:
         verbose_name = verbose_name_plural = _("valuation settings")
@@ -340,3 +347,68 @@ class IndexPoint(models.Model):
     @classmethod
     def at(cls, index, on):
         return cls.objects.filter(index__iexact=index, on__lte=on).first()
+
+
+def _reinstatement_path(instance, filename):
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else "bin"
+    return f"valuations/reinstatement/{instance.property_id}/{uuid.uuid4().hex}.{ext}"
+
+
+class ReinstatementCost(TimeStampedModel):
+    """The cost of rebuilding a building (or a unit, where the council insures that way) for buildings insurance.
+    The latest assessment for a property is its current figure; earlier ones are kept as history."""
+
+    class Method(models.TextChoices):
+        SURVEY = "survey", _("Full assessment with an inspection")
+        DESKTOP = "desktop", _("Desktop assessment (floor area and build cost rates)")
+        INSURER = "insurer", _("Insurer's or broker's figure")
+        OTHER = "other", _("Other (see notes)")
+
+    property = models.ForeignKey(Property, on_delete=models.CASCADE, related_name="reinstatement_costs")
+    assessed_on = models.DateField(_("assessed on"))
+    amount = models.DecimalField(_("reinstatement cost (£)"), max_digits=14, decimal_places=0)
+    method = models.CharField(_("method"), max_length=10, choices=Method.choices, default=Method.SURVEY)
+    valuer = models.ForeignKey(Valuer, on_delete=models.SET_NULL, null=True, blank=True,
+                               related_name="reinstatement_costs", verbose_name=_("assessed by (valuer)"))
+    assessed_by = models.CharField(_("assessed by"), max_length=150, blank=True,
+                                   help_text=_("Name and firm, if the assessor is not in the list of valuers."))
+    floor_area_sqm = models.DecimalField(_("gross internal area used (m²)"), max_digits=10, decimal_places=2,
+                                         null=True, blank=True)
+    includes_demolition = models.BooleanField(_("includes demolition and site clearance"), default=True)
+    includes_fees = models.BooleanField(_("includes professional and statutory fees"), default=True)
+    includes_vat = models.BooleanField(_("includes VAT"), default=False,
+                                       help_text=_("Only where the council cannot recover the VAT on rebuilding."))
+    index = models.CharField(_("index"), max_length=100, blank=True,
+                             help_text=_("Leave blank to use the index in the valuation settings."))
+    next_full_assessment = models.DateField(_("next full assessment due"), null=True, blank=True,
+                                            help_text=_("Leave blank to set it from the valuation settings."))
+    report = models.FileField(_("assessment report"), upload_to=_reinstatement_path, blank=True,
+                              validators=[validate_case_file])
+    notes = models.TextField(_("notes"), blank=True)
+
+    class Meta:
+        ordering = ["-assessed_on", "-pk"]
+        verbose_name = _("reinstatement cost")
+
+    def __str__(self):
+        return f"{self.property.reference}: £{self.amount:,.0f} at {self.assessed_on:%d/%m/%Y}"
+
+    def get_absolute_url(self):
+        return reverse("valuations:property", args=[self.property_id]) + "#reinstatement"
+
+    def save(self, *args, **kwargs):
+        if self.next_full_assessment is None and self.assessed_on:
+            years = ValuationSettings.load().reinstatement_review_years or 3
+            d = self.assessed_on
+            self.next_full_assessment = date(d.year + years, d.month, min(d.day, 28))
+        super().save(*args, **kwargs)
+
+    @builtins.property
+    def assessor(self):
+        return str(self.valuer) if self.valuer_id else self.assessed_by
+
+    @builtins.property
+    def rate_per_sqm(self):
+        if self.floor_area_sqm:
+            return (self.amount / self.floor_area_sqm).quantize(Decimal("1"))
+        return None
