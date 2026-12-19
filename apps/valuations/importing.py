@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Import the valuer's returned figures."""
 from apps.imports.engine import Column, Sheet, Workbook, to_date
+from apps.properties.models import Property
 
-from .models import Valuation, Valuer
+from .models import ReinstatementCost, Valuation, Valuer
 
 
 class ValuationSheet(Sheet):
@@ -83,4 +84,71 @@ class ValuationWorkbook(Workbook):
     notes = Workbook.notes + [
         "Each row updates a valuation already instructed in PHAEMA (Asset valuation, Start the programme). "
         "Accepted valuations cannot be changed by import.",
+    ]
+
+
+class ReinstatementSheet(Sheet):
+    name, label, model, reference_field = "Reinstatement costs", "Reinstatement costs", ReinstatementCost, "property"
+    deferred_kinds = ("property_ref",)
+    columns = [
+        Column("Asset reference", "property", "property_ref", required=True, example="DM-B01",
+               guidance="The building's (or unit's) asset reference in PHAEMA."),
+        Column("Assessed on", "assessed_on", "date", required=True, example="01/04/2026",
+               guidance="A row with the same reference and date updates that assessment; otherwise it is added."),
+        Column("Reinstatement cost", "amount", "decimal", required=True, total=True, example="2850000"),
+        Column("Method", "method", "choice", example="Full assessment with an inspection"),
+        Column("Assessed by", "assessed_by", example="A Surveyor, Example LLP"),
+        Column("GIA used (m²)", "floor_area_sqm", "decimal", example="1250"),
+        Column("Includes demolition", "includes_demolition", "bool", example="Yes"),
+        Column("Includes fees", "includes_fees", "bool", example="Yes"),
+        Column("Includes VAT", "includes_vat", "bool", example="No"),
+        Column("Index", "index", example="BCIS General Building Cost Index",
+               guidance="Leave blank to use the index in the valuation settings."),
+        Column("Next full assessment", "next_full_assessment", "date", example="01/04/2029"),
+        Column("Notes", "notes"),
+    ]
+
+    def duplicate_key(self, values):
+        return (values.get("property", ("", ""))[0].strip().lower(), values.get("assessed_on", ("", ""))[0])
+
+    def find(self, values):
+        ref = values.get("property", ("", ""))[0].strip()
+        text, raw = values.get("assessed_on", ("", None))
+        if not ref or not text:
+            return None
+        try:
+            when = to_date(raw, text)
+        except ValueError:
+            return None
+        return ReinstatementCost.objects.filter(property__reference__iexact=ref, assessed_on=when).first()
+
+    def convert(self, column, text, raw):
+        if column.kind == "property_ref":
+            return text.strip()
+        return super().convert(column, text, raw)
+
+    def check(self, obj, values, deferred, result):
+        ref = deferred.pop("property", "")
+        if not obj.pk:
+            prop = Property.objects.filter(reference__iexact=ref).first() if ref else None
+            if prop is None:
+                result.errors.append(f"Asset reference: no property {ref} in PHAEMA.")
+            else:
+                obj.property = prop
+        if obj.amount is not None and obj.amount <= 0:
+            result.errors.append("Reinstatement cost: enter the cost in pounds.")
+        result.reference = f"{ref} £{obj.amount or ''}"
+
+    def clean_exclude(self, obj):
+        return [] if obj.property_id else ["property"]
+
+
+class ReinstatementWorkbook(Workbook):
+    key, title = "reinstatement", "Reinstatement costs"
+    description = ("The council's buildings insurance schedule: the reinstatement cost of each building or unit. "
+                   "Needs the asset valuation module.")
+    sheets = [ReinstatementSheet]
+    notes = Workbook.notes + [
+        "Each row is one assessment. Earlier assessments are kept as history; the latest is the current figure.",
+        "Where the next full assessment is left blank, it is set from the valuation settings.",
     ]

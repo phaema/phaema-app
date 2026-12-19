@@ -28,6 +28,7 @@ RULES = {
     "compliance.BuildingDocument": "compliance",
     "valuations.Valuation": "valuations",
     "valuations.AuditReview": "valuations",
+    "valuations.ReinstatementCost": "valuations",
 }
 SERVED_ELSEWHERE = {"imports.MigrationRun", "projects.GatewayDecision", "projects.ProjectDocument"}
 

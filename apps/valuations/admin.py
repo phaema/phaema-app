@@ -1,7 +1,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from django.contrib import admin
 
-from .models import AssetClass, AuditReview, Classification, IndexPoint, Valuation, ValuationSettings, Valuer
+from .models import (
+    AssetClass,
+    AuditReview,
+    Classification,
+    IndexPoint,
+    ReinstatementCost,
+    Valuation,
+    ValuationSettings,
+    Valuer,
+)
 
 
 @admin.register(AssetClass)
@@ -57,3 +66,11 @@ class AuditReviewAdmin(admin.ModelAdmin):
 class IndexPointAdmin(admin.ModelAdmin):
     list_display = ("index", "on", "value", "source")
     list_filter = ("index",)
+
+
+@admin.register(ReinstatementCost)
+class ReinstatementCostAdmin(admin.ModelAdmin):
+    list_display = ("property", "assessed_on", "amount", "method", "valuer", "assessed_by", "next_full_assessment")
+    list_filter = ("method",)
+    search_fields = ("property__reference", "property__name")
+    raw_id_fields = ("property",)

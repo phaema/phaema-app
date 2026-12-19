@@ -134,6 +134,32 @@ only when land and buildings are split, and to the whole value otherwise. The in
 on the property's valuation page and in the schedule. It is a guide for deciding whether a revaluation is needed,
 not a valuation.
 
+## Reinstatement costs for insurance
+
+The **reinstatement cost** is what it would cost to rebuild a building after total loss: the figure the council's
+buildings insurance is based on. It is not a valuation for the accounts. Open **Reinstatement costs for insurance**
+from the Asset valuation page, or the **Reinstatement cost for insurance** section on a building's valuation page.
+
+- **Recording a figure.** On a building's (or unit's) valuation page, choose **Record a reinstatement cost**. Enter
+  the date, the cost, the method (a full assessment with an inspection, a desktop assessment, or the insurer's or
+  broker's figure), who assessed it, the floor area used, and whether it includes demolition and site clearance,
+  professional and statutory fees, and VAT (only where the council cannot recover the VAT on rebuilding). Attach the
+  report if there is one. Earlier assessments are kept as history; the latest is the current figure.
+- **Keeping it up to date.** Between full assessments PHAEMA brings each figure forward with an index, the BCIS
+  General Building Cost Index unless the settings say otherwise. Administrators enter its values under **Index
+  values**, with the same name. A full assessment is due every three years by default (change it under
+  **Index and assessment period**); those due within 90 days, or overdue, are listed at the top of the page and on
+  the dashboard of administrators and managing surveyors.
+- **Units.** A council that insures building by building records the figure on the building. A unit without its own
+  figure takes a share of the building's figure by floor area (GIA, or NIA where GIA is not recorded), compared with
+  the other units in the building.
+- **Buildings with no figure** are listed, so none is left uninsured or guessed at renewal.
+- **Schedule for the insurer.** Download every building or unit with a figure, its address, UPRN, construction, age,
+  listing, floor area, the assessed cost and the sum insured today, for the council's insurer or broker at renewal.
+- **Insurance recharges.** Download the leases on which the landlord insures and recharges, with the sum insured for
+  each tenant's premises and its share of the building: the basis for sharing out the premium.
+- **Importing.** An existing insurance schedule can be loaded under **Import and export**, **Reinstatement costs**.
+
 ## Worked example
 
 In this year's programme, the water tower telecoms site (DM-N07) and Hilltop Farm (DM-N10) are assigned to Lena

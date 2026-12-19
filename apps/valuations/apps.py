@@ -12,9 +12,18 @@ class ValuationsConfig(AppConfig):
     def ready(self):
         from apps.core import audit
 
-        from .models import AssetClass, Classification, Valuation, ValuationComponent, ValuationSettings, Valuer
+        from .models import (
+            AssetClass,
+            Classification,
+            ReinstatementCost,
+            Valuation,
+            ValuationComponent,
+            ValuationSettings,
+            Valuer,
+        )
 
-        for model in (AssetClass, Classification, Valuation, ValuationComponent, ValuationSettings, Valuer):
+        for model in (AssetClass, Classification, ReinstatementCost, Valuation, ValuationComponent, ValuationSettings,
+                      Valuer):
             audit.register(model)
 
         def seed(sender, **kwargs):

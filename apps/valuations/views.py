@@ -13,11 +13,21 @@ from django.utils.translation import gettext as _
 from apps.core import places
 from apps.core.access import module_view
 from apps.core.roles import is_administrator, manages
+from apps.leases.forms import GovukMixin
 from apps.properties.models import Property
 from apps.reports.export import csv_response, xlsx_response
 
-from . import programme, workflow
-from .models import AssetClass, AuditReview, Classification, Valuation, ValuationComponent, ValuationSettings, Valuer
+from . import programme, reinstatement, workflow
+from .models import (
+    AssetClass,
+    AuditReview,
+    Classification,
+    ReinstatementCost,
+    Valuation,
+    ValuationComponent,
+    ValuationSettings,
+    Valuer,
+)
 from .seed import FROM_PURPOSE
 
 Col = namedtuple("Col", "label type")
@@ -150,6 +160,13 @@ def property_valuations(request, pk):
                                           effective_from=_date(request.POST.get("from"), date.today()),
                                           reason=request.POST.get("reason", "").strip()[:200])
             messages.success(request, _("Classified as %(cls)s.") % {"cls": cls})
+        elif action == "reinstatement":
+            form = ReinstatementForm(request.POST, request.FILES, instance=ReinstatementCost(property=prop))
+            if form.is_valid():
+                form.save()
+                messages.success(request, _("Reinstatement cost recorded."))
+                return redirect("valuations:property", pk=prop.pk)
+            return _property_page(request, prop, work, form)
         elif action == "new":
             current = programme.current_class(prop)
             if current is None:
@@ -161,7 +178,20 @@ def property_valuations(request, pk):
                 purpose=request.POST.get("purpose", "").strip()[:100] or "Financial statements (CIPFA Code)")
             return redirect(v)
         return redirect("valuations:property", pk=prop.pk)
+    return _property_page(request, prop, work)
+
+
+def _property_page(request, prop, work, reinstatement_form=None):
+    settings = ValuationSettings.load()
+    figure = reinstatement.sum_insured(prop, settings=settings)
+    insured = prop.property_type in reinstatement.INSURED_TYPES
+    if work and insured and reinstatement_form is None:
+        reinstatement_form = ReinstatementForm(initial={"assessed_on": date.today(), "floor_area_sqm": prop.gia_sqm})
     return render(request, "valuations/property.html", {
+        "reinstatement": {"figure": figure, "indexed": reinstatement.indexed(figure.assessment, settings=settings)
+                          if figure.assessment else None, "history": prop.reinstatement_costs.select_related("valuer"),
+                          "form": reinstatement_form if work and insured else None, "insured": insured,
+                          "settings": settings},
         "property": prop, "can_work": work, "is_admin": is_administrator(request.user),
         "classifications": prop.classifications.select_related("asset_class"),
         "current": programme.current_class(prop), "valuations": prop.valuations.select_related("valuer"),
@@ -169,6 +199,29 @@ def property_valuations(request, pk):
         "classes": AssetClass.objects.filter(active=True), "today": date.today(),
         "year_end": ValuationSettings.load().year_end(),
     })
+
+
+class ReinstatementForm(GovukMixin, forms.ModelForm):
+    class Meta:
+        model = ReinstatementCost
+        fields = ["assessed_on", "amount", "method", "valuer", "assessed_by", "floor_area_sqm", "includes_demolition",
+                  "includes_fees", "includes_vat", "index", "next_full_assessment", "report", "notes"]
+        widgets = {f: forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")
+                   for f in ("assessed_on", "next_full_assessment")}
+        widgets["notes"] = forms.Textarea(attrs={"rows": 3})
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["valuer"].queryset = Valuer.objects.filter(active=True)
+        self.fields["report"].widget.attrs["class"] = "govuk-file-upload"
+        for name in ("assessed_by", "index"):
+            self.fields[name].widget.attrs["class"] = "govuk-input govuk-!-width-two-thirds"
+
+    def clean_amount(self):
+        amount = self.cleaned_data["amount"]
+        if amount is not None and amount <= 0:
+            raise forms.ValidationError(_("Enter the reinstatement cost in pounds."))
+        return amount
 
 
 # ------------------------------------------------------------------ a valuation
@@ -454,3 +507,69 @@ def data_pack(request):
                      due.last.valuation_date if due.last else None, due.last.value if due.last else None, due.reason])
     title = f"Valuation instructions {year_end:%d %B %Y}"
     return xlsx_response(title, PACK_COLUMNS, data)
+
+
+# ------------------------------------------------------------------ reinstatement costs for insurance
+
+@valuation_view
+def reinstatement_home(request):
+    settings = ValuationSettings.load()
+    today = date.today()
+    rows = [(a, i) for a, i in reinstatement.assessments(today)
+            if places.keep(a.property, request.GET, request.user)]
+    return render(request, "valuations/reinstatement.html", {
+        "rows": rows, "total": sum((i.value or 0 for _a, i in rows), Decimal("0")), "settings": settings,
+        "missing": [b for b in reinstatement.missing() if places.keep(b, request.GET, request.user)],
+        "due": [(a, i) for a, i in reinstatement.due(today) if places.keep(a.property, request.GET, request.user)],
+        "today": today, "is_admin": is_administrator(request.user), "place_filters": places.filters(request.GET),
+        "recharged": len(reinstatement.recharged_leases(today)),
+    })
+
+
+INSURER_COLUMNS = [Col("Asset reference", "text"), Col("Name", "text"), Col("Type", "text"), Col("Address", "text"),
+                   Col("Postcode", "text"), Col("UPRN", "text"), Col("Built", "text"), Col("Construction", "text"),
+                   Col("Listed", "text"), Col("Occupation", "text"), Col("GIA m²", "number"),
+                   Col("Assessed on", "date"), Col("Assessed cost", "money"), Col("Method", "text"),
+                   Col("Assessed by", "text"), Col("Includes", "text"), Col("Sum insured today", "money"),
+                   Col("Index factor", "number"), Col("Indexation", "text"), Col("Next full assessment", "date")]
+
+
+@valuation_view
+def reinstatement_schedule(request):
+    """The schedule for the council's insurer or broker: every building or unit with a figure, indexed to today."""
+    data = []
+    for a, i in reinstatement.assessments():
+        p = a.property
+        includes = [label for flag, label in ((a.includes_demolition, "demolition"), (a.includes_fees, "fees"),
+                                              (a.includes_vat, "VAT")) if flag]
+        data.append([p.reference, p.name, p.get_property_type_display(),
+                     ", ".join(x for x in (p.address_line_1, p.town) if x), p.postcode, p.uprn, p.built,
+                     p.get_construction_type_display() if p.construction_type else "",
+                     p.get_listed_building_display() if p.listed_building else "",
+                     p.get_occupation_display() if p.occupation else "", a.floor_area_sqm or p.gia_sqm,
+                     a.assessed_on, a.amount, a.get_method_display(), a.assessor, ", ".join(includes), i.value,
+                     i.factor, i.note, a.next_full_assessment])
+    title = f"Buildings insurance schedule {date.today():%d %B %Y}"
+    return csv_response(title, INSURER_COLUMNS, data) if request.GET.get("format") == "csv" else \
+        xlsx_response(title, INSURER_COLUMNS, data, totals=True)
+
+
+RECHARGE_COLUMNS = [Col("Lease", "text"), Col("Tenant", "text"), Col("Premises", "text"),
+                    Col("Sum insured for the premises", "money"), Col("How", "text"),
+                    Col("Building sum insured", "money"), Col("Share of the building %", "number")]
+
+
+@valuation_view
+def reinstatement_recharges(request):
+    """Leases on which the landlord insures and recharges, with each one's share of the sum insured."""
+    data = []
+    for lease, parts, value, building_value, share, _complete in reinstatement.recharged_leases():
+        how = "; ".join(f"{p.property.reference}: " + (
+            "own figure" if p.source == "own" else
+            f"{p.share * 100:.2f}% of {p.assessment.property.reference} by floor area" if p.source == "share" else
+            "no figure") for p in parts)
+        data.append([lease.reference, str(lease.counterparty), ", ".join(p.property.reference for p in parts),
+                     value, how, building_value, share])
+    title = f"Insurance recharges {date.today():%d %B %Y}"
+    return csv_response(title, RECHARGE_COLUMNS, data) if request.GET.get("format") == "csv" else \
+        xlsx_response(title, RECHARGE_COLUMNS, data, totals=True)
