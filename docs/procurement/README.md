@@ -18,6 +18,7 @@ hosting PHAEMA itself or through a supplier; the parts in **[square brackets]** 
 | [Retention schedule](retention-schedule.md) | Records manager | Suggested retention periods for PHAEMA's records, to align with the council's own schedule |
 | [Security answers](security-answers.md) | IT security | Short answers to the questions council security questionnaires usually ask |
 | [PHAEMA and local government reorganisation](local-government-reorganisation.md) | LGR digital and estates leads, procurement, IT security | When PHAEMA fits in a reorganisation, its answers to the contract baseline in MHCLG's LGR Digital and Cyber Playbook, how it maps to the Cyber Assessment Framework, and merging or splitting estates |
+| [PHAEMA and the corporate landlord model](corporate-landlord-model.md) | Heads of estates or property, service and finance leads | How PHAEMA supports a council that holds its buildings centrally with services as occupiers: each part of the model mapped to PHAEMA, nine set-up steps, day-to-day running, who does what, and what stays in other systems |
 
 **If the council switches on the tenant portal or emailing demands**, complete Annex A of the DPIA, the tenant portal
 rows of the record of processing and retention schedule, and the second accessibility statement. Emails to tenants

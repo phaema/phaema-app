@@ -26,6 +26,9 @@ Run `python manage.py migrate` after every update; the installer's update script
   insurance; the website's features, tour and overview mention them.
 - Roadmap: service level agreements with departments, for councils running a corporate landlord model, planned with
   a pilot council (roadmap, website and tour).
+- Procurement pack: new document "PHAEMA and the corporate landlord model" (each part of the model mapped to
+  PHAEMA, nine set-up steps, day-to-day running, who does what, and what stays in other systems), linked from the
+  website's home and councils pages, the tour and the overview.
 
 ## 1.0.0-beta.2 (17 December 2026)
 
