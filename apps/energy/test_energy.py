@@ -223,3 +223,80 @@ def test_demo_data(energy):
     assert FactorSet.objects.filter(notes=demo.MARK).count() == 3  # 2025 was already there
     demo.remove()
     assert not Meter.objects.filter(notes=demo.NOTE).exists()
+
+
+def _workbook(meters=(), uses=()):
+    from openpyxl import Workbook
+
+    from apps.energy.importing import MeterSheet, UseSheet
+
+    wb = Workbook()
+    wb.remove(wb.active)
+    for sheet, rows in ((MeterSheet, meters), (UseSheet, uses)):
+        if rows:
+            ws = wb.create_sheet(sheet.name)
+            ws.append([c.heading for c in sheet.columns])
+            for row in rows:
+                ws.append(row)
+    out = io.BytesIO()
+    wb.save(out)
+    return SimpleUploadedFile("energy.xlsx", out.getvalue())
+
+
+def test_import_meters_and_use(energy):
+    from apps.energy.importing import EnergyWorkbook
+
+    existing = _meter(energy, "natural_gas", reference="G-1")
+    upload = _workbook(
+        meters=[["E-1", "B1", "Grid electricity", "Main incomer", "Main meter (counted)", "The council"]],
+        uses=[["E-1", "01/04/2025", "30/04/2025", "1000", "270", "Supplier or bureau file", "No"],
+              ["G-1", "01/04/2025", "30/04/2025", "5000", "", "Bill", "Yes"]])
+    wb = EnergyWorkbook()
+    result, prepared = wb.validate(upload)
+    assert result.ok, [r.errors for r in result.rows]
+    wb.apply(prepared)
+    meter = Meter.objects.get(reference="E-1")
+    assert meter.property == energy["building"] and meter.fuel.code == "electricity"
+    assert meter.consumption.get().quantity == D("1000")
+    gas = existing.consumption.get()
+    assert gas.estimated and gas.source == "bill"
+    # The same rows again update rather than add; an overlapping period is flagged; unknown meters are refused.
+    again = _workbook(uses=[["G-1", "01/04/2025", "30/04/2025", "5200", "", "Bill", "Yes"],
+                            ["G-1", "15/04/2025", "15/05/2025", "100", "", "Bill", "No"],
+                            ["X-9", "01/04/2025", "30/04/2025", "1", "", "", ""]])
+    result, prepared = EnergyWorkbook().validate(again)
+    rows = result.rows
+    assert rows[0].action == "update" and "Quantity" in rows[0].changed
+    assert any("overlaps" in w for w in rows[1].warnings)
+    assert any("no meter with the number X-9" in e for e in rows[2].errors)
+
+
+def test_per_person_export_and_dashboard(client, energy):
+    from apps.space.models import Headcount, Occupier
+
+    elec = _meter(energy, "electricity")
+    _use(elec, date(2025, 4, 1), date(2026, 3, 31), "50000", cost=D("13500"))
+    occupier = Occupier.objects.create(name="Planning")
+    Headcount.objects.create(building=energy["building"], occupier=occupier, counted_on=date(2025, 6, 1), people=40)
+    Headcount.objects.create(building=energy["building"], occupier=occupier, counted_on=date(2026, 2, 1), people=50)
+    Headcount.objects.create(building=energy["building"], occupier=occupier, counted_on=date(2026, 6, 1), people=90)
+    assert carbon.people(energy["building"], 2025) == 50
+    year = carbon.property_years(energy["building"], [2025])[0]
+    assert carbon.per_person(year, 50) == D("1000")
+    client.force_login(energy["admin"])
+    response = client.get("/energy/download/?year=2025")
+    assert response["Content-Type"].startswith("application/vnd.openxmlformats")
+    from openpyxl import load_workbook
+
+    ws = load_workbook(io.BytesIO(response.content)).active
+    headings = [c.value for c in ws[1]]
+    row = dict(zip(headings, [c.value for c in ws[2]]))
+    assert row["Asset reference"] == "B1" and row["People"] == 50 and row["kWh per person"] == 1000
+    assert client.get("/energy/download/?year=2025&format=csv").status_code == 200
+    page = client.get(f"/energy/property/{energy['building'].pk}/").content.decode()
+    assert "kWh per person" in page and "50 people" in page
+    assert 'data-panel="estate-energy"' in client.get("/").content.decode()
+    # The import hub offers the workbook, with a template, and its upload page tries a file first.
+    assert "Meters and energy use" in client.get("/import/").content.decode()
+    assert client.get("/import/energy/template.xlsx").status_code == 200
+    assert client.get("/import/energy/").status_code == 200

@@ -302,6 +302,7 @@ class LeaseWorkbook(Workbook):
 
 
 def _workbooks():
+    from apps.energy.importing import EnergyWorkbook
     from apps.ledger.importing import ReceiptWorkbook
     from apps.maintenance.importing import MaintenanceWorkbook, SurveyWorkbook
     from apps.projects.importing import SpendWorkbook
@@ -310,7 +311,7 @@ def _workbooks():
 
     return {wb.key: wb for wb in (PartyWorkbook, LeaseWorkbook, ReceiptWorkbook, ExpenditureWorkbook,
                                   MaintenanceWorkbook, SurveyWorkbook, ValuationWorkbook, ReinstatementWorkbook,
-                                  SpendWorkbook)}  # in the order to import them
+                                  SpendWorkbook, EnergyWorkbook)}  # in the order to import them
 
 
 class _LazyWorkbooks(dict):

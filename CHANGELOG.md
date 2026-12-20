@@ -32,6 +32,11 @@ Run `python manage.py migrate` after every update; the installer's update script
   shows the council's totals by scope and fuel, year by year against a baseline year, the highest energy use per
   square metre, let buildings where the tenant pays as a separate group, and gaps in the data. Demonstration data
   uses illustrative factors, not the published values.
+- Energy and carbon: import meters and energy use (Import, "Meters and energy use"), from PHAEMA's template or a
+  supplier's or bureau's file matched to it, tried first with control totals of quantity and cost; overlapping
+  periods are flagged. Download each property's figures for a year to Excel or CSV. Energy per person, from each
+  occupier's headcount at 31 March. A dashboard panel shows meters with nothing recorded in 90 days and buildings
+  with no meters.
 
 ### Fixed
 - Energy and carbon: importing a year's conversion factors again (Replace) now clears that year's old figures and
