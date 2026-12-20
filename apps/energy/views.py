@@ -7,6 +7,7 @@ from django import forms
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
@@ -158,7 +159,7 @@ def _meter(request, prop):
 def _do(request, prop, failed):
     """Carry out a POST. Returns where to go next, or None with the failed form in `failed`."""
     action = request.POST.get("action", "")
-    anchor = request.path
+    anchor = reverse("energy:property", args=[prop.pk])  # never the request's own path
     if action == "add_meter":
         form = MeterForm(request.POST, prefix="meter", instance=Meter(property=prop))
         if form.is_valid():
