@@ -251,7 +251,8 @@ CAPABILITIES = [
      "building a costed backlog by priority and element, and an optional contractor portal lets contractors see "
      "their works orders, accept them, give a date to attend, add photos and certificates, and report completion."),
     ("Compliance", "Fire, gas, electrical, water, asbestos, lift and EPC certificates with remedial actions, and site "
-     "hazards shown before every visit. For the Golden Thread, higher-risk buildings are screened into tiers an "
+     "hazards shown before every visit. Lettings are checked against the minimum energy efficiency standards, and "
+     "Display Energy Certificates against their renewal dates. For the Golden Thread, higher-risk buildings are screened into tiers an "
      "officer confirms, and building information is kept by category with every version. Full Golden Thread "
      "information management is on the roadmap."),
     ("Asset valuation", "The rolling valuation programme, internal or external valuers, Red Book records, impairment "
@@ -341,6 +342,8 @@ ROADMAP = [
         "Feedback from testers on the public test site",
         "Fixing what testing finds, and preparing for an independent penetration test and accessibility audit",
         "A pilot of the tenant portal with a few tenants",
+        "Energy and carbon recording: energy use and carbon for each building, progress against the council's "
+        "targets, and its energy-saving works (in development; energy certificate checks are built)",
     ]),
     ("next", "Next: connectors", [
         "Ordnance Survey address, UPRN and EPC lookups",

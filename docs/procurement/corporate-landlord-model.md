@@ -174,8 +174,9 @@ systems.
   against an agreed level of service for each department yet. Service level agreements with departments are on the
   [roadmap](../roadmap.md), to be designed with a pilot council: an agreement for each department, standards measured
   from repairs, space requests, compliance and planned maintenance, and a quarterly report for each department.
-- **Energy and carbon:** utility readings and carbon reporting are not built, so decarbonisation work is tracked
-  through projects and maintenance only.
+- **Energy and carbon:** utility readings and carbon reporting are in development (see the [roadmap](../roadmap.md));
+  until then decarbonisation work is tracked through projects and maintenance. Lettings are already checked against
+  the minimum energy efficiency standards, and Display Energy Certificates against their renewal dates.
 - **Capital accounting:** asset values come from the valuation programme; fixed asset accounting stays in the finance
   system.
 - **Staff and structures:** moving posts into the corporate landlord is an HR matter; PHAEMA records only who uses it

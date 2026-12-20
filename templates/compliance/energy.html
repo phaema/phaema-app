@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block title %}{% translate "Energy certificates" %}{% endblock %}
+{% block help_page %}compliance{% endblock %}
+{% block breadcrumbs %}<nav class="govuk-breadcrumbs" aria-label="Breadcrumb"><ol class="govuk-breadcrumbs__list"><li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'compliance:home' %}">{% translate "Compliance" %}</a></li></ol></nav>{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{% translate "Energy certificates" %}</h1>
+<p class="govuk-body">{% translate "The premises the council lets, checked against the minimum energy efficiency standards, and Display Energy Certificates for the buildings the council occupies. These are checks for an officer to confirm: exemptions, the kind of tenancy and whether a building is frequently visited by the public all need someone to look." %}</p>
+
+<form method="get" class="phaema-inline-fields govuk-!-margin-bottom-4">{% include "core/_place_filters.html" %}<button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">{% translate "Show" %}</button>{% if filtered %} <a class="govuk-link govuk-body-s" href="{% url 'compliance:energy' %}">{% translate "Clear filters" %}</a>{% endif %}</form>
+
+<h2 class="govuk-heading-l" id="lettings">{% translate "Lettings and the minimum energy efficiency standards" %}</h2>
+<p class="govuk-body">{% blocktranslate with large=large|floatformat:0|intcomma y=planned_year %}A letting below E breaks the standard unless an exemption is registered on the PRS Exemptions Register. The government plans a minimum of B from {{ y }} for let buildings over {{ large }} m² (an interim response, not yet law); below that size E stays the minimum.{% endblocktranslate %}</p>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter"><div class="phaema-stat"{% if counts.below_now %} style="border-color:#d4351c"{% endif %}><span class="phaema-stat__value">{{ counts.below_now }}</span><span class="govuk-body">{% translate "below E, no exemption" %}</span></div></div>
+  <div class="govuk-grid-column-one-quarter"><div class="phaema-stat"><span class="phaema-stat__value">{{ counts.no_epc|add:counts.expired }}</span><span class="govuk-body">{% blocktranslate with n=counts.no_epc e=counts.expired %}no EPC ({{ n }}) or EPC expired ({{ e }}){% endblocktranslate %}</span></div></div>
+  <div class="govuk-grid-column-one-quarter"><div class="phaema-stat"><span class="phaema-stat__value">{{ counts.below_planned }}</span><span class="govuk-body">{% blocktranslate with y=planned_year %}below B and over 1,000 m², ahead of {{ y }}{% endblocktranslate %}</span></div></div>
+  <div class="govuk-grid-column-one-quarter"><div class="phaema-stat"><span class="phaema-stat__value">{{ counts.meets|add:counts.exempt }}</span><span class="govuk-body">{% blocktranslate with x=counts.exempt %}meet the standard, or exempt ({{ x }}){% endblocktranslate %}</span></div></div>
+</div>
+<p class="govuk-body-s"><a class="govuk-link" href="?{{ request.GET.urlencode }}&amp;format=xlsx&amp;part=lettings">{% translate "Download to Excel" %}</a> · <a class="govuk-link" href="?{{ request.GET.urlencode }}&amp;format=csv&amp;part=lettings">{% translate "CSV" %}</a></p>
+{% if lettings %}
+<table class="govuk-table">
+  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">{% translate "Lease" %}</th><th scope="col" class="govuk-table__header">{% translate "Premises" %}</th><th scope="col" class="govuk-table__header">{% translate "EPC" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Floor area" %}</th><th scope="col" class="govuk-table__header">{% translate "Standing" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for r in lettings %}{% for p in r.premises %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell">{% if forloop.first %}<a class="govuk-link" href="{{ r.lease.get_absolute_url }}">{{ r.lease.reference }}</a><br><span class="govuk-body-s">{{ r.lease.counterparty }}</span>{% endif %}</td>
+    <td class="govuk-table__cell"><a class="govuk-link" href="{% url 'compliance:property' p.property.pk %}">{{ p.property.reference }}</a><br><span class="govuk-body-s">{{ p.property.name }}</span></td>
+    <td class="govuk-table__cell govuk-body-s">{% if p.certificate %}{% if p.band %}<strong>{{ p.band }}</strong>{% else %}{% translate "No rating entered" %}{% endif %}, {% blocktranslate with d=p.certificate.expires_on|date:"j M Y" %}valid until {{ d }}{% endblocktranslate %}{% if p.epc_property != p.property %}<br>{% blocktranslate with ref=p.epc_property.reference %}held on {{ ref }}{% endblocktranslate %}{% endif %}{% else %}–{% endif %}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric govuk-body-s">{% if p.area %}{{ p.area|floatformat:0|intcomma }} m²{% else %}–{% endif %}</td>
+    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--{{ p.status.2 }}">{% translate p.status.1 %}</strong>{% if p.exemption %}<br><span class="govuk-body-s">{% blocktranslate with d=p.exemption.expires_on|date:"j M Y" %}Exemption until {{ d }}{% endblocktranslate %}</span>{% endif %}</td>
+  </tr>{% endfor %}{% endfor %}</tbody>
+</table>
+{% else %}<p class="govuk-body">{% translate "No current leases of buildings or units." %}</p>{% endif %}
+
+<h2 class="govuk-heading-l" id="decs">{% translate "Display Energy Certificates" %}</h2>
+<p class="govuk-body">{% translate "A building the council occupies needs a DEC, renewed each year over 1,000 m², if it is over 250 m² and frequently visited by the public. Buildings listed here are over 250 m² and occupied wholly or partly by the council; for those with no DEC set, check whether the public visit them." %}</p>
+<p class="govuk-body-s">{% blocktranslate with m=dec_counts.missing e=dec_counts.expired s=dec_counts.soon n=dec_counts.none v=dec_counts.valid %}{{ m }} missing · {{ e }} expired · {{ s }} expire within 60 days · {{ v }} valid · {{ n }} with no DEC set{% endblocktranslate %}{% if dec_counts.valid or dec_counts.soon %} · {% translate "Ratings:" %}{% for b, n in dec_bands %}{% if n %} {{ b }} {{ n }}{% endif %}{% endfor %}{% endif %}</p>
+<p class="govuk-body-s"><a class="govuk-link" href="?{{ request.GET.urlencode }}&amp;format=xlsx&amp;part=decs">{% translate "Download to Excel" %}</a> · <a class="govuk-link" href="?{{ request.GET.urlencode }}&amp;format=csv&amp;part=decs">{% translate "CSV" %}</a></p>
+{% if decs %}
+<table class="govuk-table">
+  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">{% translate "Building" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Floor area" %}</th><th scope="col" class="govuk-table__header">{% translate "DEC" %}</th><th scope="col" class="govuk-table__header">{% translate "Standing" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for r in decs %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell"><a class="govuk-link" href="{% url 'compliance:property' r.building.pk %}">{{ r.building.reference }}</a><br><span class="govuk-body-s">{{ r.building.name }}</span></td>
+    <td class="govuk-table__cell govuk-table__cell--numeric govuk-body-s">{{ r.area|floatformat:0|intcomma }} m²</td>
+    <td class="govuk-table__cell govuk-body-s">{% if r.certificate %}{% if r.band %}<strong>{{ r.band }}</strong>, {% endif %}{% blocktranslate with d=r.certificate.expires_on|date:"j M Y" %}valid until {{ d }}{% endblocktranslate %}{% else %}–{% endif %}</td>
+    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--{{ r.status.2 }}">{% translate r.status.1 %}</strong></td>
+  </tr>{% endfor %}</tbody>
+</table>
+{% else %}<p class="govuk-body">{% translate "No council-occupied buildings over 250 m² with a floor area recorded." %}</p>{% endif %}
+{% endblock %}
