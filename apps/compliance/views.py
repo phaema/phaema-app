@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Compliance register, a property's certificates and building information, and higher-risk screening."""
+from collections import namedtuple
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
@@ -15,9 +16,10 @@ from apps.core.models import ModuleSettings
 from apps.core.roles import can_edit
 from apps.properties.models import Property
 
-from . import rules, workflow
+from . import energy, rules, workflow
 from .models import Action, BuildingDocument, BuildingSafety, Certificate, ComplianceType, Requirement
 
+Col = namedtuple("Col", "label type")
 compliance_view = module_view("compliance", "compliance/off.html")  # switched on for the council and opened by an access area
 
 
@@ -61,6 +63,51 @@ def home(request):
         "tier_a": BuildingSafety.objects.filter(tier="A").select_related("property"),
         "golden_thread": ModuleSettings.load().golden_thread_enabled,
     })
+
+
+@compliance_view
+def energy_certificates(request):
+    """Lettings against the minimum energy efficiency standards, and DECs for the buildings the council occupies."""
+    today, get = date.today(), request.GET
+    lets = [r for r in energy.lettings(today) if any(places.keep(p.property, get, request.user) for p in r.premises)]
+    decs = [r for r in energy.dec_buildings(today) if places.keep(r.building, get, request.user)]
+    part = get.get("format") in ("xlsx", "csv") and get.get("part")
+    if part == "lettings":
+        return _download(get, "Lettings and minimum energy efficiency", LETTING_COLUMNS, [
+            [r.lease.reference, str(r.lease.counterparty), p.property.reference, p.property.name,
+             p.epc_property.reference if p.epc_property else "", p.band, p.certificate.issued_on if p.certificate
+             else None, p.certificate.expires_on if p.certificate else None, p.area, p.status[1],
+             p.exemption.expires_on if p.exemption else None] for r in lets for p in r.premises])
+    if part == "decs":
+        return _download(get, "Display Energy Certificates", DEC_COLUMNS, [
+            [r.building.reference, r.building.name, r.building.get_occupation_display(), r.area, r.band,
+             r.certificate.issued_on if r.certificate else None, r.certificate.expires_on if r.certificate else None,
+             r.status[1]] for r in decs])
+    count = lambda rows, code: sum(1 for r in rows if r.status[0] == code)  # noqa: E731
+    return render(request, "compliance/energy.html", {
+        "lettings": lets, "decs": decs, "today": today, "place_filters": places.filters(get),
+        "filtered": bool(get.get("building") or get.get("surveyor")),
+        "counts": {code: count(lets, code) for code in ("below_now", "no_epc", "expired", "below_planned",
+                                                         "exempt", "meets")},
+        "dec_counts": {code: count(decs, code) for code in ("missing", "expired", "soon", "none", "valid")},
+        "dec_bands": [(b, sum(1 for r in decs if r.band == b)) for b in energy.BANDS],
+        "large": energy.LARGE_SQM, "planned_year": energy.PLANNED_FROM_YEAR,
+    })
+
+
+LETTING_COLUMNS = [Col("Lease", "text"), Col("Tenant", "text"), Col("Premises", "text"), Col("Name", "text"),
+                   Col("EPC held on", "text"), Col("EPC band", "text"), Col("EPC issued", "date"),
+                   Col("EPC valid until", "date"), Col("Floor area m²", "number"), Col("Standing", "text"),
+                   Col("Exemption until", "date")]
+DEC_COLUMNS = [Col("Building", "text"), Col("Name", "text"), Col("Occupation", "text"), Col("Floor area m²", "number"),
+               Col("DEC band", "text"), Col("DEC issued", "date"), Col("DEC valid until", "date"),
+               Col("Standing", "text")]
+
+
+def _download(get, title, columns, data):
+    from apps.reports.export import csv_response, xlsx_response
+
+    return csv_response(title, columns, data) if get.get("format") == "csv" else xlsx_response(title, columns, data)
 
 
 @compliance_view

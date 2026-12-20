@@ -25,6 +25,8 @@ TYPES = [
      "Energy Performance of Buildings (England and Wales) Regulations 2012", True, ""),
     ("dec", "Display Energy Certificate (DEC)", 12, True,
      "Energy Performance of Buildings (England and Wales) Regulations 2012", True, ""),
+    ("mees_exemption", "Minimum energy efficiency exemption (PRS Exemptions Register)", 60, True,
+     "Energy Efficiency (Private Rented Property) (England and Wales) Regulations 2015", False, ""),
 ]
 
 

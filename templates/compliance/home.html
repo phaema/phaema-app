@@ -11,6 +11,8 @@
   <div class="govuk-grid-column-one-quarter"><div class="phaema-stat"{% if summary.actions_overdue %} style="border-color:#d4351c"{% endif %}><span class="phaema-stat__value">{{ summary.actions_open }}</span><span class="govuk-body">{% blocktranslate with n=summary.actions_overdue %}remedial actions open, {{ n }} overdue{% endblocktranslate %}</span></div></div>
 </div>
 
+<p class="govuk-body"><a class="govuk-link" href="{% url 'compliance:energy' %}">{% translate "Energy certificates: lettings against the minimum energy efficiency standards, and Display Energy Certificates" %}</a></p>
+
 <h2 class="govuk-heading-m">{% translate "Register" %}</h2>
 <form method="get" class="phaema-inline-fields govuk-!-margin-bottom-4">
   <label class="govuk-label govuk-!-margin-right-2" for="show">{% translate "Show" %}</label>

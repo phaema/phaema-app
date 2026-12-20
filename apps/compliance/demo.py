@@ -29,6 +29,10 @@ def load(today=None):
         "DM-S01-B01": ["fra", "eicr", "asbestos"],
         "DM-S05": ["fra", "gas", "eicr", "epc"],
         "DM-E01-U03": ["epc"], "DM-E01-U08": ["epc"], "DM-S01-U03": ["epc"],
+        # Lettings for the energy certificates page: a spread of EPC bands, an exemption and an expired EPC.
+        "DM-E01-U01": ["epc"], "DM-E01-U02": ["epc"], "DM-E01-U04": ["epc"], "DM-E01-U05": ["epc"],
+        "DM-S01-U01": ["epc", "mees_exemption"], "DM-S01-U02": ["epc"], "DM-S01-U04": ["epc"],
+        "DM-S01-U07": ["epc"], "DM-S30": ["dec"],
     }
     reqs = {}
     for ref, codes in plan.items():
@@ -80,6 +84,16 @@ def load(today=None):
     cert("DM-S05", "epc", 60, rating="C")
     cert("DM-E01-U03", "epc", 90, rating="F")  # below the minimum standard for letting
     cert("DM-E01-U08", "epc", 20, rating="C")
+    cert("DM-E01-U01", "epc", 30, rating="C")
+    cert("DM-E01-U02", "epc", 30, rating="D")
+    cert("DM-E01-U04", "epc", 14, rating="E")  # over 1,000 m²: below the B planned from 2031
+    cert("DM-E01-U05", "epc", 8, rating="B")
+    cert("DM-S01-U01", "epc", 50, rating="G")
+    cert("DM-S01-U01", "mees_exemption", 20, by="Exampleton Council, Estates")  # all improvements made
+    cert("DM-S01-U02", "epc", 26, rating="F")  # below E with no exemption: on the dashboard
+    cert("DM-S01-U04", "epc", 44, rating="C")
+    cert("DM-S01-U07", "epc", 125, rating="D")  # expired
+    cert("DM-S30", "dec", 11, rating="D")      # expires within 60 days
 
     # Higher-risk screening
     for ref, height, storeys, homes, tier, rp in [

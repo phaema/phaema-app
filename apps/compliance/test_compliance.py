@@ -157,3 +157,72 @@ def test_component_import(client, make_user, setup):
     from apps.maintenance.models import Component
 
     assert Component.objects.filter(property=setup["building"], name="Main roof", condition="C").exists()
+
+
+def _epc(prop, rating, issued=date(2024, 1, 1), code="epc"):
+    req = workflow.add_requirements(prop, [ComplianceType.objects.get(code=code)])[0]
+    return workflow.record(req, issued, rating=rating)
+
+
+def test_energy_certificates_lettings_and_decs(client, setup):
+    from apps.compliance import energy
+
+    today = date(2026, 12, 20)
+    shop, building = setup["shop"], setup["building"]
+    shop.parent = building
+    shop.gia_sqm = Decimal("120")
+    shop.save()
+    assert energy.band("a+") == "A" and energy.band("B (45)") == "B" and energy.band("") == ""
+    # No EPC at all.
+    assert energy.lettings(today)[0].status == energy.NO_EPC
+    # The building's EPC covers the unit; F is below the minimum.
+    _epc(building, "F")
+    row = energy.lettings(today)[0]
+    assert row.status == energy.BELOW_NOW and row.premises[0].epc_property == building
+    assert len(energy.below_minimum(today)) == 1
+    # An exemption in date takes it off the dashboard figure.
+    _epc(shop, "", issued=date(2025, 6, 1), code="mees_exemption")
+    assert energy.lettings(today)[0].status == energy.EXEMPT and energy.below_minimum(today) == []
+    # The unit's own EPC wins over the building's; C on a large let unit is below the planned B.
+    _epc(shop, "C")
+    shop.gia_sqm = Decimal("1500")
+    shop.save()
+    assert energy.lettings(today)[0].status == energy.BELOW_PLANNED
+    shop.gia_sqm = Decimal("900")
+    shop.save()
+    assert energy.lettings(today)[0].status == energy.MEETS
+    # An expired EPC is flagged.
+    assert energy.lettings(date(2034, 6, 1))[0].status == energy.EXPIRED
+    # A 125-year lease is outside the regulations.
+    lease = Lease.objects.get(reference="L1")
+    lease.term_end = date(2145, 1, 1)
+    lease.save()
+    assert energy.lettings(today) == []
+
+    # DECs: council-occupied buildings over 250 m².
+    building.occupation, building.gia_sqm = "council", Decimal("2000")
+    building.save()
+    assert energy.dec_buildings(today)[0].status[0] == "none"
+    _epc(building, "D", issued=date(2026, 3, 1), code="dec")
+    row = energy.dec_buildings(today)[0]
+    assert row.status[0] == "valid" and row.band == "D"
+    assert energy.dec_buildings(date(2027, 2, 1))[0].status[0] == "soon"
+    building.gia_sqm = Decimal("200")
+    building.save()
+    assert energy.dec_buildings(today) == []
+
+    client.force_login(setup["surveyor"])
+    page = client.get("/compliance/energy-certificates/")
+    assert page.status_code == 200
+    response = client.get("/compliance/energy-certificates/?format=xlsx&part=decs")
+    assert response["Content-Type"].startswith("application/vnd.openxmlformats")
+    csv = client.get("/compliance/energy-certificates/?format=csv&part=lettings")
+    assert csv.status_code == 200
+
+
+def test_dashboard_shows_lettings_below_minimum(client, setup):
+    _epc(setup["shop"], "G")
+    setup["surveyor"].is_superuser = True
+    setup["surveyor"].save()
+    client.force_login(setup["surveyor"])
+    assert "1 letting below the minimum energy efficiency standard (E)" in client.get("/").content.decode()

@@ -7,5 +7,6 @@ app_name = "compliance"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("energy-certificates/", views.energy_certificates, name="energy"),
     path("property/<int:pk>/", views.property_compliance, name="property"),
 ]

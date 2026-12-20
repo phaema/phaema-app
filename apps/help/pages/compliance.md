@@ -26,7 +26,8 @@ apply, for example:
 | Asbestos register and management plan review | 12 months |
 | Lift thorough examination | 6 months |
 | Energy Performance Certificate (EPC) | 10 years |
-| Display Energy Certificate (DEC) | 12 months |
+| Display Energy Certificate (DEC) | 12 months (10 years for buildings of 1,000 m² or less) |
+| Minimum energy efficiency exemption | 5 years |
 
 Administrators can change the periods, or add their own certificate types, under **Manage data**, **Compliance
 types**. Check them against the council's own policies and risk assessments.
@@ -71,6 +72,36 @@ send these reminders.
 Type any actions from the certificate or assessment, one per line, with a priority: high (7 days), medium (30
 days) or low (90 days). Each is tracked until marked **Done**. With [maintenance](maintenance.md) switched on,
 **Raise a repair job** turns an action into a job for a contractor.
+
+## Energy certificates
+
+**Energy certificates**, linked from the top of the compliance page, brings together two checks. Both are for an
+officer to confirm, not legal decisions.
+
+**Lettings and the minimum energy efficiency standards.** Every current lease or tenancy at will the council grants
+of a building or unit is checked against its EPC: the unit's own, or else its building's. Leases of 99 years or
+more, and of six months or less, are left out, as the regulations exclude them.
+
+| Standing | Means |
+|---|---|
+| Below E | Rated F or G with no exemption in date: the letting breaks the standard. Shown on the dashboard |
+| No EPC recorded | Check whether one is needed, and record it |
+| EPC expired | A new EPC is needed before the next letting or marketing |
+| Below B, over 1,000 m² | Meets E now, but the government plans a minimum of B from 2031 for let buildings over 1,000 m² (an interim response, not yet law). The floor area is that of the property the EPC is for |
+| Exemption registered | Rated F or G, with an exemption in date |
+| Meets the standard | Nothing to do |
+
+To record an exemption registered on the PRS Exemptions Register, add **Minimum energy efficiency exemption** to the
+property's certificates and record it with the date it was registered; it lasts five years. Record it on the unit,
+or on the building if it covers the whole building.
+
+**Display Energy Certificates.** Buildings over 250 m² that the council occupies wholly or partly are listed with
+their DEC: missing, expired, expiring within 60 days or valid, with the rating. A DEC is needed where the building is
+also frequently visited by the public, which PHAEMA cannot tell: buildings with no DEC set are listed for an officer
+to check. A DEC lasts a year for buildings over 1,000 m², and ten years for smaller ones; set the expiry date from the
+certificate.
+
+Both lists follow the building and surveyor filters and download to Excel or CSV.
 
 ## Golden Thread tiers
 

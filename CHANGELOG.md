@@ -17,6 +17,12 @@ Run `python manage.py migrate` after every update; the installer's update script
   its building's figure by floor area. Download a schedule for the council's insurer, and each recharged lease's share
   of the sum insured for sharing out the premium. Existing insurance schedules can be imported. Buildings with no
   figure are listed.
+- Energy certificates (Compliance): every current letting of a building or unit is checked against the minimum
+  energy efficiency standards, using the unit's EPC or else its building's: below E, no EPC, EPC expired, and below B
+  for let buildings over 1,000 m² ahead of the planned 2031 standard. Exemptions on the PRS Exemptions Register are
+  recorded as a new certificate type. Display Energy Certificates for council-occupied buildings over 250 m² are
+  listed by status and rating. Both download to Excel or CSV; the dashboard shows lettings below E. The first stage
+  of energy and carbon recording.
 
 ### Fixed
 - The email that gives someone their test site sign-in now says the site has four demonstration districts, not two.
@@ -26,6 +32,7 @@ Run `python manage.py migrate` after every update; the installer's update script
   insurance; the website's features, tour and overview mention them.
 - Roadmap: service level agreements with departments, for councils running a corporate landlord model, planned with
   a pilot council (roadmap, website and tour).
+- Roadmap: energy and carbon recording, in development (roadmap, website and tour).
 - Procurement pack: new document "PHAEMA and the corporate landlord model" (each part of the model mapped to
   PHAEMA, nine set-up steps, day-to-day running, who does what, and what stays in other systems), linked from the
   website's home and councils pages, the tour and the overview.

@@ -129,6 +129,9 @@ def _estate(request):
         from apps.compliance.workflow import summary as compliance_summary
 
         context["compliance"] = compliance_summary()
+        from apps.compliance.energy import below_minimum
+
+        context["compliance"]["below_minimum"] = len(below_minimum())
     service = access.scope(request.user, "servicecharges", settings)
     if service:
         from apps.servicecharges.deadlines import upcoming
