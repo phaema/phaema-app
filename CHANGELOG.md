@@ -34,6 +34,9 @@ Run `python manage.py migrate` after every update; the installer's update script
   uses illustrative factors, not the published values.
 
 ### Fixed
+- Energy and carbon: importing a year's conversion factors again (Replace) now clears that year's old figures and
+  notes first, so a demonstration set replaced by the published file no longer keeps the demonstration note or
+  figures for fuels the file does not give.
 - The email that gives someone their test site sign-in now says the site has four demonstration districts, not two.
 
 ### Documentation

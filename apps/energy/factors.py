@@ -115,7 +115,8 @@ def _matches(row, pattern):
 
 
 def import_file(path_or_file, year=None, published_on=None, replace=False):
-    """Create (or, with replace, refill) the factor set for the year. Returns a Result."""
+    """Create (or, with replace, refill) the factor set for the year. Replacing removes every figure and note the
+    year had, so the set holds only what the file gives. Returns a Result."""
     file_year, rows = read_rows(path_or_file)
     year = year or file_year
     if not year:
@@ -128,7 +129,9 @@ def import_file(path_or_file, year=None, published_on=None, replace=False):
         if published_on:
             factor_set.published_on = published_on
         factor_set.source = "UK Government GHG Conversion Factors for Company Reporting (DESNZ), flat file"
+        factor_set.notes = ""  # anything said about the old figures (such as the demonstration note) no longer holds
         factor_set.save()
+        factor_set.factors.all().delete()  # only what the file gives; anything not found is entered again by hand
         for fuel in Fuel.objects.filter(code__in=MATCHES):
             parts = {}
             for part, patterns in MATCHES[fuel.code].items():

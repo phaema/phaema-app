@@ -145,7 +145,16 @@ def test_import_the_government_flat_file(energy):
     assert (fuels["gas_oil"], "direct") in result.missing
     with pytest.raises(ValueError):
         factors.import_file(_flat_file())          # already there
-    factors.import_file(_flat_file(), replace=True)
+    # Replacing clears the old note and every old figure, including fuels the file does not give.
+    fs = result.factor_set
+    fs.notes = "Illustrative demonstration factors"
+    fs.save()
+    Factor.objects.create(factor_set=fs, fuel=fuels["gas_oil"], direct=D("9"))
+    replaced = factors.import_file(_flat_file(), replace=True)
+    replaced.factor_set.refresh_from_db()
+    assert replaced.factor_set.notes == ""
+    assert not Factor.objects.filter(factor_set=fs, fuel=fuels["gas_oil"]).exists()
+    assert Factor.objects.get(factor_set=fs, fuel=fuels["electricity"]).direct == D("0.18")
     with pytest.raises(ValueError):
         factors.import_file(_empty_workbook())
 
