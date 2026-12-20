@@ -143,10 +143,15 @@ def property_energy(request, pk):
         m.edit_form = failed.get(("edit", m.pk)) or MeterForm(prefix=f"edit{m.pk}", instance=m)
     return render(request, "energy/property.html", {
         "property": prop, "meters": meters, "can_record": can, "meter_form": meter_form,
-        "years": [y for y in carbon.property_years(prop, years, settings) if y.fuels],
+        "years": [(y, *_people(prop, y)) for y in carbon.property_years(prop, years, settings) if y.fuels],
         "area": carbon.floor_area(prop), "settings": settings,
         "has_factors": FactorSet.objects.exists(), "is_admin": is_administrator(request.user),
     })
+
+
+def _people(prop, year):
+    count = carbon.people(prop, year.start)
+    return count, carbon.per_person(year, count)
 
 
 def _meter(request, prop):
@@ -257,3 +262,50 @@ def conversion_factors(request):
         "form": form, "result": result, "sets": FactorSet.objects.prefetch_related("factors__fuel"),
         "fuels": Fuel.objects.all(),
     })
+
+
+# ------------------------------------------------------------------ download
+
+@energy_view
+def export(request):
+    """The year's figures for every property with meters, for the council's own reporting."""
+    from collections import namedtuple
+
+    from apps.reports.export import csv_response, xlsx_response
+
+    Col = namedtuple("Col", "label type")
+    settings = EnergySettings.load()
+    year = _year(request.GET, carbon.last_complete_year())
+    rows = []
+    meters = list(Meter.objects.select_related("fuel", "property"))
+    groups = [("Council", [m for m in meters if carbon.counted(m, settings)]),
+              ("Tenant pays", [m for m in meters if m.kind == Meter.Kind.MAIN and m.paid_by == Meter.Payer.TENANT
+                               and not settings.include_tenant_paid])]
+    fuels = list(Fuel.objects.filter(pk__in={m.fuel_id for m in meters}))
+    for group, chosen in groups:
+        for pid in sorted({m.property_id for m in chosen}):
+            prop = next(m.property for m in chosen if m.property_id == pid)
+            if not places.keep(prop, request.GET, request.user):
+                continue
+            y = carbon.summarise([m for m in chosen if m.property_id == pid], year, carbon.floor_area(prop), settings)
+            if not y.fuels:
+                continue
+            count = carbon.people(prop, year)
+            by_fuel = {f.fuel.pk: f.kwh for f in y.fuels}
+            rows.append([prop.reference, prop.name, group, y.area, *[by_fuel.get(f.pk) for f in fuels], y.kwh,
+                         y.intensity, count, carbon.per_person(y, count), y.scope1, y.scope2, y.scope3, y.total,
+                         y.carbon_m2, y.cost, "Yes" if y.complete else "No", "Yes" if y.estimated else "No",
+                         y.factor_set.year if y.factor_set else None])
+    columns = [Col("Asset reference", "text"), Col("Name", "text"), Col("Group", "text"),
+               Col("Floor area m²", "number"),
+               *[Col(f"{f.name} ({'m³' if f.kind == Fuel.Kind.WATER else 'kWh'})", "number") for f in fuels],
+               Col("Energy kWh", "number"), Col("kWh/m²", "number"), Col("People", "number"),
+               Col("kWh per person", "number"), Col("Scope 1 t CO2e", "number"), Col("Scope 2 t CO2e", "number"),
+               Col("Scope 3 t CO2e", "number"), Col("Total t CO2e", "number"), Col("kg CO2e/m² (scopes 1 and 2)",
+                                                                                    "number"),
+               Col("Cost £", "money"), Col("Whole year", "text"), Col("Includes estimates", "text"),
+               Col("Factors year", "number")]
+    title = f"Energy and carbon {carbon.year_label(year)}"
+    if request.GET.get("format") == "csv":
+        return csv_response(title, columns, rows)
+    return xlsx_response(title, columns, rows, totals=True)

@@ -38,6 +38,21 @@ Record use in either of two ways for each meter:
 
 Use that spans two financial years is shared between them by days.
 
+### Importing meters and use
+
+Administrators can import many meters, or a month's or quarter's use for every meter, at once: **Import**, then
+**Meters and energy use**. The workbook has two sheets, and either can be left out:
+
+- **Meters:** meter point or serial number, asset reference, fuel, name, kind, who pays, supplier, account and
+  dates. A number PHAEMA already has updates that meter.
+- **Energy use:** meter point or serial number, from, to, quantity in the meter's unit, cost excluding VAT,
+  source and whether it is estimated. A row with the same meter and dates updates that period.
+
+As with every import, choose **Try it first** to see what would happen, with the totals of quantity and cost to
+check against the bill or the supplier's file, before importing for real. A supplier's or energy bureau's file in
+its own layout can be matched to PHAEMA's columns when you upload it. A period that overlaps use already recorded
+for the meter is flagged, so nothing is counted twice.
+
 ## How emissions are worked out
 
 - **Conversion factors.** Each financial year uses the government's factors for the calendar year it starts in (the
@@ -52,6 +67,7 @@ Use that spans two financial years is shared between them by days.
 - **Electricity at the grid average** (location-based), as the Welsh public sector net zero guide and the LGA's
   greenhouse gas accounting tool expect. A green tariff does not change the figure.
 - **Energy used** is the energy bought in, plus electricity generated on site less any exported.
+- **Per person** uses each occupier's latest headcount on or before 31 March, from **Space and occupiers**.
 - **Per square metre** uses the property's gross internal area (or IPMS 2, on the council's chosen basis), or its
   net area if that is all there is. kg CO2e per square metre counts scopes 1 and 2.
 - **Fuel in litres or tonnes.** Fuels are set up in kWh. If the council's bills for oil or pellets are in litres or
@@ -74,6 +90,12 @@ settings**. Meters the council pays and recharges are counted.
   settings**);
 - the properties with the highest energy use per square metre;
 - **gaps in the data:** meters with nothing recorded in the last 90 days, and buildings in use with no meters.
+
+**Download each property's figures** gives the year's figures for every property with meters, in Excel or CSV:
+floor area, each fuel, kWh, kWh/m², people and kWh per person, tonnes CO2e by scope, kg CO2e/m², cost, and whether
+the year is complete or includes estimates, with let buildings where the tenant pays as their own group. The
+dashboard's **Energy and carbon** panel shows meters with nothing recorded in 90 days, and buildings with no
+meters.
 
 Figures marked **part year** do not cover every day of the year for every fuel; **includes estimates** means some
 use came from estimated bills or readings.

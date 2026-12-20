@@ -151,6 +151,23 @@ def estate(start, settings=None):
     }
 
 
+def people(prop, start):
+    """People based in the property at the end of the financial year: each occupier's latest headcount on or before
+    31 March, in the property and its parts. None when no headcount is recorded."""
+    from apps.space.models import Headcount
+
+    _begin, end = year_bounds(start)
+    ids = {prop.pk, *prop._descendant_ids()}
+    latest = {}
+    for h in Headcount.objects.filter(building_id__in=ids, counted_on__lte=end).order_by("counted_on"):
+        latest[(h.building_id, h.occupier_id)] = h.people
+    return sum(latest.values()) if latest else None
+
+
+def per_person(year, count):
+    return _q(year.kwh / count, "1") if count and year.kwh else None
+
+
 def gaps(on=None, days=90):
     """Meters in use with nothing recorded in the last `days` days."""
     on = on or date.today()

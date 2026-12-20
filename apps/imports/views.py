@@ -34,7 +34,7 @@ def _available(user):
     needs = {"receipts": settings.rent_ledger_enabled, "expenditure": settings.service_charges_enabled,
              "maintenance": settings.maintenance_enabled,
              "condition_surveys": settings.maintenance_enabled, "valuations": settings.valuation_enabled,
-             "reinstatement": settings.valuation_enabled}
+             "reinstatement": settings.valuation_enabled, "energy": settings.energy_enabled}
     found = [wb for wb in WORKBOOKS.values() if needs.get(wb.key, True)]
     if is_administrator(user):
         return found

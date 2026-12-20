@@ -10,18 +10,19 @@
 
 <h2 class="govuk-heading-l">{% translate "Year by year" %}</h2>
 {% if years %}<table class="govuk-table">
-  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">{% translate "Financial year" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "kWh" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "kWh/m²" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "t CO2e (scopes 1, 2, 3)" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "kg CO2e/m²" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Water m³" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Cost" %}</th></tr></thead>
-  <tbody class="govuk-table__body">{% for y in years %}<tr class="govuk-table__row">
+  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">{% translate "Financial year" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "kWh" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "kWh/m²" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "kWh per person" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "t CO2e (scopes 1, 2, 3)" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "kg CO2e/m²" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Water m³" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Cost" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for y, people, per_person in years %}<tr class="govuk-table__row">
     <th scope="row" class="govuk-table__header">{{ y.label }}{% if not y.complete %}<br><span class="govuk-body-s">{% translate "part year" %}</span>{% endif %}{% if y.estimated %}<br><span class="govuk-body-s">{% translate "includes estimates" %}</span>{% endif %}</th>
     <td class="govuk-table__cell govuk-table__cell--numeric">{{ y.kwh|floatformat:0|intcomma }}<br><span class="govuk-body-s">{% for f in y.fuels %}{% if f.fuel.kind != "water" %}{{ f.fuel.name }} {{ f.kwh|floatformat:0|intcomma }}{% if not forloop.last %}<br>{% endif %}{% endif %}{% endfor %}</span></td>
     <td class="govuk-table__cell govuk-table__cell--numeric">{{ y.intensity|default:"–" }}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{% if per_person %}{{ per_person|floatformat:0|intcomma }}<br><span class="govuk-body-s">{% blocktranslate count n=people %}{{ n }} person{% plural %}{{ n }} people{% endblocktranslate %}</span>{% else %}–{% endif %}</td>
     <td class="govuk-table__cell govuk-table__cell--numeric">{{ y.scope1|floatformat:1 }} · {{ y.scope2|floatformat:1 }} · {{ y.scope3|floatformat:1 }}</td>
     <td class="govuk-table__cell govuk-table__cell--numeric">{{ y.carbon_m2|default:"–" }}</td>
     <td class="govuk-table__cell govuk-table__cell--numeric">{{ y.water|floatformat:0|intcomma }}</td>
     <td class="govuk-table__cell govuk-table__cell--numeric">£{{ y.cost|floatformat:0|intcomma }}</td>
   </tr>{% endfor %}</tbody>
 </table>
-<p class="govuk-body-s">{% translate "kg CO2e/m² counts scopes 1 and 2. Meters the tenant pays for directly, and sub-meters, are not counted here." %}</p>
+<p class="govuk-body-s">{% translate "kg CO2e/m² counts scopes 1 and 2. Per person uses each occupier's latest headcount at 31 March (Space and occupiers). Meters the tenant pays for directly, and sub-meters, are not counted here." %}</p>
 {% else %}<p class="govuk-body">{% translate "No energy use recorded yet." %}</p>{% endif %}
 
 <h2 class="govuk-heading-l">{% translate "Meters" %}</h2>

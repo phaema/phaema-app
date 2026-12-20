@@ -132,6 +132,10 @@ def _estate(request):
         from apps.compliance.energy import below_minimum
 
         context["compliance"]["below_minimum"] = len(below_minimum())
+    if access.can_use(request.user, "energy", settings):
+        from apps.energy import carbon
+
+        context["energy"] = {"gaps": len(carbon.gaps()), "no_meters": len(carbon.buildings_without_meters())}
     service = access.scope(request.user, "servicecharges", settings)
     if service:
         from apps.servicecharges.deadlines import upcoming
