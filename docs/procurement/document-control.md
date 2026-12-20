@@ -7,7 +7,7 @@ it was last reviewed and when it is next due. The full change history of every d
 **Owner of all documents:** the PHAEMA maintainer (stuart@phaema.co.uk). **Describes:** PHAEMA
 [1.0.0-beta.2](https://github.com/phaema/phaema-app/releases/tag/V1.0.0-beta.2) (tag `V1.0.0-beta.2`). **Reviewed:**
 all documents below on 17 December 2026, except the accessibility statement (27 November 2026), which a council completes after
-its own check. **Next review:** at each release, and whenever a change to PHAEMA makes a document wrong.
+its own check, and the corporate landlord document (first published 20 December 2026). **Next review:** at each release, and whenever a change to PHAEMA makes a document wrong.
 
 A document taken from a release (the files at the tag, or the release's source zip) describes exactly that release.
 A document read on `main` describes the latest development work, which may include changes not yet released.
@@ -16,7 +16,7 @@ A document read on `main` describes the latest development work, which may inclu
 
 | Document | First published | Last changed | Audience |
 | --- | --- | --- | --- |
-| [Pack index](README.md) | 26 November 2026 | 16 December 2026 | Everyone |
+| [Pack index](README.md) | 26 November 2026 | 20 December 2026 | Everyone |
 | [Technical assurance summary](assurance-summary.md) | 3 December 2026 | 17 December 2026 | IT security, procurement |
 | [Responsibility matrix](responsibility-matrix.md) | 3 December 2026 | 3 December 2026 | IT, procurement, hosting supplier |
 | [Assurance-status register](assurance-register.md) | 3 December 2026 | 17 December 2026 | IT security, risk owners |
@@ -29,7 +29,8 @@ A document read on `main` describes the latest development work, which may inclu
 | [Retention schedule](retention-schedule.md) | 26 November 2026 | 17 December 2026 | Records manager |
 | [Accessibility statement](accessibility-statement.md) | 26 November 2026 | 27 November 2026 | Digital or web team |
 | [PHAEMA and local government reorganisation](local-government-reorganisation.md) | 16 December 2026 | 17 December 2026 | LGR digital and estates leads, procurement, IT security |
-| This page | 3 December 2026 | 17 December 2026 | Everyone |
+| [PHAEMA and the corporate landlord model](corporate-landlord-model.md) | 20 December 2026 | 20 December 2026 | Heads of estates or property, service and finance leads |
+| This page | 3 December 2026 | 20 December 2026 | Everyone |
 
 ## Technical guides
 

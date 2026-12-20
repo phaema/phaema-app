@@ -40,6 +40,7 @@ LINKS = {
     "matrix": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/responsibility-matrix.md",
     "governance": "https://github.com/phaema/phaema-app/blob/main/GOVERNANCE.md",
     "lgr": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/local-government-reorganisation.md",
+    "corporate": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/corporate-landlord-model.md",
 }
 
 PILOT_SUBJECT = "PHAEMA pilot council"
@@ -664,6 +665,13 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
       </div>
       <div class="cta"><a class="button button--quiet" href="__LGR_URL__">PHAEMA and reorganisation</a></div>
     </div>
+    <div class="panel panel--link">
+      <div>
+        <h3>A corporate landlord model</h3>
+        <p>When a council holds its buildings centrally, services become occupiers. In PHAEMA each department sees its own buildings, keeps headcount and use figures up to date, reports repairs and asks for space, and the estates team sees what property costs each service. The finance system still holds budgets and recharges.</p>
+      </div>
+      <div class="cta"><a class="button button--quiet" href="__CORPORATE_URL__">PHAEMA and the corporate landlord model</a></div>
+    </div>
   </div>
 
   <div class="tint-band"><div class="wrap section">
@@ -751,6 +759,13 @@ __BRINGS__
     <h2>Who it is for</h2>
     <div class="four who">
 __WHO_FOR__
+    </div>
+    <div class="panel panel--link">
+      <div>
+        <h3>Running a corporate landlord model?</h3>
+        <p>PHAEMA treats each department as an occupier of the council's buildings: one estate record, who occupies what, departments' own view with requests that open a case, and each service's share of running costs. The procurement pack sets out each part of the model, nine set-up steps and what stays in other systems.</p>
+      </div>
+      <div class="cta"><a class="button button--quiet" href="__CORPORATE_URL__">PHAEMA and the corporate landlord model</a></div>
     </div>
   </div></div>
   <div class="wrap section">
@@ -1397,6 +1412,7 @@ def build(artifact=False):
             .replace("__SECURITY_LINK__", link("security", "Security policy"))
             .replace("__PROCUREMENT_LINK__", link("procurement", "Procurement and assurance pack"))
             .replace("__LGR_URL__", esc(LINKS["lgr"]))
+            .replace("__CORPORATE_URL__", esc(LINKS["corporate"]))
             .replace("__TECH_LINK__", link("technical_manual", "Technical manual"))
             .replace("__EMAIL_LINK__", f'<a href="mailto:{esc(LINKS["contact"])}">{esc(LINKS["contact"])}</a>'
                      if LINKS["contact"] else link("new_issue", "the project"))
