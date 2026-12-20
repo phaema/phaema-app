@@ -75,6 +75,7 @@ INSTALLED_APPS = [
     "apps.projects",
     "apps.strategy",
     "apps.space",
+    "apps.energy",
     "apps.portal",
 ]
 

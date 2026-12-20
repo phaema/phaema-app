@@ -91,6 +91,10 @@ class ModuleSettings(models.Model):
         _("space and costing"), default=False,
         help_text=_("Record which departments and outside organisations occupy each building, floor and room, "
                     "headcount and public use. Supports One Public Estate sharing."))
+    energy_enabled = models.BooleanField(
+        _("energy and carbon"), default=False,
+        help_text=_("Record the meters on each building and the energy and water they use, and work out carbon "
+                    "emissions with the government's conversion factors."))
     space_costing_enabled = models.BooleanField(
         _("space and costing: show costs"), default=False,
         help_text=_("Also share each building's costs between its occupiers. Needs space and costing on."))
@@ -390,7 +394,8 @@ class AccessArea(models.Model):
     MODULES = [("ledger", _("Rent ledger")), ("servicecharges", _("Service charges")),
                ("maintenance", _("Maintenance")), ("compliance", _("Compliance")),
                ("valuations", _("Asset valuation")), ("space", _("Space and costing")),
-               ("spacecosts", _("Space costs: costs by occupier")), ("assistant", _("AI assistant"))]
+               ("spacecosts", _("Space costs: costs by occupier")), ("assistant", _("AI assistant")),
+               ("energy", _("Energy and carbon"))]
 
     code = models.SlugField(_("code"), max_length=30, unique=True)
     name = models.CharField(_("name"), max_length=60)

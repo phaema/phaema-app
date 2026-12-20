@@ -23,6 +23,15 @@ Run `python manage.py migrate` after every update; the installer's update script
   recorded as a new certificate type. Display Energy Certificates for council-occupied buildings over 250 m² are
   listed by status and rating. Both download to Excel or CSV; the dashboard shows lettings below E. The first stage
   of energy and carbon recording.
+- Energy and carbon (new optional module, off by default; access area "Energy and carbon"). Record the meters on each
+  building (electricity, gas, oil, LPG, wood pellets, heat networks, water, solar generation and export), with who
+  pays and whether each is a sub-meter, and their use from bills, estimates or meter readings (use between readings
+  is worked out). Emissions are worked out by scope with the government's conversion factors, at the grid average
+  for electricity; an administrator imports each year's factors from the government's flat file, or enters them by
+  hand. Each building's page shows kWh, kWh/m², tonnes and kg CO2e/m², water and cost year by year; the estate page
+  shows the council's totals by scope and fuel, year by year against a baseline year, the highest energy use per
+  square metre, let buildings where the tenant pays as a separate group, and gaps in the data. Demonstration data
+  uses illustrative factors, not the published values.
 
 ### Fixed
 - The email that gives someone their test site sign-in now says the site has four demonstration districts, not two.

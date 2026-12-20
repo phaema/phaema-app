@@ -20,7 +20,7 @@ CONTRIBUTORS = "Contributors"
 VIEWERS = "Viewers"
 ROLES = (ADMINISTRATORS, SURVEYORS, CONTRIBUTORS, VIEWERS)
 
-PHAEMA_APPS = ("core", "connectors", "properties", "leases", "ledger", "servicecharges", "cases", "maintenance", "compliance", "valuations", "documents", "projects", "strategy", "space")
+PHAEMA_APPS = ("core", "connectors", "properties", "leases", "ledger", "servicecharges", "cases", "maintenance", "compliance", "valuations", "documents", "projects", "strategy", "space", "energy")
 
 # Permissions held by each role, as "app_label.codename". Object-level rules (only your
 # own properties) are applied on top of these by can_edit().
@@ -58,6 +58,10 @@ SURVEYOR_PERMISSIONS = {
     "space.add_buildingcost", "space.change_buildingcost", "space.delete_buildingcost",
     "space.add_costsharing", "space.change_costsharing",
     "space.add_fixedshare", "space.change_fixedshare", "space.delete_fixedshare",
+    # Energy and carbon: surveyors with the module open (for example energy officers) record meters and use.
+    "energy.add_meter", "energy.change_meter",
+    "energy.add_meterreading", "energy.change_meterreading", "energy.delete_meterreading",
+    "energy.add_consumption", "energy.change_consumption", "energy.delete_consumption",
 }
 ADMIN_EXTRA = {
     "auth.view_user", "auth.add_user", "auth.change_user",

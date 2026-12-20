@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Conversion factors" %}{% endblock %}
+{% block help_page %}energy{% endblock %}
+{% block breadcrumbs %}<nav class="govuk-breadcrumbs" aria-label="Breadcrumb"><ol class="govuk-breadcrumbs__list"><li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'energy:home' %}">{% translate "Energy and carbon" %}</a></li></ol></nav>{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{% translate "Conversion factors" %}</h1>
+<p class="govuk-body">{% blocktranslate %}PHAEMA works out emissions with the UK Government's greenhouse gas conversion factors for company reporting, which the Department for Energy Security and Net Zero publishes each June under the Open Government Licence. Each financial year uses the factors for the calendar year it starts in, or the latest earlier year here.{% endblocktranslate %}</p>
+<p class="govuk-body">{% blocktranslate %}Download the year's <strong>flat file</strong> (Excel) from GOV.UK ("Greenhouse gas reporting: conversion factors"), then import it here. PHAEMA finds each fuel's factors and says which it could not find; enter those by hand, and check the figures against the government's tables.{% endblocktranslate %}</p>
+
+{% if result %}<div class="govuk-notification-banner govuk-notification-banner--success" role="alert"><div class="govuk-notification-banner__content">
+  <p class="govuk-notification-banner__heading">{% blocktranslate with y=result.factor_set.year n=result.rows %}{{ y }} factors imported from {{ n }} rows.{% endblocktranslate %}</p>
+  <p class="govuk-body">{% translate "Found:" %} {% for fuel, part in result.found %}{{ fuel.name }} ({{ part }}){% if not forloop.last %}; {% endif %}{% endfor %}</p>
+  {% if result.missing %}<p class="govuk-body"><strong>{% translate "Not found, enter by hand:" %}</strong> {% for fuel, part in result.missing %}{{ fuel.name }} ({{ part }}){% if not forloop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+</div></div>{% endif %}
+
+{% include "core/_form_errors.html" %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+  {% for field in form %}{% include "core/_field.html" %}{% endfor %}
+  <button class="govuk-button" data-module="govuk-button">{% translate "Import" %}</button>
+</form>
+<p class="govuk-body-s"><a class="govuk-link" href="{% url 'admin:energy_factorset_add' %}">{% translate "Enter a year's factors by hand" %}</a> · <a class="govuk-link" href="{% url 'admin:energy_fuel_changelist' %}">{% translate "Fuels, units and kWh per litre or tonne" %}</a></p>
+
+{% for s in sets %}<h2 class="govuk-heading-m">{{ s.year }}</h2>
+<p class="govuk-body-s">{{ s.source }}{% if s.published_on %}, {% translate "published" %} {{ s.published_on|date:"j F Y" }}{% endif %}. <a class="govuk-link" href="{% url 'admin:energy_factorset_change' s.pk %}">{% translate "Check or change" %}</a></p>
+{% if s.notes %}<p class="govuk-body-s">{{ s.notes }}</p>{% endif %}
+<table class="govuk-table"><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">{% translate "Fuel" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Direct" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Transmission and distribution" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Well-to-tank" %}</th></tr></thead>
+<tbody class="govuk-table__body">{% for f in s.factors.all %}<tr class="govuk-table__row"><th scope="row" class="govuk-table__header">{{ f.fuel.name }} <span class="govuk-body-s">(kg CO2e/{% if f.fuel.kind == "water" %}m³{% else %}kWh{% endif %})</span></th><td class="govuk-table__cell govuk-table__cell--numeric">{{ f.direct }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ f.transmission }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ f.well_to_tank }}</td></tr>{% endfor %}</tbody></table>
+{% empty %}<p class="govuk-body">{% translate "No conversion factors yet." %}</p>{% endfor %}
+{% endblock %}
