@@ -44,7 +44,8 @@ Use that spans two financial years is shared between them by days.
   year covering most of it), or the latest earlier year PHAEMA has. An administrator imports them once a year from
   **Energy and carbon**, **Conversion factors**: download the year's **flat file** from GOV.UK ("Greenhouse gas
   reporting: conversion factors") and import it. PHAEMA finds each fuel's factors and lists any it could not find, to
-  enter by hand. Check the figures against the government's tables.
+  enter by hand. Check the figures against the government's tables. Importing a year again, with **Replace** ticked,
+  removes every figure and note that year had first, including any entered by hand, so enter those again.
 - **Scopes.** Fuels burnt on site are scope 1; electricity and heat bought in are scope 2; the transmission and
   distribution losses and the "well-to-tank" emissions of producing fuels, and water supply and treatment, are
   scope 3.

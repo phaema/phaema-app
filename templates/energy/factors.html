@@ -5,7 +5,7 @@
 {% block content %}
 <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{% translate "Conversion factors" %}</h1>
 <p class="govuk-body">{% blocktranslate %}PHAEMA works out emissions with the UK Government's greenhouse gas conversion factors for company reporting, which the Department for Energy Security and Net Zero publishes each June under the Open Government Licence. Each financial year uses the factors for the calendar year it starts in, or the latest earlier year here.{% endblocktranslate %}</p>
-<p class="govuk-body">{% blocktranslate %}Download the year's <strong>flat file</strong> (Excel) from GOV.UK ("Greenhouse gas reporting: conversion factors"), then import it here. PHAEMA finds each fuel's factors and says which it could not find; enter those by hand, and check the figures against the government's tables.{% endblocktranslate %}</p>
+<p class="govuk-body">{% blocktranslate %}Download the year's <strong>flat file</strong> (Excel) from GOV.UK ("Greenhouse gas reporting: conversion factors"), then import it here. PHAEMA finds each fuel's factors and says which it could not find; enter those by hand, and check the figures against the government's tables. Replacing a year removes all its old figures and notes first, including any entered by hand.{% endblocktranslate %}</p>
 
 {% if result %}<div class="govuk-notification-banner govuk-notification-banner--success" role="alert"><div class="govuk-notification-banner__content">
   <p class="govuk-notification-banner__heading">{% blocktranslate with y=result.factor_set.year n=result.rows %}{{ y }} factors imported from {{ n }} rows.{% endblocktranslate %}</p>
