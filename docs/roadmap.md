@@ -42,7 +42,8 @@ PHAEMA is in beta (1.0.0-beta.2, released 17 December 2026). The first eight wee
 | 17 December 2026 | Release 1.0.0-beta.2 published: demonstration data fix, weekly OWASP ZAP scan, e-learning page protections, and the AI assistant's first two stages, switched off | Done |
 | 19 December 2026 | Reinstatement costs for buildings insurance: a figure for each building or unit, indexed each year, full assessments flagged when due, a schedule for the insurer and each recharged lease's share | Done |
 | 20 December 2026 | Energy certificates: lettings checked against the minimum energy efficiency standards (E now, B planned from 2031 for let buildings over 1,000 m²), exemptions, and Display Energy Certificates for council-occupied buildings; the first stage of energy and carbon | Done |
-| Beta | Energy and carbon recording (see below) | In development |
+| 20 December 2026 | Energy and carbon, first part: meters, energy and water use from bills and readings, emissions by scope with the government's conversion factors (imported each year), building and estate figures year by year against a baseline | Done |
+| Beta | Energy and carbon, second part: supplier file imports, targets, energy-saving works, Welsh and LGA exports (see below) | In development |
 | Beta | Find a pilot council; beta checklist (single sign-on and Microsoft 365 on a real account, a clean install by someone following only the guide, a finance officer's check); Welsh reviewed by a qualified translator | In progress |
 | Before 1.0 | A live council; CREST penetration test; independent accessibility audit; single sign-on on a live council tenant; a second maintainer or support partner | Planned |
 | With a pilot council | Optional AI assistant for staff (see below) | First two stages in testing, switched off |
@@ -98,10 +99,11 @@ carbon", with its own access area.
 
 - **Energy certificates (built, 20 December 2026):** lettings against the minimum energy efficiency standards, with
   exemptions, and Display Energy Certificates for council-occupied buildings.
-- **Recording and reporting:** meters for electricity, gas, oil, heat networks, water and on-site generation;
-  monthly or period figures from bills, readings or supplier files, with trial-run imports; carbon worked out with
-  the government's yearly conversion factors, by scope, location-based; energy and carbon per square metre and per
-  person, year on year, for each building and the estate; data gaps shown.
+- **Recording and reporting (built, 20 December 2026):** meters for electricity, gas, oil, heat networks, water and
+  on-site generation; figures from bills or meter readings; carbon worked out with the government's yearly
+  conversion factors, by scope, location-based; energy and carbon per square metre, year on year, for each building
+  and the estate, against a baseline year; data gaps shown. Still to come: supplier and bureau files imported with
+  trial runs, an Excel export, figures per person, and dashboard lines.
 - **Targets and action:** the council's baseline and target, with progress against them; a register of energy-saving
   works with expected and checked savings, linked to projects and repair jobs; departments can see their buildings'
   figures and enter meter readings, if the council chooses; exports for the Welsh public sector net zero return and

@@ -80,6 +80,7 @@ urlpatterns = [
     path("compliance/", include("apps.compliance.urls")),
     path("valuations/", include("apps.valuations.urls")),
     path("space/", include("apps.space.urls")),
+    path("energy/", include("apps.energy.urls")),
     path("occupier/", include("apps.space.liaison_urls")),
     path("tenant/", include("apps.portal.urls")),
     path("contractor/", include("apps.maintenance.contractor_urls")),

@@ -343,7 +343,8 @@ ROADMAP = [
         "Fixing what testing finds, and preparing for an independent penetration test and accessibility audit",
         "A pilot of the tenant portal with a few tenants",
         "Energy and carbon recording: energy use and carbon for each building, progress against the council's "
-        "targets, and its energy-saving works (in development; energy certificate checks are built)",
+        "targets, and its energy-saving works (in development: energy certificate checks, meters, energy use and "
+        "emissions are built)",
     ]),
     ("next", "Next: connectors", [
         "Ordnance Survey address, UPRN and EPC lookups",

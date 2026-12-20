@@ -39,7 +39,7 @@ class ModuleSettingsAdmin(admin.ModelAdmin):
         (None, {"fields": ["organisation_name", "brand_colour"]}),
         ("Modules", {"fields": ["rent_ledger_enabled", "service_charges_enabled", "maintenance_enabled",
                                 "compliance_enabled", "golden_thread_enabled", "valuation_enabled",
-                                "space_enabled", "space_costing_enabled", "department_costs_visible",
+                                "space_enabled", "space_costing_enabled", "department_costs_visible", "energy_enabled",
                                 "open_data_enabled"]}),
         ("Tenant portal", {"fields": ["tenant_portal_enabled", "portal_welcome"]}),
         ("Contractor portal", {"fields": ["contractor_portal_enabled"]}),

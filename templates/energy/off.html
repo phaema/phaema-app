@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Energy and carbon" %}{% endblock %}
+{% block help_page %}energy{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-l">{% translate "Energy and carbon is switched off" %}</h1>
+<p class="govuk-body">{% translate "Your council has not switched on the energy and carbon module in PHAEMA." %}</p>
+{% if is_administrator %}<p class="govuk-body">{% translate "To switch it on, go to Manage data, then Module settings, and tick Energy and carbon." %}</p>{% endif %}
+{% endblock %}

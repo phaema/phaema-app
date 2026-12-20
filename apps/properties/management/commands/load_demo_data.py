@@ -357,6 +357,9 @@ class Command(BaseCommand):
         from apps.space import demo as space_demo
 
         space_demo.load()
+        from apps.energy import demo as energy_demo
+
+        energy_demo.load()
         from apps.properties import demo_strategy
 
         demo_strategy.load()
@@ -437,7 +440,7 @@ class Command(BaseCommand):
             finance.save()
         finance.groups.add(Group.objects.get(name=SURVEYOR_ROLE))
         areas = {a.code: a for a in AccessArea.objects.all()}
-        plan = {username: ("estates", "maintenance", "valuation") for username in [*SURVEYORS, "demo.head"]}
+        plan = {username: ("estates", "maintenance", "valuation", "energy") for username in [*SURVEYORS, "demo.head"]}
         plan.update({"demo.legal": ("legal",), "demo.finance": ("finance",)})
         for user in User.objects.filter(username__in=plan):
             user.access_areas.set([areas[c] for c in plan[user.username] if c in areas])
@@ -509,6 +512,9 @@ class Command(BaseCommand):
         from apps.space import demo as space_demo
 
         space_demo.remove()
+        from apps.energy import demo as energy_demo
+
+        energy_demo.remove()
         from apps.strategy import demo as strategy_demo
 
         strategy_demo.remove()

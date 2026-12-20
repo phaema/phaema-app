@@ -21,7 +21,8 @@ from .roles import ADMINISTRATORS, SURVEYORS, role_of
 FLAGS = {"ledger": "rent_ledger_enabled", "servicecharges": "service_charges_enabled",
          "maintenance": "maintenance_enabled", "compliance": "compliance_enabled",
          "valuations": "valuation_enabled", "space": "space_enabled",
-         "spacecosts": "space_costing_enabled", "assistant": "ai_assistant_enabled"}
+         "spacecosts": "space_costing_enabled", "assistant": "ai_assistant_enabled",
+         "energy": "energy_enabled"}
 PATCH_MODULES = ("ledger", "servicecharges")
 
 
@@ -232,7 +233,7 @@ def can_see_rent(user, lease):
 # ------------------------------------------------------------------ the change log and reports
 
 APP_MODULES = {"ledger": "ledger", "servicecharges": "servicecharges", "maintenance": "maintenance",
-               "compliance": "compliance", "valuations": "valuations"}
+               "compliance": "compliance", "valuations": "valuations", "energy": "energy"}
 
 
 def hidden_apps(user):
