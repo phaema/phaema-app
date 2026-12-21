@@ -26,6 +26,14 @@ class EnergySettings(models.Model):
         _("include let buildings where the tenant pays in the council's totals"), default=False,
         help_text=_("Off: they are reported as a separate group (downstream leased assets), as the Welsh public "
                     "sector net zero guide and the GHG Protocol allow."))
+    departments_see_energy = models.BooleanField(
+        _("show departments their buildings' energy"), default=False,
+        help_text=_("Each department's property liaison and read-only contacts see the energy use and emissions of "
+                    "the buildings they occupy, on their own building page."))
+    departments_send_readings = models.BooleanField(
+        _("let departments send meter readings"), default=False,
+        help_text=_("Property liaisons can send a meter reading for their buildings from a phone. It counts at once; "
+                    "the building's managing surveyor checks it."))
 
     class Meta:
         verbose_name = _("energy and carbon settings")
@@ -191,6 +199,10 @@ class MeterReading(TimeStampedModel):
     notes = models.CharField(_("notes"), max_length=200, blank=True)
     entered_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
                                    related_name="+", verbose_name=_("entered by"))
+    from_department = models.BooleanField(_("sent by the department"), default=False)
+    checked_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+                                   related_name="+", verbose_name=_("checked by"))
+    checked_on = models.DateField(_("checked on"), null=True, blank=True)
 
     class Meta:
         ordering = ["meter", "-read_on"]

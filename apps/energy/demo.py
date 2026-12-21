@@ -117,6 +117,15 @@ def load(today=None):
             month = add_months(month, 1)
         readings.rebuild(meter)
     _targets_and_works(props, first)
+    settings.departments_see_energy = settings.departments_send_readings = True
+    settings.save()
+    civic = Meter.objects.filter(property=props["DM-S30"], fuel__code="electricity", kind="main").first()
+    if civic is not None:  # sent by a department from a phone, waiting for the managing surveyor to check it
+        from django.contrib.auth import get_user_model
+
+        sender = get_user_model().objects.filter(username="demo.liaison").first()  # made by the space demo
+        MeterReading.objects.create(meter=civic, read_on=today - timedelta(days=3), value=D("482115"),
+                                    from_department=True, entered_by=sender, notes=NOTE)
     return Meter.objects.count()
 
 

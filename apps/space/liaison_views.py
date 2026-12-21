@@ -82,6 +82,11 @@ def building(request, pk):
     ctx["use_figures"] = list(UseFigure.objects.filter(building=prop).select_related("measure")[:10])
     year = department.cost_year(prop)
     ctx["dept_costs"] = department.costs_for(request.user, prop, year)
+    from apps.energy import department as energy
+
+    if energy.shows_energy():
+        ctx["energy_years"] = energy.building_years(prop)
+    ctx["can_read_meters"] = bool(recordable) and energy.takes_readings() and bool(energy.meters(prop))
     return render(request, "space/liaison_building.html", ctx)
 
 
@@ -419,3 +424,56 @@ def confirmation(request, pk):
     return render(request, "space/confirmation.html", {
         "item": item, "may_act": may_act and item.needs_action,
         "can_open_space": can_use(request.user, "space")})
+
+
+@_contact_only
+def meter_reading(request, pk):
+    """A meter reading, sent from a phone while standing at the meter. Counts at once; the managing surveyor checks
+    it."""
+    from apps.energy import department as energy
+    from apps.energy import readings
+    from apps.energy.models import MeterReading
+
+    prop, _recordable = _own_building(request, pk)
+    if not energy.takes_readings():
+        raise Http404
+    meters = energy.meters(prop)
+    if not meters:
+        raise Http404
+    for m in meters:
+        m.last = m.readings.order_by("-read_on").first()
+    errors, value, chosen, read_on = [], "", "", date.today().isoformat()
+    if request.method == "POST":
+        chosen = request.POST.get("meter", "")
+        meter = next((m for m in meters if str(m.pk) == chosen), None)
+        value = request.POST.get("value", "").strip().replace(",", "")
+        read_on = request.POST.get("read_on", "").strip() or date.today().isoformat()
+        if meter is None:
+            errors.append(_("Choose the meter."))
+        try:
+            amount = Decimal(value)
+            if amount < 0:
+                raise InvalidOperation
+        except InvalidOperation:
+            errors.append(_("Enter the reading as a number."))
+        try:
+            day = date.fromisoformat(read_on)
+            if day > date.today():
+                errors.append(_("The date cannot be in the future."))
+        except ValueError:
+            errors.append(_("Enter the date the meter was read."))
+        if not errors and meter.readings.filter(read_on=day).exists():
+            errors.append(_("There is already a reading for that meter on that day."))
+        if not errors:
+            MeterReading.objects.create(meter=meter, read_on=day, value=amount, from_department=True,
+                                        entered_by=request.user, created_by=request.user,
+                                        notes=request.POST.get("notes", "").strip()[:200])
+            backwards = readings.rebuild(meter)
+            if backwards:
+                messages.success(request, _("Reading sent. It is lower than the one before, so your estates contact "
+                                            "will look at it."))
+            else:
+                messages.success(request, _("Reading sent."))
+            return redirect("occupier:meter-reading", pk=prop.pk)
+    return render(request, "space/liaison_meter_reading.html", {
+        "object": prop, "meters": meters, "errors": errors, "value": value, "chosen": chosen, "read_on": read_on})

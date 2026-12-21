@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block help_page %}occupier-contacts{% endblock %}
+{% block breadcrumbs %}<div class="govuk-breadcrumbs"><ol class="govuk-breadcrumbs__list">
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'occupier:home' %}">{% translate "Your buildings" %}</a></li>
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'occupier:building' object.pk %}">{{ object.name }}</a></li></ol></div>{% endblock %}
+{% block title %}{% translate "Send a meter reading" %}{% endblock %}
+{% block content %}
+{% if messages %}{% for m in messages %}<div class="govuk-notification-banner govuk-notification-banner--success" role="alert"><p class="govuk-body govuk-!-margin-bottom-0">{{ m }}</p></div>{% endfor %}{% endif %}
+{% if errors %}<div class="govuk-error-summary" role="alert" tabindex="-1"><h2 class="govuk-error-summary__title">{% translate "There is a problem" %}</h2><div class="govuk-error-summary__body"><ul class="govuk-list govuk-error-summary__list">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div></div>{% endif %}
+<span class="govuk-caption-l">{{ object.name }}</span>
+<h1 class="govuk-heading-l">{% translate "Send a meter reading" %}</h1>
+<p class="govuk-body">{% translate "Read the numbers on the meter's display, left to right, ignoring any red figures or figures after a decimal point." %}</p>
+<form method="post" novalidate>{% csrf_token %}
+  <div class="govuk-form-group"><label class="govuk-label" for="meter">{% translate "Meter" %}</label>
+    <select class="govuk-select" id="meter" name="meter">{% for m in meters %}<option value="{{ m.pk }}"{% if m.pk|stringformat:"d" == chosen %} selected{% endif %}>{{ m.fuel.name }}: {{ m.name }}{% if m.reference %} ({{ m.reference }}){% endif %}{% if m.last %}, {% blocktranslate with v=m.last.value|floatformat:0 d=m.last.read_on|date:"j M" %}last {{ v }} on {{ d }}{% endblocktranslate %}{% endif %}</option>{% endfor %}</select></div>
+  <div class="govuk-form-group"><label class="govuk-label govuk-label--m" for="value">{% translate "Reading" %}</label>
+    <input class="govuk-input govuk-input--width-10" id="value" name="value" type="text" inputmode="numeric" autocomplete="off" required value="{{ value }}"></div>
+  <div class="govuk-form-group"><label class="govuk-label" for="read_on">{% translate "Date read" %}</label>
+    <input class="govuk-input govuk-input--width-10" id="read_on" name="read_on" type="date" value="{{ read_on }}"></div>
+  <div class="govuk-form-group"><label class="govuk-label" for="notes">{% translate "Notes (optional)" %}</label>
+    <input class="govuk-input" id="notes" name="notes" type="text" maxlength="200"></div>
+  <button class="govuk-button" data-module="govuk-button">{% translate "Send reading" %}</button>
+</form>
+<p class="govuk-body-s">{% translate "The reading is used at once. Your estates contact checks it and may ask you about it." %}</p>
+{% endblock %}

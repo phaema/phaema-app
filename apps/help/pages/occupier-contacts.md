@@ -82,6 +82,16 @@ total with notional rent, and the cost per square metre and per person, without 
 rent is what the space would let for: the cost of holding it, not money paid. The council does not charge
 departments through PHAEMA.
 
+## Energy and meter readings
+
+If your council uses PHAEMA's energy and carbon records and has chosen to share them, your building page shows the
+whole building's energy use, energy per square metre and carbon emissions for the last three years.
+
+If your council has asked departments to read meters, **Send a meter reading** on your building page takes you to a
+short form, easy to fill in on a phone while standing at the meter: choose the meter, type the numbers on its
+display (left to right, ignoring red figures and anything after a decimal point) and the date. The reading counts at
+once; your estates contact checks it and may ask you about it.
+
 ## Making a request
 
 Property liaisons can choose **Make a request** on a building page to ask the estates team for more space, to give

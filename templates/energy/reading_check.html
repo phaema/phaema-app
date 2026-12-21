@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block title %}{% translate "Check a meter reading" %}{% endblock %}
+{% block help_page %}energy{% endblock %}
+{% block content %}
+<span class="govuk-caption-l">{{ reading.meter.property.reference }} {{ reading.meter.property.name }}</span>
+<h1 class="govuk-heading-l">{% translate "Check a meter reading from a department" %}</h1>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Meter" %}</dt><dd class="govuk-summary-list__value">{{ reading.meter.fuel.name }}: {{ reading.meter.name }}{% if reading.meter.reference %} ({{ reading.meter.reference }}){% endif %}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Reading" %}</dt><dd class="govuk-summary-list__value">{{ reading.value|floatformat:0|intcomma }}, {{ reading.read_on|date:"j F Y" }}{% if reading.notes %}<br><span class="govuk-body-s">{{ reading.notes }}</span>{% endif %}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Reading before" %}</dt><dd class="govuk-summary-list__value">{% if earlier %}{{ earlier.value|floatformat:0|intcomma }}, {{ earlier.read_on|date:"j F Y" }}<br><span class="govuk-body-s">{% if used >= 0 %}{% blocktranslate with u=used|floatformat:0|intcomma unit=reading.meter.fuel.get_unit_display %}{{ u }} {{ unit }} used between them{% endblocktranslate %}{% else %}<strong>{% translate "Lower than the reading before: no use is worked out for the period." %}</strong>{% endif %}</span>{% else %}{% translate "No earlier reading" %}{% endif %}</dd></div>
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Sent by" %}</dt><dd class="govuk-summary-list__value">{{ reading.entered_by.get_full_name|default:reading.entered_by.username }}{% if reading.entered_by.email %}, <a class="govuk-link" href="mailto:{{ reading.entered_by.email }}">{{ reading.entered_by.email }}</a>{% endif %}</dd></div>
+</dl>
+{% if reading.checked_on %}<p class="govuk-body">{% blocktranslate with who=reading.checked_by.get_full_name d=reading.checked_on|date:"j F Y" %}Checked by {{ who }} on {{ d }}.{% endblocktranslate %}</p>
+{% else %}<form method="post" class="govuk-button-group">{% csrf_token %}<button class="govuk-button" data-module="govuk-button" name="action" value="check">{% translate "Mark as checked" %}</button><button class="govuk-button govuk-button--warning" data-module="govuk-button" name="action" value="remove">{% translate "Remove the reading" %}</button></form>
+<p class="govuk-body-s">{% translate "The reading is already in use. If it looks wrong, contact the person who sent it, or remove it." %}</p>{% endif %}
+{% endblock %}

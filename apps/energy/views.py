@@ -5,6 +5,7 @@ from datetime import date
 
 from django import forms
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -414,3 +415,72 @@ def works(request):
         "kinds": EnergyMeasure.Kind.choices, "status": get.get("status", ""), "kind": get.get("kind", ""),
         "place_filters": places.filters(get), "filtered": bool(set(get) & {"status", "kind", "building", "surveyor"}),
     })
+
+
+# ------------------------------------------------------------------ annual returns
+
+@energy_view
+def welsh_return(request):
+    from django.http import HttpResponse
+
+    from . import returns
+
+    year = _year(request.GET, carbon.last_complete_year())
+    response = HttpResponse(returns.welsh_workbook(year), content_type="application/vnd.openxmlformats-"
+                                                                       "officedocument.spreadsheetml.sheet")
+    response["Content-Disposition"] = f'attachment; filename="welsh-net-zero-return-{carbon.year_label(year)}.xlsx"'
+    return response
+
+
+@energy_view
+def lga_return(request):
+    from collections import namedtuple
+
+    from apps.reports.export import csv_response, xlsx_response
+
+    from . import returns
+
+    Col = namedtuple("Col", "label type")
+    year = _year(request.GET, carbon.last_complete_year())
+    summary, rows = returns.lga_rows(year)
+    columns = [Col("Scope", "text"), Col("Source", "text"), Col("Activity", "number"), Col("Unit", "text"),
+               Col("Tonnes CO2e", "number")]
+    data = [list(r) for r in rows]
+    data.append(["Factors", f"{summary.factor_set.year} set" if summary.factor_set else "None", None, "", None])
+    title = f"Buildings emissions for the LGA tool {carbon.year_label(year)}"
+    if request.GET.get("format") == "csv":
+        return csv_response(title, columns, data)
+    return xlsx_response(title, columns, data)
+
+
+# ------------------------------------------------------------------ readings sent by departments
+
+@login_required
+def reading_check(request, pk):
+    """The managing surveyor (or an administrator) looks at a reading a department sent and marks it checked.
+    Works without the energy access area, since the surveyor of the building is the one who checks."""
+    from django.http import Http404
+
+    from apps.core.access import can_use
+
+    reading = get_object_or_404(MeterReading.objects.select_related("meter__property", "meter__fuel", "entered_by"),
+                                pk=pk, from_department=True)
+    prop = reading.meter.property
+    if not (is_administrator(request.user) or prop.managing_surveyor_id == request.user.pk):
+        raise Http404
+    if request.method == "POST":
+        if request.POST.get("action") == "remove":
+            meter = reading.meter
+            reading.delete()
+            readings.rebuild(meter)
+            messages.success(request, _("Reading removed."))
+        else:
+            reading.checked_by, reading.checked_on = request.user, date.today()
+            reading.save(update_fields=["checked_by", "checked_on", "updated_at"])
+            messages.success(request, _("Reading marked as checked."))
+        if can_use(request.user, "energy"):
+            return redirect("energy:property", pk=prop.pk)
+        return redirect(prop.get_absolute_url())
+    earlier = reading.meter.readings.filter(read_on__lt=reading.read_on).order_by("-read_on").first()
+    return render(request, "energy/reading_check.html", {"reading": reading, "earlier": earlier,
+                                                         "used": reading.value - earlier.value if earlier else None})

@@ -42,6 +42,13 @@ Run `python manage.py migrate` after every update; the installer's update script
   (kind, status from idea to checked, cost, funding, expected savings, project or job), with the meters' year before
   and year after compared once a year has passed, and a list of all works with an Excel download. The annual health
   check's report includes an energy and carbon section.
+- Energy and carbon: annual returns. A workbook laid out like the Welsh Government's net zero reporting template
+  (site information, grid electricity, heat and fuels, water, renewables) for each property with meters, with data
+  tiers and suggested ownership categories; and the year by scope and fuel for the LGA greenhouse gas accounting
+  tool. Departments: if the council chooses, property liaisons and read-only contacts see their buildings' energy
+  and emissions, and liaisons send meter readings from a phone, which count at once and are checked by the
+  building's managing surveyor (My work). Readings add no use for a period already covered by a bill, supplier's
+  file or estimate, so nothing is counted twice.
 
 ### Fixed
 - Energy and carbon: importing a year's conversion factors again (Replace) now clears that year's old figures and
