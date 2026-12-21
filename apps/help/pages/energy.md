@@ -74,6 +74,29 @@ for the meter is flagged, so nothing is counted twice.
   tonnes, an administrator changes the fuel's unit and enters the kWh in each unit (gross calorific value) from the
   government's fuel properties table, under **Manage data**, **Fuels and utilities**.
 
+## Targets
+
+An administrator records the council's targets under **Energy and carbon**, **Targets** (in **Manage data**): a
+name, the baseline year, the target year, the reduction (100% for net zero), whether it counts scopes 1 and 2 or all
+three, and the decision that set it. The estate page shows, for each target, the latest complete year against the
+baseline and whether the council is **on track** or **behind**: on track means at or below a straight line from the
+baseline to the target.
+
+## Energy-saving works
+
+Record work to save energy or carbon on each building's energy page, under **Energy-saving works**: the kind of
+work (LED lighting, insulation, heating controls, heat pump, solar PV and so on), its status (idea, planned,
+funded, installed, saving checked, dropped), cost and funding, the expected yearly saving in kWh, £ and tonnes
+CO2e, the date installed, and the project or repair job it belongs to.
+
+A year after installation, PHAEMA compares the building's counted meters for the year before and the year after,
+and shows the difference. Weather and changes in how the building is used are not allowed for, so treat it as a
+guide and record what you conclude under **What the check found**. **Energy and carbon**, **All energy-saving works**
+lists them all, with filters and an Excel download.
+
+The annual health check's report includes an energy and carbon section: the last three years' kWh and tonnes, each
+target's progress, and the works installed and planned.
+
 ## Let buildings
 
 Meters the tenant pays for directly are not in the council's totals: they are shown as a separate group

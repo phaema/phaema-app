@@ -18,7 +18,16 @@ from apps.leases.forms import DateInput, GovukMixin
 from apps.properties.models import Property
 
 from . import carbon, factors, readings
-from .models import Consumption, EnergySettings, FactorSet, Fuel, Meter, MeterReading
+from .models import (
+    CarbonTarget,
+    Consumption,
+    EnergyMeasure,
+    EnergySettings,
+    FactorSet,
+    Fuel,
+    Meter,
+    MeterReading,
+)
 
 energy_view = module_view("energy", "energy/off.html")
 
@@ -73,7 +82,20 @@ def home(request):
         "no_meters": [b for b in carbon.buildings_without_meters() if places.keep(b, request.GET, request.user)],
         "factor_sets": FactorSet.objects.all()[:3], "place_filters": places.filters(request.GET),
         "is_admin": is_administrator(request.user),
+        "targets": [(carbon.target_progress(t, settings), carbon.year_label(t.baseline_year),
+                     carbon.year_label(t.target_year)) for t in CarbonTarget.objects.filter(active=True)],
+        "works": _works_summary(EnergyMeasure.objects.all()),
     })
+
+
+def _works_summary(qs):
+    rows = []
+    for status, label in EnergyMeasure.Status.choices:
+        chosen = [m for m in qs if m.status == status]
+        if chosen:
+            rows.append((label, len(chosen), sum((m.expected_kwh or 0 for m in chosen)),
+                         sum((m.expected_tco2e or 0 for m in chosen)), sum((m.cost or 0 for m in chosen))))
+    return rows
 
 
 # ------------------------------------------------------------------ a property
@@ -91,6 +113,24 @@ class MeterForm(GovukMixin, forms.ModelForm):
         self.fields["fuel"].queryset = Fuel.objects.filter(active=True)
         for name in ("half_hourly", "green_tariff"):
             self.fields[name].widget.attrs["class"] = ""
+
+
+class MeasureForm(GovukMixin, forms.ModelForm):
+    class Meta:
+        model = EnergyMeasure
+        fields = ["kind", "title", "status", "cost", "funding", "expected_kwh", "expected_cost", "expected_tco2e",
+                  "installed_on", "project", "job", "checked_note", "notes"]
+        widgets = {"installed_on": DateInput()}
+
+    def __init__(self, *args, prop=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        from apps.maintenance.models import Job
+        from apps.projects.models import Project
+
+        ids = {prop.pk, *prop._descendant_ids()} if prop else set()
+        self.fields["project"].queryset = Project.objects.filter(property_links__property_id__in=ids).distinct()
+        self.fields["job"].queryset = Job.objects.filter(property_id__in=ids).order_by("-year", "-number")
+        self.fields["title"].widget.attrs["class"] = "govuk-input"
 
 
 class UseForm(GovukMixin, forms.ModelForm):
@@ -133,6 +173,10 @@ def property_energy(request, pk):
     latest = carbon.last_complete_year()
     years = [latest - 2, latest - 1, latest, latest + 1]
     meters = list(carbon.meters_for(prop))
+    measures = list(EnergyMeasure.objects.filter(property=prop).select_related("project", "job"))
+    for w in measures:
+        w.check = carbon.check_measure(w, settings)
+        w.edit_form = failed.get(("measure", w.pk)) or MeasureForm(prefix=f"measure{w.pk}", instance=w, prop=prop)
     for m in meters:
         m.recent = list(m.consumption.all()[:6])
         m.latest_readings = list(m.readings.all()[:3])
@@ -146,6 +190,7 @@ def property_energy(request, pk):
         "years": [(y, *_people(prop, y)) for y in carbon.property_years(prop, years, settings) if y.fuels],
         "area": carbon.floor_area(prop), "settings": settings,
         "has_factors": FactorSet.objects.exists(), "is_admin": is_administrator(request.user),
+        "measures": measures, "measure_form": failed.get("measure") or MeasureForm(prefix="measure", prop=prop),
     })
 
 
@@ -174,6 +219,25 @@ def _do(request, prop, failed):
             messages.success(request, _("Meter added."))
             return f"{anchor}#meter-{meter.pk}"
         failed["meter"] = form
+        return None
+    if action == "add_measure":
+        form = MeasureForm(request.POST, prefix="measure", instance=EnergyMeasure(property=prop), prop=prop)
+        if form.is_valid():
+            work = form.save(commit=False)
+            work.created_by = request.user
+            work.save()
+            messages.success(request, _("Energy-saving work added."))
+            return f"{anchor}#measure-{work.pk}"
+        failed["measure"] = form
+        return None
+    if action == "edit_measure":
+        work = get_object_or_404(EnergyMeasure, pk=request.POST.get("measure"), property=prop)
+        form = MeasureForm(request.POST, prefix=f"measure{work.pk}", instance=work, prop=prop)
+        if form.is_valid():
+            form.save()
+            messages.success(request, _("Energy-saving work updated."))
+            return f"{anchor}#measure-{work.pk}"
+        failed[("measure", work.pk)] = form
         return None
     meter = _meter(request, prop)
     if action == "edit_meter":
@@ -309,3 +373,44 @@ def export(request):
     if request.GET.get("format") == "csv":
         return csv_response(title, columns, rows)
     return xlsx_response(title, columns, rows, totals=True)
+
+
+# ------------------------------------------------------------------ energy-saving works
+
+@energy_view
+def works(request):
+    get = request.GET
+    qs = EnergyMeasure.objects.select_related("property", "project", "job")
+    if get.get("status"):
+        qs = qs.filter(status=get["status"])
+    if get.get("kind"):
+        qs = qs.filter(kind=get["kind"])
+    rows = [w for w in qs if places.keep(w.property, get, request.user)]
+    settings = EnergySettings.load()
+    for w in rows:
+        w.check = carbon.check_measure(w, settings)
+    if get.get("format") in ("xlsx", "csv"):
+        from collections import namedtuple
+
+        from apps.reports.export import csv_response, xlsx_response
+
+        Col = namedtuple("Col", "label type")
+        columns = [Col("Asset reference", "text"), Col("Property", "text"), Col("Work", "text"), Col("Kind", "text"),
+                   Col("Status", "text"), Col("Cost £", "money"), Col("Funding", "text"),
+                   Col("Expected kWh a year", "number"), Col("Expected £ a year", "money"),
+                   Col("Expected t CO2e a year", "number"), Col("Installed", "date"),
+                   Col("kWh year before", "number"), Col("kWh year after", "number"), Col("kWh saved", "number"),
+                   Col("Project", "text"), Col("Job", "text")]
+        data = [[w.property.reference, w.property.name, w.title, w.get_kind_display(), w.get_status_display(), w.cost,
+                 w.funding, w.expected_kwh, w.expected_cost, w.expected_tco2e, w.installed_on,
+                 w.check.before if w.check else None, w.check.after if w.check else None,
+                 w.check.saving if w.check else None, str(w.project or ""), w.job.reference if w.job else ""]
+                for w in rows]
+        title = "Energy-saving works"
+        return csv_response(title, columns, data) if get.get("format") == "csv" else \
+            xlsx_response(title, columns, data, totals=True)
+    return render(request, "energy/works.html", {
+        "rows": rows, "summary": _works_summary(rows), "statuses": EnergyMeasure.Status.choices,
+        "kinds": EnergyMeasure.Kind.choices, "status": get.get("status", ""), "kind": get.get("kind", ""),
+        "place_filters": places.filters(get), "filtered": bool(set(get) & {"status", "kind", "building", "surveyor"}),
+    })

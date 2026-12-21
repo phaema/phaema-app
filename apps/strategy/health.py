@@ -195,5 +195,11 @@ def build_report(check, user=None, today=None):
                     out += _para(a.notes)
                 if a.evidence:
                     out += ["Evidence: " + "; ".join(a.evidence_lines()), ""]
+    from apps.core.models import ModuleSettings
+
+    if ModuleSettings.load().energy_enabled:
+        from apps.energy.carbon import health_lines
+
+        out += health_lines(today)
     out += ["# About this check", "", CREDIT, ""]
     return "\n".join(out)

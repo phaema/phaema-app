@@ -37,6 +37,11 @@ Run `python manage.py migrate` after every update; the installer's update script
   periods are flagged. Download each property's figures for a year to Excel or CSV. Energy per person, from each
   occupier's headcount at 31 March. A dashboard panel shows meters with nothing recorded in 90 days and buildings
   with no meters.
+- Energy and carbon: the council's carbon targets (baseline, target year, reduction, scopes, the decision), with
+  progress against a straight-line path on the estate page; a register of energy-saving works on each building
+  (kind, status from idea to checked, cost, funding, expected savings, project or job), with the meters' year before
+  and year after compared once a year has passed, and a list of all works with an Excel download. The annual health
+  check's report includes an energy and carbon section.
 
 ### Fixed
 - Energy and carbon: importing a year's conversion factors again (Replace) now clears that year's old figures and

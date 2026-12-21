@@ -300,3 +300,42 @@ def test_per_person_export_and_dashboard(client, energy):
     assert "Meters and energy use" in client.get("/import/").content.decode()
     assert client.get("/import/energy/template.xlsx").status_code == 200
     assert client.get("/import/energy/").status_code == 200
+
+
+def test_targets_and_works(client, energy):
+    from apps.energy.models import CarbonTarget, EnergyMeasure
+
+    elec = _meter(energy, "electricity")
+    # 100,000 kWh a year in 2023-24 and 2024-25; 80,000 in 2025-26, after LED lighting on 1 April 2025.
+    for start, quantity in ((2023, "100000"), (2024, "100000"), (2025, "80000")):
+        _use(elec, date(start, 4, 1), date(start + 1, 3, 31), quantity)
+    target = CarbonTarget.objects.create(name="Net zero", baseline_year=2023, target_year=2030,
+                                         reduction_pct=D("100"))
+    p = carbon.target_progress(target, on=date(2026, 12, 20))
+    # The 2025 factors are used for every year here (the latest earlier set, or else the earliest).
+    assert p.baseline.label == "2023-24" and p.latest.label == "2025-26"
+    assert p.latest_value == D("16.0") and p.reduced_pct == D("20.0")
+    assert p.path_value == D("14.3") and not p.on_track   # 20 - 20 x 2/7
+    work = EnergyMeasure.objects.create(property=energy["building"], kind="lighting", title="Office lighting upgrade",
+                                        status="installed", installed_on=date(2025, 4, 1), expected_kwh=D("15000"))
+    check = carbon.check_measure(work, on=date(2026, 6, 1))
+    assert (check.before, check.after, check.saving, check.saving_pct) == (D("100000.00"), D("80000.00"),
+                                                                          D("20000.00"), D("20.0"))
+    assert check.complete
+    assert carbon.check_measure(work, on=date(2025, 12, 1)) is None    # not a year yet
+    lines = "\n".join(carbon.health_lines(date(2026, 12, 20)))
+    assert "# Energy and carbon" in lines and "Net zero: 16.0 tonnes" in lines and "behind" in lines
+    client.force_login(energy["officer"])
+    page = client.get("/energy/").content.decode()
+    assert "Net zero" in page and "Behind" in page
+    url = f"/energy/property/{energy['building'].pk}/"
+    assert "20,000 kWh (20.0%) less" in client.get(url).content.decode()
+    client.post(url, {"action": "add_measure", "measure-kind": "solar", "measure-title": "Roof solar",
+                      "measure-status": "installed"})
+    assert not EnergyMeasure.objects.filter(title="Roof solar").exists()   # installed needs a date
+    client.post(url, {"action": "add_measure", "measure-kind": "solar", "measure-title": "Roof solar",
+                      "measure-status": "planned", "measure-expected_kwh": "12000"})
+    assert EnergyMeasure.objects.get(title="Roof solar").created_by == energy["officer"]
+    works = client.get("/energy/works/?status=planned").content.decode()
+    assert "Roof solar" in works and "Office lighting upgrade" not in works
+    assert client.get("/energy/works/?format=xlsx").status_code == 200

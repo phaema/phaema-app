@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from django.contrib import admin
 
-from .models import EnergySettings, Factor, FactorSet, Fuel, Meter
+from .models import CarbonTarget, EnergyMeasure, EnergySettings, Factor, FactorSet, Fuel, Meter
 
 
 @admin.register(EnergySettings)
@@ -36,3 +36,16 @@ class MeterAdmin(admin.ModelAdmin):
     list_filter = ("fuel", "kind", "paid_by")
     search_fields = ("property__reference", "property__name", "reference", "name")
     raw_id_fields = ("property",)
+
+
+@admin.register(CarbonTarget)
+class CarbonTargetAdmin(admin.ModelAdmin):
+    list_display = ("name", "baseline_year", "target_year", "reduction_pct", "scopes", "active")
+
+
+@admin.register(EnergyMeasure)
+class EnergyMeasureAdmin(admin.ModelAdmin):
+    list_display = ("property", "title", "kind", "status", "installed_on", "expected_kwh")
+    list_filter = ("status", "kind")
+    search_fields = ("property__reference", "property__name", "title")
+    raw_id_fields = ("property", "project", "job")

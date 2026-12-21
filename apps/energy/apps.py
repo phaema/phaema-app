@@ -12,9 +12,20 @@ class EnergyConfig(AppConfig):
     def ready(self):
         from apps.core import audit
 
-        from .models import Consumption, EnergySettings, Factor, FactorSet, Fuel, Meter, MeterReading
+        from .models import (
+            CarbonTarget,
+            Consumption,
+            EnergyMeasure,
+            EnergySettings,
+            Factor,
+            FactorSet,
+            Fuel,
+            Meter,
+            MeterReading,
+        )
 
-        for model in (Consumption, EnergySettings, Factor, FactorSet, Fuel, Meter, MeterReading):
+        for model in (CarbonTarget, Consumption, EnergyMeasure, EnergySettings, Factor, FactorSet, Fuel, Meter,
+                      MeterReading):
             audit.register(model)
 
         def seed(sender, **kwargs):
