@@ -123,6 +123,34 @@ meters.
 Figures marked **part year** do not cover every day of the year for every fuel; **includes estimates** means some
 use came from estimated bills or readings.
 
+## Annual returns
+
+**Annual returns** (from the estate page) gathers the year's figures for the council's greenhouse gas reporting.
+Check the list headed **Before you send it** first: sites without figures for the whole year, sites with no floor
+area, sites with estimated figures only, buildings in use with no meter, and let buildings left out.
+
+- **Welsh public sector net zero return: buildings** (Excel, or one CSV sheet) is laid out like the buildings part
+  of the Welsh Government's template, with a sheet for each part: site information (ownership category, building
+  type, occupied floor area), energy by fuel in kWh with the data tier, water supplied and treated (treatment taken
+  as 95% of supply, as the guide assumes), renewable electricity generated and exported, and the let buildings left
+  out. Sites over 500 m² have a row each; smaller sites are added together for
+  each category, as the guide allows. The template works out the emissions itself.
+- **Greenhouse gas accounting tool: activity data** (CSV) gives the year's quantity of each fuel and utility for the
+  council's buildings, for the LGA and Local Partnerships tool, with PHAEMA's emissions by scope to check against
+  the tool's. Let buildings where the tenant pays are a separate group.
+
+**Ownership category** comes from each property. A building let to a public body counts as *let to another public
+body*, and one let to a charity as *let out to deliver services*, where the council pays the bills (directly or
+recharged). A building let to a business for its own use is left out, as the guide says; include it by hand if the
+tenant delivers public services for the council. A leasehold building the council occupies counts as *leased in*;
+any other as *owned and occupied*. Meters the tenant pays for are left out and listed.
+
+**Data tier** follows the guide: tier 3 for metered or billed kWh (marked where reads were estimated), and
+"1 or 2" for figures entered as estimates, where the return asks how the estimate was made.
+
+These downloads are a starting point: the council's climate officer checks them, adds anything PHAEMA does not hold
+(fleet, staff travel, purchased goods, the availability of renewable generation) and sends the return.
+
 ## Worked example
 
 On the test site, **DM-S30 Exampleton Civic Centre** has an electricity meter, a gas meter, a water meter, a solar

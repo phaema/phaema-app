@@ -17,7 +17,7 @@ from apps.core.roles import ADMINISTRATORS, SURVEYORS, is_administrator, role_of
 from apps.leases.forms import DateInput, GovukMixin
 from apps.properties.models import Property
 
-from . import carbon, factors, readings
+from . import carbon, factors, readings, returns
 from .models import (
     CarbonTarget,
     Consumption,
@@ -413,4 +413,68 @@ def works(request):
         "rows": rows, "summary": _works_summary(rows), "statuses": EnergyMeasure.Status.choices,
         "kinds": EnergyMeasure.Kind.choices, "status": get.get("status", ""), "kind": get.get("kind", ""),
         "place_filters": places.filters(get), "filtered": bool(set(get) & {"status", "kind", "building", "surveyor"}),
+    })
+
+
+# ------------------------------------------------------------------ annual returns
+
+@energy_view
+def annual_return(request):
+    """The year's figures for the Welsh public sector net zero return and the LGA greenhouse gas accounting tool,
+    with the gaps to fill first."""
+    from collections import namedtuple
+
+    from apps.reports.export import csv_response
+
+    get = request.GET
+    latest = carbon.last_complete_year()
+    year = _year(get, latest)
+    label = carbon.year_label(year)
+
+    def keep(p):
+        return places.keep(p, get, request.user)
+
+    fmt = get.get("format", "")
+    Col = namedtuple("Col", "label type")
+    if fmt == "lga":
+        rows = [[a.group, a.fuel.name, a.scope, a.unit, a.quantity, a.kwh, a.scope1, a.scope2, a.scope3]
+                for a in returns.lga(year, keep)]
+        cols = [Col("Group", "text"), Col("Fuel or utility", "text"), Col("Scope", "text"), Col("Unit", "text"),
+                Col("Quantity", "number"), Col("kWh", "number"), Col("Scope 1 t CO2e", "number"),
+                Col("Scope 2 t CO2e", "number"), Col("Scope 3 t CO2e", "number")]
+        return csv_response(f"Greenhouse gas activity data {label}", cols, rows)
+    sites, generation, left = returns.welsh(year, keep)
+    if fmt in ("welsh", "welsh-csv"):
+        fuels, rows = returns.welsh_rows(sites)
+        cols = [Col("Ownership category", "text"), Col("Asset reference", "text"), Col("Site", "text"),
+                Col("Building type", "text"), Col("Postcode", "text"), Col("UPRN", "text"),
+                Col("Occupied floor area m²", "number"), Col("Sites", "number"),
+                *[Col(f"{f.name} (kWh)", "number") for f in fuels], Col("Water supply m³", "number"),
+                Col("Water treatment m³ (95% of supply)", "number"), Col("Renewable electricity generated kWh",
+                                                                       "number"),
+                Col("Electricity exported kWh", "number"), Col("Data tier", "text"), Col("Whole year", "text"),
+                Col("Notes", "text")]
+        title = f"Net zero buildings return {label}"
+        if fmt == "welsh-csv":
+            return csv_response(title, cols, rows)
+        from django.http import HttpResponse
+
+        response = HttpResponse(returns.welsh_workbook(year, sites, generation, left),
+                                content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+        response["Content-Disposition"] = f'attachment; filename="{title}.xlsx"'
+        return response
+    summary = []
+    for cat in returns.CATEGORIES:
+        chosen = [s for s in sites if s.category == cat]
+        if chosen:
+            summary.append((cat, len(chosen), sum(1 for s in chosen if s.year.area and
+                                                  s.year.area <= returns.SMALL_SITE_M2),
+                            sum((s.year.kwh for s in chosen), carbon.ZERO)))
+    return render(request, "energy/return.html", {
+        "year": year, "label": label, "years": list(range(latest - 4, latest + 2)), "summary": summary,
+        "incomplete": [s for s in sites if not s.year.complete], "no_area": [s for s in sites if not s.year.area],
+        "estimates": [s for s in sites if any(t.startswith("1") for t in s.tiers.values())],
+        "generation": generation, "left": left, "sites": len(sites),
+        "no_meters": [b for b in carbon.buildings_without_meters() if keep(b)],
+        "place_filters": places.filters(get), "has_factors": FactorSet.objects.exists(),
     })

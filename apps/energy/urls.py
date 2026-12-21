@@ -11,4 +11,5 @@ urlpatterns = [
     path("conversion-factors/", views.conversion_factors, name="factors"),
     path("download/", views.export, name="export"),
     path("works/", views.works, name="works"),
+    path("annual-return/", views.annual_return, name="return"),
 ]

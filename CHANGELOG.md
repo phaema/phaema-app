@@ -42,6 +42,11 @@ Run `python manage.py migrate` after every update; the installer's update script
   (kind, status from idea to checked, cost, funding, expected savings, project or job), with the meters' year before
   and year after compared once a year has passed, and a list of all works with an Excel download. The annual health
   check's report includes an energy and carbon section.
+- Energy and carbon: annual returns. A page for the year lists what to check first (sites without a whole year,
+  without a floor area or with estimates only; buildings with no meter; let buildings left out) and downloads the
+  buildings part of the Welsh public sector net zero return (ownership category, occupied floor area, energy by fuel,
+  water supplied and treated, renewable generation and export, data tier; sites of 500 m² or less added together by
+  category) and activity data for the LGA greenhouse gas accounting tool.
 
 ### Fixed
 - Energy and carbon: importing a year's conversion factors again (Replace) now clears that year's old figures and

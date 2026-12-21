@@ -45,7 +45,8 @@ PHAEMA is in beta (1.0.0-beta.2, released 17 December 2026). The first eight wee
 | 20 December 2026 | Energy and carbon, first part: meters, energy and water use from bills and readings, emissions by scope with the government's conversion factors (imported each year), building and estate figures year by year against a baseline | Done |
 | 20 December 2026 | Energy and carbon: importing meters and supplier or bureau files with trial runs and control totals, an Excel download of each property's figures, energy per person, and a dashboard panel | Done |
 | 21 December 2026 | Energy and carbon: carbon targets with progress, energy-saving works with checked savings, energy in the annual health check | Done |
-| Beta | Energy and carbon, last part: Welsh and LGA return exports, departments' view and meter readings (see below) | In development |
+| 21 December 2026 | Energy and carbon: annual return exports for the Welsh public sector net zero return (buildings) and the LGA greenhouse gas accounting tool, with the gaps to check first | Done |
+| Beta | Energy and carbon, last part: departments' view of their buildings' energy and their meter readings (see below) | In development |
 | Beta | Find a pilot council; beta checklist (single sign-on and Microsoft 365 on a real account, a clean install by someone following only the guide, a finance officer's check); Welsh reviewed by a qualified translator | In progress |
 | Before 1.0 | A live council; CREST penetration test; independent accessibility audit; single sign-on on a live council tenant; a second maintainer or support partner | Planned |
 | With a pilot council | Optional AI assistant for staff (see below) | First two stages in testing, switched off |
@@ -109,7 +110,7 @@ carbon", with its own access area.
 - **Targets and action (targets and works built, 21 December 2026):** the council's baseline and target, with progress against them; a register of energy-saving
   works with expected and checked savings, linked to projects and repair jobs; departments can see their buildings'
   figures and enter meter readings, if the council chooses; exports for the Welsh public sector net zero return and
-  the Local Government Association's greenhouse gas accounting tool.
+  the Local Government Association's greenhouse gas accounting tool (built, 21 December 2026).
 - Let buildings where the tenant pays for energy are reported as a separate group, left out of the council's totals
   by default. No benchmark figures are shipped until their licences are checked.
 - **Later, with a pilot council:** benchmarks, weather correction, half-hourly and smart meter data, and comparison

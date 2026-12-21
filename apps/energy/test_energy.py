@@ -339,3 +339,80 @@ def test_targets_and_works(client, energy):
     works = client.get("/energy/works/?status=planned").content.decode()
     assert "Roof solar" in works and "Office lighting upgrade" not in works
     assert client.get("/energy/works/?format=xlsx").status_code == 200
+
+
+# ------------------------------------------------------------------ annual returns
+
+def test_welsh_return_categories_grouping_and_tiers(energy, client):
+    from openpyxl import load_workbook
+
+    from apps.energy import returns
+    from apps.leases.models import Lease, Party
+
+    year = (date(2025, 4, 1), date(2026, 3, 31))
+    _use(_meter(energy, "electricity"), *year, "100000")
+    _use(_meter(energy, "natural_gas"), *year, "50000", source="estimate", estimated=True)
+    _use(_meter(energy, "water"), *year, "1000")
+    small1 = Property.objects.create(reference="S1", name="Hut", property_type="building", gia_sqm=D("200"),
+                                     occupation="council")
+    small2 = Property.objects.create(reference="S2", name="Store", property_type="building", gia_sqm=D("300"),
+                                     tenure="leasehold", occupation="council")
+    _use(_meter(energy, "electricity", property=small1), *year, "5000")
+    _use(_meter(energy, "electricity", property=small2), *year, "7000")
+    # Let buildings: to a public body (included), to a business (left out), tenant pays (left out).
+    public = Property.objects.create(reference="L1", name="Clinic", property_type="building", gia_sqm=D("800"),
+                                     occupation="let")
+    shop = Property.objects.create(reference="L2", name="Shop", property_type="building", gia_sqm=D("900"),
+                                   occupation="let")
+    tenant_pays = Property.objects.create(reference="L3", name="Unit", property_type="building",
+                                          gia_sqm=D("900"), occupation="let")
+    for prop, kind in ((public, "public"), (shop, "company")):
+        lease = Lease.objects.create(reference=f"LE-{prop.reference}", term_start=date(2020, 1, 1),
+                                     counterparty=Party.objects.create(name=f"{prop.name} tenant", party_type=kind))
+        lease.properties.add(prop)
+        _use(_meter(energy, "electricity", property=prop, paid_by="recharged"), *year, "20000")
+    _use(_meter(energy, "electricity", property=tenant_pays, paid_by="tenant"), *year, "30000")
+    solar = _meter(energy, "solar_pv")
+    _use(solar, *year, "4000")
+
+    sites, generation, left = returns.welsh(2025)
+    cats = {s.prop.reference: s.category for s in sites}
+    assert cats == {"B1": returns.OWN, "S1": returns.OWN, "S2": returns.LEASED_IN, "L1": returns.LET_PUBLIC}
+    assert {x.prop.reference for x in left} == {"L2", "L3"}
+    assert generation[0].generated == D("4000.00")
+    b1 = next(s for s in sites if s.prop.reference == "B1")
+    assert b1.tiers == {"Grid electricity": "3", "Natural gas": "1 or 2 (estimated: say how)", "Water": "3",
+                        "Solar PV generated": "3"}
+
+    fuels, rows = returns.welsh_rows(sites)
+    assert [f.name for f in fuels] == ["Grid electricity", "Natural gas"]
+    by_ref = {r[1]: r for r in rows}
+    assert by_ref["B1"][8:10] == [D("100000.00"), D("50000.00")]
+    assert by_ref["B1"][10:13] == [D("1000.00"), D("950.00"), D("4000.00")]
+    grouped = [r for r in rows if r[1] == ""]  # S1 and S2 are 500 m² or less, in different categories
+    assert sorted((r[0], r[7], r[6]) for r in grouped) == [(returns.LEASED_IN, 1, D("300.00")),
+                                                           (returns.OWN, 1, D("200.00"))]
+
+    client.force_login(energy["officer"])
+    page = client.get("/energy/annual-return/?year=2025")
+    assert page.status_code == 200 and "2 let buildings left out" in page.content.decode()
+    wb = load_workbook(io.BytesIO(client.get("/energy/annual-return/?year=2025&format=welsh").content))
+    assert wb.sheetnames == ["Notes", "Site information", "Buildings", "Water", "Renewables", "Left out"]
+    buildings = [[c.value for c in r] for r in wb["Buildings"].iter_rows()]
+    assert buildings[0][3:5] == ["Grid electricity (kWh)", "Natural gas (kWh)"]
+    b1 = next(r for r in buildings if r[1] == "B1")
+    assert b1[3:5] == [100000, 50000] and "Natural gas: 1 or 2" in b1[5]
+    assert [c.value for c in wb["Water"][2]][3:] == [1000, 950]
+    assert [c.value for c in wb["Renewables"][2]][3:6] == [4000, 0, 4000]
+    assert {r[0].value for r in wb["Left out"].iter_rows(min_row=2)} == {"L2", "L3"}
+    csv = client.get("/energy/annual-return/?year=2025&format=welsh-csv").content.decode()
+    assert csv.lstrip("\ufeff").startswith("Ownership category") and "Water treatment m³ (95% of supply)" in csv
+    lga = client.get("/energy/annual-return/?year=2025&format=lga").content.decode()
+    assert "Downstream leased assets,Grid electricity" in lga and "Council buildings,Natural gas" in lga
+
+
+def test_return_needs_the_module_area(energy, client, make_user):
+    user = make_user("other", "Surveyors")
+    user.access_areas.remove(AccessArea.objects.get(code="energy"))  # new people start in every area
+    client.force_login(user)
+    assert client.get("/energy/annual-return/").status_code == 403
