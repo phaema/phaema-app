@@ -18,10 +18,14 @@ class CoreConfig(AppConfig):
         signals.request_started.connect(core_models.request_started, dispatch_uid="phaema-settings-start")
         signals.request_finished.connect(core_models.request_finished, dispatch_uid="phaema-settings-finish")
 
-        from .roles import ensure_roles, sync_staff_status
+        from django.apps import apps as installed
+
+        from .roles import PHAEMA_APPS, ensure_roles, sync_staff_status
+
+        last = [config.label for config in installed.get_app_configs() if config.label in PHAEMA_APPS][-1]
 
         def create_roles(sender, **kwargs):
-            if sender.label == "space":  # the last PHAEMA app in INSTALLED_APPS, so all permissions exist
+            if sender.label == last:  # every module's permissions now exist
                 ensure_roles()
 
         post_migrate.connect(create_roles, dispatch_uid="phaema_create_roles", weak=False)

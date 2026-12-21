@@ -80,7 +80,7 @@ class ModuleSettingsAdmin(admin.ModelAdmin):
     ]
 
     def has_add_permission(self, request):
-        return not ModuleSettings.objects.exists()
+        return super().has_add_permission(request) and not ModuleSettings.objects.exists()
 
     def has_delete_permission(self, request, obj=None):
         return False
@@ -92,6 +92,11 @@ class AuditEntryAdmin(admin.ModelAdmin):
     list_filter = ("action", "content_type")
     search_fields = ("object_repr", "object_id")
     readonly_fields = [f.name for f in AuditEntry._meta.fields]
+
+    def get_queryset(self, request):
+        from .access import audit_visible
+
+        return audit_visible(request.user, super().get_queryset(request))
 
     def has_add_permission(self, request):
         return False
@@ -350,11 +355,20 @@ class ApiTokenAdmin(admin.ModelAdmin):
 
 @admin.register(OutgoingEmail)
 class OutgoingEmailAdmin(admin.ModelAdmin):
-    """Every email to a tenant, kept as a record: it cannot be changed or deleted here."""
+    """Every email to a tenant, kept as a record: it cannot be changed or deleted here. Demands state what a tenant
+    owes, so only people who can open the whole rent ledger see it."""
     list_display = ["created_at", "kind", "to", "subject", "status"]
     list_filter = ["status", "kind"]
     search_fields = ["to", "subject", "lease__reference"]
     date_hierarchy = "created_at"
+
+    def has_module_permission(self, request):
+        return self.has_view_permission(request)
+
+    def has_view_permission(self, request, obj=None):
+        from .access import opens_app
+
+        return opens_app(request.user, "ledger") and super().has_view_permission(request, obj)
 
     def get_readonly_fields(self, request, obj=None):
         return [f.name for f in self.model._meta.fields]
@@ -363,7 +377,7 @@ class OutgoingEmailAdmin(admin.ModelAdmin):
         return False
 
     def has_change_permission(self, request, obj=None):
-        return request.method in ("GET", "HEAD") and super().has_view_permission(request, obj)
+        return request.method in ("GET", "HEAD") and self.has_view_permission(request, obj)
 
     def has_delete_permission(self, request, obj=None):
         return False

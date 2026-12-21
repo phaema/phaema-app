@@ -15,6 +15,9 @@ Most documents are created from a case: open the case and select **Create a lett
 the templates for that type of case. Letters about an agreement, such as an arrears reminder, are on the
 agreement's page, and the valuer's instruction is on the valuation's page.
 
+If you cannot see an agreement's rent account, the letter leaves the balance blank for you to complete. Letters about a
+valuation need the asset valuation module.
+
 ![Creating a consent letter with a preview](/static/help/document-fill.jpg)
 *Answer the questions, check the details and preview.*
 

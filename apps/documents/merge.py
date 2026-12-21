@@ -162,9 +162,12 @@ def _property(prop):
             "property_available_from": long_date(prop.available_from) if prop.available_from else ""}
 
 
-def _arrears(lease):
-    settings = ModuleSettings.load()
-    if lease is None or not settings.rent_ledger_enabled:
+def _arrears(lease, user):
+    """What the tenant owes, only for people who may see this agreement's rent account. For anyone else the letter
+    shows a blank to complete."""
+    from apps.core.access import can_see_rent
+
+    if lease is None or user is None or not can_see_rent(user, lease):
         return {}
     try:
         from apps.ledger.billing import account
@@ -240,7 +243,7 @@ def context(user=None, case=None, lease=None, prop=None, valuation=None):
     data.update(_user(user))
     data.update(_property(prop))
     data.update(_lease(lease))
-    data.update(_arrears(lease))
+    data.update(_arrears(lease, user))
     if case is not None:
         data.update(_case(case))
         from apps.cases import marketing

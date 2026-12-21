@@ -10,6 +10,17 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### Security
+- The change log, its download and the dashboard's recent changes no longer include confidential case notes, or
+  confidential projects and their papers, for people who cannot open them. Project budgets, the space module and what
+  tenants send through the portal follow the same access rules as their own pages.
+- Manage data opens an optional module's records only for people whose access areas include the whole module. Before,
+  any Surveyor could open them. Emails sent to tenants there need the rent ledger. Administrators are unaffected.
+- Letters leave a blank for the rent balance when the person writing cannot see that rent account, and letters about a
+  valuation need the valuation module.
+- Energy-saving works no longer name a confidential project to people outside its team.
+- Surveyors get the energy module's permissions as soon as PHAEMA is installed or updated, not at the next start.
+
 ### Added
 - Reinstatement costs for buildings insurance (Asset valuation). Record the reinstatement cost of each building, or
   each unit, with the method, assessor and what it includes; it is brought up to date each year with an index, and a

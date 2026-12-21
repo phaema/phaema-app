@@ -2,7 +2,7 @@
 from django import forms
 from django.contrib import admin
 
-from apps.core.admin_roles import RoleAdminMixin
+from apps.core.admin_roles import ProjectFieldMixin, RoleAdminMixin
 from apps.properties.report import PARTS
 
 from .models import STAGE_ORDER, Case, CaseType, CaseTypeChecklistItem, CaseTypeTask, SiteVisit, SiteVisitAnswer, Stage
@@ -52,7 +52,7 @@ class CaseTypeAdmin(RoleAdminMixin, admin.ModelAdmin):
 
 
 @admin.register(Case)
-class CaseAdmin(RoleAdminMixin, admin.ModelAdmin):
+class CaseAdmin(RoleAdminMixin, ProjectFieldMixin, admin.ModelAdmin):
     list_display = ("__str__", "case_type", "stage", "status", "owner", "received_on", "target_date")
     list_filter = ("status", "stage", "case_type__group")
     search_fields = ("title", "number", "lease__reference", "property__reference", "party__name")

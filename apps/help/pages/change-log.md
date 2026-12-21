@@ -21,6 +21,10 @@ Golden Thread of information for buildings.
 - Each property page has a **History** section with the changes to that property.
 - Select a change to see every field that changed, with old and new values.
 
+You see changes only to records you could open. Changes to confidential projects are shown to their team and
+administrators, changes to confidential case notes to the case owner and administrators, and changes in an optional
+module to people who can open the whole module.
+
 ![The change log](/static/help/changes.jpg)
 *Every change, with who and when.*
 

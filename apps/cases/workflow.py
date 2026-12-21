@@ -40,6 +40,29 @@ def sees_confidential(user, case):
     return is_administrator(user) or case.owner_id == user.pk
 
 
+def audit_hidden_notes(user):
+    """A Q for the change log entries about confidential notes this person may not read (the same rule as
+    sees_confidential), including notes since deleted that were ever confidential."""
+    from django.contrib.contenttypes.models import ContentType
+    from django.db.models import CharField, Q
+    from django.db.models.functions import Cast
+
+    from apps.core.models import AuditEntry
+
+    from .models import CaseNote
+
+    def ids(qs):
+        return qs.annotate(_id=Cast("pk", CharField())).values("_id")
+
+    if is_administrator(user):
+        return Q(pk__in=[])
+    kind = ContentType.objects.get_for_model(CaseNote)
+    closed = CaseNote.objects.filter(confidential=True).exclude(case__owner=user)
+    once = AuditEntry.objects.filter(content_type=kind, changes__confidential__1="True").values("object_id")
+    return Q(content_type=kind) & (Q(object_id__in=ids(closed))
+                                   | (Q(object_id__in=once) & ~Q(object_id__in=ids(CaseNote.objects.all()))))
+
+
 # ------------------------------------------------------------------ opening
 
 @transaction.atomic

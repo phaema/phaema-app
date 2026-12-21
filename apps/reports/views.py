@@ -75,17 +75,13 @@ DATASET_MODULES = {
 
 def _project_rows(key, qs, user):
     """Projects the person may see; budgets only for projects whose budget they may see."""
-    from apps.core.roles import is_administrator
-    from apps.projects.rules import is_finance, visible
+    from apps.projects.rules import budgets_visible, visible
 
     if user is None:
         return qs.none()
-    projects = visible(user)
     if key == "projects":
-        return qs.filter(pk__in=projects)
-    if not (is_administrator(user) or is_finance(user)):
-        projects = projects.filter(Q(lead=user) | Q(members__user=user))
-    return qs.filter(line__project__in=projects)
+        return qs.filter(pk__in=visible(user))
+    return qs.filter(line__project__in=budgets_visible(user))
 
 
 def dataset_allowed(user, key):
