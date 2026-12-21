@@ -45,7 +45,7 @@ PHAEMA is in beta (1.0.0-beta.2, released 17 December 2026). The first eight wee
 | 20 December 2026 | Energy and carbon, first part: meters, energy and water use from bills and readings, emissions by scope with the government's conversion factors (imported each year), building and estate figures year by year against a baseline | Done |
 | 20 December 2026 | Energy and carbon: importing meters and supplier or bureau files with trial runs and control totals, an Excel download of each property's figures, energy per person, and a dashboard panel | Done |
 | 21 December 2026 | Energy and carbon: carbon targets with progress, energy-saving works with checked savings, energy in the annual health check | Done |
-| Beta | Energy and carbon, last part: Welsh and LGA return exports, departments' view and meter readings (see below) | In development |
+| 21 December 2026 | Energy and carbon: Welsh net zero return and LGA tool exports; departments see their buildings' energy and send meter readings for the managing surveyor to check | Done |
 | Beta | Find a pilot council; beta checklist (single sign-on and Microsoft 365 on a real account, a clean install by someone following only the guide, a finance officer's check); Welsh reviewed by a qualified translator | In progress |
 | Before 1.0 | A live council; CREST penetration test; independent accessibility audit; single sign-on on a live council tenant; a second maintainer or support partner | Planned |
 | With a pilot council | Optional AI assistant for staff (see below) | First two stages in testing, switched off |
@@ -93,27 +93,31 @@ Staff ask questions in plain English ("which leases have a break in the next 18 
 
 Built in stages: help and read-only questions, and sign-in for each person with their own account (both in testing), then the local-model page, then drafts, each signed off by the pilot council.
 
-### Energy and carbon: in development
+### Energy and carbon: built, with more to come with a pilot council
 
 So that councils can monitor and reduce the energy and carbon of their buildings, with the figures held against the
 same buildings, floor areas, occupiers and projects as the rest of the estate. An optional module, "Energy and
-carbon", with its own access area.
+carbon", with its own access area. Built in December 2026:
 
-- **Energy certificates (built, 20 December 2026):** lettings against the minimum energy efficiency standards, with
-  exemptions, and Display Energy Certificates for council-occupied buildings.
-- **Recording and reporting (built, 20 December 2026):** meters for electricity, gas, oil, heat networks, water and
-  on-site generation; figures from bills or meter readings; carbon worked out with the government's yearly
-  conversion factors, by scope, location-based; energy and carbon per square metre, year on year, for each building
-  and the estate, against a baseline year; data gaps shown; meters and supplier or bureau files imported with
-  trial runs and control totals; an Excel download; energy per person; a dashboard panel.
-- **Targets and action (targets and works built, 21 December 2026):** the council's baseline and target, with progress against them; a register of energy-saving
-  works with expected and checked savings, linked to projects and repair jobs; departments can see their buildings'
-  figures and enter meter readings, if the council chooses; exports for the Welsh public sector net zero return and
-  the Local Government Association's greenhouse gas accounting tool.
-- Let buildings where the tenant pays for energy are reported as a separate group, left out of the council's totals
-  by default. No benchmark figures are shipped until their licences are checked.
-- **Later, with a pilot council:** benchmarks, weather correction, half-hourly and smart meter data, and comparison
-  with the UK Net Zero Carbon Buildings Standard.
+- **Energy certificates:** lettings against the minimum energy efficiency standards, with exemptions, and Display
+  Energy Certificates for council-occupied buildings.
+- **Recording and reporting:** meters for electricity, gas, oil, heat networks, water and on-site generation;
+  figures from bills, meter readings, or supplier and bureau files imported with trial runs and control totals;
+  carbon worked out with the government's yearly conversion factors, by scope, location-based; energy and carbon
+  per square metre and per person, year on year, for each building and the estate, with an Excel download; gaps
+  in the data on the page and the dashboard.
+- **Targets and action:** the council's targets with progress against a straight-line path; a register of
+  energy-saving works with expected savings and the meters' year before and after; an energy and carbon section
+  in the annual health check.
+- **Returns:** a workbook laid out like the Welsh public sector net zero reporting template, and figures for the
+  LGA's greenhouse gas accounting tool.
+- **Departments:** their buildings' energy on their own page, and meter readings sent from a phone, if the council
+  chooses.
+- Let buildings where the tenant pays are a separate group, left out of the council's totals by default. No
+  benchmark figures are shipped until their licences are checked.
+
+**Later, with a pilot council:** benchmarks, weather correction, half-hourly and smart meter data, sharing energy
+costs between occupiers by kWh, and comparison with the UK Net Zero Carbon Buildings Standard.
 
 ### Service level agreements with departments: planned, with a pilot council
 

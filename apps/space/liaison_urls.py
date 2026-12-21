@@ -12,6 +12,7 @@ urlpatterns = [
     path("building/<int:pk>/count/", liaison_views.count, name="count"),
     path("building/<int:pk>/public-use/", liaison_views.public_use, name="public-use"),
     path("building/<int:pk>/confirm/", liaison_views.confirm, name="confirm"),
+    path("building/<int:pk>/meter-reading/", liaison_views.meter_reading, name="meter-reading"),
     path("requests/<int:pk>/", liaison_views.request_detail, name="request"),
     path("requests/<int:pk>/documents/<int:doc>/", liaison_views.request_document, name="request-document"),
 ]

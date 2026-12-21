@@ -190,6 +190,12 @@ def build(user, today=None, viewer=None):
         now.append(Item(None, _("Public use figure from a department to check"), "estate",
                         f"{figure.building.reference} {figure.measure.name}: {figure.value:,.0f}",
                         reverse("space:use-check", args=[figure.pk]), figure.building.name))
+    from apps.energy.department import to_check as readings_to_check
+
+    for reading in readings_to_check(user)[:20]:
+        now.append(Item(None, _("Meter reading from a department to check"), "estate",
+                        f"{reading.meter.property.reference} {reading.meter.fuel.name}: {reading.value:,.0f}",
+                        reverse("energy:reading-check", args=[reading.pk]), reading.meter.property.name))
     for answer in department.changes_to_deal_with(user)[:20]:
         now.append(Item(None, _("Changes reported by a department"), "estate",
                         f"{answer.building.reference} {answer.occupier.name}",

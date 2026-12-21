@@ -339,3 +339,38 @@ def test_targets_and_works(client, energy):
     works = client.get("/energy/works/?status=planned").content.decode()
     assert "Roof solar" in works and "Office lighting upgrade" not in works
     assert client.get("/energy/works/?format=xlsx").status_code == 200
+
+
+def test_annual_returns(client, energy):
+    from openpyxl import load_workbook
+
+    from apps.energy import returns
+
+    building = energy["building"]
+    building.postcode, building.uprn = "EX1 1AA", "100012345678"
+    building.save()
+    _use(_meter(energy, "electricity"), date(2025, 4, 1), date(2026, 3, 31), "100000")
+    _use(_meter(energy, "natural_gas"), date(2025, 4, 1), date(2026, 3, 31), "50000", estimated=True)
+    _use(_meter(energy, "water"), date(2025, 4, 1), date(2026, 3, 31), "800")
+    _use(_meter(energy, "solar_pv", green_tariff=True), date(2025, 4, 1), date(2026, 3, 31), "3000")
+    let = Property.objects.create(reference="L1", name="Leisure centre", property_type="building",
+                                  gia_sqm=D("400"), occupation="let")
+    _use(_meter(energy, "electricity", property=let, paid_by="tenant"), date(2025, 4, 1), date(2026, 3, 31), "9000")
+    wb = load_workbook(io.BytesIO(returns.welsh_workbook(2025)))
+    assert wb.sheetnames == ["About", "Site information", "Grid electricity", "Heat and fuels", "Water", "Renewables"]
+    sites = {r[0]: r for r in wb["Site information"].iter_rows(min_row=2, values_only=True)}
+    assert sites["B1"][3] == 1000 and not sites["B1"][4] and sites["B1"][5] == "Owned and occupied"
+    assert sites["L1"][4] == "Yes" and sites["L1"][5].startswith("Leased out")
+    gas = next(r for r in wb["Heat and fuels"].iter_rows(min_row=2, values_only=True))
+    assert gas[2] == "Natural gas" and gas[3] == 50000 and gas[4] == "Estimated"
+    assert [r[2] for r in wb["Grid electricity"].iter_rows(min_row=2, values_only=True)] == [100000, 9000]
+    renewables = [r[2] for r in wb["Renewables"].iter_rows(min_row=2, values_only=True)]
+    assert "Solar PV generated" in renewables and any("Green tariff" in (k or "") for k in renewables)
+    summary, rows = returns.lga_rows(2025)
+    assert ("Scope 2", "Grid electricity", D("100000.00"), "kWh", D("20.000")) in rows
+    assert ("Scope 1", "Natural gas", D("50000.00"), "kWh", D("9.000")) in rows
+    assert all(r[2] != D("9000.00") for r in rows)              # tenant-paid left out
+    client.force_login(energy["officer"])
+    response = client.get("/energy/returns/wales/?year=2025")
+    assert response["Content-Disposition"].endswith('2025-26.xlsx"')
+    assert client.get("/energy/returns/lga/?year=2025&format=csv").status_code == 200

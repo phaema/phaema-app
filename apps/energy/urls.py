@@ -11,4 +11,7 @@ urlpatterns = [
     path("conversion-factors/", views.conversion_factors, name="factors"),
     path("download/", views.export, name="export"),
     path("works/", views.works, name="works"),
+    path("returns/wales/", views.welsh_return, name="welsh-return"),
+    path("returns/lga/", views.lga_return, name="lga-return"),
+    path("reading/<int:pk>/check/", views.reading_check, name="reading-check"),
 ]

@@ -123,6 +123,37 @@ meters.
 Figures marked **part year** do not cover every day of the year for every fuel; **includes estimates** means some
 use came from estimated bills or readings.
 
+## Annual returns
+
+From the estate page, for the year chosen:
+
+- **Welsh public sector net zero return** (Excel): a workbook laid out like the tabs of the Welsh Government's
+  reporting template (site information, grid electricity, heat and fuels, water, renewables), one row for each
+  property with meters, with its data tier (metered or estimated). Check each row and copy the figures into the
+  template, which applies its own conversion factors. The floor area is the gross area PHAEMA holds: the template
+  asks for occupied floor area, so change it where they differ. PHAEMA suggests each site's ownership from its
+  tenure and who pays; for buildings let out, choose whether they are let to deliver services or to another public
+  body. Sites of 500 m² or less are marked, as the template lets them be reported together.
+- **Figures for the LGA greenhouse gas accounting tool** (Excel or CSV): the council's buildings for the year by
+  scope and fuel, with the activity (kWh or cubic metres) and tonnes CO2e, for entering into the tool.
+
+Neither is the return itself: an officer checks the figures and completes the return.
+
+## Departments
+
+Two settings in **Energy and carbon settings** (Manage data) let departments take part, as they do for headcount:
+
+- **Show departments their buildings' energy:** each department's property liaison, and its read-only contacts, see
+  each building's energy use, kWh per square metre and tonnes CO2e for the last three years on their own building
+  page.
+- **Let departments send meter readings:** property liaisons can **Send a meter reading** from their building page
+  on a phone. The reading counts at once; the building's managing surveyor sees **Meter reading from a department
+  to check** in My work, and marks it checked or removes it. Readings from departments are marked on the building's
+  energy page.
+
+Where a meter already has bills, a supplier's file or an estimate for a period, readings add no use for that period:
+they are kept as a check, so nothing is counted twice.
+
 ## Worked example
 
 On the test site, **DM-S30 Exampleton Civic Centre** has an electricity meter, a gas meter, a water meter, a solar
@@ -132,4 +163,6 @@ to a leisure trust that pays its own bills, so its use appears under **Let build
 **DM-K03 Kingsmere Library**'s gas meter is read each month by the caretaker; its readings stopped some months ago,
 so it is listed under **Gaps in the data**.
 
-The demonstration conversion factors are illustrative, not the published government values.
+On the test site, the Housing Services liaison at the civic centre has sent an electricity reading, waiting for the
+managing surveyor to check. The demonstration conversion factors are illustrative, not the published government
+values.

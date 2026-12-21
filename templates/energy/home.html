@@ -16,6 +16,7 @@
 
 <h2 class="govuk-heading-l">{% blocktranslate %}The council's buildings, {{ label }}{% endblocktranslate %}</h2>
 <p class="govuk-body-s"><a class="govuk-link" href="{% url 'energy:export' %}?{{ request.GET.urlencode }}{% if not request.GET.year %}&amp;year={{ year }}{% endif %}">{% blocktranslate %}Download each property's figures for {{ label }} (Excel){% endblocktranslate %}</a> · <a class="govuk-link" href="{% url 'energy:export' %}?{{ request.GET.urlencode }}{% if not request.GET.year %}&amp;year={{ year }}{% endif %}&amp;format=csv">{% translate "CSV" %}</a>{% if is_admin %} · <a class="govuk-link" href="{% url 'imports:hub' %}">{% translate "Import meters and energy use" %}</a>{% endif %}</p>
+<p class="govuk-body-s"><strong>{% translate "Annual returns:" %}</strong> <a class="govuk-link" href="{% url 'energy:welsh-return' %}?year={{ year }}">{% blocktranslate %}Welsh public sector net zero return, {{ label }} (Excel){% endblocktranslate %}</a> · <a class="govuk-link" href="{% url 'energy:lga-return' %}?year={{ year }}">{% blocktranslate %}Figures for the LGA greenhouse gas accounting tool, {{ label }} (Excel){% endblocktranslate %}</a> (<a class="govuk-link" href="{% url 'energy:lga-return' %}?year={{ year }}&amp;format=csv">CSV</a>)</p>
 {% if council.fuels %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-one-quarter"><div class="phaema-stat"><span class="phaema-stat__value">{{ council.scope1|floatformat:1|intcomma }}</span><span class="govuk-body">{% translate "tonnes CO2e, scope 1 (fuels burnt)" %}</span></div></div>

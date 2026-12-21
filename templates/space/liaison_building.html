@@ -87,6 +87,16 @@
 <ul class="govuk-list">{% for f in use_figures %}<li>{{ f.measure.name }}, {{ f.period_start|date:"M Y" }} to {{ f.period_end|date:"M Y" }}: {{ f.value|floatformat:0|intcomma }} {{ f.measure.unit }}{% if f.percent is not None %} ({{ f.percent }}%){% endif %}{% if f.from_department and not f.checked_on %} <strong class="govuk-tag govuk-tag--yellow">{% translate "Waiting to be checked" %}</strong>{% endif %}</li>{% endfor %}</ul>
 {% endif %}
 
+{% if energy_years or can_read_meters %}
+<h2 class="govuk-heading-m">{% translate "Energy" %}</h2>
+{% if energy_years %}<table class="govuk-table">
+  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">{% translate "Year" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Energy used (kWh)" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "kWh per m²" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Tonnes CO2e" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for y in energy_years %}<tr class="govuk-table__row"><th scope="row" class="govuk-table__header">{{ y.label }}{% if not y.complete %} <span class="govuk-body-s">({% translate "part year" %})</span>{% endif %}</th><td class="govuk-table__cell govuk-table__cell--numeric">{{ y.kwh|floatformat:0|intcomma }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ y.intensity|default:"–" }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ y.total|floatformat:1 }}</td></tr>{% endfor %}</tbody>
+</table>
+<p class="govuk-body-s">{% translate "For the whole building, from the estates team's records. Electricity is counted at the grid average." %}</p>{% endif %}
+{% if can_read_meters %}<p class="govuk-body"><a class="govuk-button govuk-button--secondary" href="{% url 'occupier:meter-reading' object.pk %}">{% translate "Send a meter reading" %}</a></p>{% endif %}
+{% endif %}
+
 {% if safety %}
 <h2 class="govuk-heading-m">{% translate "Building safety at a glance" %}</h2>
 <p class="govuk-body-s">{% translate "Where the building's safety checks stand, from the estates team's records. Keeping them in date is the estates and maintenance teams' job; tell your estates contact if you have a concern." %}</p>
