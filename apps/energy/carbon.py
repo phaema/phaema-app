@@ -183,3 +183,109 @@ def buildings_without_meters():
     return list(Property.objects.filter(property_type=Property.PropertyType.BUILDING, disposed_on__isnull=True)
                 .exclude(occupation=Property.Occupation.VACANT).exclude(pk__in=have).defer("boundary")
                 .order_by("reference"))
+
+
+# ------------------------------------------------------------------ targets and energy-saving works
+
+Progress = namedtuple("Progress", "target baseline target_value latest latest_value path_value reduced_pct on_track")
+Check = namedtuple("Check", "before after saving saving_pct complete")
+
+
+def _value(year, scopes):
+    return year.scope1 + year.scope2 + (year.scope3 if scopes == "123" else ZERO)
+
+
+def target_progress(target, settings=None, on=None):
+    """Where the council stands against a target: the baseline, the target figure, the latest complete year, and
+    the figure a straight line from baseline to target gives for that year."""
+    settings = settings or EnergySettings.load()
+    meters = [m for m in Meter.objects.select_related("fuel") if counted(m, settings)]
+    baseline = summarise(meters, target.baseline_year, None, settings)
+    if not baseline.fuels:
+        return Progress(target, None, None, None, None, None, None, None)
+    base = _value(baseline, target.scopes)
+    goal = _q(base * (1 - target.reduction_pct / 100), "0.1")
+    latest_year = last_complete_year(on)
+    if latest_year <= target.baseline_year:
+        return Progress(target, baseline, goal, None, None, None, None, None)
+    latest = summarise(meters, latest_year, None, settings)
+    now = _value(latest, target.scopes)
+    span = target.target_year - target.baseline_year
+    done = min(latest_year - target.baseline_year, span)
+    path = _q(base - (base - goal) * Decimal(done) / Decimal(span), "0.1")
+    reduced = _q((base - now) / base * 100, "0.1") if base else None
+    return Progress(target, baseline, goal, latest, _q(now, "0.1"), path, reduced, now <= path)
+
+
+def period_kwh(meters, start, end):
+    """Energy used by these meters between two dates, and whether every meter has figures for every day."""
+    days_wanted = (end - start).days + 1
+    kwh, covered = ZERO, defaultdict(set)
+    for c in Consumption.objects.filter(meter__in=meters, period_to__gte=start, period_from__lte=end) \
+            .select_related("meter__fuel"):
+        fuel = c.meter.fuel
+        if fuel.kind == Fuel.Kind.WATER:
+            continue
+        days = _overlap(c, start, end)
+        if not days:
+            continue
+        amount = c.quantity * Decimal(days) / Decimal(c.days) * fuel.kwh_per_unit
+        kwh += -amount if fuel.kind == Fuel.Kind.EXPORT else amount
+        lo = max(c.period_from, start)
+        covered[c.meter_id].update(range(lo.toordinal(), lo.toordinal() + days))
+    energy_meters = [m for m in meters if m.fuel.kind != Fuel.Kind.WATER]
+    complete = bool(energy_meters) and all(len(covered[m.pk]) >= days_wanted for m in energy_meters)
+    return _q(kwh), complete
+
+
+def check_measure(measure, settings=None, on=None):
+    """The year before installation against the year after, from the property's counted meters. Weather and changes
+    in use are not allowed for, so this is a guide for an officer to judge. None until a full year has passed."""
+    on = on or date.today()
+    if not measure.installed_on or on < measure.installed_on + timedelta(days=366):
+        return None
+    settings = settings or EnergySettings.load()
+    meters = [m for m in meters_for(measure.property) if counted(m, settings)]
+    if not meters:
+        return None
+    day = measure.installed_on
+    before, ok1 = period_kwh(meters, day - timedelta(days=365), day - timedelta(days=1))
+    after, ok2 = period_kwh(meters, day, day + timedelta(days=364))
+    saving = before - after
+    return Check(before, after, saving, _q(saving / before * 100, "0.1") if before else None, ok1 and ok2)
+
+
+def health_lines(on=None):
+    """A short energy and carbon section for the annual health check report, in the document library's markup.
+    Empty when there are no figures."""
+    from apps.properties.report import _head, _row
+
+    settings = EnergySettings.load()
+    meters = [m for m in Meter.objects.select_related("fuel") if counted(m, settings)]
+    latest = last_complete_year(on)
+    years = [summarise(meters, y, None, settings) for y in range(latest - 2, latest + 1)]
+    years = [y for y in years if y.fuels]
+    if not years:
+        return []
+    out = ["# Energy and carbon", "",
+           "From the energy and carbon module: the council's own buildings, electricity at the grid average.", "",
+           _head("Financial year", "kWh", "Scopes 1 and 2 (t CO2e)", "All scopes (t CO2e)", "Whole year")]
+    for y in years:
+        out.append(_row(y.label, f"{y.kwh:,.0f}", f"{y.scope1 + y.scope2:,.1f}", f"{y.total:,.1f}",
+                        "Yes" if y.complete else "No"))
+    out.append("")
+    from .models import CarbonTarget, EnergyMeasure
+
+    for p in (target_progress(t, settings, on) for t in CarbonTarget.objects.filter(active=True)):
+        if p.latest is None:
+            continue
+        out += [f"{p.target.name}: {p.latest_value} tonnes CO2e in {p.latest.label}, {p.reduced_pct}% below "
+                f"{year_label(p.target.baseline_year)}; a steady path to the target ({p.target_value} tonnes by "
+                f"{year_label(p.target.target_year)}) would be {p.path_value} tonnes by now, so the council is "
+                f"{'on track' if p.on_track else 'behind'}.", ""]
+    done = EnergyMeasure.objects.filter(status__in=("installed", "checked"), installed_on__year__gte=latest)
+    planned = EnergyMeasure.objects.filter(status__in=("planned", "funded"))
+    if done.exists() or planned.exists():
+        out += [f"Energy-saving works: {done.count()} installed since April {latest}, {planned.count()} planned "
+                "or funded.", ""]
+    return out

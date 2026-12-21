@@ -246,3 +246,107 @@ class Consumption(TimeStampedModel):
         super().clean()
         if self.period_from and self.period_to and self.period_to < self.period_from:
             raise ValidationError({"period_to": _("The period cannot end before it starts.")})
+
+
+class CarbonTarget(TimeStampedModel):
+    """A reduction the council has committed to, for example net zero in its own buildings by 2030."""
+
+    class Scopes(models.TextChoices):
+        ONE_TWO = "12", _("Scopes 1 and 2")
+        ALL = "123", _("Scopes 1, 2 and 3")
+
+    name = models.CharField(_("name"), max_length=150, help_text=_("For example \"Net zero council buildings\"."))
+    baseline_year = models.PositiveSmallIntegerField(
+        _("baseline financial year (starting)"), validators=[MinValueValidator(1990), MaxValueValidator(2200)],
+        help_text=_("2019 for 2019-20."))
+    target_year = models.PositiveSmallIntegerField(
+        _("target financial year (starting)"), validators=[MinValueValidator(1990), MaxValueValidator(2200)])
+    reduction_pct = models.DecimalField(
+        _("reduction against the baseline (%)"), max_digits=5, decimal_places=1,
+        validators=[MinValueValidator(0), MaxValueValidator(100)], help_text=_("100 for net zero."))
+    scopes = models.CharField(_("emissions counted"), max_length=3, choices=Scopes.choices, default=Scopes.ONE_TWO)
+    decision = models.CharField(_("decided by"), max_length=200, blank=True,
+                                help_text=_("For example \"Cabinet, 14 May 2019, minute 23\"."))
+    notes = models.TextField(_("notes"), blank=True)
+    active = models.BooleanField(_("active"), default=True)
+
+    class Meta:
+        ordering = ["target_year", "name"]
+        verbose_name = _("carbon target")
+        verbose_name_plural = _("carbon targets")
+
+    def __str__(self):
+        return self.name
+
+    def get_absolute_url(self):
+        return reverse("energy:home") + "#targets"
+
+    def clean(self):
+        super().clean()
+        if self.baseline_year and self.target_year and self.target_year <= self.baseline_year:
+            raise ValidationError({"target_year": _("The target year must be after the baseline year.")})
+
+
+class EnergyMeasure(TimeStampedModel):
+    """Work to save energy or carbon in a building: an idea, then planned, funded, installed and checked."""
+
+    class Kind(models.TextChoices):
+        LIGHTING = "lighting", _("LED lighting and controls")
+        INSULATION = "insulation", _("Insulation")
+        GLAZING = "glazing", _("Glazing and draughtproofing")
+        CONTROLS = "controls", _("Heating controls or building management system")
+        HEAT_PUMP = "heat_pump", _("Heat pump")
+        BOILER = "boiler", _("Boiler or plant replacement")
+        SOLAR = "solar", _("Solar PV")
+        BATTERY = "battery", _("Battery storage")
+        HEAT_NETWORK = "heat_network", _("Connection to a heat network")
+        BEHAVIOUR = "behaviour", _("Behaviour and housekeeping")
+        OTHER = "other", _("Other")
+
+    class Status(models.TextChoices):
+        IDEA = "idea", _("Idea")
+        PLANNED = "planned", _("Planned")
+        FUNDED = "funded", _("Funded")
+        INSTALLED = "installed", _("Installed")
+        CHECKED = "checked", _("Saving checked")
+        DROPPED = "dropped", _("Dropped")
+
+    property = models.ForeignKey(Property, on_delete=models.CASCADE, related_name="energy_measures",
+                                 verbose_name=_("property"))
+    kind = models.CharField(_("kind of work"), max_length=12, choices=Kind.choices)
+    title = models.CharField(_("description"), max_length=200, help_text=_("For example \"LED lighting, all floors\"."))
+    status = models.CharField(_("status"), max_length=9, choices=Status.choices, default=Status.IDEA)
+    cost = models.DecimalField(_("cost (£)"), max_digits=12, decimal_places=2, null=True, blank=True,
+                               validators=[MinValueValidator(0)])
+    funding = models.CharField(_("funding"), max_length=150, blank=True,
+                               help_text=_("For example \"Capital programme 2026-27\" or \"Salix loan\"."))
+    expected_kwh = models.DecimalField(_("expected saving (kWh a year)"), max_digits=12, decimal_places=0,
+                                       null=True, blank=True, validators=[MinValueValidator(0)])
+    expected_cost = models.DecimalField(_("expected saving (£ a year)"), max_digits=12, decimal_places=0,
+                                        null=True, blank=True, validators=[MinValueValidator(0)])
+    expected_tco2e = models.DecimalField(_("expected saving (tonnes CO2e a year)"), max_digits=10, decimal_places=2,
+                                         null=True, blank=True, validators=[MinValueValidator(0)])
+    installed_on = models.DateField(_("installed on"), null=True, blank=True)
+    project = models.ForeignKey("projects.Project", on_delete=models.SET_NULL, null=True, blank=True,
+                                related_name="energy_measures", verbose_name=_("project"))
+    job = models.ForeignKey("maintenance.Job", on_delete=models.SET_NULL, null=True, blank=True,
+                            related_name="energy_measures", verbose_name=_("repair or works job"))
+    checked_note = models.TextField(_("what the check found"), blank=True,
+                                    help_text=_("After a year, what the meters show against what was expected."))
+    notes = models.TextField(_("notes"), blank=True)
+
+    class Meta:
+        ordering = ["property__reference", "status", "title"]
+        verbose_name = _("energy-saving work")
+        verbose_name_plural = _("energy-saving works")
+
+    def __str__(self):
+        return f"{self.property.reference}: {self.title}"
+
+    def get_absolute_url(self):
+        return reverse("energy:property", args=[self.property_id]) + f"#measure-{self.pk}"
+
+    def clean(self):
+        super().clean()
+        if self.status in (self.Status.INSTALLED, self.Status.CHECKED) and not self.installed_on:
+            raise ValidationError({"installed_on": _("Enter the date it was installed.")})

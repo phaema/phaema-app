@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block title %}{% translate "Energy-saving works" %}{% endblock %}
+{% block help_page %}energy{% endblock %}
+{% block breadcrumbs %}<nav class="govuk-breadcrumbs" aria-label="Breadcrumb"><ol class="govuk-breadcrumbs__list"><li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'energy:home' %}">{% translate "Energy and carbon" %}</a></li></ol></nav>{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{% translate "Energy-saving works" %}</h1>
+<p class="govuk-body">{% translate "Work to save energy or carbon in the council's buildings, from ideas to work installed and checked. Add and change them on each building's energy page. A year after installation, PHAEMA compares the building's meters for the year before and the year after." %}</p>
+<form method="get" class="phaema-inline-fields govuk-!-margin-bottom-4">
+  <label class="govuk-label govuk-!-margin-right-2" for="status">{% translate "Status" %}</label>
+  <select class="govuk-select" id="status" name="status"><option value="">{% translate "Any" %}</option>{% for v, l in statuses %}<option value="{{ v }}"{% if v == status %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <label class="govuk-label govuk-!-margin-right-2" for="kind">{% translate "Kind" %}</label>
+  <select class="govuk-select" id="kind" name="kind"><option value="">{% translate "Any" %}</option>{% for v, l in kinds %}<option value="{{ v }}"{% if v == kind %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  {% include "core/_place_filters.html" %}
+  <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">{% translate "Show" %}</button>
+</form>
+<p class="govuk-body-s"><a class="govuk-link" href="?{{ request.GET.urlencode }}&amp;format=xlsx">{% translate "Download to Excel" %}</a> · <a class="govuk-link" href="?{{ request.GET.urlencode }}&amp;format=csv">{% translate "CSV" %}</a>{% if filtered %} · <a class="govuk-link" href="{% url 'energy:works' %}">{% translate "Clear filters" %}</a>{% endif %}</p>
+{% if summary %}<p class="govuk-body-s">{% for label, n, kwh, t, cost in summary %}{{ label }}: {{ n }} ({{ kwh|floatformat:0|intcomma }} kWh, {{ t|floatformat:1 }} t CO2e a year expected){% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+{% if rows %}<table class="govuk-table">
+  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">{% translate "Property" %}</th><th scope="col" class="govuk-table__header">{% translate "Work" %}</th><th scope="col" class="govuk-table__header">{% translate "Status" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Expected kWh a year" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Saved in the year after" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for w in rows %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell"><a class="govuk-link" href="{{ w.get_absolute_url }}">{{ w.property.reference }}</a><br><span class="govuk-body-s">{{ w.property.name }}</span></td>
+    <td class="govuk-table__cell">{{ w.title }}<br><span class="govuk-body-s">{{ w.get_kind_display }}{% if w.cost is not None %} · £{{ w.cost|floatformat:0|intcomma }}{% endif %}</span></td>
+    <td class="govuk-table__cell govuk-body-s">{{ w.get_status_display }}{% if w.installed_on %}<br>{{ w.installed_on|date:"j M Y" }}{% endif %}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{% if w.expected_kwh is not None %}{{ w.expected_kwh|floatformat:0|intcomma }}{% else %}–{% endif %}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{% if w.check %}{{ w.check.saving|floatformat:0|intcomma }} kWh<br><span class="govuk-body-s">{{ w.check.saving_pct }}%{% if not w.check.complete %}, {% translate "part data" %}{% endif %}</span>{% else %}–{% endif %}</td>
+  </tr>{% endfor %}</tbody>
+</table>{% else %}<p class="govuk-body">{% translate "No energy-saving works match." %}</p>{% endif %}
+{% endblock %}

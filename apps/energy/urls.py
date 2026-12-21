@@ -10,4 +10,5 @@ urlpatterns = [
     path("property/<int:pk>/", views.property_energy, name="property"),
     path("conversion-factors/", views.conversion_factors, name="factors"),
     path("download/", views.export, name="export"),
+    path("works/", views.works, name="works"),
 ]

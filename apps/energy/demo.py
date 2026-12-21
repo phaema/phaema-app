@@ -10,7 +10,17 @@ from apps.core.models import ModuleSettings
 from apps.properties.models import Property
 
 from . import carbon, readings
-from .models import Consumption, EnergySettings, Factor, FactorSet, Fuel, Meter, MeterReading
+from .models import (
+    CarbonTarget,
+    Consumption,
+    EnergyMeasure,
+    EnergySettings,
+    Factor,
+    FactorSet,
+    Fuel,
+    Meter,
+    MeterReading,
+)
 from .seed import ensure_fuels
 
 MARK = "Illustrative demonstration factors, not the published government values. Import the published flat file " \
@@ -106,9 +116,33 @@ def load(today=None):
             value += D(str(round(1500 + 19000 * WINTER.get(month.month, 0))))
             month = add_months(month, 1)
         readings.rebuild(meter)
+    _targets_and_works(props, first)
     return Meter.objects.count()
 
 
+def _targets_and_works(props, first):
+    CarbonTarget.objects.get_or_create(name="Net zero council buildings", defaults={
+        "baseline_year": first, "target_year": 2030, "reduction_pct": D("100"), "scopes": "12",
+        "decision": "Cabinet, 14 May 2023, minute 41 (fictional)", "notes": NOTE})
+    works = [
+        ("DM-W03", "controls", "Heating controls and roof insulation", "checked", D("38000"), date(first + 1, 4, 1),
+         D("48000"), D("9"), "Capital programme",
+         "Energy use fell by about a sixth in the year after, a little less than expected: check the controls' settings."),
+        ("DM-S30", "lighting", "LED lighting and presence controls, all floors", "funded", D("86000"), None,
+         D("40000"), D("8"), "Capital programme 2026-27", ""),
+        ("DM-N03", "heat_pump", "Air source heat pump to replace the oil boiler", "planned", D("185000"), None,
+         D("90000"), D("28"), "Bid to the decarbonisation fund (fictional)", ""),
+        ("DM-S02", "controls", "Building management system upgrade", "idea", None, None, None, None, "", ""),
+    ]
+    for ref, kind, title, status, cost, installed, kwh, tco2e, funding, checked in works:
+        if ref in props:
+            EnergyMeasure.objects.get_or_create(property=props[ref], title=title, defaults={
+                "kind": kind, "status": status, "cost": cost, "installed_on": installed, "expected_kwh": kwh,
+                "expected_tco2e": tco2e, "funding": funding, "checked_note": checked, "notes": NOTE})
+
+
 def remove():
+    EnergyMeasure.objects.filter(notes=NOTE).delete()
+    CarbonTarget.objects.filter(notes=NOTE).delete()
     Meter.objects.filter(notes=NOTE).delete()
     FactorSet.objects.filter(notes=MARK).delete()

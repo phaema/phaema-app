@@ -62,6 +62,7 @@ SURVEYOR_PERMISSIONS = {
     "energy.add_meter", "energy.change_meter",
     "energy.add_meterreading", "energy.change_meterreading", "energy.delete_meterreading",
     "energy.add_consumption", "energy.change_consumption", "energy.delete_consumption",
+    "energy.add_energymeasure", "energy.change_energymeasure",
 }
 ADMIN_EXTRA = {
     "auth.view_user", "auth.add_user", "auth.change_user",
