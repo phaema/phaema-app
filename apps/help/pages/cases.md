@@ -58,11 +58,16 @@ new lettings, wayleaves, land purchases and other activities. Enquiries, complai
 
 When a case reaches a stage that needs approval, **Move to next stage** is replaced by **Ask for approval**:
 
-1. Write your recommendation, for example "Grant consent to assign, subject to an authorised guarantee agreement
+1. For a move to **Decision**, choose the decision you recommend: approved, approved with conditions, refused or no
+   decision needed. (Lease event cases do not ask: the outcome is recorded on the event.)
+2. Write your recommendation, for example "Grant consent to assign, subject to an authorised guarantee agreement
    and a rent deposit of six months' rent", and select **Ask *your supervisor* for approval**.
-2. Your supervisor is emailed, and the case appears under **Cases waiting for your approval** on their dashboard.
-3. They either **Approve**, which moves the case to the next stage, or **Return with comments**, which sends it
+3. Your supervisor is emailed, and the case appears under **Cases waiting for your approval** on their dashboard.
+4. They either **Approve**, which moves the case to the next stage, or **Return with comments**, which sends it
    back to you to revise and ask again.
+
+The approval is for the decision you recommended. To record a different one, select **Recommend a different
+decision** on the case and ask again. **Withdrawn** never needs approval.
 
 Until it is approved you cannot record a decision (other than **Withdrawn**), close the case, or record the
 outcome on its lease event, such as a settled rent review. Every request, the recommendation, the decision and

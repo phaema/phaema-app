@@ -259,7 +259,8 @@ def test_approval_is_needed_before_the_decision(client, make_user, mailoutbox, s
     assert case.stage == "assessing" and case.decision == ""
     _supervise(surveyor, head)
     # A conflict of interest declaration comes first (RICS Conflicts of interest).
-    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Grant, with an AGA"})
+    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Grant, with an AGA",
+                      "decision": "conditions"})
     assert not case.approvals.exists()
     client.post(url, {"action": "save_conflict", "conflict": "declared"})  # details are needed
     case.refresh_from_db()
@@ -267,7 +268,8 @@ def test_approval_is_needed_before_the_decision(client, make_user, mailoutbox, s
     client.post(url, {"action": "save_conflict", "conflict": "none"})
     case.refresh_from_db()
     assert case.conflict == "none" and case.conflict_by == surveyor
-    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Grant, with an AGA"})
+    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Grant, with an AGA",
+                      "decision": "conditions"})
     approval = case.approvals.get()
     assert approval.approver == head and approval.status == "pending"
     assert mailoutbox[-1].to == ["head@example.org"] and case.display_reference in mailoutbox[-1].subject
@@ -284,7 +286,8 @@ def test_approval_is_needed_before_the_decision(client, make_user, mailoutbox, s
     approval.refresh_from_db()
     assert approval.status == "returned" and approval.decided_by == head and mailoutbox[-1].to == ["surv@example.org"]
     client.force_login(surveyor)
-    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Grant, AGA and deposit"})
+    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Grant, AGA and deposit",
+                      "decision": "conditions"})
     client.force_login(head)
     client.post(url, {"action": "approve", "comments": "Agreed"})
     case.refresh_from_db()
@@ -362,7 +365,8 @@ def test_heads_of_terms_before_a_new_letting_decision(client, make_user, setup):
     client.force_login(setup["surveyor"])
     url = case.get_absolute_url()
     assert "0 of 16 items covered" in client.get(url).content.decode()
-    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Let it"})
+    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Let it",
+                      "decision": "conditions"})
     assert not case.approvals.exists()
     data = {f"hot_{k}": "Agreed" for k in leasing.KEYS}
     data.update(action="save_heads", tenant_represented="no")
@@ -375,7 +379,8 @@ def test_heads_of_terms_before_a_new_letting_decision(client, make_user, setup):
     case.refresh_from_db()
     assert leasing.problems(case) == [] and case.code_given_on == date(2026, 11, 2)
     client.post(url, {"action": "save_conflict", "conflict": "none"})
-    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Let it"})
+    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Let it",
+                      "decision": "conditions"})
     assert case.approvals.filter(status="pending").exists()
 
 
@@ -407,3 +412,48 @@ def test_new_lease_fields(client, setup):
     client.force_login(setup["surveyor"])
     page = client.get(lease.get_absolute_url()).content.decode()
     assert "Two parking spaces" in page and "Includes business rates" in page and "Council deposit account" in page
+
+
+def test_only_the_decision_approved_can_be_recorded(client, make_user, setup):
+    head, surveyor = make_user("head", "Surveyors"), setup["surveyor"]
+    _supervise(surveyor, head)
+    case = workflow.open_case(CaseType.objects.get(code="assignment"), title="A", lease=setup["lease"])
+    case.stage, case.conflict = "assessing", "none"
+    case.save()
+    url = case.get_absolute_url()
+
+    def ask(decision):
+        client.force_login(surveyor)
+        client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Because",
+                          "decision": decision})
+        return case.approvals.filter(status="pending").first()
+
+    def decide(decision):
+        client.force_login(surveyor)
+        client.post(url, {"action": "decide", "decision": decision, "reasons": "Because", "date": "2026-12-20"})
+        case.refresh_from_db()
+        return case.decision
+
+    assert ask("") is None and ask("withdrawn") is None
+    assert ask("refused").decision == "refused"
+    client.force_login(head)
+    assert "Decision recommended" in client.get(url).content.decode()
+    client.post(url, {"action": "approve"})
+    assert decide("approved") == ""  # the supervisor agreed to a refusal
+    assert ask("refused") is None  # already approved
+    assert "Recommend a different decision" in client.get(url).content.decode()
+    assert ask("approved").decision == "approved"
+    assert decide("approved") == ""  # still waiting
+    client.force_login(head)
+    client.post(url, {"action": "approve"})
+    assert decide("refused") == "" and decide("approved") == "approved"
+    assert decide("withdrawn") == "withdrawn"
+
+
+def test_an_approval_from_before_decisions_were_recorded_allows_any(client, make_user, setup):
+    case = workflow.open_case(CaseType.objects.get(code="assignment"), title="A", lease=setup["lease"])
+    _approved(case, setup["surveyor"], make_user)
+    client.force_login(setup["surveyor"])
+    client.post(case.get_absolute_url(), {"action": "decide", "decision": "approved", "date": "2026-12-20"})
+    case.refresh_from_db()
+    assert case.decision == "approved"

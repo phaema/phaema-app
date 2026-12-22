@@ -14,7 +14,9 @@ and shows what each tenant owes. It is an optional module: an administrator swit
 What you see depends on your [access areas](users-and-roles.md#access-areas). Finance staff and administrators
 see every account. People in the Estates area see rent and arrears for their own patch: the properties they
 manage, those of everyone they supervise, and anyone they are covering for. Raising rent, credit notes and the
-finance export are for administrators and finance officers.
+finance export are for administrators and finance officers. Raising rent and the finance export cover every agreement,
+so they need an access area that opens the whole rent ledger. Someone who sees only their patch can credit charges only
+there.
 
 ## Who raises the invoices
 

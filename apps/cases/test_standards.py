@@ -75,7 +75,8 @@ def test_conflict_shown_to_the_approver(client, make_user, setup):
     assert "Confirm whether there is a conflict of interest first" in client.get(url).content.decode()
     client.post(url, {"action": "save_conflict", "conflict": "declared",
                       "conflict_details": "My brother is a director of the assignee. A colleague reviews."})
-    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Grant"})
+    client.post(url, {"action": "request_approval", "stage": "decision", "recommendation": "Grant",
+                      "decision": "approved"})
     assert case.approvals.filter(status="pending").exists()
     client.force_login(head)
     assert "My brother is a director" in client.get(url).content.decode()

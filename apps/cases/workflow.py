@@ -161,7 +161,10 @@ def raise_fee(case, issue_date=None):
     from apps.ledger.billing import _number, settings_row
     from apps.ledger.models import Charge
 
-    if case.fee_charge_id or not case.case_type.fee or not case.lease_id:
+    # Locked, so that two people pressing the button at once raise one charge.
+    if Case.objects.select_for_update().values_list("fee_charge_id", flat=True).get(pk=case.pk):
+        return None
+    if not case.case_type.fee or not case.lease_id:
         return None
     issue_date = issue_date or date.today()
     lease = case.lease
@@ -190,6 +193,14 @@ def needs_approval(case, stage):
     return not case.approvals.filter(stage=stage, status="approved").exists()
 
 
+def approved_decision(case):
+    """The decision the supervisor last approved ("" if none, or if it was approved before PHAEMA recorded it)."""
+    if "decision" not in (case.case_type.approval_stages or []):
+        return ""
+    approval = case.approvals.filter(stage="decision", status="approved").order_by("-decided_at", "-pk").first()
+    return approval.decision if approval else ""
+
+
 def pending_approval(case):
     return case.approvals.filter(status="pending").select_related("approver", "requested_by").first()
 
@@ -208,7 +219,7 @@ def can_decide_approval(user, approval):
 
 
 @transaction.atomic
-def request_approval(case, user, stage, recommendation, base_url=""):
+def request_approval(case, user, stage, recommendation, base_url="", decision=""):
     from .models import Approval
 
     approver = approver_for(user)
@@ -219,7 +230,7 @@ def request_approval(case, user, stage, recommendation, base_url=""):
     if pending_approval(case):
         raise ValueError("This case is already waiting for approval.")
     approval = Approval.objects.create(case=case, stage=stage, requested_by=user, approver=approver,
-                                       recommendation=recommendation.strip())
+                                       recommendation=recommendation.strip(), decision=decision)
     _notify(approval.approver, f"Approval needed: {case.display_reference}", "cases/email/approval_requested.txt",
             approval, base_url)
     return approval

@@ -3,7 +3,7 @@
   <a class="govuk-link" href="{% url 'ledger:arrears' %}"{% if section == "arrears" %} aria-current="page"{% endif %}>{% translate "Arrears" %}</a>
   <a class="govuk-link" href="{% url 'ledger:credit-control' %}"{% if section == "credit" %} aria-current="page"{% endif %}>{% translate "Credit control" %}</a>
   <a class="govuk-link" href="{% url 'ledger:receipts' %}"{% if section == "receipts" %} aria-current="page"{% endif %}>{% translate "Receipts" %}</a>
-  {% if can_finance %}<a class="govuk-link" href="{% url 'ledger:run-new' %}"{% if section == "run" %} aria-current="page"{% endif %}>{% translate "Raise rent" %}</a>
+  {% if can_finance and request.access_scope == "full" %}<a class="govuk-link" href="{% url 'ledger:run-new' %}"{% if section == "run" %} aria-current="page"{% endif %}>{% translate "Raise rent" %}</a>
   <a class="govuk-link" href="{% url 'imports:upload' 'receipts' %}">{% translate "Import receipts" %}</a>{% endif %}
   {% if request.access_scope == "full" %}<a class="govuk-link" href="{% url 'ledger:exports' %}"{% if section == "exports" %} aria-current="page"{% endif %}>{% translate "Finance exports" %}</a>{% endif %}
 </nav>

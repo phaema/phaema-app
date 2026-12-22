@@ -31,7 +31,8 @@ def setup(db, make_user):
     job = workflow.open_job(prop, "Fix the gutter", user=officer, contractor=fixit, estimate=Decimal("400"))
     workflow.issue_order(job, email_contractor=False)
     draft = workflow.open_job(prop, "Not ordered yet", user=officer, contractor=fixit)
-    theirs = workflow.open_job(prop, "Someone else's", user=officer, contractor=other)
+    theirs = workflow.open_job(prop, "Someone else's", user=officer, contractor=other,
+                               estimate=Decimal("400"))
     workflow.issue_order(theirs, email_contractor=False)
     account = ContractorAccount.objects.create(contractor=fixit, name="Pat Fixit", email="Pat@Fixit.example")
     return {"officer": officer, "job": job, "draft": draft, "theirs": theirs, "account": account, "fixit": fixit}
@@ -149,7 +150,8 @@ def test_staff_add_invite_and_stop_accounts(client, setup, settings, make_user):
 
 
 def test_works_order_email_mentions_the_portal(setup, mailoutbox):
-    job = workflow.open_job(setup["job"].property, "Another", contractor=setup["fixit"])
+    job = workflow.open_job(setup["job"].property, "Another", contractor=setup["fixit"],
+                            estimate=Decimal("300"))
     workflow.issue_order(job)
     assert "/contractor/sign-in/" in mailoutbox[-1].body
     assert Job.objects.filter(contractor=setup["fixit"]).count() == 3

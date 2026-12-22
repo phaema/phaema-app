@@ -561,6 +561,7 @@ class Approval(TimeStampedModel):
     approver = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT,
                                  related_name="approvals_to_give")
     recommendation = models.TextField(_("recommendation"))
+    decision = models.CharField(_("decision recommended"), max_length=12, choices=Case.Decision.choices, blank=True)
     status = models.CharField(_("status"), max_length=10, choices=Status.choices, default=Status.PENDING)
     decided_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
                                    related_name="+")

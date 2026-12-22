@@ -65,7 +65,7 @@ def test_enter_finish_and_raise_a_job(client, setup):
     from apps.maintenance.models import Contractor
 
     job.contractor = Contractor.objects.create(name="Roofs Ltd")
-    job.approval_status = "approved"  # over the order approval limit
+    job.approval_status, job.approved_amount = "approved", Decimal("97000")  # over the order approval limit
     job.save()
     workflow.issue_order(job, email_contractor=False)
     workflow.complete(job, date.today(), Decimal("97000"), "Roof renewed.", "INV-1")

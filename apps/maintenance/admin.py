@@ -65,7 +65,13 @@ class JobAdmin(ModuleAdminMixin, ProjectFieldMixin, RoleAdminMixin, admin.ModelA
     list_filter = ("status", "priority", "responsibility")
     search_fields = ("title", "number", "property__reference", "contractor__name")
     autocomplete_fields = ("property", "component", "planned_task", "lease", "case", "contractor")
-    readonly_fields = ("approval_status", "approver", "approved_by", "approved_at", "approval_comments")
+    # Ordering, completing and approving are done on the job's own page, which applies the approval limit.
+    readonly_fields = ("status", "ordered_on", "completed_on", "actual_cost", "contractor_response",
+                       "contractor_response_at", "approval_status", "approver", "approval_requested_by",
+                       "approved_amount", "approved_by", "approved_at", "approval_comments")
+
+    def get_readonly_fields(self, request, obj=None):
+        return self.readonly_fields if obj is None else ("estimate", *self.readonly_fields)
 
     def save_model(self, request, obj, form, change):
         if change and "contractor" in form.changed_data and form.initial.get("contractor"):

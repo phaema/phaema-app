@@ -1,0 +1,2 @@
+{% load i18n %}{% if approver %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="request_approval"><button class="govuk-button" data-module="govuk-button">{% blocktranslate with name=approver.get_full_name|default:approver.username %}Ask {{ name }} to approve the order{% endblocktranslate %}</button></form>
+{% else %}<p class="govuk-body"><strong class="govuk-tag govuk-tag--red">{% translate "No supervisor" %}</strong> {% translate "This order needs approval but you have no supervisor in PHAEMA. Ask an administrator to set one." %}</p>{% endif %}

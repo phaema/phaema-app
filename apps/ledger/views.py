@@ -65,6 +65,7 @@ def _quarter_end(day):
 @finance_only
 @ledger_view
 def run_new(request):
+    require_full(request)  # a run covers every agreement, not one person's patch
     today = date.today()
     data = request.POST if request.method == "POST" else request.GET
     due_from = _date(data.get("due_from"), today)
@@ -224,6 +225,8 @@ def account(request, lease_pk):
 @require_POST
 def credit(request, charge_pk):
     charge = get_object_or_404(Charge, pk=charge_pk, gross__gt=0)
+    if not _in_patch(request, charge.lease):
+        raise PermissionDenied
     reason = request.POST.get("reason", "").strip()
     raw = request.POST.get("amount", "").replace(",", "").replace("£", "").strip()
     try:

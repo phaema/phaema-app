@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n humanize phaema %}
+{% extends "base.html" %}{% load i18n humanize l10n phaema %}
 {% block title %}{{ job.reference }}{% endblock %}
 {% block help_page %}maintenance{% endblock %}
 {% block breadcrumbs %}<nav class="govuk-breadcrumbs" aria-label="Breadcrumb"><ol class="govuk-breadcrumbs__list"><li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'maintenance:jobs' %}">{% translate "Jobs" %}</a></li><li class="govuk-breadcrumbs__list-item">{{ job.reference }}</li></ol></nav>{% endblock %}
@@ -16,14 +16,19 @@
 <div class="govuk-notification-banner" role="region" aria-labelledby="ap-title" data-module="govuk-notification-banner">
   <div class="govuk-notification-banner__header"><h2 class="govuk-notification-banner__title" id="ap-title">{% translate "Order waiting for approval" %}</h2></div>
   <div class="govuk-notification-banner__content">
-    <p class="govuk-body">{% blocktranslate with name=job.approver|person:"–" est=job.estimate|floatformat:2|intcomma lim=limit|floatformat:0|intcomma %}{{ name }} is asked to approve an order of £{{ est }}, over the £{{ lim }} limit.{% endblocktranslate %}</p>
-    {% if can_approve %}<form method="post">{% csrf_token %}
+    <p class="govuk-body">{% blocktranslate with name=job.approver|person:"–" est=order_amount|floatformat:2|intcomma lim=limit|floatformat:0|intcomma %}{{ name }} is asked to approve an order of £{{ est }}, over the £{{ lim }} limit.{% endblocktranslate %}</p>
+    {% if can_approve %}<form method="post">{% csrf_token %}<input type="hidden" name="amount" value="{{ order_amount|unlocalize }}">
       <div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="comments">{% translate "Comments" %}</label><div class="govuk-hint">{% translate "Needed if you return it." %}</div><textarea class="govuk-textarea" id="comments" name="comments" rows="2"></textarea></div>
       <div class="govuk-button-group"><button class="govuk-button" name="action" value="approve" data-module="govuk-button">{% translate "Approve the order" %}</button><button class="govuk-button govuk-button--warning" name="action" value="return" data-module="govuk-button">{% translate "Return with comments" %}</button></div>
     </form>{% endif %}
   </div>
 </div>
 {% elif job.approval_status == "returned" %}<div class="govuk-inset-text"><strong>{% translate "Order returned" %}</strong> {% translate "by" %} {{ job.approved_by|person:"–" }}: {{ job.approval_comments }}</div>{% endif %}
+{% if needs_approval and job.approval_status != "pending" and job.status == "ordered" or needs_approval and job.approval_status != "pending" and job.status == "completed" %}
+<div class="govuk-inset-text">
+  <p class="govuk-body">{% if job.status == "completed" %}{% blocktranslate with cost=order_amount|floatformat:2|intcomma %}The final cost of £{{ cost }} needs your supervisor's approval before the job can be closed.{% endblocktranslate %}{% else %}{% blocktranslate with cost=order_amount|floatformat:2|intcomma %}The estimate went up to £{{ cost }} after the order was issued. It needs your supervisor's approval.{% endblocktranslate %}{% endif %}{% if job.approved_amount %} {% blocktranslate with was=job.approved_amount|floatformat:2|intcomma %}£{{ was }} was approved.{% endblocktranslate %}{% endif %}</p>
+  {% if can_work %}{% include "maintenance/_ask_approval.html" %}{% endif %}
+</div>{% endif %}
 
 <h2 class="govuk-heading-m">{% translate "Details" %}</h2>
 <dl class="govuk-summary-list">
@@ -58,8 +63,9 @@
   </form></div></details>
   {% if job.status == "reported" and job.contractor %}
     {% if needs_approval and job.approval_status != "pending" %}
-      {% if approver %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="request_approval"><button class="govuk-button" data-module="govuk-button">{% blocktranslate with name=approver.get_full_name|default:approver.username %}Ask {{ name }} to approve the order{% endblocktranslate %}</button></form>
-      {% else %}<p class="govuk-body"><strong class="govuk-tag govuk-tag--red">{% translate "No supervisor" %}</strong> {% translate "This order needs approval but you have no supervisor in PHAEMA. Ask an administrator to set one." %}</p>{% endif %}
+      {% include "maintenance/_ask_approval.html" %}
+    {% elif needs_estimate %}
+      <p class="govuk-body">{% translate "Enter an estimate before issuing the works order. Only emergencies can be ordered without one." %}</p>
     {% elif not needs_approval %}
       <form method="post">{% csrf_token %}<input type="hidden" name="action" value="issue_order">
         {% if job.contractor.email %}<div class="govuk-checkboxes govuk-checkboxes--small govuk-!-margin-bottom-3"><div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="email" name="email" type="checkbox" value="1" checked><label class="govuk-label govuk-checkboxes__label" for="email">{% blocktranslate with e=job.contractor.email %}Email the works order to {{ e }}{% endblocktranslate %}</label></div></div>{% endif %}
@@ -99,7 +105,7 @@
       <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">{% translate "Add" %}</button></form>
     {% else %}<p class="govuk-body-s">{% translate "No service charge year covers this property and date." %}</p>{% endif %}
   {% endif %}
-  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="close"><button class="govuk-button govuk-button--secondary" data-module="govuk-button">{% translate "Close the job" %}</button></form>
+  {% if not needs_approval %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="close"><button class="govuk-button govuk-button--secondary" data-module="govuk-button">{% translate "Close the job" %}</button></form>{% endif %}
 {% endif %}
 
 {% if job.updates.exists or job.contractor_response %}

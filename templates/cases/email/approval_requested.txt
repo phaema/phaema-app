@@ -5,7 +5,9 @@
 {{ case.display_reference }}: {{ case.title }}
 {{ case.case_type.name }}{% if case.lease %}, agreement {{ case.lease.reference }}{% endif %}
 
-Recommendation:
+{% if approval.decision %}Decision recommended: {{ approval.get_decision_display }}
+
+{% endif %}Recommendation:
 {{ approval.recommendation }}
 {% if base_url %}
 Approve or return it here: {{ base_url }}{{ case.get_absolute_url }}
