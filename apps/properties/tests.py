@@ -108,8 +108,10 @@ def test_api_requires_auth_and_lists(client, user, estate):
     assert client.get("/api/schema/").status_code == 200
 
 
-def test_health(client, db):
-    assert client.get("/health/").json() == {"status": "ok"}
+def test_health(client, db, django_assert_num_queries):
+    with django_assert_num_queries(1) as asked:
+        assert client.get("/health/").json() == {"status": "ok"}
+    assert "postgis" in asked[0]["sql"]  # the database can answer while PostGIS does not load
 
 
 def test_demo_data_loads_valid_records_and_is_repeatable(db):

@@ -236,6 +236,17 @@ jobs:
           cp /tmp/Dockerfile Dockerfile
           test "$before" = "$(docker compose ps -q web | xargs docker inspect --format '{{.Image}}')"
           curl -fs http://localhost:8000/health/
+      - name: A refresh whose database cannot load PostGIS goes back
+        run: |
+          before=$(docker compose ps -q db | xargs docker inspect --format '{{.Image}}')
+          cp docker/db/Dockerfile /tmp/Dockerfile.db
+          printf 'RUN rm /usr/lib/postgresql/17/lib/postgis-3.so\n' >> docker/db/Dockerfile
+          if PHAEMA_WAIT_SECONDS=60 ./phaema.sh refresh > /tmp/refresh.txt 2>&1; then cat /tmp/refresh.txt; exit 1; fi
+          cat /tmp/refresh.txt
+          grep "has gone back to the previous ones and is running" /tmp/refresh.txt
+          cp /tmp/Dockerfile.db docker/db/Dockerfile
+          test "$before" = "$(docker compose ps -q db | xargs docker inspect --format '{{.Image}}')"
+          docker compose exec -T db psql -U phaema -d phaema -c "SELECT postgis_version()"
       - name: Show the logs if something failed
         if: failure()
         run: docker compose ps -a; docker compose logs --tail 80

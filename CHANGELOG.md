@@ -110,6 +110,9 @@ Run `python manage.py migrate` after every update; the installer's update script
   file or estimate, so nothing is counted twice.
 
 ### Fixed
+- An update or refresh could leave PostgreSQL older than its mapping add-on (PostGIS) needs, and pages then gave a server
+  error (500). The two are now updated together and tested while they are built. PHAEMA also checks the add-on when it
+  starts, so a refresh goes back if it does not load.
 - Recharging a repair to the tenant's rent account gave an error page and raised no charge.
 - Energy and carbon: importing a year's conversion factors again (Replace) now clears that year's old figures and
   notes first, so a demonstration set replaced by the published file no longer keeps the demonstration note or

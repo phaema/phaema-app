@@ -318,9 +318,10 @@ def set_theme(request, theme):
 
 
 def health(request):
-    """Used by the container health check."""
+    """Used by phaema.sh after an update or a refresh. It asks PostGIS, not only the database: PostGIS can fail to load
+    while the database answers, and then most pages fail."""
     with connection.cursor() as cursor:
-        cursor.execute("SELECT 1")
+        cursor.execute("SELECT postgis_version()")
     return JsonResponse({"status": "ok"})
 
 
