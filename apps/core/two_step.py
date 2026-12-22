@@ -130,6 +130,35 @@ def verify(user, code):
     return None
 
 
+def check(user, code, request):
+    """verify(), with a limit on wrong codes for the account. Returns "app", "recovery", "paused" or None. While
+    paused, even a right code is refused."""
+    from . import throttle
+    from .models import TwoStepDevice
+
+    reached = False
+    with transaction.atomic():
+        TwoStepDevice.objects.select_for_update().filter(user=user).first()  # one guess at a time
+        if throttle.codes_blocked(user):
+            return "paused"
+        how = verify(user, code)
+        if how:
+            throttle.clear_codes(user)
+        else:
+            reached = throttle.record_wrong_code(user, request)
+    if reached:
+        throttle.record_code_pause(user, request)
+        return "paused"
+    return how
+
+
+def paused_message():
+    from . import throttle
+
+    return (f"Too many wrong codes. Two-step sign-in is paused for this account: try again in {throttle.minutes()} "
+            "minutes. If you were not entering codes, someone may know your password, so change it.")
+
+
 def new_recovery_codes(user):
     """Replace the person's recovery codes. Returns the codes to show once, formatted xxxxx-xxxxx."""
     from .models import RecoveryCode
@@ -164,9 +193,10 @@ def turn_on(user, secret, code):
 
 def turn_off(user, by=None):
     """Remove the person's authenticator app and recovery codes (they set it up again to use it)."""
-    from . import audit
+    from . import audit, throttle
     from .models import RecoveryCode, TwoStepDevice
 
+    throttle.clear_codes(user)
     TwoStepDevice.objects.filter(user=user).delete()
     RecoveryCode.objects.filter(user=user).delete()
     how = "turned off" if by is None or by == user else f"reset by {by.get_full_name() or by.username}"

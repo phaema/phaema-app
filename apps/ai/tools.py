@@ -238,7 +238,7 @@ def lease_events_due(user, args):
     if kind:
         qs = qs.filter(event_type=kind)
     rows, truncated = _cut(qs, limit)
-    events = [{"event": e.display_title, "due_date": _day(e.due_date), "overdue": e.due_date < today,
+    events = [{"event": e.get_event_type_display(), "title": privacy.text(e.title), "due_date": _day(e.due_date), "overdue": e.due_date < today,
                "status": e.get_status_display(), "assigned_to": privacy.staff(e.assigned_to),
                "agreement": e.lease.reference, "counterparty": privacy.party(e.lease.counterparty),
                "premises": [p.reference for p in e.lease.properties.all()],
@@ -296,14 +296,14 @@ def get_case(user, args):
     if case is None:
         raise NotFound(f"No case has the reference {reference}.")
     tasks = list(case.tasks.select_related("owner"))
-    row = {"reference": case.reference, "title": case.title, "type": str(case.case_type),
+    row = {"reference": case.reference, "title": privacy.text(case.title), "type": str(case.case_type),
            "stage": case.get_stage_display(), "status": case.get_status_display(),
            "owner": privacy.staff(case.owner), "received_on": _day(case.received_on),
            "target_decision_date": _day(case.target_date), "decision": case.get_decision_display() or None,
            "decision_sent_on": _day(case.decision_on), "closed_on": _day(case.closed_on),
            "property": case.property.reference if case.property_id else None,
            "agreement": case.lease.reference if case.lease_id else None, "party": privacy.party(case.party),
-           "open_tasks": [{"task": t.description, "stage": t.get_stage_display(), "due": _day(t.due_date),
+           "open_tasks": [{"task": privacy.text(t.description), "stage": t.get_stage_display(), "due": _day(t.due_date),
                            "owner": privacy.staff(t.owner)} for t in tasks if t.done_on is None],
            "tasks_done": sum(1 for t in tasks if t.done_on is not None),
            "link": _link(case.get_absolute_url())}
@@ -376,8 +376,8 @@ TOOLS = [
          compliance_status),
     Tool("get_case", "Case summary",
          "A case (consent, renewal, dilapidations, enquiry and so on) by its reference: type, stage, status, owner, "
-         "dates, the property, agreement and party, and its open tasks. Notes are included only where the "
-         "installation allows free text, and confidential notes only for the case owner and administrators.",
+         "dates, the property, agreement and party, and its open tasks. The title, what each task says and notes are "
+         "included only where the installation allows free text (null otherwise), and confidential notes only for the case owner and administrators.",
          {"reference": {"type": "string", "description": "Such as CAS-2026-0114."}},
          get_case, ["reference"]),
 ]

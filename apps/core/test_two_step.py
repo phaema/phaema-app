@@ -5,8 +5,8 @@ import base64
 import pytest
 from django.urls import reverse
 
-from apps.core import two_step
-from apps.core.models import AuditEntry, ModuleSettings, RecoveryCode, TwoStepDevice
+from apps.core import throttle, two_step
+from apps.core.models import AuditEntry, ModuleSettings, RecoveryCode, SecurityEvent, TwoStepDevice
 from apps.core.roles import ADMINISTRATORS, SURVEYORS
 
 PASSWORD = "a-long-test-password"
@@ -98,6 +98,58 @@ def test_too_many_wrong_codes_restarts_sign_in(client, sue_with_app):
     response = client.post(reverse("login-code"), {"code": "000000"})
     assert response.url == reverse("login")
     assert client.get(reverse("login-code")).url == reverse("login")
+
+
+def _wrong_codes(client, how_many):
+    """Wrong codes one after another, signing in with the right password again whenever that is asked for."""
+    for _ in range(how_many):
+        if client.get(reverse("login-code")).status_code != 200:
+            sign_in(client, "sue")
+        response = client.post(reverse("login-code"), {"code": "000000"}, follow=True)
+    return response.content.decode()
+
+
+def test_wrong_codes_are_counted_across_sign_ins(client, sue_with_app, settings):
+    settings.PHAEMA_SIGNIN_MAX_PER_ACCOUNT = 7
+    _sue, secret, codes = sue_with_app
+    assert "paused" not in _wrong_codes(client, 6)
+    assert not SecurityEvent.objects.exists()
+    assert "Two-step sign-in is paused" in _wrong_codes(client, 1)
+    event = SecurityEvent.objects.get()
+    assert event.username == "sue" and "two-step codes" in event.detail
+    for code in (now_code(secret), codes[0]):  # even a right one, until the time has passed
+        sign_in(client, "sue")
+        client.post(reverse("login-code"), {"code": code})
+        assert "_auth_user_id" not in client.session
+    assert SecurityEvent.objects.count() == 1
+    settings.PHAEMA_SIGNIN_WINDOW_SECONDS = 0
+    sign_in(client, "sue")
+    client.post(reverse("login-code"), {"code": now_code(secret)})
+    assert "_auth_user_id" in client.session
+
+
+def test_a_right_code_or_a_reset_clears_the_count(client, sue_with_app, settings):
+    settings.PHAEMA_SIGNIN_MAX_PER_ACCOUNT = 4
+    sue, secret, _codes = sue_with_app
+    _wrong_codes(client, 3)
+    client.post(reverse("login-code"), {"code": now_code(secret)})
+    assert "_auth_user_id" in client.session
+    client.logout()
+    assert "paused" not in _wrong_codes(client, 3)
+    two_step.turn_off(sue)
+    assert not throttle.codes_blocked(sue) and not throttle._recent(throttle._key("code", sue.pk))
+
+
+def test_codes_on_the_security_page_are_limited_too(client, sue_with_app, settings):
+    settings.PHAEMA_SIGNIN_MAX_PER_ACCOUNT = 3
+    sue, secret, _codes = sue_with_app
+    client.force_login(sue)
+    data = {"action": "turn-off", "password": PASSWORD}
+    for _ in range(3):
+        page = client.post(reverse("two-step"), {**data, "code": "000000"}).content.decode()
+    assert "Two-step sign-in is paused" in page
+    client.post(reverse("two-step"), {**data, "code": now_code(secret)})
+    assert two_step.has_two_step(sue)
 
 
 def test_code_step_without_password_step_goes_to_sign_in(client):

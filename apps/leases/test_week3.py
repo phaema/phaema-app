@@ -187,6 +187,16 @@ def test_dashboard_counts_events(lease):
 
 # ------------------------------------------------------------------ calendar feed
 
+def test_calendar_feed_stops_when_access_ends(client, lease, surveyor):
+    from apps.core.models import StaffProfile
+
+    feed = CalendarFeed.objects.create(user=surveyor)
+    profile, _ = StaffProfile.objects.get_or_create(user=surveyor)
+    for ends, status in ((TODAY, 200), (TODAY - timedelta(days=1), 404)):
+        StaffProfile.objects.filter(pk=profile.pk).update(access_ends=ends)
+        assert client.get(f"/calendar/{feed.token}.ics").status_code == status
+
+
 def test_calendar_feed(client, lease, surveyor):
     client.force_login(surveyor)
     page = client.get(reverse("leases:calendar"))

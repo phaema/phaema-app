@@ -99,6 +99,10 @@ they are not shown again. From the same page you can make new recovery codes, wh
 
 It is never required on a public test site. People it is required for cannot turn it off themselves.
 
+**Too many wrong codes.** After 10 wrong codes in 15 minutes (your council can change these limits), PHAEMA pauses codes
+for the account, and refuses even the right one until the time has passed. If that happens and you were not entering
+codes, someone may know your password: change it and tell an administrator.
+
 **Lost phone.** An administrator opens **Manage data**, **Users**, ticks the person, and chooses **Reset two-step
 sign-in (lost phone)** from the actions list. The person then sets it up again. Only superusers can reset a
 superuser. Turning two-step sign-in on, off and resetting it are recorded in the [change log](change-log.md).

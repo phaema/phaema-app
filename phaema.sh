@@ -4,6 +4,14 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# Backups hold every record, so only the account that runs PHAEMA may read them. The folder is closed to everyone
+# else, which covers backups already in it, and files written from here on are private too.
+private_backups() {
+  mkdir -p backups
+  chmod 700 backups || echo "Warning: could not limit who can read the backups folder. Check who owns it."
+  umask 077
+}
+
 usage() {
   cat <<'EOF'
 Usage: ./phaema.sh <command>
@@ -106,7 +114,7 @@ case "${1:-}" in
   status)  compose ps ;;
   health)  compose exec -T web python manage.py check_health "${@:2}" ;;
   backup)
-    mkdir -p backups
+    private_backups
     stamp="$(date +%Y%m%d-%H%M%S)"
     file="backups/phaema-$stamp.sql.gz"
     compose exec -T db pg_dump -U phaema phaema | gzip > "$file"
@@ -156,7 +164,7 @@ case "${1:-}" in
       [Tt]rue|1|[Yy]es) ;;
       *) echo "reset-demo only runs on a test site (PHAEMA_DEMO_SITE=True in .env)."; exit 1 ;;
     esac
-    mkdir -p backups
+    private_backups
     stamp=backups/.last-demo-reset
     if [ "${2:-}" = "--if-due" ]; then
       hours="$(env_value PHAEMA_DEMO_RESET_HOURS)"; hours="${hours:-48}"

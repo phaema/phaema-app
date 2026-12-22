@@ -613,7 +613,7 @@ class SecurityEvent(models.Model):
     housekeeping; the hourly health check tells administrators about recent ones."""
 
     class Kind(models.TextChoices):
-        PAUSED = "paused", _("Sign-in paused after repeated wrong passwords")
+        PAUSED = "paused", _("Sign-in paused after repeated wrong passwords or codes")
 
     at = models.DateTimeField(_("when"), auto_now_add=True, db_index=True)
     kind = models.CharField(_("what happened"), max_length=20, choices=Kind.choices)
