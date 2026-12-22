@@ -307,7 +307,9 @@ needs approval, ask for it on the case first: the outcome can be recorded once y
   Save As, Outlook Message Format), then choose the file. PHAEMA reads the sender, date, subject and text, keeps the
   email, and keeps its attachments as documents.
 - **Log a letter, call or meeting**, with a scanned copy if you have one.
-- **Add a note.** Tick **Confidential** for anything sensitive: only the case owner and administrators can see it.
+- **Add a note.** Tick **Confidential** for anything sensitive: only the case owner and administrators can see it. A
+  case with a confidential note can be given a new owner only by its owner or an administrator. If it has no owner, the
+  property's managing surveyor can take it on.
 - **Add a document**: PDFs, images, Word, Excel, text or CSV files up to 25 MB, with your own description.
 
 Wherever PHAEMA asks for a file, you can drag the file onto **Choose file** instead of browsing for it.

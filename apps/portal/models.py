@@ -7,7 +7,7 @@ import secrets
 from datetime import timedelta
 
 from django.conf import settings
-from django.db import models
+from django.db import models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -55,7 +55,7 @@ class SignInCode(models.Model):
     """A one-time sign-in code, kept only as a keyed hash."""
 
     MINUTES = 15
-    TRIES = 5
+    TRIES = 3
 
     account = models.ForeignKey(PortalAccount, on_delete=models.CASCADE, related_name="codes")
     code_hash = models.CharField(max_length=64)
@@ -66,8 +66,8 @@ class SignInCode(models.Model):
 
     @classmethod
     def issue(cls, account):
-        """Make a new code (cancelling any earlier ones) and return it with its plain text."""
-        account.codes.filter(used_at__isnull=True).update(used_at=timezone.now())
+        """Make a new code and return it with its plain text. Earlier ones run out by themselves: cancelling them
+        would let anyone who knows the address stop its owner signing in."""
         code = f"{secrets.randbelow(1_000_000):06d}"
         row = cls.objects.create(account=account, code_hash=_digest(account.pk, code),
                                  expires_at=timezone.now() + timedelta(minutes=cls.MINUTES))
@@ -80,13 +80,17 @@ class SignInCode(models.Model):
 
     def matches(self, code):
         """True if the code is right and still usable. Every try counts, right or wrong."""
-        if self.used_at or self.expires_at < timezone.now() or self.tries >= self.TRIES:
-            return False
-        self.tries += 1
-        ok = hmac.compare_digest(self.code_hash, _digest(self.account_id, code.strip()))
-        if ok:
-            self.used_at = timezone.now()
-        self.save(update_fields=["tries", "used_at"])
+        # Locked, so that guesses sent at the same moment are all counted.
+        with transaction.atomic():
+            row = type(self).objects.select_for_update().get(pk=self.pk)
+            if row.used_at or row.expires_at < timezone.now() or row.tries >= self.TRIES:
+                return False
+            row.tries += 1
+            ok = hmac.compare_digest(row.code_hash, _digest(row.account_id, code.strip()))
+            if ok:
+                row.used_at = timezone.now()
+            row.save(update_fields=["tries", "used_at"])
+        self.tries, self.used_at = row.tries, row.used_at
         return ok
 
 

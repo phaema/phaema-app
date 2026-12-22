@@ -11,6 +11,15 @@ Run `python manage.py migrate` after every update; the installer's update script
 ## Unreleased
 
 ### Security
+- Cases with confidential notes: only the owner or an administrator can change who owns the case. If it has no owner,
+  the property's managing surveyor can take it on.
+- Tenant portal accounts: surveyors add them only for tenants of properties they manage, and can give sight of the
+  finances only if they can see that tenant's rent themselves.
+- A tenant's change of contact for demands can be accepted only by the property's managing surveyor or an administrator.
+- Changing or resetting a password signs the AI assistant out. The page then offers a new private calendar address.
+- Portal sign-in codes work only in the browser that asked for them, and stop after 3 wrong tries. Someone else asking for
+  codes no longer cancels a tenant's or contractor's code.
+- The API answers a property filter that is not valid with a clear message.
 - Works orders: an approval now covers the amount approved. A higher estimate or final cost needs approving again, also
   after the order was issued, and the job cannot be closed until then. An order needs an estimate unless it is an
   emergency. Nobody can approve an order they asked for. A job's status, estimate and costs are changed on its own page,

@@ -40,8 +40,8 @@ def invite(account, user):
 
 
 def send_code(account):
-    """Email a new sign-in code. The record keeps the email without the code. Returns (email, code)."""
-    _row, code = SignInCode.issue(account)
+    """Email a new sign-in code. The record keeps the email without the code. Returns (code record, code)."""
+    row, code = SignInCode.issue(account)
     with translation.override(settings.LANGUAGE_CODE):
         council = _council()
         subject = _("%(council)s tenant portal: your sign-in code") % {"council": council}
@@ -52,4 +52,4 @@ def send_code(account):
     email = OutgoingEmail.objects.create(kind="portal_code", to=account.email, subject=subject,
                                          body=template.replace("%(code)s", "••••••"))
     notify.send(email, body=template.replace("%(code)s", code))
-    return email, code
+    return row, code

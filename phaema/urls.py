@@ -39,7 +39,7 @@ urlpatterns = [
         template_name="registration/set_password_done.html"), name="set-password-done"),
     path("account/forgot-password/", password_reset.forgot_password, name="forgot-password"),
     path("account/reset-password/<uidb64>/<token>/", auth_views.PasswordResetConfirmView.as_view(
-        template_name="registration/set_password.html", success_url="/account/set-password/done/",
+        template_name="registration/set_password.html", success_url="/account/set-password/done/?reset=1",
         post_reset_login=False, token_generator=password_reset.reset_tokens), name="reset-password"),
     path("account/password/", auth_views.PasswordChangeView.as_view(
         template_name="registration/change_password.html", success_url="/account/password/done/"),

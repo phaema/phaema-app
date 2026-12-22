@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Manage data: tenant portal accounts (added by estates, never by tenants) and contact changes tenants ask for."""
+from django import forms
 from django.contrib import admin, messages
 
-from apps.core.roles import is_administrator, is_surveyor
+from apps.core.roles import can_edit, is_administrator, is_surveyor
 
-from . import emails
+from . import access, emails
 from .models import ContactChange, PortalAccount
 
 
@@ -24,8 +25,29 @@ class _EstatesOnly:
         return self._ok(request)
 
 
+class PortalAccountForm(forms.ModelForm):
+    """Surveyors add accounts for tenants of properties they manage, and give sight of the finances only when they
+    can see that tenant's rent themselves."""
+
+    user = None  # set for each request by get_form
+
+    def clean(self):
+        data = super().clean()
+        party = data.get("party", self.instance.party if self.instance.party_id else None)
+        if party is None:
+            return data
+        if not access.manages_tenant(self.user, party):
+            self.add_error("party" if "party" in self.fields else None,
+                           "You can only give accounts to tenants of properties you manage.")
+        elif data.get("finance") and not access.sees_finance(self.user, party):
+            self.add_error("finance", "You cannot see this tenant's rent account, so you cannot give sight of it. "
+                                      "Untick Finance, or ask an administrator.")
+        return data
+
+
 @admin.register(PortalAccount)
 class PortalAccountAdmin(_EstatesOnly, admin.ModelAdmin):
+    form = PortalAccountForm
     list_display = ["name", "email", "party", "finance", "facilities", "active", "invited_at", "last_sign_in"]
     list_filter = ["active", "finance", "facilities"]
     search_fields = ["name", "email", "party__name"]
@@ -37,6 +59,25 @@ class PortalAccountAdmin(_EstatesOnly, admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return self._ok(request)
+
+    def has_change_permission(self, request, obj=None):
+        return self._ok(request) and (obj is None or access.manages_tenant(request.user, obj.party))
+
+    def get_readonly_fields(self, request, obj=None):
+        # An account that sees the finances: someone who cannot see them may stop it, but not point it elsewhere.
+        if obj is not None and obj.finance and not access.sees_finance(request.user, obj.party):
+            return [*self.readonly_fields, "party", "email", "finance"]
+        return self.readonly_fields
+
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+        return type("PortalAccountRequestForm", (form,), {"user": request.user})
+
+    def get_changeform_initial_data(self, request):
+        from apps.core.access import scope
+
+        return {"finance": is_administrator(request.user) or scope(request.user, "ledger") is not None,
+                **super().get_changeform_initial_data(request)}
 
     def has_delete_permission(self, request, obj=None):
         return False  # untick "active" instead, so the change log keeps who had access
@@ -51,6 +92,8 @@ class PortalAccountAdmin(_EstatesOnly, admin.ModelAdmin):
     def send_invitations(self, request, queryset):
         n = 0
         for account in queryset.filter(active=True).select_related("party"):
+            if not access.manages_tenant(request.user, account.party):
+                continue
             emails.invite(account, request.user)
             n += 1
         self.message_user(request, f"{n} invitation(s) sent.")
@@ -58,6 +101,9 @@ class PortalAccountAdmin(_EstatesOnly, admin.ModelAdmin):
 
 @admin.register(ContactChange)
 class ContactChangeAdmin(_EstatesOnly, admin.ModelAdmin):
+    """Anyone in estates can see these. Accepting one changes where demands go, so it follows the rule for editing the
+    agreement: its managing surveyor or an administrator."""
+
     list_display = ["created_at", "lease", "account", "status", "decided_by"]
     list_filter = ["status"]
     search_fields = ["lease__reference", "account__email"]
@@ -72,10 +118,18 @@ class ContactChangeAdmin(_EstatesOnly, admin.ModelAdmin):
     def has_delete_permission(self, request, obj=None):
         return False
 
+    def _mine(self, request, queryset):
+        waiting = list(queryset.filter(status=ContactChange.Status.WAITING).select_related("lease"))
+        mine = [c for c in waiting if can_edit(request.user, c.lease)]
+        if len(mine) < len(waiting):
+            self.message_user(request, f"{len(waiting) - len(mine)} left alone: only the managing surveyor or an "
+                                       "administrator can decide them.", messages.WARNING)
+        return mine
+
     @admin.action(description="Accept the selected changes (updates the agreement's contact for demands)")
     def accept(self, request, queryset):
         n = 0
-        for change in queryset.filter(status=ContactChange.Status.WAITING).select_related("lease"):
+        for change in self._mine(request, queryset):
             change.accept(request.user)
             n += 1
         self.message_user(request, f"{n} change(s) accepted.")
@@ -83,7 +137,7 @@ class ContactChangeAdmin(_EstatesOnly, admin.ModelAdmin):
     @admin.action(description="Decline the selected changes")
     def decline(self, request, queryset):
         n = 0
-        for change in queryset.filter(status=ContactChange.Status.WAITING):
+        for change in self._mine(request, queryset):
             change.decline(request.user)
             n += 1
         self.message_user(request, f"{n} change(s) declined.")

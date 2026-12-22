@@ -483,7 +483,7 @@ class ContractorSignInCode(models.Model):
     """A one-time sign-in code for the contractor portal, kept only as a keyed hash."""
 
     MINUTES = 15
-    TRIES = 5
+    TRIES = 3
 
     account = models.ForeignKey(ContractorAccount, on_delete=models.CASCADE, related_name="codes")
     code_hash = models.CharField(max_length=64)
@@ -507,7 +507,6 @@ class ContractorSignInCode(models.Model):
 
         from django.utils import timezone
 
-        account.codes.filter(used_at__isnull=True).update(used_at=timezone.now())
         code = f"{secrets.randbelow(1_000_000):06d}"
         row = cls.objects.create(account=account, code_hash=cls.digest(account.pk, code),
                                  expires_at=timezone.now() + timedelta(minutes=cls.MINUTES))
@@ -526,13 +525,17 @@ class ContractorSignInCode(models.Model):
 
         from django.utils import timezone
 
-        if self.used_at or self.expires_at < timezone.now() or self.tries >= self.TRIES:
-            return False
-        self.tries += 1
-        ok = hmac.compare_digest(self.code_hash, self.digest(self.account_id, code.strip()))
-        if ok:
-            self.used_at = timezone.now()
-        self.save(update_fields=["tries", "used_at"])
+        # Locked, so that guesses sent at the same moment are all counted.
+        with transaction.atomic():
+            row = type(self).objects.select_for_update().get(pk=self.pk)
+            if row.used_at or row.expires_at < timezone.now() or row.tries >= self.TRIES:
+                return False
+            row.tries += 1
+            ok = hmac.compare_digest(row.code_hash, self.digest(row.account_id, code.strip()))
+            if ok:
+                row.used_at = timezone.now()
+            row.save(update_fields=["tries", "used_at"])
+        self.tries, self.used_at = row.tries, row.used_at
         return ok
 
 

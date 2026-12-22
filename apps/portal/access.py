@@ -41,6 +41,24 @@ def agreements_for(account, today=None):
             .order_by("reference"))
 
 
+def manages_tenant(user, party):
+    """Whether this member of staff may give the tenant's people portal accounts: administrators, and surveyors who
+    manage a property let to the tenant."""
+    from apps.core.roles import is_administrator
+
+    return is_administrator(user) or Lease.objects.filter(
+        counterparty=party, direction=Lease.Direction.OUT, properties__managing_surveyor=user).exists()
+
+
+def sees_finance(user, party):
+    """Whether this member of staff can see the rent of every agreement an account for this tenant would show."""
+    from apps.core.access import can_see_rent
+    from apps.core.roles import is_administrator
+
+    return is_administrator(user) or all(
+        can_see_rent(user, lease) for lease in Lease.objects.filter(counterparty=party, direction=Lease.Direction.OUT))
+
+
 def sent_from(lease):
     """When the present tenant became the tenant, or None if they always were: the moment the change was recorded,
     so that anything written to the former tenant before it stays with them."""

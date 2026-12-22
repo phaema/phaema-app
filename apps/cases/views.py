@@ -330,6 +330,7 @@ def case_detail(request, pk):
         "stages": stages, "stage_index": STAGE_ORDER.index(case.stage), "timeline": timeline,
         "rag": case.rag(today), "decisions": Case.Decision.choices,
         "people": _people(ADMINISTRATORS, SURVEYORS), "contributors": _people(CONTRIBUTORS),
+        "can_change_owner": workflow.can_change_owner(request.user, case),
         "lease": case.lease, "show_confidential": show_confidential,
         "doc_templates": _templates_for(case) if can_contribute else [],
         "hidden_notes": case.notes.filter(confidential=True).count() if not show_confidential else 0,
@@ -721,9 +722,18 @@ def _do(request, case, action):  # noqa: C901 - one branch per action keeps each
         task.done_on, task.done_by = (None, None) if task.done_on else (today, request.user)
         task.save(update_fields=["done_on", "done_by"])
     elif action == "assign":
-        owner = get_user_model().objects.filter(pk=post.get("owner") or 0).first()
-        case.owner = owner
-        case.save(update_fields=["owner", "updated_at"])
+        wanted = post.get("owner", str(case.owner_id or ""))
+        if wanted != str(case.owner_id or ""):
+            if not workflow.can_change_owner(request.user, case):
+                messages.error(request, _("This case has confidential notes, so only its owner or an administrator can "
+                                          "change who owns it."))
+                return
+            owner = _people(ADMINISTRATORS, SURVEYORS).filter(pk=wanted if wanted.isdigit() else 0).first()
+            if wanted and owner is None:
+                messages.error(request, _("Choose a surveyor or an administrator."))
+                return
+            case.owner = owner
+            case.save(update_fields=["owner", "updated_at"])
         case.contributors.set(get_user_model().objects.filter(pk__in=post.getlist("contributors")))
         messages.success(request, _("People updated."))
     elif action == "links":
