@@ -285,6 +285,7 @@ def _file_dropped(request, case, direction):
         messages.error(request, _("Some attachments were not kept: %(p)s") % {"p": "; ".join(attachment_problems)})
 
 
+RECOMMENDABLE = {Case.Decision.APPROVED, Case.Decision.CONDITIONS, Case.Decision.REFUSED, Case.Decision.NONE}
 ACTIONS_WORK = {"next_stage", "hold", "resume", "acknowledge", "complete_application", "decide", "close", "reopen",
                 "add_task", "task_done", "assign", "raise_fee", "links", "request_approval", "withdraw_approval",
                 "save_heads", "save_notice", "save_dilaps", "save_conflict", "save_proposal", "save_instruction",
@@ -475,7 +476,7 @@ def _next_stage(case):
 
 
 def _approval_context(user, case):
-    pending = workflow.pending_approval(case)
+    pending, approved = workflow.pending_approval(case), workflow.approved_decision(case)
     upcoming = _next_stage(case)
     gate = upcoming if upcoming and workflow.needs_approval(case, upcoming) else None
     return {
@@ -483,6 +484,9 @@ def _approval_context(user, case):
         "can_decide_approval": bool(pending and workflow.can_decide_approval(user, pending)),
         "approval_gate": gate, "approval_gate_label": dict(Stage.choices).get(gate, ""),
         "decision_needs_approval": workflow.needs_approval(case, "decision"),
+        "approved_decision": approved,
+        "approved_decision_label": Case.Decision(approved).label if approved else "",
+        "recommendable": [(v, label) for v, label in Case.Decision.choices if v in RECOMMENDABLE],
         "my_approver": workflow.approver_for(user),
         "approvals": case.approvals.select_related("requested_by", "approver", "decided_by"),
         "approvers": _people(ADMINISTRATORS, SURVEYORS),
@@ -556,6 +560,11 @@ def _do(request, case, action):  # noqa: C901 - one branch per action keeps each
             messages.error(request, _("The decision needs your supervisor's approval first. Ask for approval, "
                                       "with your recommendation."))
             return
+        approved = workflow.approved_decision(case)
+        if approved and decision not in (approved, Case.Decision.WITHDRAWN):
+            messages.error(request, _("Your supervisor approved “%(d)s”. To record a different decision, ask for "
+                                      "approval again.") % {"d": Case.Decision(approved).label})
+            return
         if case.case_type.statutory_1988 and decision in (Case.Decision.CONDITIONS, Case.Decision.REFUSED) \
                 and not reasons:
             messages.error(request, _("The Landlord and Tenant Act 1988 requires written reasons for conditions or "
@@ -598,8 +607,14 @@ def _do(request, case, action):  # noqa: C901 - one branch per action keeps each
         case.save(update_fields=["status", "closed_on", "updated_at"])
     elif action == "request_approval":
         stage = post.get("stage", "")
-        if stage not in STAGE_ORDER or not workflow.needs_approval(case, stage):
+        decision = post.get("decision", "") if stage == "decision" and not case.event_id else ""
+        approved = workflow.approved_decision(case)
+        if stage not in STAGE_ORDER or (not workflow.needs_approval(case, stage)
+                                        and not (approved and decision and decision != approved)):
             messages.error(request, _("No approval is needed for that stage."))
+            return
+        if stage == "decision" and not case.event_id and decision not in RECOMMENDABLE:
+            messages.error(request, _("Choose the decision you recommend."))
             return
         if _blocked_by_terms(request, case, stage):
             return
@@ -610,7 +625,8 @@ def _do(request, case, action):  # noqa: C901 - one branch per action keeps each
             messages.error(request, _("Write your recommendation for the approver."))
             return
         try:
-            approval = workflow.request_approval(case, request.user, stage, post["recommendation"])
+            approval = workflow.request_approval(case, request.user, stage, post["recommendation"],
+                                                 decision=decision)
         except ValueError as exc:
             messages.error(request, str(exc))
             return

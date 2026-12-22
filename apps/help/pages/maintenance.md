@@ -55,12 +55,20 @@ for anything unusual.
 
 On the job, choose the contractor, enter the estimate and any purchase order number from the finance system, then
 **Issue the works order**. PHAEMA can email the order to the contractor, and **Print the works order** gives a
-printable copy. PHAEMA warns if the contractor's insurance has expired or is not recorded.
+printable copy. PHAEMA warns if the contractor's insurance has expired or is not recorded. An order needs an estimate,
+unless the job is an emergency.
 
 Orders estimated above the approval limit (£5,000 unless an administrator changes it in **Module settings**)
 need approval first. Select **Ask *your supervisor* to approve the order**: your supervisor is emailed and sees it
-on their dashboard. Nobody approves their own order; administrators can approve any. If the estimate changes
-after approval, it needs approving again. Supervisors are set on each user record (see
+on their dashboard. Administrators can approve too, but nobody can approve an order for a job they own or an order
+they asked for.
+
+An approval covers the amount approved. If the estimate or the final cost goes above both that amount and the limit,
+it needs approving again, even after the order was issued. The job can be completed, but not closed until the final cost
+is approved. In **Manage data** the estimate, the final cost and the job's status can be seen but not changed: change
+them on the job's page.
+
+Supervisors are set on each user record (see
 [Users and roles](users-and-roles.md#supervisors)).
 
 ## Completing and paying

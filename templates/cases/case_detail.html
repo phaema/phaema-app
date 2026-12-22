@@ -134,6 +134,7 @@
       {% for a in item.attachments.all %}<br><span class="govuk-body-s">{% translate "Attachment:" %} <a class="govuk-link" href="{{ a.file.url }}">{{ a.original_filename }}</a> ({{ a.file|file_size }})</span>{% include "cases/_share_toggle.html" with doc=a %}{% endfor %}
     {% elif kind == "approval" %}<strong>{% translate "Approval" %}: {{ item.get_stage_display }}</strong> <strong class="govuk-tag govuk-tag--{% if item.status == 'approved' %}green{% elif item.status == 'returned' %}orange{% elif item.status == 'pending' %}blue{% else %}grey{% endif %}">{{ item.get_status_display }}</strong>
       <span class="govuk-body-s">{% translate "asked by" %} {{ item.requested_by|person:"PHAEMA" }}, {% translate "sent to" %} {{ item.approver|person:"–" }}{% if item.decided_by %}; {% translate "decided by" %} {{ item.decided_by|person:"–" }} {{ item.decided_at|date:"j M Y" }}{% endif %}</span>
+      {% if item.decision %}<br><span class="govuk-body-s">{% translate "Decision recommended:" %}</span> {{ item.get_decision_display }}{% endif %}
       <br><span class="govuk-body-s">{% translate "Recommendation:" %}</span> {{ item.recommendation|linebreaksbr }}
       {% if item.comments %}<br><span class="govuk-body-s">{% translate "Comments:" %}</span> {{ item.comments|linebreaksbr }}{% endif %}
     {% else %}<strong>{% translate "Document" %}</strong> <a class="govuk-link" href="{{ item.file.url }}">{{ item.description }}</a> <span class="govuk-body-s">({{ item.file|file_size }})</span>{% include "cases/_share_toggle.html" with doc=item %}{% endif %}

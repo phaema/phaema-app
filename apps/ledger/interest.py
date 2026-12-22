@@ -163,6 +163,7 @@ def raise_charge(lease, until, issue_date=None):
     """Raise the interest worked out up to `until` as a charge on the account. Returns the charge, or None."""
     from .billing import _number
 
+    type(lease).objects.select_for_update().get(pk=lease.pk)  # so the same interest is not raised twice at once
     result = calculate(lease, until)
     if not result.ok or result.total <= 0:
         return None

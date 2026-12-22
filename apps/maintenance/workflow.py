@@ -39,15 +39,33 @@ def approval_limit():
     return ModuleSettings.load().order_approval_limit
 
 
+def order_amount(job):
+    """What the approval limit is compared with: the final cost once it is known, until then the estimate."""
+    return job.cost or Decimal("0")
+
+
 def needs_order_approval(job):
-    return bool(job.estimate and job.estimate > approval_limit() and job.approval_status != "approved")
+    """Whether the job costs more than the limit and more than the supervisor has approved. An approval covers the
+    amount approved, so a higher estimate or final cost needs approving again."""
+    amount = order_amount(job)
+    if amount <= approval_limit():
+        return False
+    return not (job.approval_status == "approved" and job.approved_amount is not None
+                and amount <= job.approved_amount)
+
+
+def amount_changed(job):
+    """After changing the estimate or final cost (not saved here): a request still waiting was for another amount,
+    and an approval does not cover more than was approved."""
+    if job.approval_status == "pending" or (job.approval_status == "approved" and needs_order_approval(job)):
+        job.approval_status = ""
 
 
 def contractor_changed(job):
     """After choosing a different contractor (not saved here): the first firm's answer does not stand for the new
     one, the order must be approved again where it needs approval, and a new works order must be issued before the
     new firm sees the job."""
-    job.approval_status = ""
+    job.approval_status, job.approved_amount = "", None
     if job.is_open:
         job.contractor_response, job.contractor_response_at, job.attend_on = "", None, None
         if job.status == Job.Status.ORDERED:
@@ -65,22 +83,29 @@ def request_order_approval(job, user):
     if not can_use(approver, "maintenance"):
         raise ValueError(f"Your supervisor, {approver.get_full_name() or approver.username}, cannot open maintenance in "
                          "PHAEMA. Ask an administrator to add them to an access area that includes it.")
+    if not needs_order_approval(job):
+        raise ValueError("This order does not need approval.")
     job.approval_status, job.approver, job.approval_comments = "pending", approver, ""
-    job.save(update_fields=["approval_status", "approver", "approval_comments", "updated_at"])
+    job.approval_requested_by = user
+    job.save(update_fields=["approval_status", "approver", "approval_comments", "approval_requested_by",
+                            "updated_at"])
     _email(approver, f"Works order to approve: {job.reference}", "maintenance/email/approve_order.txt", job)
 
 
 def can_approve(user, job):
-    if job.approval_status != "pending":
+    """The approver, or an administrator, but never the job's owner or the person who asked."""
+    if job.approval_status != "pending" or user.pk in (job.owner_id, job.approval_requested_by_id):
         return False
-    requester = job.owner_id
-    return (user.pk == job.approver_id or is_administrator(user)) and user.pk != requester
+    return user.pk == job.approver_id or is_administrator(user)
 
 
 def decide_order(job, user, approve, comments=""):
     job.approval_status = "approved" if approve else "returned"
     job.approved_by, job.approved_at, job.approval_comments = user, timezone.now(), comments.strip()
-    job.save(update_fields=["approval_status", "approved_by", "approved_at", "approval_comments", "updated_at"])
+    if approve:
+        job.approved_amount = order_amount(job)
+    job.save(update_fields=["approval_status", "approved_by", "approved_at", "approval_comments", "approved_amount",
+                            "updated_at"])
     if job.owner:
         _email(job.owner, f"Works order {'approved' if approve else 'returned'}: {job.reference}",
                "maintenance/email/order_decided.txt", job)
@@ -89,6 +114,8 @@ def decide_order(job, user, approve, comments=""):
 def issue_order(job, email_contractor=True, on=None):
     if job.contractor is None:
         raise ValueError("Choose the contractor first.")
+    if not job.estimate and job.priority != Job.Priority.EMERGENCY:
+        raise ValueError("Enter an estimate first. Only emergencies can be ordered without one.")
     if needs_order_approval(job):
         raise ValueError(f"Orders over £{approval_limit():,.0f} need your supervisor's approval first.")
     job.status, job.ordered_on = Job.Status.ORDERED, on or date.today()
@@ -112,6 +139,7 @@ def complete(job, on, cost=None, notes="", invoice=""):
     job.status, job.completed_on = Job.Status.COMPLETED, on
     if cost is not None:
         job.actual_cost = cost
+        amount_changed(job)
     job.completion_notes, job.invoice_reference = notes.strip() or job.completion_notes, invoice.strip()
     job.save()
     if job.planned_task_id:
@@ -122,12 +150,16 @@ def complete(job, on, cost=None, notes="", invoice=""):
 
 # ------------------------------------------------------------------ who pays
 
+@transaction.atomic
 def raise_recharge(job, issue_date=None):
     """Charge the cost of the repair to the tenant's rent account."""
     from apps.ledger.billing import _number, settings_row
     from apps.ledger.models import Charge
 
-    if job.recharge_id or not job.lease_id or not job.actual_cost:
+    # Locked, so that two people pressing the button at once raise one charge.
+    if Job.objects.select_for_update().values_list("recharge_id", flat=True).get(pk=job.pk):
+        return None
+    if not job.lease_id or not job.actual_cost:
         return None
     issue_date = issue_date or date.today()
     rate = settings_row().vat_rate if job.lease.vat_chargeable else Decimal("0")
@@ -143,19 +175,26 @@ def raise_recharge(job, issue_date=None):
 
 
 def service_charge_years(job):
-    """Approved service charge years covering this property and the date the work was done."""
+    """The service charge years this job's cost can go to: those covering its property and the date the work was
+    done, and not yet reconciled."""
     from apps.servicecharges.models import ScheduleYear
 
     when = job.completed_on or date.today()
     ids = [job.property_id] + [a.pk for a in job.property.ancestors()]
     return (ScheduleYear.objects.filter(schedule__properties__in=ids, start__lte=when, end__gte=when)
+            .exclude(status=ScheduleYear.Status.RECONCILED)
             .select_related("schedule").distinct())
 
 
+@transaction.atomic
 def add_to_service_charge(job, year, heading):
     from apps.servicecharges.models import Expenditure
 
-    if job.expenditure_id or not job.actual_cost:
+    # Locked, so that the cost is added once, and not to a year being reconciled at the same moment.
+    if Job.objects.select_for_update().values_list("expenditure_id", flat=True).get(pk=job.pk):
+        return None
+    type(year).objects.select_for_update().get(pk=year.pk)
+    if not job.actual_cost or not service_charge_years(job).filter(pk=year.pk).exists():
         return None
     item = Expenditure.objects.create(
         year=year, heading=heading, spent_on=job.completed_on or date.today(),

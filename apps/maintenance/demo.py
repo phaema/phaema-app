@@ -131,7 +131,7 @@ def load(today=None):
             estimate=D("7800"), component=comp.get("Heating boilers"),
             description="Flue corroded at the roof penetration; controls obsolete. Found at the annual service.")
     if j and head and j.owner:
-        j.approval_status, j.approver = "pending", head
+        j.approval_status, j.approver, j.approval_requested_by = "pending", head, j.owner
         j.save()
     j = job("DM-S07", "Lift stopped between floors with a passenger inside", category="lift", priority="emergency",
             reported_on=today - timedelta(days=55), how_reported="phone", contractor=c["heating"],

@@ -620,6 +620,7 @@ def load_district_cases(d, today):
     declare(c)
     if head and c.owner_id and c.owner_id != head.pk:
         Approval.objects.create(case=c, stage="decision", requested_by=c.owner, approver=head, status="pending",
+                                decision="conditions",
                                 recommendation="Grant a licence for alterations with reinstatement on request and "
                                                "planning consent for the shop front.")
     # 4. Dilapidations on the ended lease of Unit 4.
@@ -787,7 +788,7 @@ def load_district_maintenance(d, today):
             estimate=d.rent("14800"), component=comp["Glazed roof lantern"],
             description="Twelve cracked panes found at the condition survey. Listed building consent may be needed.")
     if head and j.owner and j.owner != head:
-        j.approval_status, j.approver = "pending", head
+        j.approval_status, j.approver, j.approval_requested_by = "pending", head, j.owner
         j.save()
     j = job("01-U06", "Graffiti on the workshop roller shutter", category="external", priority="routine",
             reported_on=today - timedelta(days=60), how_reported="inspection", contractor=c["building"],

@@ -256,6 +256,7 @@ def test_works_order_approver_must_open_maintenance(demo):
     worker = _person("worker.maint", areas=("estates", "maintenance"))
     StaffProfile.objects.update_or_create(user=worker, defaults={"supervisor": boss})
     job = Job.objects.filter(status__in=Job.OPEN).first()
+    job.estimate = 9000  # over the limit
     with pytest.raises(ValueError, match="cannot open maintenance"):
         workflow.request_order_approval(job, worker)
     boss.access_areas.add(_area("maintenance"))

@@ -272,6 +272,10 @@ class Job(TimeStampedModel):
     approved_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
                                     related_name="jobs_approved", verbose_name=_("approved by"))
     approved_at = models.DateTimeField(_("approved"), null=True, blank=True)
+    approval_requested_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True,
+                                              blank=True, related_name="+", verbose_name=_("approval asked for by"))
+    approved_amount = models.DecimalField(_("amount approved (£, net)"), max_digits=12, decimal_places=2, null=True,
+                                          blank=True)
     approval_comments = models.TextField(_("approver's comments"), blank=True)
     recharge = models.ForeignKey("ledger.Charge", on_delete=models.SET_NULL, null=True, blank=True,
                                  related_name="jobs", editable=False)

@@ -44,7 +44,7 @@ def _supervisor():
 def _approval(case, head, status, recommendation, comments="", when=None):
     if case.owner_id is None or case.owner_id == head.pk:
         return
-    Approval.objects.create(case=case, stage="decision", requested_by=case.owner, approver=head, status=status,
+    Approval.objects.create(case=case, stage="decision", requested_by=case.owner, approver=head, status=status, decision="conditions",
                             recommendation=recommendation, comments=comments,
                             decided_by=head if status != "pending" else None, decided_at=when)
 

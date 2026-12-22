@@ -275,6 +275,9 @@ def finalise(year, issue_date=None):
     from apps.ledger.billing import _number, settings_row
 
     issue_date = issue_date or date.today()
+    # Locked, so that two people reconciling at once raise the balancing charges once.
+    if ScheduleYear.objects.select_for_update().get(pk=year.pk).status == ScheduleYear.Status.RECONCILED:
+        return []
     recon = reconcile(year)
     vat_rate = settings_row().vat_rate
     made = []

@@ -103,6 +103,7 @@ def year_detail(request, pk):
 def record_issue(request, pk):
     """Record when the budget or the year-end statements went to tenants."""
     year = get_object_or_404(ScheduleYear, pk=pk)
+    _check_schedule(request, year.schedule)
     what = request.POST.get("what")
     try:
         when = date.fromisoformat(request.POST.get("date", ""))
@@ -164,6 +165,7 @@ def budget_statement(request, pk, member_pk):
 @require_POST
 def year_approve(request, pk):
     year = get_object_or_404(ScheduleYear, pk=pk, status=ScheduleYear.Status.DRAFT)
+    _check_schedule(request, year.schedule)
     if not year.budget_lines.exists():
         messages.error(request, _("Add the budget before approving it."))
     else:
@@ -177,6 +179,7 @@ def year_approve(request, pk):
 @service_view
 def reconcile(request, pk):
     year = get_object_or_404(ScheduleYear.objects.select_related("schedule"), pk=pk)
+    _check_schedule(request, year.schedule)
     if request.method == "POST":
         if year.status != ScheduleYear.Status.APPROVED:
             messages.error(request, _("Only a year with an approved budget can be reconciled."))

@@ -4,7 +4,8 @@
   <div class="govuk-notification-banner__header"><h2 class="govuk-notification-banner__title" id="approval-title">{% translate "Waiting for approval" %}</h2></div>
   <div class="govuk-notification-banner__content">
     <p class="govuk-body">{% blocktranslate with who=pending_approval.requested_by|person:"PHAEMA" approver=pending_approval.approver|person:"–" stage=pending_approval.get_stage_display when=pending_approval.created_at|date:"j M Y" %}{{ who }} asked {{ approver }} on {{ when }} to approve moving to {{ stage }}.{% endblocktranslate %}</p>
-    <p class="govuk-body"><strong>{% translate "Recommendation" %}</strong><br>{{ pending_approval.recommendation|linebreaksbr }}</p>
+    {% if pending_approval.decision %}<p class="govuk-body"><strong>{% translate "Decision recommended" %}</strong><br>{{ pending_approval.get_decision_display }}{% if approved_decision %} ({% blocktranslate with was=approved_decision_label %}instead of “{{ was }}”, approved earlier{% endblocktranslate %}){% endif %}</p>
+    {% endif %}<p class="govuk-body"><strong>{% translate "Recommendation" %}</strong><br>{{ pending_approval.recommendation|linebreaksbr }}</p>
     <p class="govuk-body"><strong>{% translate "Conflicts of interest" %}</strong><br>{% if case.conflict == "declared" %}<strong class="govuk-tag govuk-tag--orange">{% translate "Declared" %}</strong> {{ case.conflict_details|linebreaksbr }}{% elif case.conflict == "none" %}{% blocktranslate with who=case.conflict_by|person:"–" %}None, confirmed by {{ who }}.{% endblocktranslate %}{% else %}{% translate "Not confirmed." %}{% endif %}</p>
     {% if can_decide_approval %}
     <form method="post">{% csrf_token %}
@@ -35,11 +36,28 @@
   <p class="govuk-body">{% translate "Confirm whether there is a conflict of interest first (see Conflicts of interest)." %}</p>
   {% elif my_approver %}
   <form method="post">{% csrf_token %}<input type="hidden" name="action" value="request_approval"><input type="hidden" name="stage" value="{{ approval_gate }}">
+    {% if approval_gate == "decision" %}
+    {% if not case.event %}<div class="govuk-form-group"><fieldset class="govuk-fieldset"><legend class="govuk-fieldset__legend govuk-fieldset__legend--s">{% translate "Decision you recommend" %}</legend><div class="govuk-radios govuk-radios--small">
+      {% for value, label in recommendable %}{% if value != approved_decision %}<div class="govuk-radios__item"><input class="govuk-radios__input" id="r-{{ value }}" name="decision" type="radio" value="{{ value }}"><label class="govuk-label govuk-radios__label" for="r-{{ value }}">{{ label }}</label></div>{% endif %}{% endfor %}
+    </div></fieldset></div>{% endif %}
+    {% endif %}
     <div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="recommendation">{% translate "Your recommendation" %}</label><div class="govuk-hint">{% translate "What you propose, and why. For a consent, include any conditions." %}</div><textarea class="govuk-textarea" id="recommendation" name="recommendation" rows="5"></textarea></div>
     <button class="govuk-button govuk-!-margin-bottom-0" data-module="govuk-button">{% blocktranslate with name=my_approver.get_full_name|default:my_approver.username %}Ask {{ name }} for approval{% endblocktranslate %}</button>
   </form>
   {% else %}
   <p class="govuk-body"><strong class="govuk-tag govuk-tag--red">{% translate "No supervisor" %}</strong> {% translate "You have no supervisor in PHAEMA to approve this. Ask an administrator to set one on your user record." %}</p>
   {% endif %}
+</div>
+{% elif approved_decision and can_work and case.is_open %}
+<div class="govuk-inset-text">
+  <p class="govuk-body">{% blocktranslate with d=approved_decision_label %}Decision approved by the supervisor: <strong>{{ d }}</strong>.{% endblocktranslate %}</p>
+  {% if my_approver %}<details class="govuk-details govuk-!-margin-bottom-0" data-module="govuk-details"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">{% translate "Recommend a different decision" %}</span></summary><div class="govuk-details__text">
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="request_approval"><input type="hidden" name="stage" value="decision">
+    {% if not case.event %}<div class="govuk-form-group"><fieldset class="govuk-fieldset"><legend class="govuk-fieldset__legend govuk-fieldset__legend--s">{% translate "Decision you recommend" %}</legend><div class="govuk-radios govuk-radios--small">
+      {% for value, label in recommendable %}{% if value != approved_decision %}<div class="govuk-radios__item"><input class="govuk-radios__input" id="r-{{ value }}" name="decision" type="radio" value="{{ value }}"><label class="govuk-label govuk-radios__label" for="r-{{ value }}">{{ label }}</label></div>{% endif %}{% endfor %}
+    </div></fieldset></div>{% endif %}
+    <div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="recommendation">{% translate "Your recommendation" %}</label><div class="govuk-hint">{% translate "What has changed, and why." %}</div><textarea class="govuk-textarea" id="recommendation" name="recommendation" rows="4"></textarea></div>
+    <button class="govuk-button govuk-!-margin-bottom-0" data-module="govuk-button">{% blocktranslate with name=my_approver.get_full_name|default:my_approver.username %}Ask {{ name }} for approval{% endblocktranslate %}</button>
+  </form></div></details>{% endif %}
 </div>
 {% endif %}

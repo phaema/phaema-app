@@ -11,6 +11,16 @@ Run `python manage.py migrate` after every update; the installer's update script
 ## Unreleased
 
 ### Security
+- Works orders: an approval now covers the amount approved. A higher estimate or final cost needs approving again, also
+  after the order was issued, and the job cannot be closed until then. An order needs an estimate unless it is an
+  emergency. Nobody can approve an order they asked for. A job's status, estimate and costs are changed on its own page,
+  no longer in Manage data.
+- Cases: the person asking for approval chooses the decision they recommend, and only that decision (or Withdrawn) can
+  be recorded. Approvals given before this update still allow any decision.
+- Finance actions keep to the person's own patch: people who see only their patch cannot raise rent for the whole
+  council, credit a charge outside it, or approve or reconcile a service charge they cannot open.
+- Credit notes, recharges, interest, case fees and year-end reconciliations sent twice at the same moment are made once.
+- A repair's cost can be added only to a service charge year that covers the property and date and is not reconciled.
 - Wrong two-step codes are counted for the account across every sign-in. After 10 in 15 minutes (the same limits as
   for passwords) codes are paused, even the right one, and the pause is recorded as a security event.
 - Backups can be read only by the account that runs PHAEMA on the server. If a job copies them elsewhere, it must run
@@ -77,6 +87,7 @@ Run `python manage.py migrate` after every update; the installer's update script
   file or estimate, so nothing is counted twice.
 
 ### Fixed
+- Recharging a repair to the tenant's rent account gave an error page and raised no charge.
 - Energy and carbon: importing a year's conversion factors again (Replace) now clears that year's old figures and
   notes first, so a demonstration set replaced by the published file no longer keeps the demonstration note or
   figures for fuels the file does not give.

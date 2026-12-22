@@ -151,6 +151,8 @@ def issue_run(due_from, due_to, issue_date=None, notes="", rent=True, service=No
 def credit(charge, reason, amount=None, issue_date=None):
     """A credit note against a charge, for all of it or part (amount is the gross to credit)."""
     issue_date = issue_date or date.today()
+    # Locked, so that two credits sent at once cannot together come to more than the charge.
+    Charge.objects.select_for_update().get(pk=charge.pk)
     already = -(charge.credits.aggregate(t=Sum("gross"))["t"] or 0)
     available = charge.gross - already
     gross = available if amount is None else Decimal(amount).quantize(PENNY)
