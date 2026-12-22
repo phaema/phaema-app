@@ -29,7 +29,8 @@ The script:
 - installs Docker and gets the PHAEMA code into `/opt/phaema`;
 - writes `/opt/phaema/.env` with a new random database password and secret key (keep this file private);
 - builds and starts PHAEMA, with Caddy in front getting a free Let's Encrypt certificate and renewing it;
-- sets up a backup every night at 02:30, keeping 14 days.
+- sets up a backup every night at 02:30, keeping 14 days;
+- sets up security updates for the parts under PHAEMA, at 04:00 on the first Sunday of each month (see below).
 
 Then create your administrator sign-in and open the site:
 
@@ -47,6 +48,7 @@ All commands are run in `/opt/phaema`:
 | Task | Command |
 |---|---|
 | Update to the newest release | `./phaema.sh update` (test sites follow `main`; see `PHAEMA_UPDATE_FROM` in `.env.example`) |
+| Fetch security updates now | `./phaema.sh refresh` |
 | See whether it is running | `./phaema.sh status` |
 | Watch the logs | `./phaema.sh logs` |
 | Back up now | `./phaema.sh backup` |
@@ -57,6 +59,31 @@ All commands are run in `/opt/phaema`:
 Backups are in `/opt/phaema/backups`: a database file and a matching files archive for each night. Copy them
 off the server regularly, for example with `scp root@YOUR-SERVER-IP:/opt/phaema/backups/* .` from your own
 computer. To move to a new server, install there, copy a backup across, and restore it.
+
+## Security updates
+
+Three kinds of update keep the server safe:
+
+| What | How | Restart |
+|---|---|---|
+| Ubuntu itself | Automatic, every day | Ubuntu tells you when it needs one |
+| The parts under PHAEMA: Python, Django and other packages, the database, the Caddy web server | `./phaema.sh refresh`, run automatically at 04:00 on the first Sunday of each month | PHAEMA is away for a minute or two |
+| PHAEMA | `./phaema.sh update`, when you choose. It fetches the parts' updates as well | The same |
+
+A refresh makes a backup, builds the new versions while PHAEMA keeps running, then restarts. If PHAEMA does not start,
+it goes back to the previous versions. If anything goes wrong it emails the administrators and the addresses in
+`PHAEMA_ALERT_EMAILS`, so set up email (below) and keep at least one address there. The log is
+`/var/log/phaema-refresh.log`. `./phaema.sh health` says when the parts were last updated, and notes it after 45 days.
+
+It stays within the major versions PHAEMA supports: it will not move you to a new major version of Django or PostgreSQL.
+The new versions have not been tested together with your release of PHAEMA, which is why a refresh can undo itself.
+Look over the main pages on the Monday after.
+
+To change the day or time, edit `/etc/cron.d/phaema-refresh`. To run it by hand instead, set `PHAEMA_AUTO_REFRESH=False`
+in `.env` and run `./phaema.sh refresh` each month, and at once for a critical vulnerability.
+
+**Servers installed before 1.0.0-beta.3:** after updating, run the install script again. It keeps your data and
+settings, and adds the monthly job.
 
 ## Test sites: resetting every 48 hours
 

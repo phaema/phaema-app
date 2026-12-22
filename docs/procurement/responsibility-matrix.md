@@ -25,7 +25,7 @@ information), blank = no part. Where the council hosts PHAEMA itself, read Host 
 | | Settings in `.env` (host name, secrets, email, connectors) | S (checks) | | R, A | S |
 | **Patching** | Security fixes to PHAEMA and its Python packages, as releases | R, A | | | |
 | | Installing PHAEMA releases (`./phaema.sh update`) within the support period | | A | R | |
-| | Operating system, Docker and database server updates | S (installer) | | R, A | |
+| | Operating system, Docker and database server updates, and the monthly `./phaema.sh refresh` | S (installer) | | R, A | |
 | **Backups** | Nightly database and files backup on the server, and the restore-test command | R (software) | | R, A (running it) | |
 | | Encrypted copies off the server, kept where and for as long as agreed | | A | R | S |
 | | Recovery point and time objectives (RPO, RTO), and the recorded restore test | S | A | R | |

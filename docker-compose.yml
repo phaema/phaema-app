@@ -3,7 +3,10 @@
 # Start with:  ./phaema.sh start      then open http://localhost:8000
 services:
   db:
-    build: ./docker/db
+    build:
+      context: ./docker/db
+      args:
+        PHAEMA_PARTS_FETCHED: ${PHAEMA_PARTS_FETCHED:-}
     environment:
       POSTGRES_DB: phaema
       POSTGRES_USER: phaema
@@ -23,6 +26,7 @@ services:
       args:
         PHAEMA_BUILD_COMMIT: ${PHAEMA_BUILD_COMMIT:-}
         PHAEMA_BUILD_DATE: ${PHAEMA_BUILD_DATE:-}
+        PHAEMA_PARTS_FETCHED: ${PHAEMA_PARTS_FETCHED:-}
     depends_on:
       db:
         condition: service_healthy
@@ -77,6 +81,7 @@ services:
       args:
         PHAEMA_BUILD_COMMIT: ${PHAEMA_BUILD_COMMIT:-}
         PHAEMA_BUILD_DATE: ${PHAEMA_BUILD_DATE:-}
+        PHAEMA_PARTS_FETCHED: ${PHAEMA_PARTS_FETCHED:-}
     depends_on:
       db:
         condition: service_healthy

@@ -6,6 +6,7 @@ venv/
 staticfiles/
 media/
 backups/
+.parts-fetched
 .pytest_cache/
 .DS_Store
 *.sqlite3

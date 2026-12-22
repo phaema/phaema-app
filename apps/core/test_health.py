@@ -221,3 +221,32 @@ def test_restore_report_refuses_the_live_database(settings):
 
     with pytest.raises(CommandError):
         call_command("restore_report", "--database", settings.DATABASES["default"]["NAME"])
+
+
+def test_old_parts_are_noted(settings):
+    settings.PHAEMA_PARTS_FETCHED = ""
+    assert health.check_security_updates().status == health.OK
+    settings.PHAEMA_PARTS_FETCHED = timezone.now().date().isoformat()
+    assert health.check_security_updates().status == health.OK
+    settings.PHAEMA_PARTS_FETCHED = (timezone.now().date() - timedelta(days=60)).isoformat()
+    result = health.check_security_updates()
+    assert result.status == health.ATTENTION and "60 days ago" in result.message  # shown, not emailed
+
+
+def test_a_failed_refresh_is_emailed_even_without_the_database(db, settings, monkeypatch):
+    from django.core.management import CommandError, call_command
+    from django.db import OperationalError
+
+    settings.PHAEMA_ALERT_EMAILS = ["it@council.example"]
+    call_command("alert_administrators", "It was undone.")
+    assert "It was undone." in mail.outbox[-1].body
+
+    def no_database():
+        raise OperationalError
+
+    monkeypatch.setattr(health, "alert_recipients", no_database)
+    call_command("alert_administrators", "PHAEMA is not running.")
+    assert mail.outbox[-1].to == ["it@council.example"]
+    settings.PHAEMA_ALERT_EMAILS = []
+    with pytest.raises(CommandError):
+        call_command("alert_administrators", "x")

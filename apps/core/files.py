@@ -8,6 +8,8 @@ from django.utils.translation import gettext_lazy as _
 
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 MAX_PDF_BYTES = 25 * 1024 * 1024
+MAX_IMAGE_PIXELS = 55_000_000  # a small file can unpack to a very large picture, which uses the server's memory
+IMAGE_FORMATS = ("JPEG", "PNG")
 MAX_IMAGE_SIDE = 2000  # pixels; larger photos are scaled down to save space
 
 
@@ -18,14 +20,18 @@ def validate_image(file):
 
     try:
         file.seek(0)
-        with Image.open(file) as img:
-            img.verify()
+        with Image.open(file, formats=IMAGE_FORMATS) as img:
+            too_large = img.width * img.height > MAX_IMAGE_PIXELS
+            if not too_large:
+                img.verify()
     except Image.DecompressionBombError:
-        raise ValidationError(_("The photo has too many pixels. Choose a smaller one."))
+        too_large = True
     except (UnidentifiedImageError, OSError, SyntaxError):
         raise ValidationError(_("The file must be a JPEG or PNG image."))
     finally:
         file.seek(0)
+    if too_large:
+        raise ValidationError(_("The photo has too many pixels. Choose a smaller one."))
 
 
 def validate_pdf(file):
@@ -71,9 +77,10 @@ def process_image(file):
     from PIL import Image, ImageOps
 
     file.seek(0)
-    with Image.open(file) as img:
-        img = ImageOps.exif_transpose(img)
+    with Image.open(file, formats=IMAGE_FORMATS) as img:
+        # Scale down first: a JPEG is then never unpacked at full size, and nothing large is copied.
         img.thumbnail((MAX_IMAGE_SIDE, MAX_IMAGE_SIDE))
+        img = ImageOps.exif_transpose(img)
         if img.mode not in ("RGB", "L"):
             background = Image.new("RGB", img.size, "white")
             background.paste(img, mask=img.convert("RGBA").split()[-1])

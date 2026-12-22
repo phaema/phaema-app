@@ -11,6 +11,13 @@ Run `python manage.py migrate` after every update; the installer's update script
 ## Unreleased
 
 ### Security
+- `./phaema.sh update` also fetches security updates for the parts under PHAEMA (Python, Django, the database, the web
+  server). The new `./phaema.sh refresh` fetches them without a new release, after a backup, and goes back if PHAEMA does
+  not start. The server installer runs it on the first Sunday of each month. On a server installed earlier, run the
+  install script again to add it. The health check says when the parts were last updated.
+- The web server moves to Caddy 2.11.
+- Photos over 55 million pixels are refused, and only JPEG and PNG are accepted, as the pages say. Large photos use much
+  less of the server's memory.
 - Cases with confidential notes: only the owner or an administrator can change who owns the case. If it has no owner,
   the property's managing surveyor can take it on.
 - Tenant portal accounts: surveyors add them only for tenants of properties they manage, and can give sight of the

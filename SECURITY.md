@@ -121,13 +121,15 @@ partner, and set out here before 1.0.
   the tenant portal (Notify acts as the council's processor). Optional map tiles from Ordnance Survey or
   OpenStreetMap are loaded by the user's browser.
 - The tenant portal, if switched on, is the only part used by people outside the council: invitation only, a
-  one-time code emailed at each sign-in (stored as a keyed hash, 15 minutes, 5 tries, rate limited), the tenant's own
+  one-time code emailed at each sign-in (stored as a keyed hash, 15 minutes, 3 tries, rate limited, usable only in the browser that asked), the tenant's own
   agreements only, its own Content-Security-Policy, no caching, and no access to staff pages, the admin or the API.
 
 **Servers set up by the installer** (`deploy/install-server.sh`)
 
 - HTTPS with automatically renewed certificates, HTTP Strict Transport Security and secure, HTTPS-only cookies.
 - A firewall allowing only SSH, HTTP and HTTPS; fail2ban; automatic operating system security updates.
+- Monthly security updates for the parts under PHAEMA (Python packages, database, web server), after a backup. If PHAEMA
+  does not start with them it goes back, and administrators are emailed.
 - The database and application are not reachable from the internet, only through the web server.
 - Nightly backups of the database and uploaded files.
 - Secrets (the Django secret key, database and email passwords) are kept in the server's environment file, not in
