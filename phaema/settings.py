@@ -214,6 +214,10 @@ PHAEMA_VERSION = "1.0.0-beta.2"
 PHAEMA_BUILD_COMMIT = env("PHAEMA_BUILD_COMMIT", default="")[:12]
 PHAEMA_BUILD_DATE = env("PHAEMA_BUILD_DATE", default="")[:10]
 
+# The day the installation's base images and packages were last fetched (./phaema.sh update and refresh). Empty when
+# PHAEMA does not run from its image.
+PHAEMA_PARTS_FETCHED = env("PHAEMA_PARTS_FETCHED", default="")[:10]
+
 SPECTACULAR_SETTINGS = {
     "TITLE": "PHAEMA API",
     "DESCRIPTION": "Property Holding and Estate Management Application: open API.",

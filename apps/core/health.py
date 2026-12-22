@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Is PHAEMA working properly? Checks the database, the hourly housekeeping, free disk space, backups, restore tests,
-emails that did not go and paused sign-ins.
+emails that did not go, paused sign-ins and how old the parts under PHAEMA are.
 
 `python manage.py check_health` prints the results; with `--alert` (run every hour by the server installer's cron
 job) it emails administrators when something needs fixing. `/health/` stays a bare "is it up" answer for the
@@ -10,7 +10,7 @@ token set in PHAEMA_HEALTH_TOKEN.
 import hashlib
 import shutil
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import date, timedelta
 
 from django.conf import settings
 from django.db import connection
@@ -24,6 +24,7 @@ HOUSEKEEPING_HOURS = 3  # the scheduler runs it every hour
 BACKUP_HOURS = 26  # daily backups at 02:30
 RESTORE_TEST_DAYS = 92  # a quarterly restore test
 ALERT_REPEAT_HOURS = 24
+REFRESH_DAYS = 45  # './phaema.sh refresh' runs every month
 
 
 @dataclass
@@ -130,8 +131,20 @@ def check_sign_ins():
     return Result("sign-ins", OK, "No sign-in pauses in the last 24 hours.")
 
 
+def check_security_updates():
+    """How long since the parts under PHAEMA (Python, Django, system packages) got their security updates."""
+    fetched = settings.PHAEMA_PARTS_FETCHED
+    if not fetched:
+        return Result("security-updates", OK, "Not known here: PHAEMA was not started with './phaema.sh'.")
+    days = (timezone.now().date() - date.fromisoformat(fetched)).days
+    if days > REFRESH_DAYS:
+        return Result("security-updates", ATTENTION, f"The parts under PHAEMA last got security updates {days} days "
+                                                     "ago. Run './phaema.sh refresh'.")
+    return Result("security-updates", OK, f"The parts under PHAEMA got security updates on {fetched}.")
+
+
 CHECKS = [check_database, check_housekeeping, check_disk, check_backup, check_restore_test, check_emails,
-          check_sign_ins]
+          check_sign_ins, check_security_updates]
 
 
 def run():

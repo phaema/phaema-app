@@ -87,7 +87,9 @@ applies database changes. Stay on a version that still gets security fixes (SECU
 
 `./phaema.sh update` goes to the newest release (the newest `V` tag), rebuilds the image and applies any database
 changes on start. Help, "About this installation" then shows the new version, and the commit and time it was built.
-It does nothing if the installation is already on the newest release, and refuses to go back to an older release if
+It also fetches security updates for the parts under PHAEMA (Python, Django, the database and web server). If the
+installation is already on the newest release it fetches those only, as `./phaema.sh refresh` does (see
+[deploy/README.md](../deploy/README.md#security-updates)). It refuses to go back to an older release if
 the installation runs newer code (for example a site that has been following `main`), because the database may
 already have changes that release does not know. To go to a particular release, use `git fetch --tags`,
 `git checkout V1.0.0-beta.1` and `./phaema.sh start`.

@@ -3,7 +3,7 @@
 # server. deploy/install-server.sh switches it on by setting COMPOSE_FILE in .env; on a laptop it is not used.
 services:
   caddy:
-    image: caddy:2.8
+    image: caddy:2.11
     depends_on:
       - web
     environment:

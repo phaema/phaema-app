@@ -67,6 +67,7 @@ Run these from the `phaema-app` folder (`cd ~/phaema-app`):
 | `./phaema.sh start` | Start PHAEMA |
 | `./phaema.sh stop` | Stop PHAEMA (data is kept) |
 | `./phaema.sh update` | Get the latest version from GitHub and restart |
+| `./phaema.sh refresh` | Get security updates for the parts under PHAEMA, after a backup |
 | `./phaema.sh demo-data` | Load or refresh the demonstration estate |
 | `./phaema.sh import-inspire ~/Downloads/file.zip` | Import HM Land Registry INSPIRE parcels from a downloaded zip |
 | `./phaema.sh backup` | Save a copy of the database in the `backups` folder |

@@ -7,3 +7,4 @@ media
 backups
 .pytest_cache
 .DS_Store
+.parts-fetched

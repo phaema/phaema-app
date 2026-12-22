@@ -68,7 +68,8 @@ CHANGELOG.md. It tells the council when an update is done and which version is n
 4.3 The supplier keeps the installation on a PHAEMA version that still receives security fixes (see SECURITY.md).
 
 4.4 Operating system, Docker and database security updates are applied within **[14 days]**, or **[72 hours]** for
-a critical vulnerability.
+a critical vulnerability. For the parts inside PHAEMA's containers (Python packages, the database and the Caddy web
+server) this means running `./phaema.sh refresh`; the installer runs it once a month.
 
 ## 5. Backups and recovery
 

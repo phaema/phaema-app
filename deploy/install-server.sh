@@ -138,6 +138,13 @@ cat > /etc/cron.d/phaema-health <<EOF
 EOF
 chmod 644 /etc/cron.d/phaema-health
 
+step "Monthly security updates for PHAEMA's parts, at 04:00 on the first Sunday"
+# Cron runs a line when either the day of the month or the day of the week matches, so the date is checked here.
+cat > /etc/cron.d/phaema-refresh <<EOF
+0 4 * * 0 root [ "\$(date +\%d)" -le 7 ] && cd $APP_DIR && ./phaema.sh refresh --scheduled >> /var/log/phaema-refresh.log 2>&1
+EOF
+chmod 644 /etc/cron.d/phaema-refresh
+
 step "Checking the public address"
 for _ in $(seq 1 30); do
   if curl -fs "https://$DOMAIN/health/" >/dev/null 2>&1; then

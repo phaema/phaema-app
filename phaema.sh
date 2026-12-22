@@ -20,6 +20,10 @@ Usage: ./phaema.sh <command>
   stop         Stop PHAEMA (your data is kept)
   update       Go to the newest PHAEMA release, rebuild and restart (test sites: the latest code on main)
                (--main or --release to choose; PHAEMA_UPDATE_FROM=main|releases in .env sets the default)
+  refresh      Fetch security updates for the parts under PHAEMA (Python, Django, the database, the web server),
+               after a backup, and restart. Goes back to the previous parts if PHAEMA does not start.
+               (--scheduled: as run every month by the server installer; emails administrators if it fails;
+               PHAEMA_AUTO_REFRESH=False in .env switches it off)
   admin        Create a user who can sign in and manage data
   demo-data    Load the fictional Exampleton demonstration estate
   import-inspire FILE  Import HM Land Registry INSPIRE parcels from a zip file
@@ -42,7 +46,7 @@ EOF
 compose() { ensure_secret_key; docker compose "$@"; }
 
 wait_ready() {
-  for _ in $(seq 1 150); do
+  for _ in $(seq 1 $(( ${PHAEMA_WAIT_SECONDS:-300} / 2 ))); do
     curl -fs http://localhost:8000/health/ >/dev/null 2>&1 && return 0
     sleep 2
   done
@@ -60,13 +64,60 @@ ensure_secret_key() {
   fi
 }
 
+# The day the parts under PHAEMA (system packages, Python packages, base images) were last fetched. It is given to the
+# build, so that a new day fetches them again and the same day reuses them.
+FETCHED_FILE=.parts-fetched
+
+build_details() {
+  # Record what is being built, for Help, About this installation.
+  PHAEMA_BUILD_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || true)"
+  PHAEMA_BUILD_DATE="$(date -u +%Y-%m-%d)"
+  PHAEMA_PARTS_FETCHED="${1:-$(cat "$FETCHED_FILE" 2>/dev/null || true)}"
+  export PHAEMA_BUILD_COMMIT PHAEMA_BUILD_DATE PHAEMA_PARTS_FETCHED
+}
+
+# Build from the newest base images and packages, without touching what is running.
+build_fresh() {
+  local today
+  today="$(date -u +%Y-%m-%d)"
+  build_details "$today"
+  compose build --pull && compose pull --ignore-buildable && echo "$today" > "$FETCHED_FILE"
+}
+
+# The images the running containers use, one "id name" on each line, so a refresh can go back to them.
+images_in_use() {
+  local service container
+  for service in $(compose ps --services); do
+    container="$(compose ps -q "$service" | head -n 1)"
+    if [ -n "$container" ]; then docker inspect --format '{{.Image}} {{.Config.Image}}' "$container"; fi
+  done
+}
+
+put_images_back() {
+  local id name
+  while read -r id name; do docker tag "$id" "$name"; done < "$1"
+}
+
+# Tell the administrators about a refresh that went wrong, through PHAEMA if it is running and with a one-off
+# container if it is not.
+tell_administrators() {
+  compose exec -T web python manage.py alert_administrators "$1" \
+    || compose run --rm --no-deps -T web python manage.py alert_administrators "$1" \
+    || echo "Could not email the administrators."
+}
+
+refresh_failed() {
+  echo "$(date '+%F %T') $1"
+  if [ "$scheduled" = 1 ]; then tell_administrators "$1"; fi
+  exit 1
+}
+
 case "${1:-}" in
   start)
     ensure_secret_key
-    # Record what is being built, for Help, About this installation.
-    PHAEMA_BUILD_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || true)"
-    PHAEMA_BUILD_DATE="$(date -u +%Y-%m-%d)"
-    export PHAEMA_BUILD_COMMIT PHAEMA_BUILD_DATE
+    # The first time, fetch the newest parts. If that fails (no internet connection), use what is already here.
+    [ -f "$FETCHED_FILE" ] || build_fresh || echo "Could not fetch the newest parts. Starting with what is here."
+    build_details
     compose up -d --build
     echo "Waiting for PHAEMA to start..."
     # The first start sets up the whole database, which takes a few minutes on a small server.
@@ -91,7 +142,11 @@ case "${1:-}" in
       tag="$(git -c versionsort.suffix=- tag --list 'V[0-9]*' --sort=-v:refname | head -n 1)"
       [ -n "$tag" ] || { echo "No PHAEMA release found. Check the internet connection, or use './phaema.sh update --main'."; exit 1; }
       if [ "$(git rev-parse HEAD)" = "$(git rev-parse "$tag^{commit}")" ]; then
-        echo "Already on the newest release, $tag. Nothing to do."; exit 0
+        if [ "$(cat "$FETCHED_FILE" 2>/dev/null)" = "$(date -u +%Y-%m-%d)" ]; then
+          echo "Already on the newest release, $tag, with today's security updates. Nothing to do."; exit 0
+        fi
+        echo "Already on the newest release, $tag. Fetching security updates for the parts under it."
+        exec "$0" refresh
       fi
       if ! git merge-base --is-ancestor HEAD "$tag"; then
         echo "This installation runs newer code than the newest release, $tag (it has been following main)."
@@ -102,7 +157,41 @@ case "${1:-}" in
       git checkout --quiet "$tag"
       echo "Updating to release $tag."
     fi
+    # Fetch the newest parts too. If that fails, start says so and uses what is here.
+    rm -f "$FETCHED_FILE"
     "$0" start ;;
+  refresh)
+    scheduled=0
+    if [ "${2:-}" = "--scheduled" ]; then
+      scheduled=1
+      case "$(env_value PHAEMA_AUTO_REFRESH)" in [Ff]alse|0|[Nn]o) exit 0 ;; esac
+    fi
+    ensure_secret_key
+    echo "$(date '+%F %T') Fetching security updates for the parts under PHAEMA"
+    "$0" backup || refresh_failed "The security update did not run: the backup before it failed. PHAEMA has not been changed."
+    before="$(mktemp)"; trap 'rm -f "$before"' EXIT
+    fetched_before="$(cat "$FETCHED_FILE" 2>/dev/null || true)"
+    images_in_use > "$before"
+    if ! build_fresh; then
+      put_images_back "$before" || true
+      refresh_failed "The security update did not run: the new versions could not be fetched or built. PHAEMA is still running as it was."
+    fi
+    if compose up -d --no-build && wait_ready; then
+      # Remove the images this replaced (and only those), so they do not fill the disk.
+      images_in_use | cut -d' ' -f1 | sort -u > "$before.now"
+      cut -d' ' -f1 "$before" | sort -u | grep -vxF -f "$before.now" | while read -r id; do docker image rm "$id" >/dev/null 2>&1 || true; done
+      rm -f "$before.now"
+      echo "$(date '+%F %T') Done: PHAEMA is running with today's security updates."
+      exit 0
+    fi
+    echo "PHAEMA did not start with the new versions. Going back to the previous ones."
+    compose logs --tail 40 web || true
+    put_images_back "$before"
+    if [ -n "$fetched_before" ]; then echo "$fetched_before" > "$FETCHED_FILE"; else rm -f "$FETCHED_FILE"; fi
+    if compose up -d --no-build --force-recreate && wait_ready; then
+      refresh_failed "The security update was undone: PHAEMA did not start with the new versions, so it has gone back to the previous ones and is running."
+    fi
+    refresh_failed "PHAEMA is not running. It did not start with the new security updates, or after going back to the previous versions. Look at it now: './phaema.sh logs' on the server. A backup was made just before." ;;
   admin)   compose exec web python manage.py createsuperuser ;;
   demo-data) compose exec web python manage.py load_demo_data "${@:2}" ;;
   import-inspire)

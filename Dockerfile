@@ -7,7 +7,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
+# The day these parts were last fetched (./phaema.sh update and refresh pass it). A new day runs the steps below
+# again, so system and Python packages get their security updates; the same day reuses them. Shown by the health check.
+ARG PHAEMA_PARTS_FETCHED=""
+ENV PHAEMA_PARTS_FETCHED=$PHAEMA_PARTS_FETCHED
+
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends gdal-bin tesseract-ocr tesseract-ocr-eng tesseract-ocr-cym \
     && rm -rf /var/lib/apt/lists/*
 
