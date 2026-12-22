@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Records a person cannot open on their own pages stay closed everywhere else: the change log and its download, the
-dashboard, Manage data, letters and energy works (security review of 21 December 2026)."""
+dashboard, Edit records, letters and energy works (security review of 21 December 2026)."""
 from datetime import date, timedelta
 
 import pytest

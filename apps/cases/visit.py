@@ -198,7 +198,7 @@ def build(case, user=None, today=None):
     out += _write_in(["Visited by", "Date and time", "Weather", "People met"]) + [""]
     buildings = buildings_of(prop, gathered.parts)
     if not items:
-        out += ["This type of case has no checklist. An administrator can add one in Manage data, Case types.", ""]
+        out += ["This type of case has no checklist. An administrator can add one in Administration, Case types.", ""]
     elif len(buildings) > 1 or (buildings and buildings[0].pk != prop.pk):
         whole = [i for i in items if not i.each_building]
         each = [i for i in items if i.each_building]

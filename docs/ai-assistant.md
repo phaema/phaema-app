@@ -36,7 +36,7 @@ Every tool:
 - **returns at most 200 records**, with `truncated` when there were more;
 - **never returns** contact names, email addresses, phone numbers, bank details or the contents of documents;
 - **is logged**: who, how they signed in, which tool, what was asked for (short values only), how many records came back and how long it
-  took. Administrators see the log under *Manage data > AI assistant requests*. It is kept for a year.
+  took. Administrators see the log under *Administration > AI assistant requests*. It is kept for a year.
 
 Each person may make 60 tool calls an hour (`PHAEMA_AI_CALLS_PER_HOUR`).
 
@@ -46,7 +46,7 @@ Only council staff, and only those given the **AI assistant permission**:
 
 - **administrators**, always;
 - everyone in a **role** ticked under *Module settings > AI assistant > AI assistant for everyone in these roles*;
-- people in an **access area** with *AI assistant* ticked (*Manage data > Access areas*). With single sign-on, a
+- people in an **access area** with *AI assistant* ticked (*Administration > Access areas*). With single sign-on, a
   sign-in group mapping can put everyone in an Entra ID group in that area.
 
 Outside users (consultants, contractors, tenants' agents) cannot use it, whatever they are given. The permission,
@@ -74,12 +74,12 @@ PHAEMA is an OAuth 2.1 authorisation server, as the MCP specification asks of an
    again.
 
 PHAEMA keeps only hashes of codes, tokens and client secrets. Each person sees their AI sign-ins under **AI
-assistant** in the header and can end any of them; administrators see everyone's under *Manage data > AI assistant
+assistant** in the header and can end any of them; administrators see everyone's under *Administration > AI assistant
 connections* and can end them.
 
 **AI apps** must be known to PHAEMA:
 
-- **Added by an administrator** under *Manage data > AI assistant apps > Add*: a name people will recognise, the
+- **Added by an administrator** under *Administration > AI assistant apps > Add*: a name people will recognise, the
   return addresses (exactly as the app sends them: `https://`, or `http://localhost` for a program on the person's
   own computer), and, for an app on a server such as a Copilot Studio agent, a **client secret**, shown once. The
   page after saving lists the client ID, secret and PHAEMA's sign-in addresses to enter in the app.
@@ -129,12 +129,12 @@ PHAEMA_AI_ASSISTANT=True
 # PHAEMA_AI_SESSION_HOURS=10
 ```
 
-Restart PHAEMA. Then an administrator, in **Manage data > Module settings > AI assistant (experimental)**:
+Restart PHAEMA. Then an administrator, in **Administration > Module settings > AI assistant (experimental)**:
 
 1. ticks **AI assistant**;
 2. gives the permission: tick roles there, or add an access area with *AI assistant* ticked;
 3. for Claude Desktop or the MCP Inspector, ticks **let AI apps register themselves**, or adds each app under
-   *Manage data > AI assistant apps*.
+   *Administration > AI assistant apps*.
 
 The MCP server address is `https://<PHAEMA address>/mcp` (Streamable HTTP). `PHAEMA_BASE_URL` must be the address
 people use, because tokens are tied to it.
@@ -204,7 +204,7 @@ In Copilot Studio: create an agent, turn on generative orchestration, then *Tool
 Context Protocol*, give the server address (ending `/mcp`) and choose **OAuth 2.0**. Give the agent **only PHAEMA's
 tools**: no web search or email tools in the same agent. Then either:
 
-**A. With PHAEMA's own sign-in** (simplest for testing). Choose *Manual*. In PHAEMA, add an app under *Manage data >
+**A. With PHAEMA's own sign-in** (simplest for testing). Choose *Manual*. In PHAEMA, add an app under *Administration >
 AI assistant apps* with a client secret; for its return address put `https://global.consent.azure-apim.net/redirect`
 for now. Copy into Copilot Studio the client ID and secret, the authorisation URL (`…/oauth/authorize`), the token
 and refresh URLs (`…/oauth/token`) and the scope `ai.read`. When Copilot Studio shows its own **redirect URL**,

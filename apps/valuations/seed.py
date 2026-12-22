@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Starting asset classes, following the classes in the CIPFA Code of Practice on Local Authority Accounting.
-They are defaults: finance sets the bases and cycles it uses, under Manage data."""
+They are defaults: finance sets the bases and cycles it uses, under Administration."""
 
 # code, name, basis, alternative basis, revalue every (years), index, depreciated, notes
 CLASSES = [

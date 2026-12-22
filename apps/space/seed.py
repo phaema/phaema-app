@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Starting list of public use measures. Councils change it in Manage data; a measure in use cannot be deleted."""
+"""Starting list of public use measures. Councils change it in Administration; a measure in use cannot be deleted."""
 
 STARTING_MEASURES = [
     ("Visits", "visits", "People coming through the door (footfall), from a door counter or a count."),

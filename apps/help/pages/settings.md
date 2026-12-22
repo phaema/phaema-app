@@ -7,7 +7,7 @@ summary: Council-wide settings, reminder timings, maps, branding, themes and acc
 
 ## Council settings
 
-Administrators: select **Manage data**, then **Module settings**. There is one set of settings for the whole council.
+Administrators: select **Administration**, then **Module settings**. There is one set of settings for the whole council.
 
 | Setting | What it does |
 |---|---|
@@ -44,7 +44,7 @@ Monday reminders about overdue events on or off. See [reminders and calendar](re
 ## Microsoft 365 email and calendar
 
 Once the installer has connected PHAEMA to the council's Microsoft 365 (technical manual, Microsoft 365), an
-administrator opens **Manage data**, **Module settings**, and under **Microsoft 365 email and calendar** ticks:
+administrator opens **Administration**, **Module settings**, and under **Microsoft 365 email and calendar** ticks:
 
 - **send emails from the council's Microsoft 365 mailbox**: reminders, account emails and tenant emails come from
   the shared mailbox, such as estates@council.gov.uk, with copies in its Sent Items. This replaces GOV.UK Notify for
@@ -59,17 +59,17 @@ email**. The same page has **Update the calendar now**.
 ## Welsh (Cymraeg)
 
 Councils in Wales provide Welsh interfaces for software where one exists, under the Welsh Language Standards. To
-offer Welsh, an administrator opens **Manage data**, **Module settings**, and ticks **Offer Welsh (Cymraeg)** under
+offer Welsh, an administrator opens **Administration**, **Module settings**, and ticks **Offer Welsh (Cymraeg)** under
 **Language**. Each person then sees **English | Cymraeg** at the top of every page and chooses for themselves; the
 choice is remembered on that computer. PHAEMA does not switch to Welsh just because a browser is set to Welsh.
 
 The Welsh covers the screens, messages, menus, form labels and help hints. Three things stay as they are:
 
 - Records you or your colleagues have typed, such as property names, notes and case titles.
-- Lists the council keeps in **Manage data**, such as case types, holding purposes and asset strategies. Rename
+- Lists the council keeps in **Administration**, such as case types, holding purposes and asset strategies. Rename
   them there, or add a Welsh name in brackets, if you want them in both languages.
 - This manual, letters and notices from the document library, and emails. Letter templates can be copied and
-  translated in **Manage data**, **Document templates**.
+  translated in **Administration**, **Document templates**.
 
 **The Welsh text is a draft.** It has not yet been checked by a qualified translator. Ask your council's translation
 service to review it before relying on it; the project's [translation guide](https://github.com/phaema/phaema-app/blob/main/docs/translating.md)

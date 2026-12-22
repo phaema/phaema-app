@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """The starting list of property uses, each matched to a term in the Government Property Data Standard's usage list.
 
-Each council edits the list under Manage data, Property uses. The second value is the standard's term, used by the
+Each council edits the list under Administration, Property uses. The second value is the standard's term, used by the
 standard's export; blank where nothing in the standard fits.
 """
 import re

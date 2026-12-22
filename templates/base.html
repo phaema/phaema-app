@@ -20,7 +20,20 @@
       <a href="{% url 'dashboard' %}" class="phaema-header__brand">PHAEMA</a>
       <span class="phaema-header__org">{{ organisation_name }}</span>
       {% if user.is_authenticated and role %}
-      <nav class="phaema-header__nav" aria-label="{% translate 'Main menu' %}">
+      <button type="button" class="phaema-header__toggle" aria-expanded="false" aria-controls="phaema-tools phaema-main-menu" hidden>{% translate "Menu" %}</button>
+      <nav class="phaema-header__nav phaema-header__tools" id="phaema-tools" aria-label="{% translate 'Tools and your account' %}">
+        {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Edit records" %}</a>{% endif %}
+        {% if is_administrator %}<a href="{% url 'administration' %}">{% translate "Administration" %}</a>{% endif %}
+        <a href="{% url 'help:index' %}">{% translate "Help" %}</a>
+        <details class="phaema-menu phaema-menu--end"><summary>{{ user.get_full_name|default:user.get_username }} ({{ role_label }})</summary><div class="phaema-menu__panel">
+          <a href="{% url 'change-password' %}">{% translate "Change password" %}</a>
+          <a href="{% url 'two-step' %}">{% translate "Two-step sign-in" %}</a>
+          {% if modules.ai_assistant_enabled %}<a href="{% url 'ai-connections' %}">{% translate "AI assistant" %}</a>{% endif %}
+          <form method="post" action="{% url 'logout' %}" class="phaema-header__logout">
+            {% csrf_token %}<button type="submit">{% translate "Sign out" %}</button>
+          </form></div></details>
+      </nav>
+      <nav class="phaema-header__nav phaema-header__work" id="phaema-main-menu" aria-label="{% translate 'Main menu' %}">
         <a href="{% url 'dashboard' %}">{% translate "Dashboard" %}</a>
         <a href="{% url 'properties:list' %}">{% translate "Properties" %}</a>
         <a href="{% url 'properties:map' %}">{% translate "Map" %}</a>
@@ -48,16 +61,6 @@
         <a href="{% url 'reports:list' %}">{% translate "Reports" %}</a>
         <a href="{% url 'changes' %}">{% translate "Changes" %}</a>
         {% if is_administrator or can_finance %}<a href="{% url 'imports:hub' %}">{% translate "Import" %}</a>{% endif %}
-        <a href="{% url 'help:index' %}">{% translate "Help" %}</a>
-        {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Manage data" %}</a>{% endif %}
-        {% if is_administrator %}<a href="{% url 'hand-over' %}">{% translate "Hand over work" %}</a>{% endif %}
-        <span class="phaema-header__user">{{ user.get_full_name|default:user.get_username }} ({{ role_label }})</span>
-        <a href="{% url 'change-password' %}">{% translate "Change password" %}</a>
-        <a href="{% url 'two-step' %}">{% translate "Two-step sign-in" %}</a>
-        {% if modules.ai_assistant_enabled %}<a href="{% url 'ai-connections' %}">{% translate "AI assistant" %}</a>{% endif %}
-        <form method="post" action="{% url 'logout' %}" class="phaema-header__logout">
-          {% csrf_token %}<button type="submit">{% translate "Sign out" %}</button>
-        </form>
       </nav>
       {% elif user.is_authenticated and occupier_contact %}
       <nav class="phaema-header__nav" aria-label="{% translate 'Main menu' %}">

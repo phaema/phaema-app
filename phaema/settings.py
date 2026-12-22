@@ -47,7 +47,7 @@ if _base_url.startswith("https://") and _base_url not in CSRF_TRUSTED_ORIGINS:
     CSRF_TRUSTED_ORIGINS = [*CSRF_TRUSTED_ORIGINS, _base_url]
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
+    "apps.core.admin_site.PhaemaAdminConfig",  # django.contrib.admin, arranged for PHAEMA
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -181,7 +181,7 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "login"
 
-# The API signs in with API tokens (Manage data, API tokens). A username and password is refused unless this is on,
+# The API signs in with API tokens (Administration, API tokens). A username and password is refused unless this is on,
 # and then only for accounts without two-step sign-in; it is for scripts written before tokens existed.
 PHAEMA_API_PASSWORD_SIGN_IN = env.bool("PHAEMA_API_PASSWORD_SIGN_IN", default=False)
 
@@ -325,7 +325,7 @@ PHAEMA_DEMO_SITE = env.bool("PHAEMA_DEMO_SITE", default=False)
 # except where they test it.
 PHAEMA_ENFORCE_TWO_STEP = env.bool("PHAEMA_ENFORCE_TWO_STEP", default=True)
 PHAEMA_DEMO_RESET_HOURS = env.int("PHAEMA_DEMO_RESET_HOURS", default=48)
-# Where requests for a test site sign-in are emailed (they are also listed under Manage data).
+# Where requests for a test site sign-in are emailed (they are also listed under Administration).
 PHAEMA_ACCOUNT_REQUEST_EMAIL = env("PHAEMA_ACCOUNT_REQUEST_EMAIL", default="")
 
 # Single sign-on with the council's own accounts (OpenID Connect): Microsoft Entra ID, Keycloak and others.

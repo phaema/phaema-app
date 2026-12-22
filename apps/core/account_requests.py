@@ -72,12 +72,12 @@ def _notify(req):
     body = (f"Someone has asked for a sign-in to the PHAEMA test site at {settings.PHAEMA_BASE_URL}.\n\n"
             f"Name: {req.name}\nEmail: {req.email}\nOrganisation: {req.organisation or '-'}\n"
             f"Would like to try: {req.reason or '-'}\n\n"
-            f"To approve it, open Manage data, Test account requests, tick the request and choose "
+            f"To approve it, open Administration, Test account requests, tick the request and choose "
             f"\"Approve as surveyor\" (or administrator). PHAEMA creates the sign-in and emails them a link to "
             f"choose their password.\n")
     try:
         send_mail(f"PHAEMA test account request: {req.name}", body, settings.DEFAULT_FROM_EMAIL, [to])
-    except Exception:  # the request is kept in Manage data even if email is not working
+    except Exception:  # the request is kept in Administration even if email is not working
         log.exception("Could not email the test account request")
 
 

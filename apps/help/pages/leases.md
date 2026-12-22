@@ -13,7 +13,7 @@ farm business tenancies, wayleaves, easements and concessions. It covers both di
 
 ## Adding an agreement
 
-Select **Add a lease or licence** on the lease list, or use **Manage data**. You need:
+Select **Add a lease or licence** on the lease list, or use **Edit records**. You need:
 
 - a unique **reference**;
 - the **tenant or landlord** (a [party](parties.md)), and a guarantor if there is one;
@@ -160,7 +160,7 @@ period ends. Index-linked rents are shown at today's rent; finance remeasures th
 A rent of £100 a year or less, or a peppercorn, is marked **Nominal**: these leases are still in scope under the
 Code and the asset is held at current value, so the row asks for one.
 
-Each agreement held by the council has an **IFRS 16** section in **Manage data**:
+Each agreement held by the council has an **IFRS 16** section in **Edit records**:
 
 - **Treatment**: right-of-use asset and lease liability (the default), short-term, low value, or not a lease.
 - **Lease end for IFRS 16**: the end of the lease term finance has assessed, taking into account breaks and

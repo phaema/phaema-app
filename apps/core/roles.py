@@ -49,7 +49,7 @@ SURVEYOR_PERMISSIONS = {
     "compliance.add_action", "compliance.change_action", "compliance.add_buildingdocument",
     "compliance.add_buildingsafety", "compliance.change_buildingsafety",
     # Space and costing: surveyors record spaces, who occupies them, headcount and public use.
-    # The occupiers list and the use measures are administrators' (Manage data).
+    # The occupiers list and the use measures are administrators' (Edit records).
     "space.add_space", "space.change_space", "space.delete_space",
     "space.add_occupation", "space.change_occupation", "space.delete_occupation",
     "space.add_headcount", "space.change_headcount", "space.delete_headcount",
@@ -187,7 +187,7 @@ def can_edit(user, obj):
 
 
 def sync_staff_status(user):
-    """Administrators and surveyors use 'Manage data' (the admin site), so they need staff status."""
+    """Administrators and surveyors use 'Edit records' (the admin site), so they need staff status."""
     if user.is_superuser:
         return
     user.__dict__.pop("_phaema_groups", None)

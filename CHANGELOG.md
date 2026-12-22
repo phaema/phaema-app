@@ -70,6 +70,12 @@ Run `python manage.py migrate` after every update; the installer's update script
 - Surveyors get the energy module's permissions as soon as PHAEMA is installed or updated, not at the next start.
 
 ### Added
+- **Administration**: one page, for administrators, for people and access, council settings, the council's lists and
+  templates, and checks on how PHAEMA is running. **Manage data** is now **Edit records**, and lists the everyday records
+  each person can change, in the order of the main menu; the lists they can only read are one link away. Nobody's
+  permissions change, and existing addresses still work.
+- The menu is shorter. Your password, two-step sign-in and signing out are under your name, and on a phone the menu opens
+  from a button. The record editing pages have PHAEMA's colours and a menu back to the rest of PHAEMA.
 - Reinstatement costs for buildings insurance (Asset valuation). Record the reinstatement cost of each building, or
   each unit, with the method, assessor and what it includes; it is brought up to date each year with an index, and a
   full assessment is flagged when due (every three years by default). A unit without its own figure takes a share of

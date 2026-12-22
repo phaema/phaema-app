@@ -86,7 +86,7 @@ try:  # describe the token in the API documentation (/api/docs/)
 
         def get_security_definition(self, auto_schema):
             return {"type": "http", "scheme": "bearer",
-                    "description": "An API token made by an administrator in Manage data, API tokens."}
+                    "description": "An API token made by an administrator in Administration, API tokens."}
 
     class PasswordScheme(OpenApiAuthenticationExtension):
         target_class = "apps.core.api_auth.PasswordOnlyBasicAuthentication"

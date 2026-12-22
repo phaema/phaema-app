@@ -27,7 +27,7 @@ title_number_validator = RegexValidator(
 
 class Portfolio(models.Model):
     """The service or portfolio a property belongs to, such as Investment, Leisure or Adult Social Care.
-    Each council keeps its own list under Manage data, Portfolios."""
+    Each council keeps its own list under Administration, Portfolios."""
 
     name = models.CharField(_("name"), max_length=100, unique=True)
     description = models.CharField(_("description"), max_length=250, blank=True,

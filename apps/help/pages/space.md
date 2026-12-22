@@ -9,7 +9,7 @@ An optional module for operational buildings: offices, depots, libraries, leisur
 buildings. It records **who occupies each building, floor and room**, how much space each occupier holds, and
 **how well the space is used**. It is the evidence for the estates strategy: stay, share, remodel or release.
 
-Administrators switch it on in **Manage data**, **Module settings**, under Modules (**Space and costing**). It is
+Administrators switch it on in **Administration**, **Module settings**, under Modules (**Space and costing**). It is
 opened for people by [access areas](users-and-roles.md#access-areas); the standard **Estates** area includes it.
 Switching it off hides every page and keeps the data. A second tick, **Space and costing: show costs**, adds
 [costs by occupier](#costs-by-occupier). Costs are seen only by administrators and people whose access areas open
@@ -17,7 +17,7 @@ Switching it off hides every page and keeps the data. A second tick, **Space and
 
 ## Occupiers
 
-**Manage data**, **Occupiers** holds the council's own structure and the outside organisations it shares
+**Edit records**, **Occupiers** holds the council's own structure and the outside organisations it shares
 buildings with. Administrators keep this list.
 
 - **Directorates, departments and teams**: each can be "part of" the level above. Figures for a directorate
@@ -86,7 +86,7 @@ counts only, never named people.
 
 For buildings where visitors are the measure, **Record public use** gives a figure for a period: visits, bookings,
 hours used, registered members. Give "out of" (for example hours open) to show a percentage. The list of measures is
-in **Manage data**, **Public use measures**, and councils can add their own.
+in **Administration**, **Public use measures**, and councils can add their own.
 
 **Flexibility but accountability.** Councils can change these lists, but every figure shows its source, who entered
 it and when, and every change is in the [change log](change-log.md).
@@ -95,7 +95,7 @@ it and when, and every change is in the [change log](change-log.md).
 
 Costs are entered **per building per financial year** (April to March), one figure per **cost line**, each with its
 **source**. From the building's **Space and occupiers** page, select **Add a cost**. The cost lines are a list the
-council keeps in **Manage data**, **Cost lines**, starting with rent paid, business rates, energy, water, cleaning,
+council keeps in **Administration**, **Cost lines**, starting with rent paid, business rates, energy, water, cleaning,
 security, repairs and maintenance, insurance, facilities management contracts, capital charges (off to start with)
 and **notional rent**.
 

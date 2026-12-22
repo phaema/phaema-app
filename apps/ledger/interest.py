@@ -151,7 +151,7 @@ def calculate(lease, until=None, charges=None, receipts=None):
     if missing_rate:
         first = min(missing_rate)
         result.problem = (f"PHAEMA has no Bank of England base rate for {first:%d %B %Y}. Add the base rates under "
-                          "Manage data, Bank of England base rates.")
+                          "Administration, Bank of England base rates.")
         result.lines, result.total = [], ZERO
         return result
     result.total = sum((line.interest for line in result.lines), ZERO)

@@ -80,7 +80,7 @@ def test_viewer_is_read_only_everywhere(client, viewer, own_and_other):
     own, _other = own_and_other
     client.force_login(viewer)
     html = client.get(own.get_absolute_url()).content.decode()
-    assert "Edit this property" not in html and "Manage data" not in html and "(viewer)" in html
+    assert "Edit this property" not in html and "Edit records" not in html and ">Administration</a>" not in html and "(viewer)" in html
     assert client.get(reverse("admin:index")).status_code == 302  # not staff: sent to admin login
     assert client.get(reverse("properties:boundary", args=[own.pk])).status_code == 403
     assert client.get(reverse("properties:import")).status_code == 403

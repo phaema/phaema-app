@@ -55,10 +55,10 @@ class ModuleSettingsAdmin(admin.ModelAdmin):
                       "description": "Welsh Language Standards: councils in Wales provide Welsh interfaces for "
                                      "software where one exists."}),
         ("Scanned documents", {"fields": ["ocr_enabled"],
-                               "description": "Progress is under Manage data, Scanned documents."}),
+                               "description": "Progress is under Administration, Scanned documents."}),
         ("Estate strategy", {"fields": ["strategy_review_years"],
                              "description": "The lists of holding purpose sub-categories and asset strategies are "
-                                            "in Manage data."}),
+                                            "in Administration."}),
         ("Security", {"fields": ["two_step_required", "outside_access_months"]}),
         ("Single sign-on", {"fields": ["sso_enabled", "sso_passwords", "sso_create_accounts"],
                             "description": "Sign in with Microsoft 365 or another sign-in service. See Help, "

@@ -4,7 +4,7 @@
 {% block content %}
 <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{% translate "Planned maintenance" %}</h1>
 {% include "maintenance/_nav.html" %}
-{% include "core/_hint.html" with summary=_("How do I add planned tasks?") text=_("Open a property's maintenance page and add tasks from PHAEMA's library, or add your own under Manage data. PHAEMA raises a job for the contractor 28 days before each task is due.") page="maintenance" anchor="planned-maintenance" %}
+{% include "core/_hint.html" with summary=_("How do I add planned tasks?") text=_("Open a property's maintenance page and add tasks from PHAEMA's library, or add your own under Edit records. PHAEMA raises a job for the contractor 28 days before each task is due.") page="maintenance" anchor="planned-maintenance" %}
 <form method="get" class="phaema-inline-fields govuk-!-margin-bottom-4">
   <label class="govuk-label govuk-!-margin-right-2" for="when">{% translate "Due" %}</label>
   <select class="govuk-select" id="when" name="when"><option value="">{% translate "Any time" %}</option>{% for v, l in whens %}<option value="{{ v }}"{% if v == when %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>

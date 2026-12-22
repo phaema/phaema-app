@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}{% load i18n static %}
+{% comment %}The Django admin in PHAEMA's colours, with a way back to the rest of PHAEMA on every page.{% endcomment %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | PHAEMA{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% if brand_colour %}<style>#header { --ph-brand: {{ brand_colour }}; }</style>{% endif %}{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'dashboard' %}">PHAEMA</a></div>{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}{% endblock %}
+{% block nav-global %}{% if user.is_authenticated and role %}
+<nav class="phaema-admin-nav" aria-label="{% translate 'Main menu' %}">
+  <a href="{% url 'dashboard' %}">{% translate "Dashboard" %}</a>
+  <a href="{% url 'properties:list' %}">{% translate "Properties" %}</a>
+  <a href="{% url 'leases:list' %}">{% translate "Leases" %}</a>
+  <a href="{% url 'cases:list' %}">{% translate "Cases" %}</a>
+  <a href="{% url 'admin:index' %}"{% if not from_administration %} aria-current="true"{% endif %}>{% translate "Edit records" %}</a>
+  {% if is_administrator %}<a href="{% url 'administration' %}"{% if from_administration %} aria-current="true"{% endif %}>{% translate "Administration" %}</a>{% endif %}
+  <a href="{% url 'help:index' %}">{% translate "Help" %}</a>
+</nav>{% endif %}{% endblock %}

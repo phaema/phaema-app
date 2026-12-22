@@ -17,7 +17,7 @@ nothing recovered beyond actual cost.
 
 ## Schedules
 
-A schedule is one pool of shared costs. Administrators set it up in **Manage data**, then **Service charge
+A schedule is one pool of shared costs. Administrators set it up in **Edit records**, then **Service charge
 schedules**:
 
 - the **properties covered**, such as an estate or a building;
@@ -40,7 +40,7 @@ each lease's floor area, share and on-account payment, and the council's share.
 
 ## Budgets and payments on account
 
-For each year, add the **budget** by cost heading (cleaning, security, repairs and so on) in **Manage data**,
+For each year, add the **budget** by cost heading (cleaning, security, repairs and so on) in **Edit records**,
 then **Service charge years**. Add a **budget commentary** explaining the main changes and planned works; it appears on each tenant's budget
 statement. When the budget is agreed, open the year and select **Approve the budget**.
 
@@ -57,7 +57,7 @@ charged at its own year's budget. VAT is added where the lease is VAT chargeable
 
 Record what the council actually spends on each heading during the year:
 
-- in **Manage data**, on the year, or
+- in **Edit records**, on the year, or
 - by importing it from the finance system: **Import**, then **Service charge spending**. Each row gives the
   schedule, date, heading, supplier, description, invoice reference and amount. The date decides which year the
   cost falls in. A row with an invoice reference already recorded for that year is not added twice.

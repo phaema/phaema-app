@@ -238,7 +238,7 @@ SPACE_COST_MODELS = ("costline", "buildingcost", "costsharing", "fixedshare")
 
 
 def opens_app(user, app_label):
-    """Whether this person may see an optional module's records outside its own pages (Manage data, the change log,
+    """Whether this person may see an optional module's records outside its own pages (Edit records, the change log,
     reports), which show the whole module rather than a patch. Administrators may even when the module is switched
     off, so they can set it up first. Apps that belong to no optional module are open to every role."""
     module = APP_MODULES.get(app_label)

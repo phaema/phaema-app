@@ -52,7 +52,7 @@ A property's page lists its parts. Lettable parts are shown in bold.
 ## Portfolios
 
 A portfolio groups properties by the service or purpose they belong to, alongside the holding purpose. Each
-council keeps its own list: an administrator opens **Manage data**, **Portfolios** to add, rename or reorder them.
+council keeps its own list: an administrator opens **Administration**, **Portfolios** to add, rename or reorder them.
 PHAEMA starts with a list typical of a large council (Investment, Corporate estate, Leisure, Libraries,
 Children's services, Education, Adult social care, Highways and transport, Bereavement services and others).
 
@@ -68,7 +68,7 @@ Children's services, Education, Adult social care, Highways and transport, Berea
 ## Uses
 
 Each property has a **use** chosen from a list, so that properties can be counted and compared by use. Each
-council keeps its own list: an administrator opens **Manage data**, **Property uses** to add, rename or reorder
+council keeps its own list: an administrator opens **Administration**, **Property uses** to add, rename or reorder
 entries. PHAEMA starts with a list of about forty, from Office and Shop to Allotments and Telecoms mast.
 
 - Choose the use in **Edit this property**, under Classification. Put anything more exact in **Use

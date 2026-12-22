@@ -7,7 +7,7 @@ OCRmyPDF, using the Tesseract engine, writes a copy with the recognised text lai
 Everything runs on the council's own server; no document is sent anywhere. The original is never changed: the viewer
 shows the searchable copy (`serving_name`), and Download gives the original unless the copy is asked for.
 
-Tesseract and OCRmyPDF are optional at run time: without them files stay waiting and Manage data says why.
+Tesseract and OCRmyPDF are optional at run time: without them files stay waiting and Administration says why.
 """
 import logging
 import os

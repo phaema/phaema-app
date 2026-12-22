@@ -17,7 +17,7 @@ It works at two levels: the **strategy** (its objectives, action plan and progre
 **Reports**, **Estate strategy** shows the council's adopted strategy: its title, period, who approved it and the
 minute reference, a link to the published document, its policy principles and its **objectives**.
 
-Administrators record the strategy in **Manage data**, **Estate strategies**: the title, the period, the approval
+Administrators record the strategy in **Edit records**, **Estate strategies**: the title, the period, the approval
 and the policy principles, then the objectives. Only one strategy is adopted at a time; adopting a new one marks
 the old one replaced, and it stays in the history.
 
@@ -64,7 +64,7 @@ disposal. These five are fixed, because asset valuation, the Government Property
 reports rely on them.
 
 Under each, the council keeps its own **sub-categories**, for example Operational: Offices, Depots, Libraries.
-Administrators change the list in **Manage data**, **Holding purpose sub-categories**. Choose one for a property in
+Administrators change the list in **Administration**, **Holding purpose sub-categories**. Choose one for a property in
 **Edit this property**, under Classification. A sub-category must belong to the property's holding purpose.
 
 ## Asset strategy
@@ -81,7 +81,7 @@ A property's **asset strategy** is the decision about its future. The council's 
 | Dispose now | Surplus: start the disposal. | Start a disposal project |
 | Community asset transfer | Transfer to a community organisation to run. | Start a disposal project |
 
-Administrators change the list in **Manage data**, **Asset strategy options**, including what PHAEMA offers
+Administrators change the list in **Administration**, **Asset strategy options**, including what PHAEMA offers
 afterwards.
 
 Each decision keeps **who decided** (for example Head of Estates, Cabinet or the Asset Management Board), the
@@ -195,14 +195,14 @@ The **report** (page, print or Word) gives the counts, a comparison with last ye
 each question), the gaps and their improvement actions, and every answer with its notes and evidence. My work
 reminds the lead while the check is in progress.
 
-Administrators change the questions in Manage data, **Health check questions**: reword, reorder, add or take out of
+Administrators change the questions in Administration, **Health check questions**: reword, reorder, add or take out of
 use. Changes apply to checks started afterwards; past checks keep the wording they were answered with.
 
 ## Who can do what
 
 | Role | Can |
 |---|---|
-| Administrators | Everything: the strategy and its objectives, the sub-category and asset strategy lists, correcting decisions in Manage data, and starting, reopening and changing the questions of the health check. |
+| Administrators | Everything: the strategy and its objectives, the sub-category and asset strategy lists, correcting decisions in Edit records, and starting, reopening and changing the questions of the health check. |
 | The health check's lead | Answer the year's check, add improvement actions from it and finish it. |
 | An objective's owner | Add to and remove from its action plan, and report its status and progress. |
 | An action's owner | Mark the action in progress, done or dropped. |

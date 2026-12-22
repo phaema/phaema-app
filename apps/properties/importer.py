@@ -51,7 +51,7 @@ COLUMNS = [
     ("Areas measured on", "areas_measured_on", False, "Date the areas were measured, dd/mm/yyyy."),
     ("Site hazards", "site_hazards", False, "What anyone visiting should know first: access, lone working, "
                                             "fragile roofs, dogs, confined spaces."),
-    ("Portfolio", "portfolio", False, "One of the council's portfolios, as listed under Manage data, Portfolios, "
+    ("Portfolio", "portfolio", False, "One of the council's portfolios, as listed under Administration, Portfolios, "
                                       "e.g. Investment, Leisure, Adult social care."),
     ("Estate strategy section", "strategy_section", False, "The section of the estate strategy that covers the "
                                                            "property, e.g. 4.2 Investment estate."),
@@ -84,7 +84,7 @@ COLUMNS = [
     ("Solar capacity kWp", "solar_capacity_kwp", False, "Only with Solar panels set to Yes."),
     # Estates strategy, added 18 November 2026.
     ("Purpose sub-category", "purpose_category", False, "One of the council's sub-categories of the holding "
-                                                        "purpose, as listed under Manage data, e.g. Depots."),
+                                                        "purpose, as listed under Administration, e.g. Depots."),
     ("Asset strategy", "asset_strategy", False, "One of the council's asset strategies, e.g. Retain as is or "
                                                 "Dispose later. Recorded as imported, with the date and reason "
                                                 "below."),
@@ -264,7 +264,7 @@ def validate(rows, user_model=None):
 
                     value = Portfolio.objects.filter(name__iexact=text).first()
                     if value is None:
-                        raise ValueError(f"No portfolio called '{text}'. Add it under Manage data, Portfolios first.")
+                        raise ValueError(f"No portfolio called '{text}'. Add it under Administration, Portfolios first.")
                 elif f == "managing_surveyor":
                     user = User.objects.filter(Q(username__iexact=text) | Q(email__iexact=text)).first()
                     if user is None:
@@ -346,7 +346,7 @@ def _strategy_extras(obj, extras, result):
         option = AssetStrategyOption.objects.filter(name__iexact=text).first()
         if option is None:
             result.errors.append(f"Asset strategy: no asset strategy called '{text}'. Use one listed under "
-                                 "Manage data, Asset strategy options.")
+                                 "Administration, Asset strategy options.")
         elif decided > date.today():
             result.errors.append("Asset strategy decided on: the date cannot be in the future.")
         else:

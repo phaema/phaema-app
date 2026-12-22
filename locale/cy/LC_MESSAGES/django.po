@@ -3507,7 +3507,8 @@ msgstr "tocynnau API"
 
 #: apps/core/models.py:588
 msgid "Sign-in paused after repeated wrong passwords or codes"
-msgstr "Mewngofnodi wedi'i oedi ar ôl cyfrineiriau neu godau anghywir dro ar ôl tro"
+msgstr ""
+"Mewngofnodi wedi'i oedi ar ôl cyfrineiriau neu godau anghywir dro ar ôl tro"
 
 #: apps/core/models.py:590
 msgid "when"
@@ -12126,8 +12127,8 @@ msgid "Help"
 msgstr "Help"
 
 #: templates/base.html:51
-msgid "Manage data"
-msgstr "Rheoli data"
+msgid "Administration"
+msgstr "Gweinyddu"
 
 #: templates/base.html:52 templates/core/hand_over.html:2
 #: templates/core/hand_over.html:5 templates/core/hand_over.html:92
@@ -14006,10 +14007,10 @@ msgstr ""
 
 #: templates/compliance/off.html:7
 msgid ""
-"To switch it on, go to Manage data, then Module settings, and tick "
+"To switch it on, go to Administration, then Module settings, and tick "
 "Compliance."
 msgstr ""
-"I'w droi ymlaen, ewch i Rheoli data, yna Gosodiadau modiwlau, a thiciwch "
+"I'w droi ymlaen, ewch i Gweinyddu, yna Gosodiadau modiwlau, a thiciwch "
 "Cydymffurfiaeth."
 
 #: templates/compliance/property.html:6
@@ -15292,10 +15293,10 @@ msgstr "Gadael gyda %(name)s"
 #, python-format
 msgid ""
 "They are also the PHAEMA user for the internal valuer “%(name)s”. Change "
-"that valuer under Manage data, Valuers."
+"that valuer under Administration, Valuers."
 msgstr ""
 "Nhw hefyd yw defnyddiwr PHAEMA ar gyfer y prisiwr mewnol “%(name)s”. "
-"Newidiwch y prisiwr hwnnw o dan Rheoli data, Prisiwyr."
+"Newidiwch y prisiwr hwnnw o dan Gweinyddu, Prisiwyr."
 
 #: templates/core/hand_over.html:82
 #, python-format
@@ -18244,10 +18245,10 @@ msgstr "Nid yw eich cyngor wedi troi'r cyfriflyfr rhent ymlaen yn PHAEMA."
 
 #: templates/ledger/off.html:7
 msgid ""
-"To switch it on, go to Manage data, then Module settings, and tick Rent "
+"To switch it on, go to Administration, then Module settings, and tick Rent "
 "ledger."
 msgstr ""
-"I'w droi ymlaen, ewch i Rheoli data, yna Gosodiadau modiwlau, a thiciwch "
+"I'w droi ymlaen, ewch i Gweinyddu, yna Gosodiadau modiwlau, a thiciwch "
 "Cyfriflyfr rhent."
 
 #: templates/ledger/receipts.html:2 templates/ledger/receipts.html:5
@@ -19245,10 +19246,10 @@ msgstr ""
 
 #: templates/maintenance/off.html:7
 msgid ""
-"To switch it on, go to Manage data, then Module settings, and tick "
+"To switch it on, go to Administration, then Module settings, and tick "
 "Maintenance."
 msgstr ""
-"I'w droi ymlaen, ewch i Rheoli data, yna Gosodiadau modiwlau, a thiciwch "
+"I'w droi ymlaen, ewch i Gweinyddu, yna Gosodiadau modiwlau, a thiciwch "
 "Cynnal a chadw."
 
 #: templates/maintenance/planned.html:7
@@ -19258,12 +19259,13 @@ msgstr "Sut mae ychwanegu tasgau wedi'u cynllunio?"
 #: templates/maintenance/planned.html:7
 msgid ""
 "Open a property's maintenance page and add tasks from PHAEMA's library, or "
-"add your own under Manage data. PHAEMA raises a job for the contractor 28 "
+"add your own under Edit records. PHAEMA raises a job for the contractor 28 "
 "days before each task is due."
 msgstr ""
 "Agorwch dudalen cynnal a chadw eiddo ac ychwanegwch dasgau o lyfrgell "
-"PHAEMA, neu ychwanegwch eich rhai eich hun o dan Rheoli data. Mae PHAEMA yn "
-"codi swydd ar gyfer y contractwr 28 diwrnod cyn i bob tasg ddod yn ddyledus."
+"PHAEMA, neu ychwanegwch eich rhai eich hun o dan Golygu cofnodion. Mae "
+"PHAEMA yn codi swydd ar gyfer y contractwr 28 diwrnod cyn i bob tasg ddod yn"
+" ddyledus."
 
 #: templates/maintenance/planned.html:10
 msgid "Any time"
@@ -19356,11 +19358,11 @@ msgstr "Ychwanegu tasgau o'r llyfrgell"
 msgid ""
 "PHAEMA's open library of common planned and statutory tasks. Check the "
 "frequencies against your own risk assessments and the manufacturers' "
-"instructions; change them afterwards under Manage data."
+"instructions; change them afterwards under Edit records."
 msgstr ""
 "Llyfrgell agored PHAEMA o dasgau statudol a thasgau wedi'u cynllunio "
 "cyffredin. Gwiriwch yr amlderau yn erbyn eich asesiadau risg eich hun a "
-"chyfarwyddiadau'r gwneuthurwyr; newidiwch nhw wedyn o dan Rheoli data."
+"chyfarwyddiadau'r gwneuthurwyr; newidiwch nhw wedyn o dan Golygu cofnodion."
 
 #: templates/maintenance/property.html:50
 #, python-format
@@ -22225,11 +22227,11 @@ msgstr ""
 
 #: templates/servicecharges/off.html:7
 msgid ""
-"To switch it on, go to Manage data, then Module settings, and tick Service "
-"charge ledger. The rent ledger must be on too, as service charges are "
-"demanded through it."
+"To switch it on, go to Administration, then Module settings, and tick "
+"Service charge ledger. The rent ledger must be on too, as service charges "
+"are demanded through it."
 msgstr ""
-"I'w droi ymlaen, ewch i Rheoli data, yna Gosodiadau modiwlau, a thiciwch "
+"I'w droi ymlaen, ewch i Gweinyddu, yna Gosodiadau modiwlau, a thiciwch "
 "Cyfriflyfr tâl gwasanaeth. Rhaid i'r cyfriflyfr rhent fod ymlaen hefyd, gan "
 "fod taliadau gwasanaeth yn cael eu galw drwyddo."
 
@@ -22802,12 +22804,13 @@ msgstr "%(n)s o leoedd"
 #: templates/space/building.html:65
 msgid ""
 "Counts of people present at set times, entered by departments or the estates"
-" team (Manage data, Occupancy counts). Unlike headcount, they show how much "
-"the space is actually used."
+" team (Edit records, Occupancy counts). Unlike headcount, they show how much"
+" the space is actually used."
 msgstr ""
 "Cyfrifon o'r bobl sy'n bresennol ar adegau penodol, wedi'u cofnodi gan "
-"adrannau neu'r tîm ystadau (Rheoli data, Cyfrifon deiliadaeth). Yn wahanol i"
-" nifer staff, maent yn dangos faint y defnyddir y gofod mewn gwirionedd."
+"adrannau neu'r tîm ystadau (Golygu cofnodion, Cyfrifon deiliadaeth). Yn "
+"wahanol i nifer staff, maent yn dangos faint y defnyddir y gofod mewn "
+"gwirionedd."
 
 #: templates/space/building.html:69 templates/space/liaison_building.html:86
 msgid "Public use"
@@ -23016,11 +23019,11 @@ msgstr "Gwiriwyd gan %(who)s ar %(d)s."
 #: templates/space/headcount_check.html:15
 msgid ""
 "If the figure looks wrong, contact the person who entered it. The figure is "
-"already in use; an administrator can correct it in Manage data, Headcounts."
+"already in use; an administrator can correct it in Edit records, Headcounts."
 msgstr ""
 "Os yw'r ffigur yn edrych yn anghywir, cysylltwch â'r person a'i rhoddodd. "
 "Mae'r ffigur eisoes yn cael ei ddefnyddio; gall gweinyddwr ei gywiro yn "
-"Rheoli data, Niferoedd staff."
+"Golygu cofnodion, Niferoedd staff."
 
 #: templates/space/home.html:6
 msgid ""
@@ -23042,10 +23045,11 @@ msgstr[3] "%(n)s allanol"
 #: templates/space/home.html:27
 msgid ""
 "No spaces or occupiers recorded yet. Open a building, then select Space and "
-"occupiers, or add floors and rooms in Manage data."
+"occupiers, or add floors and rooms in Edit records."
 msgstr ""
 "Dim gofodau na meddianwyr wedi'u cofnodi eto. Agorwch adeilad, yna dewiswch "
-"Gofod a meddianwyr, neu ychwanegwch loriau ac ystafelloedd yn Rheoli data."
+"Gofod a meddianwyr, neu ychwanegwch loriau ac ystafelloedd yn Golygu "
+"cofnodion."
 
 #: templates/space/liaison_building.html:12
 #: templates/space/liaison_confirm.html:15
@@ -23486,11 +23490,11 @@ msgstr ""
 
 #: templates/space/off.html:7
 msgid ""
-"To switch it on, go to Manage data, then Module settings, and tick Space and"
-" costing."
+"To switch it on, go to Administration, then Module settings, and tick Space "
+"and costing."
 msgstr ""
-"I'w droi ymlaen, ewch i Rheoli data, yna Gosodiadau modiwlau, a thiciwch "
-"Gofod a chostau."
+"I'w droi ymlaen, ewch i Gweinyddu, yna Gosodiadau modiwlau, a thiciwch Gofod"
+" a chostau."
 
 #: templates/space/use_check.html:2
 msgid "Check a public use figure"
@@ -23508,10 +23512,10 @@ msgstr "allan o %(a)s (%(p)s%%)"
 #: templates/space/use_check.html:15
 msgid ""
 "If the figure looks wrong, contact the person who entered it. An "
-"administrator can correct it in Manage data, Public use figures."
+"administrator can correct it in Edit records, Public use figures."
 msgstr ""
 "Os yw'r ffigur yn edrych yn anghywir, cysylltwch â'r person a'i cofnododd. "
-"Gall gweinyddwr ei gywiro yn Rheoli data, Ffigurau defnydd cyhoeddus."
+"Gall gweinyddwr ei gywiro yn Golygu cofnodion, Ffigurau defnydd cyhoeddus."
 
 #: templates/strategy/health_check.html:13
 #, python-format
@@ -24067,10 +24071,10 @@ msgstr "Nid yw eich cyngor wedi troi'r modiwl prisio asedau ymlaen yn PHAEMA."
 
 #: templates/valuations/off.html:7
 msgid ""
-"To switch it on, go to Manage data, then Module settings, and tick Asset "
+"To switch it on, go to Administration, then Module settings, and tick Asset "
 "valuation."
 msgstr ""
-"I'w droi ymlaen, ewch i Rheoli data, yna Gosodiadau modiwlau, a thiciwch "
+"I'w droi ymlaen, ewch i Gweinyddu, yna Gosodiadau modiwlau, a thiciwch "
 "Prisio asedau."
 
 #: templates/valuations/property.html:9 templates/valuations/property.html:15
@@ -24347,6 +24351,14 @@ msgstr "Neu ei ddychwelyd at y prisiwr gyda sylwadau"
 #: templates/valuations/valuation.html:86
 msgid "Return"
 msgstr "Dychwelyd"
+
+# Draft translation awaiting review by a qualified Welsh translator.
+msgid "Edit records"
+msgstr "Golygu cofnodion"
+
+# Draft translation awaiting review by a qualified Welsh translator.
+msgid "Menu"
+msgstr "Dewislen"
 
 #~ msgid "Alpha"
 #~ msgstr "Alffa"

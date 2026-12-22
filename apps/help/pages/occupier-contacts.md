@@ -115,7 +115,7 @@ department there yet.
 
 ## For the estates team
 
-In **Manage data**, **Occupiers**, choose the **property liaison** and anyone who **can see, read only** for each
+In **Edit records**, **Occupiers**, choose the **property liaison** and anyone who **can see, read only** for each
 department. They need a PHAEMA account but no role; with the space module switched on, naming them is what gives
 them access. They see only the occupiers they are named on and those below them. Remove them from the occupier
 to end their access.

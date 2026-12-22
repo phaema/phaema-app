@@ -127,7 +127,7 @@ charge is old enough. By default:
 | Rent arrears recovery case | 35 days | Opens a *Rent arrears recovery* case for the managing surveyor (each night, by itself, if nobody has). |
 | Review | 60 days | Decide on a payment plan, debt collectors or legal action. |
 
-Administrators change the stages, their timing, the letters and a minimum debt under **Manage data**, **Credit
+Administrators change the stages, their timing, the letters and a minimum debt under **Administration**, **Credit
 control stages**. A stage is asked for once for each debt: when the account is clear, the next debt starts again
 from the first stage. The steps taken are listed on the rent account.
 
@@ -146,7 +146,7 @@ credit control list and chasing starts again. When the arrears covered are paid,
 
 ## Interest on late payment
 
-Most leases charge interest on rent paid late. Record the terms on the agreement (**Manage data**, the agreement,
+Most leases charge interest on rent paid late. Record the terms on the agreement (**Edit records**, the agreement,
 **Rent demands and arrears**): Bank of England base rate plus a margin, or a fixed rate; and how many days late the
 rent must be before interest runs (it then runs from the due date).
 
@@ -156,7 +156,7 @@ debt first; a credit note clears the charge it credits), and is never charged on
 rights checks it against the lease and selects **Charge interest**. The interest charge goes to finance like any
 other charge, and the next calculation starts the day after it.
 
-For base rate leases, administrators keep the **Bank of England base rates** under **Manage data**, each with the
+For base rate leases, administrators keep the **Bank of England base rates** under **Administration**, each with the
 date it took effect.
 
 ## The finance export

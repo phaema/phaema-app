@@ -19,7 +19,7 @@ council's Notify key.
 
 ## Giving someone an account
 
-Only the estates team adds accounts; tenants cannot add colleagues. In **Manage data → Tenant portal accounts**,
+Only the estates team adds accounts; tenants cannot add colleagues. In **Edit records → Tenant portal accounts**,
 choose **Add**, pick the tenant, and enter the person's name and their own email address. Tick what they may see:
 
 - **Finance**: the account, balance, overdue amounts, demands with **Pay now**, the statement, and asking to change
@@ -118,7 +118,7 @@ next to a document, or **Stop sharing**. You can also tick **Shared with the ten
 
 When a tenant asks to change their contact details for demands, nothing changes straight away. The managing
 surveyor of the property (or an administrator) sees **Contact change from a tenant to check** on their dashboard. In
-**Manage data → Contact changes from tenants**, tick it and choose **Accept** (the agreement's billing contact is
+**Edit records → Contact changes from tenants**, tick it and choose **Accept** (the agreement's billing contact is
 updated) or **Decline**. Everything a tenant does is in the change log, marked **Tenant portal** with their name. Only the
 property's managing surveyor or an administrator can accept or decline one, because it changes where demands are sent.
 

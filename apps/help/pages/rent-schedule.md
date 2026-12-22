@@ -33,7 +33,7 @@ You can remove an entry that was added in error. An agreement always keeps at le
 ## Index-linked reviews
 
 For a lease whose rent follows RPI, CPI or CPIH, PHAEMA works out the new rent at each review. Enter the index
-terms on the agreement (**Manage data**, the agreement, **Index-linked reviews**):
+terms on the agreement (**Edit records**, the agreement, **Index-linked reviews**):
 
 | Term | What to enter |
 |---|---|

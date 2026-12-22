@@ -76,7 +76,7 @@ the comments stay in the case history, with who made them and when.
 Nobody can approve their own request. If your supervisor is away, an administrator can send a waiting request to
 someone else, or approve it themselves. You can withdraw a request you made while it is waiting.
 
-Administrators choose which stages need approval for each case type, under **Manage data**, **Case types**. The
+Administrators choose which stages need approval for each case type, under **Administration**, **Case types**. The
 supervisor for each person is set on their user record (see [Users and roles](users-and-roles.md#supervisors)).
 
 ### Conflicts of interest
@@ -225,7 +225,7 @@ visits already made: each keeps the wording it was answered with.
 
 ### Changing the sheet (administrators)
 
-Each case type has its own sheet. In **Manage data**, **Case types**, open a case type (or select **Change this
+Each case type has its own sheet. In **Administration**, **Case types**, open a case type (or select **Change this
 sheet for all cases of this type** on any sheet):
 
 - **Property information on the site visit sheet**: tick the parts of the property record to print: key facts,
@@ -322,7 +322,7 @@ council's legal officer, who can add notes, documents and correspondence to that
 
 ## Fees
 
-A case type can have a **fixed fee**, set by an administrator in **Manage data**, then **Case types**.
+A case type can have a **fixed fee**, set by an administrator in **Administration**, then **Case types**.
 
 Each case type also says whether **tenants can ask for this in the tenant portal** and whether **council departments
 can ask for this**, with **guidance for people asking** and **documents to attach** (one per line), both shown on the
@@ -337,7 +337,7 @@ an administrator selects **Charge the fee to the tenant**, which raises it on th
 PHAEMA starts with about 30 case types in seven groups: landlord's consents, lease events, lease management,
 income recovery, asset valuation, land and property enquiries, and **Other activities** for anything else, such as
 hoardings, filming or events. Administrators can change any type (its tasks, targets and fee) or add new ones in
-**Manage data**, then **Case types**.
+**Administration**, then **Case types**.
 
 ## Reports
 

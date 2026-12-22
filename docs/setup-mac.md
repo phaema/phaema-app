@@ -54,9 +54,9 @@ To try PHAEMA with example records, load the demonstration estate of Demonstrati
 
 Everything in it is invented: ZZ99 and ZZ98 postcodes, 9999… UPRNs and ZZ title numbers. Run it again at any time to refresh the demo records, or `./phaema.sh demo-data --reset` to remove and reload them. Your own records are never touched.
 
-To give other people access, use **Manage data > Users > Add user** and choose their role: Administrators, Surveyors or Viewers. See [users and roles](roles.md).
+To give other people access, use **Administration > Users > Add user** and choose their role: Administrators, Surveyors or Viewers. See [users and roles](roles.md).
 
-To enter data, use **Manage data** in the menu. Start by switching on the modules you want under *Module settings*.
+To enter data, use **Edit records** in the menu. Start by switching on the modules you want under **Administration > Module settings**.
 
 ## Everyday commands
 
@@ -86,8 +86,8 @@ PHAEMA on your Mac is reachable only from your Mac. Turn on FileVault and keep T
 
 ## Reminder emails
 
-A background service checks every hour for stepped rents that take effect and lease event reminders that are due. Until an email server is set, reminders are written to the log instead of being sent: see them with `./phaema.sh logs`. To send real emails, copy `.env.example` to `.env`, fill in the `EMAIL_` settings (for example your council's or IONOS's SMTP details) and run `./phaema.sh start` again. Reminder lead times are set in **Manage data > Module settings**.
+A background service checks every hour for stepped rents that take effect and lease event reminders that are due. Until an email server is set, reminders are written to the log instead of being sent: see them with `./phaema.sh logs`. To send real emails, copy `.env.example` to `.env`, fill in the `EMAIL_` settings (for example your council's or IONOS's SMTP details) and run `./phaema.sh start` again. Reminder lead times are set in **Administration > Module settings**.
 
 ## Maps
 
-Maps use OpenStreetMap by default. To use Ordnance Survey mapping, get a free OS Maps API key from the OS Data Hub (councils have free access under the Public Sector Geospatial Agreement), then enter it in **Manage data > Module settings**. Users can then switch between the two under each map.
+Maps use OpenStreetMap by default. To use Ordnance Survey mapping, get a free OS Maps API key from the OS Data Hub (councils have free access under the Public Sector Geospatial Agreement), then enter it in **Administration > Module settings**. Users can then switch between the two under each map.

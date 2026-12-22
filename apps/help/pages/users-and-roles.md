@@ -46,12 +46,12 @@ more than one, and administrators can always open everything the council has swi
 | Legal | Nothing beyond the core; contributors work on the cases they are added to | The legal team |
 
 Tick a person's areas on their user record, under **Access areas**. Administrators can change what each area opens
-under **Manage data**, **Access areas**. When access areas arrived, everyone was put in all of them, so nothing
+under **Administration**, **Access areas**. When access areas arrived, everyone was put in all of them, so nothing
 disappeared; narrow each person's access from there.
 
 If someone opens a module their areas do not include, even by typing its address, PHAEMA refuses and tells them to
 ask an administrator. Menus, dashboards, reports, the change log and
-**Manage data** only show what they can open. In Manage data and the change log, that means people who can open the
+**Edit records** only show what they can open. In Edit records and the change log, that means people who can open the
 whole module, not only their own patch.
 
 **Their own patch.** People in the Estates area see rent, arrears and service charges for:
@@ -90,7 +90,7 @@ code with the app (or type the key it shows) and enter the code the app gives. P
 codes**. Each one signs you in once without your phone. Save them somewhere safe, such as a password manager:
 they are not shown again. From the same page you can make new recovery codes, which cancels the old ones.
 
-**Who must use it** is a council setting under **Manage data**, **Module settings**, **Security**:
+**Who must use it** is a council setting under **Administration**, **Module settings**, **Security**:
 
 - **Required for administrators** (the default): administrators and superusers must set it up the next time they
   sign in, before they can do anything else.
@@ -103,7 +103,7 @@ It is never required on a public test site. People it is required for cannot tur
 for the account, and refuses even the right one until the time has passed. If that happens and you were not entering
 codes, someone may know your password: change it and tell an administrator.
 
-**Lost phone.** An administrator opens **Manage data**, **Users**, ticks the person, and chooses **Reset two-step
+**Lost phone.** An administrator opens **Administration**, **Users**, ticks the person, and chooses **Reset two-step
 sign-in (lost phone)** from the actions list. The person then sets it up again. Only superusers can reset a
 superuser. Turning two-step sign-in on, off and resetting it are recorded in the [change log](change-log.md).
 
@@ -113,7 +113,7 @@ from a signed-in browser. Other systems use [API tokens](#api-tokens).
 ## API tokens
 
 Other systems (a GIS server, a finance or reporting tool, a script) reach PHAEMA's API with an API token, not with
-a person's password. Only administrators make and cancel tokens, in **Manage data**, **API tokens**.
+a person's password. Only administrators make and cancel tokens, in **Administration**, **API tokens**.
 
 To make one, select **Add API token** and fill in:
 
@@ -160,7 +160,7 @@ data**, **Module settings**, **Single sign-on**:
 | Who can still sign in with a PHAEMA password | *Only people without a council account, and administrators as a fallback* (the default): once someone has used the button, their PHAEMA password stops working. *Anyone*: both work. Administrators and the superuser can always use a PHAEMA password, in case the council's sign-in service is unavailable. |
 | Create a PHAEMA account at first council sign-in | Off: only people you have added can sign in. On: anyone the council's service lets through gets an account, but sees nothing until they have a role. |
 
-**Roles from groups.** Under **Manage data**, **Sign-in group mappings**, you can give everyone in one of the
+**Roles from groups.** Under **Administration**, **Sign-in group mappings**, you can give everyone in one of the
 council's groups a role, an access area or both. PHAEMA applies this each time a person signs in: they gain what
 their groups give and lose what groups they have left gave. Roles and access areas that no mapping mentions stay
 as you set them. Changes are in the [change log](change-log.md).
@@ -169,12 +169,12 @@ as you set them. Changes are in the [change log](change-log.md).
 so until their session ends, so still use [Hand over work](#handing-over-work) to stop access at
 once and move their work. Close outside consultants' accounts in PHAEMA yourself when their work ends.
 
-**Unlinking.** To connect a person to a different council account, open them in **Manage data**, **Users**, tick
+**Unlinking.** To connect a person to a different council account, open them in **Administration**, **Users**, tick
 **Delete** in the **Council sign-in** box and save.
 
 ## Adding a user
 
-Administrators: select **Manage data**, then **Users**, then **Add user**. Set a username and a starting password,
+Administrators: select **Administration**, then **Users**, then **Add user**. Set a username and a starting password,
 then on the next page add their name and email address and choose one group: **Administrators**, **Surveyors**,
 **Contributors** or **Viewers**. Their email address is used for [reminders](reminders.md).
 
@@ -185,10 +185,10 @@ two accounts share one address, neither can sign in with it and both must use th
 PHAEMA emails a link, valid once and for one hour, to the address on their account, so the account needs a
 correct email address and the site needs [email set up](reminders.md). The page never says whether an account
 was found, closed accounts get no email, and a reset does not switch off two-step sign-in. Where PHAEMA cannot
-send email, set a new password for the person in **Manage data**, **Users**.
+send email, set a new password for the person in **Administration**, **Users**.
 
-![Manage data](/static/help/admin.jpg)
-*Manage data, where administrators add users and change settings.*
+![Administration](/static/help/admin.jpg)
+*Administration, where administrators add users and change settings.*
 
 
 ## Outside users
@@ -241,4 +241,4 @@ in one step with **Hand over work** in the menu (also linked from each user reco
 
 Closed cases, stopped or closed projects, completed tasks and past approvals keep the original names, so the history stays true. Every record
 moved is listed in the [change log](change-log.md) under your name. To undo a hand-over, hand the same work back.
-If the person is also an internal valuer, change the valuer record under **Manage data**, **Valuers**.
+If the person is also an internal valuer, change the valuer record under **Administration**, **Valuers**.

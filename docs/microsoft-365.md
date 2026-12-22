@@ -100,7 +100,7 @@ PHAEMA. Put a reminder in the IT team's diary for when it runs out.
 2. Select **Send me a test email**. It goes from the shared mailbox to your own address even with the option off.
    If Microsoft 365 refuses, the page shows why; most often the step 2 assignment has not applied yet, or the
    permission was added in Entra instead.
-3. In **Manage data, Module settings**, under **Microsoft 365 email and calendar**, tick **send emails from the
+3. In **Administration, Module settings**, under **Microsoft 365 email and calendar**, tick **send emails from the
    council's Microsoft 365 mailbox** and, if wanted, **put key dates in a shared Outlook calendar**. Each takes
    effect at once.
 4. Back on the Microsoft 365 page, **Update the calendar now** writes the entries straight away instead of waiting

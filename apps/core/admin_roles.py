@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Apply PHAEMA's roles inside 'Manage data' (the Django admin)."""
+"""Apply PHAEMA's roles inside 'Edit records' (the Django admin)."""
 from apps.core.access import opens_app
 from apps.core.roles import can_edit, is_administrator
 
@@ -41,7 +41,7 @@ class AdministratorOnlyEditingMixin:
 
 
 class ModuleAdminMixin:
-    """For every page of an optional module in Manage data: the person must be able to open the whole module, as for
+    """For every page of an optional module in Edit records: the person must be able to open the whole module, as for
     the module's own pages. The role alone is not enough. Put this first in the class's bases."""
 
     def _opens(self, request):
