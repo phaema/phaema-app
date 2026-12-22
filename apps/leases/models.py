@@ -403,6 +403,18 @@ class Lease(TimeStampedModel):
         """True when the surveyor has set a billing contact different from the tenant's main contact."""
         return any((self.billing_contact_name, self.billing_email, self.billing_phone, self.billing_address))
 
+    def save(self, *args, **kwargs):
+        """A change of tenant ends the sharing of every document with the tenant: what was shared with the former
+        tenant is not for the new one until staff share it again."""
+        fields = kwargs.get("update_fields")
+        moved = (self.pk and (fields is None or {"counterparty", "counterparty_id"} & set(fields))
+                 and Lease.objects.filter(pk=self.pk).exclude(counterparty_id=self.counterparty_id).exists())
+        super().save(*args, **kwargs)
+        if moved:
+            from apps.core.audit import audited_update
+
+            audited_update(self.documents.filter(shared_with_tenant=True), shared_with_tenant=False)
+
     @property
     def billing(self):
         """Who rent demands go to: the billing contact where set, otherwise the tenant's main contact.
@@ -587,11 +599,13 @@ class DepositEntry(TimeStampedModel):
         return self.amount if self.kind in self.IN else -self.amount
 
 
-def deposit_account(lease):
+def deposit_account(lease, since=None):
     """(entries with a running balance, balance held). The balance can never be shown below zero silently: a
     negative balance means more was paid out than was held."""
     rows, balance = [], Decimal("0")
     for entry in lease.deposit_entries.all():
+        if since and entry.date < since:
+            continue  # a former tenant's (the tenant portal)
         balance += entry.signed
         rows.append((entry, balance))
     return rows, balance

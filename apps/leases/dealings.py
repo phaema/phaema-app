@@ -71,6 +71,8 @@ def complete(dealing, completed_on=None, to_party=None, guarantor=None, aga=None
         dealing.from_party_id = lease.counterparty_id
         lease.counterparty_id = dealing.to_party_id
         lease.guarantor_id = dealing.guarantor_id
+        # The former tenant's own contact for demands: the new tenant's main contact is used until one is recorded.
+        lease.billing_contact_name = lease.billing_email = lease.billing_phone = lease.billing_address = ""
         lease.save()
     dealing.status = Dealing.Status.COMPLETED
     dealing.completed_on = completed_on or timezone.localdate()
@@ -90,6 +92,18 @@ def tenants(lease):
         start = d.completed_on
     rows.append((done[-1].to_party, start, None, False))
     return rows
+
+
+def tenant_since(lease):
+    """The day the present tenant took the agreement by assignment, or None if it has always been theirs. An
+    assignment recorded by mistake and put back (the tenant is again the one who assigned) does not count."""
+    done = lease.dealings.filter(kind=Dealing.Kind.ASSIGNMENT, status=Dealing.Status.COMPLETED,
+                                 completed_on__isnull=False).order_by("-completed_on", "-pk")
+    for d in done:
+        if d.to_party_id != lease.counterparty_id and d.from_party_id == lease.counterparty_id:
+            continue
+        return d.completed_on
+    return None
 
 
 def liable_former_tenants(lease):

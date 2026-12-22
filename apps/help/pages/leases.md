@@ -113,6 +113,8 @@ the agreement page, from the application to completion.
   gave an AGA is shown as **still liable** on the agreement and on their own page until the next assignment.
 - **Arrears.** The rent account belongs to the agreement, not the tenant. If anything is owed, PHAEMA warns you before
   you record an assignment: settle the arrears with the outgoing tenant first.
+- **The tenant portal.** The new tenant sees nothing from before the assignment. Documents stop being shared and the
+  billing contact is cleared. See [the tenant portal](tenant-portal.md#when-an-agreement-is-assigned).
 
 The **Terms** section records whether assignment and underletting are allowed (with consent, not at all, or freely),
 whether dealings with part are allowed, and whether the council can require an AGA. The free-text clause is kept for

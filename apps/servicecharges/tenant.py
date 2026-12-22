@@ -34,13 +34,15 @@ def statement_context(year, member):
     }
 
 
-def published_years(lease):
+def published_years(lease, since=None):
     """[(member, year, budget issued, statement issued)] for the agreement's service charge schedules: only years
-    whose budget or year-end statement has been issued to tenants, newest first."""
+    whose budget or year-end statement has been issued to tenants, newest first. Years that ended before `since` (the day the present tenant took the agreement) are left out."""
     out = []
     members = ScheduleMember.objects.filter(lease=lease, schedule__active=True).select_related("schedule")
     for member in members:
         for year in member.schedule.years.order_by("-start"):
+            if since and year.end < since:
+                continue
             budget = bool(year.budget_issued_on) and year.status != ScheduleYear.Status.DRAFT
             statement = bool(year.statements_issued_on) and year.status == ScheduleYear.Status.RECONCILED
             if budget or statement:

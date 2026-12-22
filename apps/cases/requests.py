@@ -5,6 +5,7 @@ or departments can ask for it, with guidance and a list of documents to attach. 
 from django import forms
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import Q
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
@@ -87,9 +88,17 @@ def shared_documents(case):
 
 
 def tenant_cases(account):
+    """Requests a tenant may follow: those its own people made. One whose account has since been removed shows only
+    on an agreement that has never been assigned, as otherwise it could be a former tenant's."""
+    from apps.leases.models import Dealing
     from apps.portal.access import agreements_for
 
+    if account is None:
+        return Case.objects.none()
+    assigned = Dealing.objects.filter(kind=Dealing.Kind.ASSIGNMENT, status=Dealing.Status.COMPLETED).values("lease")
     return (Case.objects.filter(lease__in=agreements_for(account), how_received=Case.Received.PORTAL)
+            .filter(Q(portal_account__party_id=account.party_id)
+                    | (Q(portal_account__isnull=True) & ~Q(lease__in=assigned)))
             .select_related("case_type", "lease").order_by("-received_on", "-pk"))
 
 

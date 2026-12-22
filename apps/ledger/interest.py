@@ -106,8 +106,9 @@ def unpaid_history(charges, receipts):
     return history
 
 
-def calculate(lease, until=None):
-    """The interest owed on the lease's late payments, for the days after the last interest charge up to `until`."""
+def calculate(lease, until=None, charges=None, receipts=None):
+    """The interest owed on the lease's late payments, for the days after the last interest charge up to `until`.
+    Give charges and receipts to work it out on part of the account (the present tenant's, after an assignment)."""
     until = until or date.today()
     last = lease.charges.filter(kind=Charge.Kind.INTEREST, period_end__isnull=False).order_by("-period_end").first()
     since = last.period_end if last else None
@@ -116,8 +117,8 @@ def calculate(lease, until=None):
         result.problem = "The agreement has no interest terms. Add them under Rent demands and arrears."
         return result
     rate_on = rates(lease)
-    charges = list(lease.charges.all())
-    receipts = list(lease.receipts.all())
+    charges = list(lease.charges.all() if charges is None else charges)
+    receipts = list(lease.receipts.all() if receipts is None else receipts)
     history = unpaid_history(charges, receipts)  # every charge, as on the account, so payments land the same way
     grace = lease.interest_grace_days
     missing_rate = set()

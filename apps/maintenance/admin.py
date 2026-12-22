@@ -67,5 +67,12 @@ class JobAdmin(ModuleAdminMixin, ProjectFieldMixin, RoleAdminMixin, admin.ModelA
     autocomplete_fields = ("property", "component", "planned_task", "lease", "case", "contractor")
     readonly_fields = ("approval_status", "approver", "approved_by", "approved_at", "approval_comments")
 
+    def save_model(self, request, obj, form, change):
+        if change and "contractor" in form.changed_data and form.initial.get("contractor"):
+            from .workflow import contractor_changed
+
+            contractor_changed(obj)
+        super().save_model(request, obj, form, change)
+
     def view_on_site(self, obj):
         return obj.get_absolute_url()

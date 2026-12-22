@@ -165,3 +165,37 @@ def _logged(model, action=None, field=None):
     if action:
         rows = rows.filter(action=action)
     return [r for r in rows if field is None or field in r.changes]
+
+
+def test_a_job_passed_to_another_firm(client, setup, settings):
+    """The second firm sees none of what the first sent, and nothing at all until a new order is issued to it."""
+    from django.test import Client
+
+    from apps.properties.demo_media import placeholder_photo
+
+    job, other = setup["job"], setup["theirs"].contractor
+    note = JobUpdate.objects.create(job=job, account=setup["account"], kind="note", text="Our rate is 45 an hour",
+                                    photo=SimpleUploadedFile("roof.jpg", placeholder_photo("Roof")))
+    doc = JobDocument.objects.create(job=job, description="From Fixit Ltd: invoice", from_contractor=True,
+                                     contractor=setup["fixit"], file=SimpleUploadedFile("i.pdf", b"%PDF-1.4"))
+    job.contractor_response, job.approval_status = "accepted", "approved"
+    job.save()
+    staff = Client()
+    staff.force_login(setup["officer"])
+    staff.post(job.get_absolute_url(), {"action": "order_details", "contractor": other.pk, "estimate": "400"})
+    job.refresh_from_db()
+    assert (job.contractor, job.status, job.ordered_on, job.contractor_response, job.approval_status) == (
+        other, Job.Status.REPORTED, None, "", "")
+
+    ContractorAccount.objects.create(contractor=other, name="Olga Other", email="olga@other.example")
+    _sign_in(client, settings, "olga@other.example")
+    assert client.get(f"/contractor/jobs/{job.pk}/").status_code == 404
+    workflow.issue_order(job, email_contractor=False)
+    page = client.get(f"/contractor/jobs/{job.pk}/").content.decode()
+    assert "Accept the order" in page and "45 an hour" not in page and "Fixit" not in page
+    from django.urls import reverse
+
+    assert client.get(reverse("contractor:photo", args=[job.pk, note.pk])).status_code == 404
+    assert client.get(reverse("contractor:document", args=[job.pk, doc.pk])).status_code == 404
+    text = staff.get(job.get_absolute_url()).content.decode()
+    assert "45 an hour" in text  # staff keep the whole history

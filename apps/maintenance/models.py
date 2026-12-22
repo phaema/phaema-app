@@ -342,6 +342,8 @@ class JobDocument(TimeStampedModel):
     file = models.FileField(_("file"), upload_to=_job_document_path, validators=[validate_case_file])
     original_filename = models.CharField(_("original file name"), max_length=255, blank=True)
     from_contractor = models.BooleanField(_("sent by the contractor"), default=False)
+    contractor = models.ForeignKey(Contractor, on_delete=models.SET_NULL, null=True, blank=True, editable=False,
+                                   related_name="job_documents", verbose_name=_("contractor who sent it"))
 
     class Meta:
         ordering = ["created_at"]

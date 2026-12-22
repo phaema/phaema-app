@@ -240,6 +240,37 @@ def account(lease, today=None, charges=None, receipts=None):
                    unallocated=max(paying, Decimal("0")))
 
 
+def _tenant_entries(lease, since):
+    """The present tenant's charges and payments on an agreement assigned to them on `since`: charges due from that
+    day, credit notes against them, and payments received from that day unless they quote an earlier charge."""
+    def clean(text):
+        return (text or "").replace(" ", "").upper()
+
+    charges = list(lease.charges.all())
+    theirs = {c.pk for c in charges if c.due_date >= since and c.gross >= 0}
+    keep = [c for c in charges if c.pk in theirs
+            or (c.gross < 0 and (c.credit_for_id in theirs if c.credit_for_id else c.due_date >= since))]
+    mine, earlier = set(), set()
+    for c in charges:
+        (mine if c.pk in theirs else earlier).update({clean(c.reference), clean(c.invoice_number)} - {""})
+    receipts = [r for r in lease.receipts.all()
+                if clean(r.quoted_reference) in mine
+                or (r.received_on >= since and clean(r.quoted_reference) not in earlier)]
+    return keep, receipts
+
+
+def tenant_account(lease, today=None):
+    """The account as the present tenant may see it (portal and emails to them). After an assignment, nothing from
+    the former tenant's time is in it, nor any balance they left. Staff pages use account(), which has everything."""
+    from apps.leases.dealings import tenant_since
+
+    since = tenant_since(lease)
+    if since is None:
+        return account(lease, today)
+    charges, receipts = _tenant_entries(lease, since)
+    return account(lease, today, charges, receipts)
+
+
 def _has_ledger():
     """Leases with any charge or receipt. Written as two EXISTS tests: joining both tables at once multiplied each
     lease by its charges times its receipts, which took over half a minute on a county's ten years of rent."""

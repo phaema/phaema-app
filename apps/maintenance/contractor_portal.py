@@ -4,7 +4,7 @@ see the works orders sent to their firm, accept or decline them, add progress no
 done with the cost, invoice reference and certificates.
 
 Every page gets its jobs from `jobs_for`, so a contractor can never reach another firm's jobs, or a job before its
-order is issued. Changes are logged as made through the contractor portal."""
+order is issued. If a job passes to another firm, each firm sees only what it sent itself. Changes are logged as made through the contractor portal."""
 import time
 from datetime import date
 from functools import wraps
@@ -55,6 +55,15 @@ def jobs_for(account):
         return Job.objects.none()
     return (Job.objects.filter(contractor_id=account.contractor_id, status__in=VISIBLE, ordered_on__isnull=False)
             .select_related("property", "owner"))
+
+
+def updates_for(account, job):
+    """The firm's own updates on the job, not those of a firm that had it before."""
+    return job.updates.filter(account__contractor_id=account.contractor_id).select_related("account")
+
+
+def documents_for(account, job):
+    return job.documents.filter(from_contractor=True, contractor_id=account.contractor_id)
 
 
 def may_sign_in(account):
@@ -331,15 +340,16 @@ def job_page(request, pk):
                 workflow.complete(job, data["completed_on"], data["cost"], data["notes"], data["invoice"])
                 for f in files:
                     JobDocument.objects.create(job=job, description=f"From {account.contractor}: {f.name}"[:200],
-                                               file=f, original_filename=f.name[:255], from_contractor=True)
+                                               file=f, original_filename=f.name[:255], from_contractor=True,
+                                               contractor=account.contractor)
                 JobUpdate.objects.create(job=job, account=account, kind=JobUpdate.Kind.COMPLETED,
                                          text=data["notes"])
             _tell_owner(job, "Work reported done", f"{account.contractor} reported the work done on "
                                                    f"{data['completed_on']:%d %B %Y}, cost £{data['cost']:,.2f}.")
             return redirect("contractor:home")
     return render(request, "contractor/job.html", {
-        "job": job, "safety": _safety(job.property), "updates": job.updates.select_related("account"),
-        "documents": job.documents.filter(from_contractor=True), "is_open": is_open, **{f"{k}_form": v for k, v in forms_.items()}})
+        "job": job, "safety": _safety(job.property), "updates": updates_for(account, job),
+        "documents": documents_for(account, job), "is_open": is_open, **{f"{k}_form": v for k, v in forms_.items()}})
 
 
 def _checked_files(uploads):
@@ -365,7 +375,7 @@ def _checked_files(uploads):
 @contractor_required
 def update_photo(request, pk, update_pk):
     job = _job(request, pk)
-    update = get_object_or_404(JobUpdate, pk=update_pk, job=job)
+    update = get_object_or_404(updates_for(request.contractor_account, job), pk=update_pk)
     if not update.photo:
         raise Http404
     return FileResponse(update.photo.open("rb"), content_type="image/jpeg")
@@ -374,5 +384,5 @@ def update_photo(request, pk, update_pk):
 @contractor_required
 def document(request, pk, doc_pk):
     job = _job(request, pk)
-    doc = get_object_or_404(JobDocument, pk=doc_pk, job=job, from_contractor=True)
+    doc = get_object_or_404(documents_for(request.contractor_account, job), pk=doc_pk)
     return FileResponse(doc.file.open("rb"), as_attachment=True, filename=doc.original_filename or "document")

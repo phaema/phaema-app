@@ -11,6 +11,12 @@ Run `python manage.py migrate` after every update; the installer's update script
 ## Unreleased
 
 ### Security
+- Tenant portal: after an agreement is assigned, the new tenant sees nothing from the former tenant's time, including
+  messages, requests, repair reports, charges, payments, the deposit and any balance left. Documents stop being shared
+  until staff share them again, the former tenant's billing contact is cleared, and demand emails no longer mention
+  the former tenant's arrears.
+- Contractor portal: a firm sees only the notes, photos and documents it sent itself. When a job passes to another
+  firm, the first firm's answer is cleared, the order needs approving again and a new works order must be issued.
 - The change log, its download and the dashboard's recent changes no longer include confidential case notes, or
   confidential projects and their papers, for people who cannot open them. Project budgets, the space module and what
   tenants send through the portal follow the same access rules as their own pages.

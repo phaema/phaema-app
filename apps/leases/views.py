@@ -467,7 +467,7 @@ def messages_page(request, pk):
     from django.utils.translation import gettext as _
 
     from apps.core.roles import is_administrator, is_surveyor
-    from apps.portal import messaging
+    from apps.portal import access, messaging
 
     lease = get_object_or_404(Lease.objects.select_related("counterparty"), pk=pk)
     if not (is_administrator(request.user) or is_surveyor(request.user)):
@@ -483,6 +483,6 @@ def messages_page(request, pk):
         return redirect("leases:messages", pk=lease.pk)
     thread = list(lease.portal_messages.select_related("case", "author", "account"))
     return render(request, "leases/messages.html", {
-        "object": lease, "thread": thread, "staff_view": True,
+        "tenant_from": access.sent_from(lease) if thread else None, "object": lease, "thread": thread, "staff_view": True,
         "answerers": sorted(messaging.answerers(lease), key=lambda u: u.get_full_name() or u.username),
         "cases": lease.cases.filter(how_received="portal").select_related("case_type")})

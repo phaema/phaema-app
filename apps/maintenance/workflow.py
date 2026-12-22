@@ -43,6 +43,17 @@ def needs_order_approval(job):
     return bool(job.estimate and job.estimate > approval_limit() and job.approval_status != "approved")
 
 
+def contractor_changed(job):
+    """After choosing a different contractor (not saved here): the first firm's answer does not stand for the new
+    one, the order must be approved again where it needs approval, and a new works order must be issued before the
+    new firm sees the job."""
+    job.approval_status = ""
+    if job.is_open:
+        job.contractor_response, job.contractor_response_at, job.attend_on = "", None, None
+        if job.status == Job.Status.ORDERED:
+            job.status, job.ordered_on = Job.Status.REPORTED, None
+
+
 def request_order_approval(job, user):
     approver = supervisor_of(user)
     if approver is None:

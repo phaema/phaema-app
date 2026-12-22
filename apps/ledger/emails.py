@@ -89,7 +89,7 @@ def _compose(demand, settings):
             "ref": c.reference, "what": c.description, "due": date_format(c.due_date, "j F Y"),
             "amount": _money(c.gross)})
     lines += ["", _("Total: %(amount)s") % {"amount": _money(demand.total)}]
-    acc = billing.account(lease)
+    acc = billing.tenant_account(lease)
     if acc.overdue > 0:
         lines.append(_("Your account also shows %(amount)s overdue from earlier charges.") % {
             "amount": _money(acc.overdue)})
