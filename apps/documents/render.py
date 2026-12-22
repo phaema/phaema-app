@@ -76,7 +76,7 @@ def fill(template, values, extras=()):
     try:
         compiled = ENGINE.from_string(template.body)
     except TemplateSyntaxError as exc:
-        return (f"[This template cannot be used until an administrator corrects it in Manage data, Document "
+        return (f"[This template cannot be used until an administrator corrects it in Administration, Document "
                 f"templates: {exc}]")
     return compiled.render(Context(data, autoescape=False))
 

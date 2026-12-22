@@ -12,7 +12,7 @@ under **Finance**, **Asset valuation**.
 
 ## Finance's criteria
 
-Finance sets the rules, under **Manage data**:
+Finance sets the rules, under **Administration**:
 
 | Setting | What it is |
 |---|---|

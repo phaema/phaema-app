@@ -35,6 +35,15 @@ document.addEventListener("keydown", (event) => {
   menus.forEach((menu) => { if (menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
 });
 
+// On a small screen the staff menu opens from a button.
+const menuButton = document.querySelector(".phaema-header__toggle");
+if (menuButton) {
+  menuButton.hidden = false;
+  menuButton.addEventListener("click", () => {
+    menuButton.setAttribute("aria-expanded", String(menuButton.getAttribute("aria-expanded") !== "true"));
+  });
+}
+
 // Collapsible panels. Each <section class="phaema-panel" data-panel="key"> gets a show/hide button in its
 // heading. Closed panels are remembered in this browser. Without JavaScript every panel stays open.
 const PANEL_STORE = "phaema_closed_panels";

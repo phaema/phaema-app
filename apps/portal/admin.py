@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Manage data: tenant portal accounts (added by estates, never by tenants) and contact changes tenants ask for."""
+"""Edit records: tenant portal accounts (added by estates, never by tenants) and contact changes tenants ask for."""
 from django import forms
 from django.contrib import admin, messages
 

@@ -42,9 +42,17 @@ The menu at the top of every page takes you to:
 | Reports | Ready-made and your own [reports](reports.md), to view or download. |
 | Changes | The [change log](change-log.md): who changed what, and when. |
 | Import | Administrators, and finance officers for receipts, service charge spending and project spending: [import from spreadsheets](import-export.md). |
-| Manage data | Administrators and surveyors: add and edit records. |
-| Hand over work | Administrators: move a leaver's or mover's properties, cases and tasks to colleagues ([how](users-and-roles.md#handing-over-work)). |
+
+At the top right, beside the council's name:
+
+| Item | What it is for |
+|---|---|
+| Edit records | Administrators and surveyors: add and correct records. It lists what you can change; **Also show lists I can only read** shows the rest. |
+| Administration | Administrators only: people, settings, the council's lists and checks. See [administration](administration.md). |
 | Help | This manual. |
+| Your name | Change your password, set up two-step sign-in, see your AI assistant connections, and sign out. |
+
+On a phone, select **Menu** to open both.
 
 ## Finding records
 
@@ -56,7 +64,7 @@ with your filters and sort order. See [import and export](import-export.md#expor
 
 ## Adding and changing records
 
-Select **Manage data** (or an **Edit** link on a record's page) to add or change records. Whether you can change
+Select **Edit records** (or an **Edit** link on a record's page) to add or change records. Whether you can change
 a record depends on your [role](users-and-roles.md). Every change is recorded in the [change log](change-log.md).
 
 ## Reading a PDF
@@ -84,7 +92,7 @@ A PDF protected with a password cannot be shown: download it and open it on your
 Word documents, spreadsheets and drawings, still download.
 
 Administrators can switch OCR off in **Module settings**, **Scanned documents**, and see which documents have been
-read, and ask for one to be read again, under **Manage data**, **Scanned documents**.
+read, and ask for one to be read again, under **Administration**, **Scanned documents**.
 
 ## Making PHAEMA easier to read
 

@@ -12,6 +12,6 @@
 </dl>
 {% if item.checked_on %}<p class="govuk-body">{% blocktranslate with who=item.checked_by.get_full_name d=item.checked_on|date:"j F Y" %}Checked by {{ who }} on {{ d }}.{% endblocktranslate %}</p>
 {% else %}<form method="post">{% csrf_token %}<button class="govuk-button" data-module="govuk-button">{% translate "Mark as checked" %}</button></form>
-<p class="govuk-body-s">{% translate "If the figure looks wrong, contact the person who entered it. The figure is already in use; an administrator can correct it in Manage data, Headcounts." %}</p>{% endif %}
+<p class="govuk-body-s">{% translate "If the figure looks wrong, contact the person who entered it. The figure is already in use; an administrator can correct it in Edit records, Headcounts." %}</p>{% endif %}
 {% if can_open_space %}<p class="govuk-body"><a class="govuk-link" href="{% url 'space:building' item.building_id %}">{% translate "Space and occupiers for this building" %}</a></p>{% endif %}
 {% endblock %}

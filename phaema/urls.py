@@ -8,7 +8,7 @@ from rest_framework.routers import DefaultRouter
 from apps.ai import oauth_views as ai_oauth
 from apps.ai import views as ai_views
 from apps.connectors import views as connector_views
-from apps.core import account_requests, cover_views, handover_views, password_reset, two_step_views
+from apps.core import account_requests, administration, cover_views, handover_views, password_reset, two_step_views
 from apps.core import views as core_views
 from apps.leases import event_views
 from apps.leases.api import LeaseViewSet, PartyViewSet
@@ -20,9 +20,6 @@ router.register("properties", PropertyViewSet)
 router.register("titles", TitleViewSet)
 router.register("leases", LeaseViewSet)
 router.register("parties", PartyViewSet)
-
-admin.site.site_header = "PHAEMA administration"
-admin.site.site_title = "PHAEMA"
 
 urlpatterns = [
     path("", core_views.dashboard, name="dashboard"),
@@ -61,6 +58,7 @@ urlpatterns = [
     path("health/full/", core_views.health_full, name="health-full"),
     path("request-account/", account_requests.request_account, name="request-account"),
     path("changes/", core_views.change_list, name="changes"),
+    path("administration/", administration.administration, name="administration"),
     path("people/hand-over/", handover_views.hand_over, name="hand-over"),
     path("people/cover/", cover_views.cover, name="cover"),
     path("changes/<int:pk>/", core_views.change_detail, name="change"),

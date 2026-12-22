@@ -65,5 +65,5 @@ Words used by the page scripts (for example "Hide" and "Show") are listed in `SC
 
 ## What is not translated
 
-Records people type, the lists councils keep in Manage data (case types, holding purposes and so on), the built-in
+Records people type, the lists councils keep in Administration (case types, holding purposes and so on), the built-in
 manual, letter templates and emails. These are the next candidates for Welsh versions.

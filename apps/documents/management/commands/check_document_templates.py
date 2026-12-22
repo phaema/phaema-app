@@ -25,5 +25,5 @@ class Command(BaseCommand):
                 bad += 1
                 self.stdout.write(f"{template.name} ({template.code}): {exc}")
         if bad:
-            raise CommandError(f"{bad} template(s) to correct in Manage data, Document templates.")
+            raise CommandError(f"{bad} template(s) to correct in Administration, Document templates.")
         self.stdout.write("Every document template is fine.")

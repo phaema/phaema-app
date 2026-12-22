@@ -162,7 +162,7 @@ def test_password_sign_in_changes_are_named_in_the_change_log(client, sue, prop,
     assert entry.via == "API: username and password"
 
 
-# ------------------------------------------------------------------ Manage data
+# ------------------------------------------------------------------ Edit records
 
 def _add(client, user, **overrides):
     data = {"name": "GIS layers", "user": user.pk, "access": "read", "resources": ["property", "lease"],

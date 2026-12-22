@@ -72,11 +72,11 @@ for the meter is flagged, so nothing is counted twice.
   net area if that is all there is. kg CO2e per square metre counts scopes 1 and 2.
 - **Fuel in litres or tonnes.** Fuels are set up in kWh. If the council's bills for oil or pellets are in litres or
   tonnes, an administrator changes the fuel's unit and enters the kWh in each unit (gross calorific value) from the
-  government's fuel properties table, under **Manage data**, **Fuels and utilities**.
+  government's fuel properties table, under **Administration**, **Fuels and utilities**.
 
 ## Targets
 
-An administrator records the council's targets under **Energy and carbon**, **Targets** (in **Manage data**): a
+An administrator records the council's targets under **Energy and carbon**, **Targets** (in **Edit records**): a
 name, the baseline year, the target year, the reduction (100% for net zero), whether it counts scopes 1 and 2 or all
 three, and the decision that set it. The estate page shows, for each target, the latest complete year against the
 baseline and whether the council is **on track** or **behind**: on track means at or below a straight line from the
@@ -141,7 +141,7 @@ Neither is the return itself: an officer checks the figures and completes the re
 
 ## Departments
 
-Two settings in **Energy and carbon settings** (Manage data) let departments take part, as they do for headcount:
+Two settings in **Energy and carbon settings** (Administration) let departments take part, as they do for headcount:
 
 - **Show departments their buildings' energy:** each department's property liaison, and its read-only contacts, see
   each building's energy use, kWh per square metre and tonnes CO2e for the last three years on their own building

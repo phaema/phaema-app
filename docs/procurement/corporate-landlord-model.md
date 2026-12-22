@@ -79,7 +79,7 @@ step 9 keeps it under review.
    imports and checking control totals against the old system before an administrator signs off.
 2. **Record why each property is held.** Give every property a holding purpose (operational, investment, community
    and so on) and an asset strategy, so the starting position is on record.
-3. **Set up the council's structure as occupiers.** In Manage data, add directorates, departments and teams, each
+3. **Set up the council's structure as occupiers.** In Edit records, add directorates, departments and teams, each
    "part of" the level above, with its cost centre, head of service and property liaison. Add outside partners that
    share buildings.
 4. **Record who occupies what.** For each operational building, add floors, rooms and shared space, then each

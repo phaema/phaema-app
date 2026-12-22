@@ -2,7 +2,7 @@
 """Credit control: chasing overdue rent in stages, and payment plans.
 
 Each account with overdue rent is in an *episode* that began when its oldest unpaid charge fell due. The council's
-stages (Manage data, Credit control stages; by default a reminder at 7 days, a final notice at 21, a rent arrears
+stages (Administration, Credit control stages; by default a reminder at 7 days, a final notice at 21, a rent arrears
 recovery case at 35 and a review at 60) are taken in order once the debt is old enough. A stage done in this episode
 is not asked for again; once the account is clear, the next debt starts afresh.
 

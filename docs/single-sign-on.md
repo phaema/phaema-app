@@ -55,8 +55,8 @@ Check that `PHAEMA_BASE_URL` is the https address people use, then run `./phaema
 
 ## Step 3: an administrator turns it on
 
-1. Make sure each person's PHAEMA account has their work email address (**Manage data**, **Users**).
-2. **Manage data**, **Module settings**, **Single sign-on**: tick **Sign in with the council's own accounts**.
+1. Make sure each person's PHAEMA account has their work email address (**Administration**, **Users**).
+2. **Administration**, **Module settings**, **Single sign-on**: tick **Sign in with the council's own accounts**.
 3. Choose **who can still sign in with a PHAEMA password**:
    - *Only people without a council account, and administrators as a fallback* (the default). Once someone has
      signed in with Microsoft, their PHAEMA password stops working. Outside consultants who have never used the
@@ -70,7 +70,7 @@ while you do.
 
 ## Roles and access areas from groups (optional)
 
-**Manage data**, **Sign-in group mappings**, **Add**. Paste the group's **Object ID** from Microsoft Entra, describe
+**Administration**, **Sign-in group mappings**, **Add**. Paste the group's **Object ID** from Microsoft Entra, describe
 it, and choose the role, the access area, or both, that its members get. Add one line for each.
 
 - At every sign-in, a person gains the mapped roles and areas of the groups they are in, and loses mapped roles
@@ -90,7 +90,7 @@ it, and choose the role, the access area, or both, that its members get. Add one
   their work, use **Hand over work**.
 - Outside consultants with PHAEMA passwords are not affected by Microsoft: close their accounts in PHAEMA when
   their work ends.
-- To move a person to a different Microsoft account, open them in **Manage data**, **Users**, tick **Delete** in
+- To move a person to a different Microsoft account, open them in **Administration**, **Users**, tick **Delete** in
   the **Council sign-in** box and save. They are matched again by email address at their next sign-in.
 
 ## Other sign-in services

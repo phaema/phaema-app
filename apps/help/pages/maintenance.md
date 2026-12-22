@@ -5,7 +5,7 @@ summary: Repairs and works orders, planned and statutory maintenance, components
 ---
 # Maintenance
 
-Maintenance is an optional module. An administrator switches it on under **Manage data**, **Module settings**,
+Maintenance is an optional module. An administrator switches it on under **Administration**, **Module settings**,
 by ticking **Maintenance**. It then appears under **Buildings** in the menu, with an **Overview** of emergencies, jobs past target,
 overdue statutory tasks, contracts to re-tender and contractors whose insurance is running out.
 
@@ -65,7 +65,7 @@ they asked for.
 
 An approval covers the amount approved. If the estimate or the final cost goes above both that amount and the limit,
 it needs approving again, even after the order was issued. The job can be completed, but not closed until the final cost
-is approved. In **Manage data** the estimate, the final cost and the job's status can be seen but not changed: change
+is approved. In **Edit records** the estimate, the final cost and the job's status can be seen but not changed: change
 them on the job's page.
 
 Supervisors are set on each user record (see
@@ -93,7 +93,7 @@ On a property's maintenance page, **Add tasks from the library** lists common pl
 as gas safety checks, fixed electrical inspections (EICR), fire alarm servicing, emergency lighting tests,
 legionella risk assessments, asbestos re-inspections and lift thorough examinations, each with its usual
 frequency and the law or standard behind it. Tick the ones that apply, set the first due date and the
-contractor. Change any task's frequency or dates under **Manage data**. The library is PHAEMA's own; check
+contractor. Change any task's frequency or dates under **Edit records**. The library is PHAEMA's own; check
 frequencies against your risk assessments, written schemes and the manufacturers' instructions.
 
 ![The planned maintenance list](/static/help/planned.jpg)
@@ -163,13 +163,13 @@ as being entered so you can check it and finish it.
 
 ## Contractors
 
-Administrators add contractors under **Manage data**, with contact details, out of hours number, insurer, public
+Administrators add contractors under **Edit records**, with contact details, out of hours number, insurer, public
 liability cover, insurance expiry date and accreditations. A contractor's page shows their jobs, contracts and
 spend in the last 12 months.
 
 ## Contractor portal
 
-With the contractor portal switched on (**Manage data**, **Module settings**, **Contractor portal**), people at
+With the contractor portal switched on (**Administration**, **Module settings**, **Contractor portal**), people at
 your contractors can sign in at `/contractor/` to deal with the works orders sent to their firm. They sign in with
 a code emailed to them each time, through GOV.UK Notify, and never see any other firm's jobs, or a job before its
 order is issued.

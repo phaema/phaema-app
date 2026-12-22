@@ -39,7 +39,7 @@ cd /opt/phaema
 ./phaema.sh admin
 ```
 
-Add testers under **Manage data**, **Users**. Give each their own account and access areas.
+Add testers under **Administration**, **Users**. Give each their own account and access areas.
 
 ## Running it
 
@@ -95,7 +95,7 @@ person, with its password, role and access areas. Change the interval with `PHAE
 The log is in `/var/log/phaema-demo-reset.log`. Never set `PHAEMA_DEMO_SITE` on a server with real data.
 
 Visitors can ask for a sign-in with **Request a test account**, linked from the banner and the sign-in page.
-Requests are listed under **Manage data**, **Test account requests** (tick each one when you have set up the
+Requests are listed under **Administration**, **Test account requests** (tick each one when you have set up the
 account), and emailed to the address in `PHAEMA_ACCOUNT_REQUEST_EMAIL`, for example:
 
 ```

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Estates strategy, step 1: the starting lists, and the property's strategy at a glance.
 
-The council's holding purpose sub-categories and its asset strategies are lists administrators keep in Manage data.
+The council's holding purpose sub-categories and its asset strategies are lists administrators keep in Administration.
 These are the starting values, added once; a council's own changes are never overwritten.
 """
 from datetime import date, timedelta

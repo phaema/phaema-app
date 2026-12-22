@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Edit records (the Django admin) in PHAEMA's header colours. "body" is there to win over the admin's responsive.css, which
+   loads later. */
+body #header { flex-flow: row wrap; row-gap: 6px; background: var(--ph-brand, #1d3557); border-bottom: 8px solid #457b9d; }
+#site-name a:link, #site-name a:visited { color: #fff; font-weight: 700; letter-spacing: .05em; }
+.phaema-admin-nav { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.phaema-admin-nav a:link, .phaema-admin-nav a:visited { color: #fff; font-size: 1rem; font-weight: 700; line-height: 24px; text-decoration: underline; }
+.phaema-admin-nav a[aria-current] { text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.phaema-admin-nav a:focus { color: #0b0c0c; background: #fd0; outline: none; }
+@media (max-width: 1024px) { body #branding { width: auto; } body #site-name { margin: 0; } }
+@media print { .phaema-admin-nav { display: none; } }

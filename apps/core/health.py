@@ -112,7 +112,7 @@ def check_emails():
     failed = OutgoingEmail.objects.filter(status=OutgoingEmail.Status.FAILED, created_at__gte=since).count()
     if failed:
         return Result("emails", PROBLEM, f"{failed} email(s) to tenants were refused in the last 24 hours. See "
-                                         "Manage data, Emails to tenants.")
+                                         "Administration, Emails to tenants.")
     return Result("emails", OK, "No emails to tenants refused in the last 24 hours.")
 
 

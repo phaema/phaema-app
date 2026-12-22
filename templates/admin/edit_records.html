@@ -1,0 +1,8 @@
+{% extends "admin/index.html" %}{% load i18n %}
+{% block content %}
+<p>{% translate "Choose a kind of record to find, add or correct one. Most records can also be changed from their own page in PHAEMA." %}</p>
+{% if is_administrator %}<p>{% translate "Users, settings, templates and the council's lists are under" %} <a href="{% url 'administration' %}">{% translate "Administration" %}</a>.</p>{% endif %}
+{{ block.super }}
+{% if request.GET.all %}<p><a href="{% url 'admin:index' %}">{% translate "Show only what I can change" %}</a></p>
+{% else %}<p><a href="{% url 'admin:index' %}?all=1">{% translate "Also show lists I can only read" %}</a></p>{% endif %}
+{% endblock %}

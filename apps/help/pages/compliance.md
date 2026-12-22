@@ -29,7 +29,7 @@ apply, for example:
 | Display Energy Certificate (DEC) | 12 months (10 years for buildings of 1,000 m² or less) |
 | Minimum energy efficiency exemption | 5 years |
 
-Administrators can change the periods, or add their own certificate types, under **Manage data**, **Compliance
+Administrators can change the periods, or add their own certificate types, under **Administration**, **Compliance
 types**. Check them against the council's own policies and risk assessments.
 
 PHAEMA suggests who holds each certificate. A tenant on full repairing terms of the whole property holds its own

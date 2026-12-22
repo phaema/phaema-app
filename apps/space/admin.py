@@ -277,7 +277,7 @@ class OccupancyCountAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, ad
 
 @admin.register(YearlyConfirmation)
 class YearlyConfirmationAdmin(ModuleAdminMixin, admin.ModelAdmin):
-    """Answers from departments: read here, dealt with from the confirmation page (not changed in Manage data)."""
+    """Answers from departments: read here, dealt with from the confirmation page (not changed in Edit records)."""
     list_display = ("occupier", "building", "year_starting", "answer", "confirmed_on", "dealt_with_on")
     list_filter = ("year_starting", "answer")
 

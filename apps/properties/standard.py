@@ -380,7 +380,7 @@ def workbook(data):
         ("Energy certificates are the latest recorded for each property." if data["compliance"] else
          "Energy certificate columns are empty because compliance is switched off or not open to the person who "
          "produced this.", False),
-        ("Usage is the standard's term matched to the council's own list of uses under Manage data, Property "
+        ("Usage is the standard's term matched to the council's own list of uses under Administration, Property "
          "uses. The council's own wording is in the next column.", False),
         ("Tenants' and officers' names and contact details are left out.", False),
     ]
