@@ -208,19 +208,23 @@ jobs:
           image=$(sed -n 's/^ *image: \(caddy:.*\)/\1/p' docker-compose.server.yml)
           docker run --rm -e PHAEMA_DOMAIN=phaema.example -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" "$image" \
             caddy validate --config /etc/caddy/Caddyfile
-      - run: ./phaema.sh start
+      - name: Start, as if the parts were fetched some time ago
+        run: |
+          echo 2026-01-01 > .parts-fetched
+          ./phaema.sh start
       - name: Refresh to newer parts
         run: |
-          test "$(cat .parts-fetched)" = "$(date -u +%F)"
-          echo 2026-01-01 > .parts-fetched
           before=$(docker compose ps -q web | xargs docker inspect --format '{{.Image}}')
           ./phaema.sh refresh
           after=$(docker compose ps -q web | xargs docker inspect --format '{{.Image}}')
           test "$(cat .parts-fetched)" = "$(date -u +%F)"
-          test "$before" != "$after" || echo "Built the same image (every part was already the newest)"
+          test "$before" != "$after"
+          if docker image inspect "$before" > /dev/null 2>&1; then echo "The old image is still here"; exit 1; fi
           ls backups/phaema-*.sql.gz
           ./phaema.sh health | tee /tmp/health.txt || true
           grep "security-updates: The parts under PHAEMA got security updates on $(date -u +%F)" /tmp/health.txt
+      - name: A refresh with nothing newer ends well
+        run: ./phaema.sh refresh
       - name: A refresh that does not start goes back
         run: |
           before=$(docker compose ps -q web | xargs docker inspect --format '{{.Image}}')

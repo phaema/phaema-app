@@ -179,7 +179,9 @@ case "${1:-}" in
     if compose up -d --no-build && wait_ready; then
       # Remove the images this replaced (and only those), so they do not fill the disk.
       images_in_use | cut -d' ' -f1 | sort -u > "$before.now"
-      cut -d' ' -f1 "$before" | sort -u | grep -vxF -f "$before.now" | while read -r id; do docker image rm "$id" >/dev/null 2>&1 || true; done
+      while read -r id _; do
+        grep -qxF "$id" "$before.now" || docker image rm "$id" >/dev/null 2>&1 || true
+      done < "$before"
       rm -f "$before.now"
       echo "$(date '+%F %T') Done: PHAEMA is running with today's security updates."
       exit 0
