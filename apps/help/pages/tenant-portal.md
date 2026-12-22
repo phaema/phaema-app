@@ -27,6 +27,11 @@ choose **Add**, pick the tenant, and enter the person's name and their own email
 - **Facilities**: [reporting repairs](repair-reports.md), service charge budgets and statements, and certificates
   the tenant provides. It also shows key dates and shared documents.
 
+Surveyors can add accounts for tenants of properties they manage; administrators for any tenant. You can tick
+**Finance** only if you can see that tenant's rent account yourself. Otherwise leave it unticked, or ask an
+administrator. If an account already has Finance and you cannot see the rent, you can stop it but not change its
+email address.
+
 PHAEMA emails an invitation when you save. To send it again, tick the account and choose **Send the invitation
 email again**. To stop someone signing in, untick **Active**: they are signed out at their next click. Accounts are
 not deleted, so the change log keeps who had access.
@@ -34,8 +39,9 @@ not deleted, so the change log keeps who had access.
 ## Signing in
 
 The tenant enters their email address and is emailed a 6-digit code, which works once for 15 minutes. The page
-looks the same whether or not the address has an account. After 5 wrong tries the code stops working. Tenants are
-signed out after 30 minutes without use.
+looks the same whether or not the address has an account. After 3 wrong tries the code stops working. It works only in
+the browser that asked for it. PHAEMA sends up to 5 codes an hour to one address from one connection, and 10 in all.
+Tenants are signed out after 30 minutes without use.
 
 ## What tenants see
 
@@ -112,7 +118,8 @@ next to a document, or **Stop sharing**. You can also tick **Shared with the ten
 When a tenant asks to change their contact details for demands, nothing changes straight away. The managing
 surveyor of the property (or an administrator) sees **Contact change from a tenant to check** on their dashboard. In
 **Manage data → Contact changes from tenants**, tick it and choose **Accept** (the agreement's billing contact is
-updated) or **Decline**. Everything a tenant does is in the change log, marked **Tenant portal** with their name.
+updated) or **Decline**. Everything a tenant does is in the change log, marked **Tenant portal** with their name. Only the
+property's managing surveyor or an administrator can accept or decline one, because it changes where demands are sent.
 
 ## Trying it out
 

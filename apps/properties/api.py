@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from rest_framework import serializers, viewsets
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from apps.core.api_validation import ModelCleanSerializer
 from apps.core.roles import is_administrator
@@ -48,7 +48,12 @@ class PropertyViewSet(viewsets.ModelViewSet):
         for param in ("property_type", "holding_purpose", "portfolio", "occupation", "uprn"):
             value = self.request.query_params.get(param)
             if value:
-                qs = qs.filter(**{param: value})
+                try:
+                    if "\x00" in value:
+                        raise ValueError
+                    qs = qs.filter(**{param: value})
+                except (ValueError, OverflowError):
+                    raise ValidationError({param: ["Not a valid value."]}) from None
         return qs
 
 

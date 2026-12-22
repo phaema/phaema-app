@@ -16,6 +16,9 @@ address or username. PHAEMA emails you a link to choose a new password. The link
 your old password keeps working until you use it. If you use two-step sign-in, you will still be asked for your
 code when you next sign in. If no email arrives, look in your junk folder, then ask an administrator.
 
+**Changing your password** also signs the AI assistant out, if you use it. Your private
+[calendar address](reminders.md) keeps working: make a new one if someone else may know it.
+
 ## The menu
 
 The menu at the top of every page takes you to:

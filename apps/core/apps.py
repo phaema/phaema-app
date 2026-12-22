@@ -44,6 +44,18 @@ class CoreConfig(AppConfig):
 
         m2m_changed.connect(groups_changed, sender=User.groups.through, dispatch_uid="phaema_sync_staff", weak=False)
 
+        def password_changed(sender, instance, created, raw=False, **kwargs):
+            # Django sets _password only for a new password, not when it re-hashes the same one at sign-in, and clears
+            # it after this signal.
+            if created or raw or getattr(instance, "_password", None) is None:
+                return
+            from apps.ai.models import Connection
+
+            for connection in Connection.objects.filter(user=instance, revoked_at__isnull=True):
+                connection.end(reason="password changed")
+
+        post_save.connect(password_changed, sender=User, dispatch_uid="phaema_password_changed", weak=False)
+
         # Any PDF saved on any record is queued to have the text in its scanned pages recognised.
         from .ocr import queue_record
 

@@ -4,7 +4,6 @@ dates, shared documents and requests to change contact details for demands."""
 from datetime import date
 
 from django.conf import settings
-from django.core.cache import cache
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -13,7 +12,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
-from apps.core import notify
+from apps.core import notify, signin_codes
 from apps.core.audit import audited_update
 from apps.core.models import ModuleSettings
 from apps.core.throttle import client_ip
@@ -27,17 +26,9 @@ from .forms import CodeForm, ContactChangeForm, EmailForm
 from .models import ContactChange, PortalAccount, SignInCode
 
 PENDING_KEY = "phaema_portal_pending"
+CODES_KEY = "phaema_portal_codes"
 SHOWN_KEY = "phaema_portal_shown_code"
-CODES_PER_HOUR = 5  # to one address
 REQUESTS_PER_HOUR = 20  # from one connection, sign-in requests and code tries together
-
-
-def _limited(key, limit):
-    count = cache.get(key, 0)
-    if count >= limit:
-        return True
-    cache.set(key, count + 1, 3600)
-    return False
 
 
 @never_cache
@@ -47,7 +38,7 @@ def sign_in(request):
         return redirect("portal:home")
     form = EmailForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        if _limited(f"portal-ip:{client_ip(request)}", REQUESTS_PER_HOUR):
+        if signin_codes.limited(f"portal-ip:{client_ip(request)}", REQUESTS_PER_HOUR):
             form.add_error(None, _("Too many tries from this connection. Please try again in an hour."))
         else:
             email = form.cleaned_data["email"].strip().lower()
@@ -55,8 +46,9 @@ def sign_in(request):
             request.session.pop(SHOWN_KEY, None)
             # The same answer whether or not there is an account, so the page does not reveal who has one.
             request.session[PENDING_KEY] = account.pk if access.may_sign_in(account) else 0
-            if request.session[PENDING_KEY] and not _limited(f"portal-codes:{email}", CODES_PER_HOUR):
-                _email, code = send_code(account)
+            if request.session[PENDING_KEY] and signin_codes.may_send("portal", email, request):
+                row, code = send_code(account)
+                signin_codes.remember(request.session, CODES_KEY, row)
                 if settings.PHAEMA_PORTAL_SHOW_CODES and not notify.can_send():
                     request.session[SHOWN_KEY] = code
             return redirect("portal:code")
@@ -70,13 +62,14 @@ def code(request):
         return redirect("portal:sign-in")
     form = CodeForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        if _limited(f"portal-ip:{client_ip(request)}", REQUESTS_PER_HOUR):
+        if signin_codes.limited(f"portal-ip:{client_ip(request)}", REQUESTS_PER_HOUR):
             form.add_error(None, _("Too many tries from this connection. Please try again in an hour."))
         else:
-            row = (SignInCode.objects.filter(account_id=request.session[PENDING_KEY], used_at__isnull=True)
-                   .select_related("account").order_by("-created_at").first())
-            if row is not None and row.matches(form.cleaned_data["code"]) and access.may_sign_in(row.account):
+            mine = SignInCode.objects.filter(account_id=request.session[PENDING_KEY]).select_related("account")
+            row = signin_codes.match(mine, request.session, CODES_KEY, form.cleaned_data["code"])
+            if row is not None and access.may_sign_in(row.account):
                 request.session.pop(PENDING_KEY, None)
+                request.session.pop(CODES_KEY, None)
                 request.session.pop(SHOWN_KEY, None)
                 access.sign_in(request, row.account)
                 # Not audited on purpose: see core.audit._EXCLUDED.

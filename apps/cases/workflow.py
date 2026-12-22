@@ -40,6 +40,17 @@ def sees_confidential(user, case):
     return is_administrator(user) or case.owner_id == user.pk
 
 
+def can_change_owner(user, case):
+    """Who may choose the case's owner. Owning a case opens its confidential notes, so a case that has some passes on
+    only by its owner or an administrator, or, with no owner, by the property's managing surveyor."""
+    if not can_work(user, case) or is_administrator(user):
+        return can_work(user, case)
+    if not case.notes.filter(confidential=True).exists() or case.owner_id == user.pk:
+        return True
+    prop = case.main_property
+    return case.owner_id is None and prop is not None and prop.managing_surveyor_id == user.pk
+
+
 def audit_hidden_notes(user):
     """A Q for the change log entries about confidential notes this person may not read (the same rule as
     sees_confidential), including notes since deleted that were ever confidential."""

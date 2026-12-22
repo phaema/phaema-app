@@ -11,7 +11,6 @@ from functools import wraps
 
 from django import forms
 from django.conf import settings
-from django.core.cache import cache
 from django.core.mail import send_mail
 from django.db import transaction
 from django.http import FileResponse, Http404
@@ -23,7 +22,7 @@ from django.utils.translation import gettext_lazy
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
-from apps.core import notify
+from apps.core import notify, signin_codes
 from apps.core.files import validate_image
 from apps.core.middleware import set_api_user
 from apps.core.models import ModuleSettings, OutgoingEmail
@@ -36,9 +35,10 @@ from .models import ContractorAccount, ContractorSignInCode, Job, JobDocument, J
 SESSION_KEY = "phaema_contractor_account"
 SEEN_KEY = "phaema_contractor_seen"
 PENDING_KEY = "phaema_contractor_pending"
+CODES_KEY = "phaema_contractor_codes"
 SHOWN_KEY = "phaema_contractor_shown_code"
 VIA = "Contractor portal"
-CODES_PER_HOUR, REQUESTS_PER_HOUR = 5, 20
+REQUESTS_PER_HOUR = 20
 VISIBLE = (Job.Status.ORDERED, Job.Status.COMPLETED, Job.Status.CLOSED, Job.Status.CANCELLED)
 
 
@@ -116,14 +116,6 @@ def contractor_required(view):
     return wrapped
 
 
-def _limited(key, limit):
-    count = cache.get(key, 0)
-    if count >= limit:
-        return True
-    cache.set(key, count + 1, 3600)
-    return False
-
-
 # ------------------------------------------------------------------ emails
 
 def _council():
@@ -155,7 +147,7 @@ def invite(account, user):
 
 
 def send_code(account):
-    _row, code = ContractorSignInCode.issue(account)
+    row, code = ContractorSignInCode.issue(account)
     with translation.override(settings.LANGUAGE_CODE):
         council = _council()
         subject = _("%(council)s contractor portal: your sign-in code") % {"council": council}
@@ -165,7 +157,7 @@ def send_code(account):
     email = OutgoingEmail.objects.create(kind="contractor_code", to=account.email, subject=subject,
                                          body=template.replace("%(code)s", "••••••"))
     notify.send(email, body=template.replace("%(code)s", code))
-    return email, code
+    return row, code
 
 
 def _tell_owner(job, subject, text):
@@ -228,7 +220,7 @@ def sign_in(request):
         return redirect("contractor:home")
     form = EmailForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        if _limited(f"contractor-ip:{client_ip(request)}", REQUESTS_PER_HOUR):
+        if signin_codes.limited(f"contractor-ip:{client_ip(request)}", REQUESTS_PER_HOUR):
             form.add_error(None, _("Too many tries from this connection. Please try again in an hour."))
         else:
             email = form.cleaned_data["email"].strip().lower()
@@ -236,8 +228,9 @@ def sign_in(request):
             request.session.pop(SHOWN_KEY, None)
             # The same answer whether or not there is an account, so the page does not reveal who has one.
             request.session[PENDING_KEY] = account.pk if may_sign_in(account) else 0
-            if request.session[PENDING_KEY] and not _limited(f"contractor-codes:{email}", CODES_PER_HOUR):
-                _email, code = send_code(account)
+            if request.session[PENDING_KEY] and signin_codes.may_send("contractor", email, request):
+                row, code = send_code(account)
+                signin_codes.remember(request.session, CODES_KEY, row)
                 if settings.PHAEMA_PORTAL_SHOW_CODES and not notify.can_send():
                     request.session[SHOWN_KEY] = code
             return redirect("contractor:code")
@@ -251,13 +244,15 @@ def code(request):
         return redirect("contractor:sign-in")
     form = CodeForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        if _limited(f"contractor-ip:{client_ip(request)}", REQUESTS_PER_HOUR):
+        if signin_codes.limited(f"contractor-ip:{client_ip(request)}", REQUESTS_PER_HOUR):
             form.add_error(None, _("Too many tries from this connection. Please try again in an hour."))
         else:
-            row = (ContractorSignInCode.objects.filter(account_id=request.session[PENDING_KEY], used_at__isnull=True)
-                   .select_related("account__contractor").order_by("-created_at").first())
-            if row is not None and row.matches(form.cleaned_data["code"]) and may_sign_in(row.account):
+            mine = (ContractorSignInCode.objects.filter(account_id=request.session[PENDING_KEY])
+                    .select_related("account__contractor"))
+            row = signin_codes.match(mine, request.session, CODES_KEY, form.cleaned_data["code"])
+            if row is not None and may_sign_in(row.account):
                 request.session.pop(PENDING_KEY, None)
+                request.session.pop(CODES_KEY, None)
                 request.session.pop(SHOWN_KEY, None)
                 request.session.cycle_key()
                 request.session[SESSION_KEY] = row.account_id
