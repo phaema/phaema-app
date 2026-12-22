@@ -3,7 +3,7 @@ from rest_framework import serializers, viewsets
 from rest_framework.exceptions import PermissionDenied
 
 from apps.core.api_validation import ModelCleanSerializer
-from apps.core.roles import is_administrator
+from apps.core.roles import CONTACT_FIELDS, can_edit_contact, is_administrator
 
 from .models import BreakOption, Lease, Party
 
@@ -13,6 +13,15 @@ class PartySerializer(ModelCleanSerializer):
         model = Party
         exclude = ["created_by", "updated_by"]
         read_only_fields = ["created_at", "updated_at"]
+
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        request = self.context.get("request")
+        changed = [f for f in CONTACT_FIELDS if self.instance and f in attrs and attrs[f] != getattr(self.instance, f)]
+        if changed and request and not can_edit_contact(request.user, self.instance):
+            raise PermissionDenied("Only a surveyor who manages one of this tenant's properties, or an administrator, "
+                                   "can change the email, phone or address.")
+        return attrs
 
 
 class BreakOptionSerializer(serializers.ModelSerializer):

@@ -182,3 +182,38 @@ def test_a_filter_that_is_not_valid_gets_a_clear_answer(world, client):
     for query in ("portfolio=abc", "property_type=%00"):
         assert client.get(f"/api/properties/?{query}").status_code == 400
     assert client.get("/api/properties/?property_type=unit").json()["count"] == 1
+
+
+# ------------------------------------------------------------------ parties and the portal's facilities
+
+def test_a_tenants_contact_details_follow_the_property(world, client):
+    party, url = world["tenant"], f"/api/parties/{world['tenant'].pk}/"
+
+    def patch(user, **data):
+        client.force_login(user)
+        return client.patch(url, data, content_type="application/json").status_code
+
+    assert patch(world["other"], email="me@evil.example") == 403
+    assert patch(world["other"], notes="Seen at the site", email="") == 200  # the email is not changed
+    assert patch(world["manager"], email="new@tenant.example") == 200
+    admin_page = f"/admin/leases/party/{party.pk}/change/"
+    client.force_login(world["other"])
+    fields = client.get(admin_page).context["adminform"].form.fields
+    assert "notes" in fields and not {"email", "phone", "address"} & set(fields)
+    client.force_login(world["manager"])
+    assert "email" in client.get(admin_page).context["adminform"].form.fields
+    Lease.objects.update(status="ended")
+    assert patch(world["other"], email="old@tenant.example") == 200
+
+
+def test_facilities_need_the_modules_they_show(world):
+    ModuleSettings.objects.update(service_charges_enabled=True, compliance_enabled=False, maintenance_enabled=False)
+    assert _account(world["manager"], world, facilities="on") is None
+    world["manager"].access_areas.add(AccessArea.objects.create(name="SC", code="sc-x", modules=["servicecharges"]))
+    account = _account(world["manager"], world, facilities="on")
+    assert account.facilities
+    world["manager"].access_areas.clear()
+    _post(world["manager"], f"/admin/portal/portalaccount/{account.pk}/change/",
+          {"name": "Pat", "email": "me@evil.example", "active": "on"})
+    account.refresh_from_db()
+    assert account.email == "pat@tenant.example" and account.facilities

@@ -24,4 +24,6 @@ system and is used to match parties when [importing](import-export.md#parties).
 
 ## Who can change parties
 
-Administrators and surveyors can change contact details. Every change is in the [change log](change-log.md).
+Administrators and surveyors can change parties. For a tenant with a current agreement, or one holding over, only a
+surveyor who manages one of their properties, or an administrator, can change the email, phone and address, because
+rent demands can go there. Every change is in the [change log](change-log.md).

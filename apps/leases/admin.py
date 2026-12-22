@@ -6,7 +6,7 @@ from django.urls import reverse
 from django.utils.html import format_html, format_html_join
 
 from apps.core.admin_roles import RoleAdminMixin, RoleInlineMixin
-from apps.core.roles import is_administrator
+from apps.core.roles import CONTACT_FIELDS, can_edit_contact, is_administrator
 
 from .models import (
     BreakOption,
@@ -148,13 +148,30 @@ class PartyAdmin(RoleAdminMixin, admin.ModelAdmin):
     list_display = ("name", "party_type", "agreement_count", "contact_name", "email", "phone", "finance_customer_ref")
     list_filter = ("party_type",)
     search_fields = ("name", "company_number", "charity_number", "contact_name", "email", "finance_customer_ref")
-    readonly_fields = ("arrangements_summary",)
+    readonly_fields = ("arrangements_summary", "contact_rule")
     fieldsets = (
         (None, {"fields": ("name", "party_type", "company_number", "charity_number")}),
         ("Properties and agreements", {"fields": ("arrangements_summary",)}),
         ("Contact", {"fields": ("contact_name", "email", "phone", "address", "finance_customer_ref")}),
         ("Notes", {"fields": ("notes",)}),
     )
+
+    def _contact_locked(self, request, obj):
+        return obj is not None and not can_edit_contact(request.user, obj)
+
+    def get_readonly_fields(self, request, obj=None):
+        return (*self.readonly_fields, *(CONTACT_FIELDS if self._contact_locked(request, obj) else ()))
+
+    def get_fieldsets(self, request, obj=None):
+        if not self._contact_locked(request, obj):
+            return self.fieldsets
+        return [(name, {"fields": ("contact_rule", *opts["fields"]) if name == "Contact" else opts["fields"]})
+                for name, opts in self.fieldsets]
+
+    @admin.display(description="Who can change these")
+    def contact_rule(self, obj):
+        return ("Rent demands can go to this tenant's email and address, so only a surveyor who manages one of their "
+                "properties, or an administrator, can change the email, phone and address.")
 
     def get_queryset(self, request):
         return super().get_queryset(request).annotate(

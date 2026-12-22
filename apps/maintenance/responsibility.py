@@ -15,6 +15,13 @@ def leases_for(prop):
     return Lease.objects.filter(properties=prop, direction=Lease.Direction.OUT, status__in=LIVE).distinct()
 
 
+def covers(lease, prop):
+    """Whether the agreement lets this property, something it is part of, or part of it (a tenant can be charged for
+    damage to the common parts of their building)."""
+    ids = {prop.pk, *(a.pk for a in prop.ancestors()), *prop._descendant_ids()}
+    return lease.direction == Lease.Direction.OUT and lease.properties.filter(pk__in=ids).exists()
+
+
 def _lets_below(prop):
     ids = prop._descendant_ids()
     return Lease.objects.filter(properties__in=ids, direction=Lease.Direction.OUT, status__in=LIVE).distinct()

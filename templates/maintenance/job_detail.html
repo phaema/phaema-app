@@ -26,7 +26,7 @@
 {% elif job.approval_status == "returned" %}<div class="govuk-inset-text"><strong>{% translate "Order returned" %}</strong> {% translate "by" %} {{ job.approved_by|person:"–" }}: {{ job.approval_comments }}</div>{% endif %}
 {% if needs_approval and job.approval_status != "pending" and job.status == "ordered" or needs_approval and job.approval_status != "pending" and job.status == "completed" %}
 <div class="govuk-inset-text">
-  <p class="govuk-body">{% if job.status == "completed" %}{% blocktranslate with cost=order_amount|floatformat:2|intcomma %}The final cost of £{{ cost }} needs your supervisor's approval before the job can be closed.{% endblocktranslate %}{% else %}{% blocktranslate with cost=order_amount|floatformat:2|intcomma %}The estimate went up to £{{ cost }} after the order was issued. It needs your supervisor's approval.{% endblocktranslate %}{% endif %}{% if job.approved_amount %} {% blocktranslate with was=job.approved_amount|floatformat:2|intcomma %}£{{ was }} was approved.{% endblocktranslate %}{% endif %}</p>
+  <p class="govuk-body">{% if job.status == "completed" %}{% blocktranslate with cost=order_amount|floatformat:2|intcomma %}The final cost of £{{ cost }} needs your supervisor's approval before it can be recharged or the job closed.{% endblocktranslate %}{% else %}{% blocktranslate with cost=order_amount|floatformat:2|intcomma %}The estimate went up to £{{ cost }} after the order was issued. It needs your supervisor's approval.{% endblocktranslate %}{% endif %}{% if job.approved_amount %} {% blocktranslate with was=job.approved_amount|floatformat:2|intcomma %}£{{ was }} was approved.{% endblocktranslate %}{% endif %}</p>
   {% if can_work %}{% include "maintenance/_ask_approval.html" %}{% endif %}
 </div>{% endif %}
 
@@ -94,10 +94,10 @@
 {% else %}<p class="govuk-body">{% translate "Not completed." %}</p>{% endif %}
 
 {% if can_work and job.status == "completed" %}
-  {% if job.responsibility == "recharge" or job.responsibility == "tenant" %}{% if ledger_on and job.lease and not job.recharge %}
+  {% if job.responsibility == "recharge" or job.responsibility == "tenant" %}{% if ledger_on and job.lease and not job.recharge and not needs_approval %}
     <form method="post">{% csrf_token %}<input type="hidden" name="action" value="recharge"><button class="govuk-button govuk-button--secondary" data-module="govuk-button">{% blocktranslate with ref=job.lease.reference %}Recharge the cost to {{ ref }}'s rent account{% endblocktranslate %}</button></form>
   {% endif %}{% endif %}
-  {% if job.responsibility == "service" and sc_on and not job.expenditure %}
+  {% if job.responsibility == "service" and sc_on and not job.expenditure and not needs_approval %}
     {% if sc_years %}<form method="post" class="phaema-inline-fields">{% csrf_token %}<input type="hidden" name="action" value="service_charge">
       <label class="govuk-label govuk-!-margin-right-2" for="sc-year">{% translate "Add to the service charge" %}</label>
       <select class="govuk-select" id="sc-year" name="year">{% for y in sc_years %}<option value="{{ y.pk }}">{{ y }}</option>{% endfor %}</select>

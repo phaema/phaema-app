@@ -26,8 +26,8 @@ class _EstatesOnly:
 
 
 class PortalAccountForm(forms.ModelForm):
-    """Surveyors add accounts for tenants of properties they manage, and give sight of the finances only when they
-    can see that tenant's rent themselves."""
+    """Surveyors add accounts for tenants of properties they manage, and give sight of the finances or facilities only
+    when they can see the same themselves."""
 
     user = None  # set for each request by get_form
 
@@ -39,7 +39,11 @@ class PortalAccountForm(forms.ModelForm):
         if not access.manages_tenant(self.user, party):
             self.add_error("party" if "party" in self.fields else None,
                            "You can only give accounts to tenants of properties you manage.")
-        elif data.get("finance") and not access.sees_finance(self.user, party):
+            return data
+        if data.get("facilities") and not access.sees_facilities(self.user, party):
+            self.add_error("facilities", "You cannot open every module this shows (service charges, compliance and "
+                                         "repairs). Untick Facilities, or ask an administrator.")
+        if data.get("finance") and not access.sees_finance(self.user, party):
             self.add_error("finance", "You cannot see this tenant's rent account, so you cannot give sight of it. "
                                       "Untick Finance, or ask an administrator.")
         return data
@@ -64,10 +68,14 @@ class PortalAccountAdmin(_EstatesOnly, admin.ModelAdmin):
         return self._ok(request) and (obj is None or access.manages_tenant(request.user, obj.party))
 
     def get_readonly_fields(self, request, obj=None):
-        # An account that sees the finances: someone who cannot see them may stop it, but not point it elsewhere.
+        # An account that sees the finances or facilities: someone who cannot see them may stop it, but not point it
+        # elsewhere.
+        locked = []
         if obj is not None and obj.finance and not access.sees_finance(request.user, obj.party):
-            return [*self.readonly_fields, "party", "email", "finance"]
-        return self.readonly_fields
+            locked.append("finance")
+        if obj is not None and obj.facilities and not access.sees_facilities(request.user, obj.party):
+            locked.append("facilities")
+        return [*self.readonly_fields, *(["party", "email", *locked] if locked else [])]
 
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)
