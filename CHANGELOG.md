@@ -11,6 +11,15 @@ Run `python manage.py migrate` after every update; the installer's update script
 ## Unreleased
 
 ### Security
+- Wrong two-step codes are counted for the account across every sign-in. After 10 in 15 minutes (the same limits as
+  for passwords) codes are paused, even the right one, and the pause is recorded as a security event.
+- Backups can be read only by the account that runs PHAEMA on the server. If a job copies them elsewhere, it must run
+  as that account.
+- AI assistant: with personal data withheld, case titles, task descriptions and titles given to lease events are
+  withheld too.
+- Calendar feeds stop on the day after a person's access end date, not at the next housekeeping run.
+- A photo with too many pixels gets a clear message.
+- The workflow that updates the GitLab mirror uses a fixed version of its checkout step.
 - Tenant portal: after an agreement is assigned, the new tenant sees nothing from the former tenant's time, including
   messages, requests, repair reports, charges, payments, the deposit and any balance left. Documents stop being shared
   until staff share them again, the former tenant's billing contact is cleared, and demand emails no longer mention

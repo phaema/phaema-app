@@ -262,9 +262,12 @@ def test_case_notes_only_in_full_and_confidential_only_for_the_owner(client, set
     CaseNote.objects.create(case=case, text="Phoned the tenant")
     CaseNote.objects.create(case=case, text="Secret price", confidential=True)
     data = call(client, key, "get_case", reference=case.reference)["structuredContent"]["case"]
-    assert data["title"] == "Car parking" and data["owner"] == "Sue Surveyor"
+    assert data["title"] is None and data["owner"] == "Sue Surveyor"
+    assert data["open_tasks"] and all(t["task"] is None and t["stage"] for t in data["open_tasks"])
     assert data["recent_notes"].startswith("Withheld")
     settings.PHAEMA_AI_PERSONAL_DATA = "full"
+    data = call(client, key, "get_case", reference=case.reference)["structuredContent"]["case"]
+    assert data["title"] == "Car parking" and all(t["task"] for t in data["open_tasks"])
     notes = call(client, key, "get_case", reference=case.reference)["structuredContent"]["case"]["recent_notes"]
     assert {n["text"] for n in notes} == {"Phoned the tenant", "Secret price"}
     other = make_token(make_user("sam", SURVEYORS))
@@ -274,6 +277,17 @@ def test_case_notes_only_in_full_and_confidential_only_for_the_owner(client, set
     assert len(call(client, admin, "get_case", reference=f"{case.year}-{case.number}")
                ["structuredContent"]["case"]["recent_notes"]) == 2
     assert call(client, key, "get_case", reference="drop table")["isError"] is True
+
+
+def test_titles_staff_give_lease_events_are_free_text(client, settings, key, estate):
+    from apps.leases.models import Lease, LeaseEvent
+
+    LeaseEvent.objects.create(lease=Lease.objects.first(), event_type="other", title="Ring Mrs Jones",
+                              due_date=date.today() + timedelta(days=3))
+    for mode, title in (("withheld", None), ("full", "Ring Mrs Jones")):
+        settings.PHAEMA_AI_PERSONAL_DATA = mode
+        events = call(client, key, "lease_events_due", event_type="other")["structuredContent"]["events"]
+        assert [e["title"] for e in events] == [title] and events[0]["event"].startswith("Other")
 
 
 def test_search_help(client, key):

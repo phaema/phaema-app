@@ -76,7 +76,11 @@ def login_code(request):
         return redirect("login")
     error = ""
     if request.method == "POST":
-        how = two_step.verify(user, request.POST.get("code", ""))
+        how = two_step.check(user, request.POST.get("code", ""), request)
+        if how == "paused":
+            request.session.pop(PENDING, None)
+            messages.error(request, two_step.paused_message())
+            return redirect("login")
         if how:
             request.session.pop(PENDING, None)
             user.backend = pending["backend"]
@@ -122,9 +126,13 @@ def security(request):
         request.session.pop(SETUP_SECRET, None)
         return redirect("two-step")
     if action in ("new-codes", "turn-off") and has:
-        if not user.check_password(request.POST.get("password", "")):
+        right_password = user.check_password(request.POST.get("password", ""))
+        how = two_step.check(user, request.POST.get("code", ""), request) if right_password else None
+        if not right_password:
             errors.append(("password", "Enter your password."))
-        elif two_step.verify(user, request.POST.get("code", "")) is None:
+        elif how == "paused":
+            errors.append(("code", two_step.paused_message()))
+        elif how is None:
             errors.append(("code", "Enter a current code from your authenticator app."))
         elif action == "new-codes":
             request.session[SHOW_CODES] = two_step.new_recovery_codes(user)

@@ -27,7 +27,7 @@ certificates?". PHAEMA works out the figures and dates; the AI arranges and expl
 | `search_leases` | Agreements by reference, premises or counterparty, status, direction or expiry, with the total rent | Everyone |
 | `lease_events_due` | Open rent reviews, break notices, breaks, expiries and options due within a number of days | Everyone |
 | `compliance_status` | Requirements that are missing, expired, unsatisfactory, expiring soon or with actions open, and totals | People who can open the compliance module |
-| `get_case` | A case's type, stage, dates, owner, links and open tasks; notes only with full personal data | Everyone; confidential notes only for the case owner and administrators |
+| `get_case` | A case's type, stage, dates, owner, links and open tasks; its title, what the tasks say and notes only with full personal data | Everyone; confidential notes only for the case owner and administrators |
 
 Every tool:
 
@@ -111,7 +111,8 @@ records are held.
 
 - **`withheld`** (the default): the names of parties who may be individuals (sole traders, partnerships and "other")
   are replaced by a reference such as `P-412`, and cannot be searched for. Companies, LLPs, charities and public bodies
-  keep their names. Free text (case notes, outcomes, remedial action descriptions) is left out.
+  keep their names. Free text (case titles, task descriptions, titles given to lease events, notes, outcomes, remedial
+  action descriptions) is left out. Property names and addresses are included, so check that none names a person.
 - **`full`**: what the person could see on screen, including those names and free text. Only once the council's DPIA
   covers its AI platform.
 

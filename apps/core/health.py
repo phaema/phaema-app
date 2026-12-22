@@ -125,7 +125,7 @@ def check_sign_ins():
         accounts = sorted({e.username for e in paused[:50] if e.username})
         shown = ", ".join(accounts[:10]) + (" and others" if len(accounts) > 10 else "")
         return Result("sign-ins", PROBLEM, f"Sign-in was paused {count} time(s) in the last 24 hours after repeated "
-                                           f"wrong passwords (accounts tried: {shown or 'none given'}). See Manage "
+                                           f"wrong passwords or codes (accounts tried: {shown or 'none given'}). See Manage "
                                            "data, Security events.")
     return Result("sign-ins", OK, "No sign-in pauses in the last 24 hours.")
 

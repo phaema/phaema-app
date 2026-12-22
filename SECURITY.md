@@ -95,7 +95,7 @@ partner, and set out here before 1.0.
   `comment` and formatting filters only. Merge data is plain text, so a template cannot reach other fields of a
   record, print debugging data, load code or read files.
 - Sign-in attempts are limited after repeated wrong passwords, per account and per connection, on the sign-in page,
-  the admin site and the API.
+  the admin site and the API. Wrong two-step codes are limited per account, across every sign-in.
 - A change log records who changed what, and when, across properties, leases, cases, finance, maintenance (including
   condition surveys and contractors' updates), the tenant portal, access areas, cover for absence and two-step
   sign-in, including changes made in bulk. Sign-in times are not logged there; sign-ins are in the security log. A database trigger refuses to change or delete

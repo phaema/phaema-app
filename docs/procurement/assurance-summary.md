@@ -45,7 +45,7 @@ recovery times and off-server backup copies are set by whoever hosts it (see the
 | Control | What PHAEMA does |
 | --- | --- |
 | Sign-in | Passwords of 12+ characters, two-step sign-in (required for administrators by default), or single sign-on through OpenID Connect (Microsoft Entra ID and others) |
-| Repeated wrong passwords | Paused per account and per connection; each pause is recorded in a security log and raised by the health check |
+| Repeated wrong passwords or two-step codes | Paused per account, and for passwords per connection too; each pause is recorded in a security log and raised by the health check |
 | API | Scoped, expiring API tokens stored as hashes; password sign-in to the API off by default |
 | Browser protection | Content-Security-Policy (only PHAEMA's own scripts), HSTS, secure cookies, no framing |
 | Audit | A change log the database refuses to alter or delete through the application |

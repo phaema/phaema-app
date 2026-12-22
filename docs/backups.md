@@ -53,7 +53,9 @@ also:
   storage, or encrypt each file before copying it (for example with `age` or `gpg`).
 - **Keep copies for the agreed period**, longer than 14 days, for example 14 daily, 8 weekly and 12 monthly, and
   delete them securely when that period ends or the contract ends.
-- **Limit who can read them** to the people who run the service, with access logged.
+- **Limit who can read them** to the people who run the service, with access logged. On the server, only the account
+  that runs `phaema.sh` (normally root) can open the `backups` folder, so a job that copies backups elsewhere must
+  run as that account.
 - **Keep a copy of `.env`** in the council's password manager or secrets store, not with the backups. Without the
   `SECRET_KEY` a restored installation still works, but everyone is signed out, and outstanding password-reset links
   and tenant and contractor sign-in codes stop working. Without the connector secrets, single sign-on, Microsoft 365 and GOV.UK Notify must

@@ -1,10 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Limits on guessing passwords, and the address a request really came from.
+"""Limits on guessing passwords and two-step codes, and the address a request really came from.
 
 Wrong passwords are counted for the account tried and for the connection they came from, over a rolling window.
 Past the limit, sign-in is refused, even with the right password, until the window has passed. This covers the
 sign-in page, the administration site and the API (which signs in with a password on every request), because
 all of them check passwords through the same sign-in backend.
+
+Wrong two-step codes are counted separately for each account, across every sign-in, so knowing the password does not
+give a fresh set of guesses at the code.
 
 The counts are kept in the shared cache (a table in the database), so every web worker sees the same numbers.
 """
@@ -80,7 +83,31 @@ def _clip(username):
     return str(username or "")[:150]
 
 
-def _record_pause(username, address, kinds):
+# Two-step codes. Call these holding the lock on the person's device (two_step.check does), so that guesses sent at
+# the same moment are all counted.
+
+def codes_blocked(user):
+    return len(_recent(_key("code", user.pk))) >= settings.PHAEMA_SIGNIN_MAX_PER_ACCOUNT
+
+
+def record_wrong_code(user, request):
+    """Count a wrong code. Returns whether this one reached the limit, so codes are now paused."""
+    key = _key("code", user.pk)
+    times = [*_recent(key), time.time()][-200:]
+    cache.set(key, times, settings.PHAEMA_SIGNIN_WINDOW_SECONDS)
+    security_log.info("Wrong two-step code: account %r from %s", _clip(user.get_username()), client_ip(request))
+    return len(times) == settings.PHAEMA_SIGNIN_MAX_PER_ACCOUNT
+
+
+def clear_codes(user):
+    cache.delete(_key("code", user.pk))
+
+
+def record_code_pause(user, request):
+    _record_pause(user.get_username(), client_ip(request), ["account"], "wrong two-step codes")
+
+
+def _record_pause(username, address, kinds, why="wrong passwords"):
     from .models import SecurityEvent
 
     what = " and ".join("this account" if k == "account" else "this address" for k in kinds)
@@ -88,7 +115,7 @@ def _record_pause(username, address, kinds):
                          _clip(username), address or "unknown")
     try:
         SecurityEvent.objects.create(kind=SecurityEvent.Kind.PAUSED, username=_clip(username),
-                                     address=(address or "")[:64], detail=f"Paused for {what}")
+                                     address=(address or "")[:64], detail=f"Paused for {what}: {why}")
     except Exception:  # never let the record stop the sign-in page answering
         security_log.exception("Could not record the sign-in pause")
 

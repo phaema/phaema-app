@@ -279,10 +279,11 @@ def _fold(line):
 def calendar_feed(request, token):
     """Read-only iCalendar feed of the person's key dates. The token in the address acts as the password."""
     from apps.core.keydates import key_dates
+    from apps.core.outside import access_ended
 
     feed = get_object_or_404(CalendarFeed.objects.select_related("user"), token=token)
     user = feed.user
-    if not user.is_active or not has_role(user):
+    if not user.is_active or access_ended(user) or not has_role(user):
         return HttpResponse(status=404)
     dates = key_dates(user, include_all=feed.include_all, kinds=feed.kinds or ["events"], limit=2000)
     stamp = datetime.now(dt_timezone.utc).strftime("%Y%m%dT%H%M%SZ")

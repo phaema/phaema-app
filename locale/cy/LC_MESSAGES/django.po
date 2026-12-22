@@ -3506,8 +3506,8 @@ msgid "API tokens"
 msgstr "tocynnau API"
 
 #: apps/core/models.py:588
-msgid "Sign-in paused after repeated wrong passwords"
-msgstr "Mewngofnodi wedi'i oedi ar ôl cyfrineiriau anghywir dro ar ôl tro"
+msgid "Sign-in paused after repeated wrong passwords or codes"
+msgstr "Mewngofnodi wedi'i oedi ar ôl cyfrineiriau neu godau anghywir dro ar ôl tro"
 
 #: apps/core/models.py:590
 msgid "when"

@@ -20,6 +20,8 @@ def validate_image(file):
         file.seek(0)
         with Image.open(file) as img:
             img.verify()
+    except Image.DecompressionBombError:
+        raise ValidationError(_("The photo has too many pixels. Choose a smaller one."))
     except (UnidentifiedImageError, OSError, SyntaxError):
         raise ValidationError(_("The file must be a JPEG or PNG image."))
     finally:

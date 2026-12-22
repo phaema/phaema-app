@@ -5,7 +5,8 @@ withheld (the default)
     The names of tenants and other parties who may be individuals (sole traders, partnerships and "other") are
     replaced by a reference such as P-412, so the AI never sees them; PHAEMA's links show the real names to the
     person asking. Companies, LLPs, charities and public bodies keep their names, which are not personal data.
-    Free text (notes, outcomes, descriptions of remedial actions) is left out, because it can contain names.
+    Free text (case titles, task descriptions, titles staff give lease events, notes, outcomes, descriptions of
+    remedial actions) is left out, because it can contain names.
 full
     What the person could see on screen, including free text. For use once the council's DPIA covers the AI
     platform it has chosen.
