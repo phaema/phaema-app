@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from django.contrib import admin
 
-from apps.core.admin_roles import RoleAdminMixin, RoleInlineMixin
+from apps.core.admin_roles import ModuleAdminMixin, RoleAdminMixin, RoleInlineMixin
 
 from .models import BudgetLine, CostHeading, Expenditure, Schedule, ScheduleMember, ScheduleYear
 
@@ -13,7 +13,7 @@ class MemberInline(RoleInlineMixin, admin.TabularInline):
 
 
 @admin.register(Schedule)
-class ScheduleAdmin(RoleAdminMixin, admin.ModelAdmin):
+class ScheduleAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("name", "basis", "active")
     list_filter = ("active", "basis")
     search_fields = ("name",)
@@ -37,7 +37,7 @@ class ExpenditureInline(RoleInlineMixin, admin.TabularInline):
 
 
 @admin.register(ScheduleYear)
-class ScheduleYearAdmin(RoleAdminMixin, admin.ModelAdmin):
+class ScheduleYearAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("schedule", "start", "end", "status")
     list_filter = ("status", "schedule")
     readonly_fields = ("status", "budget_approved_on", "reconciled_on")
@@ -55,6 +55,6 @@ class ScheduleYearAdmin(RoleAdminMixin, admin.ModelAdmin):
 
 
 @admin.register(CostHeading)
-class CostHeadingAdmin(RoleAdminMixin, admin.ModelAdmin):
+class CostHeadingAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("code", "name", "order")
     list_editable = ("order",)

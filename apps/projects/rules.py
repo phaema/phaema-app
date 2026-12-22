@@ -69,3 +69,49 @@ def project_for(user, record):
     """The project a case, job or valuation belongs to, if this person may see it (else None)."""
     project = getattr(record, "project", None)
     return project if project is not None and can_see(user, project) else None
+
+
+def budgets_visible(user):
+    """Projects whose budget this person may see (can_see_budget, as a queryset)."""
+    projects = visible(user)
+    if is_administrator(user) or is_finance(user):
+        return projects
+    return projects.filter(Q(lead=user) | Q(members__user=user))
+
+
+def audit_shown(user):
+    """A Q for change log entries: those about projects, only where this person may see the project (its budget lines,
+    only where they may see the budget). Entries about a record since deleted are matched by the project named when
+    it was created; where that is not known they are left out."""
+    from django.contrib.contenttypes.models import ContentType
+    from django.db.models import CharField
+    from django.db.models.functions import Cast
+
+    from apps.core.audit import registered_models
+    from apps.core.models import AuditEntry
+
+    from .models import BudgetLine, BudgetYear, Project, ProjectType
+
+    def ids(qs):
+        return qs.annotate(_id=Cast("pk", CharField())).values("_id")
+
+    seen, budgets = visible(user), budgets_visible(user)
+    q = ~Q(content_type__app_label="projects")
+    for model in registered_models("projects"):
+        kind = ContentType.objects.get_for_model(model)
+        if model is ProjectType:
+            q |= Q(content_type=kind)
+        elif model is Project:
+            q |= Q(content_type=kind, object_id__in=ids(seen))
+        elif model is BudgetYear:
+            q |= Q(content_type=kind, object_id__in=ids(BudgetYear.objects.filter(line__project__in=budgets)))
+        else:
+            allowed = budgets if model is BudgetLine else seen
+            made = AuditEntry.objects.filter(
+                content_type=kind, action=AuditEntry.Action.CREATE,
+                changes__project__1__in=[str(pk) for pk in allowed.values_list("pk", flat=True)])
+            live = model._default_manager
+            q |= Q(content_type=kind) & (
+                Q(object_id__in=ids(live.filter(project__in=allowed)))
+                | (Q(object_id__in=made.values("object_id")) & ~Q(object_id__in=ids(live.all()))))
+    return q

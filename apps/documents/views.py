@@ -24,6 +24,14 @@ def _can_create(user):
     return role_of(user) in ("Administrators", "Surveyors", "Contributors")
 
 
+def _need_valuations(user):
+    """Letters about a valuation state its figures, so they need the valuation module."""
+    from apps.core.access import can_use
+
+    if not can_use(user, "valuations"):
+        raise PermissionDenied
+
+
 @login_required
 def library(request):
     templates = DocumentTemplate.objects.filter(active=True)
@@ -50,6 +58,7 @@ def _source(request, template):
     if get.get("valuation"):
         from apps.valuations.models import Valuation
 
+        _need_valuations(request.user)
         found["valuation"] = get_object_or_404(Valuation, pk=get["valuation"])
     return found
 
@@ -133,6 +142,7 @@ def _choose(request, template):
     elif template.source == "valuation":
         from apps.valuations.models import Valuation
 
+        _need_valuations(request.user)
         qs = Valuation.objects.exclude(status="accepted").select_related("property")
         options = [("valuation", v.pk, str(v)) for v in qs[:50]]
     else:

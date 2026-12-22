@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Apply PHAEMA's roles inside 'Manage data' (the Django admin)."""
+from apps.core.access import opens_app
 from apps.core.roles import can_edit, is_administrator
 
 
@@ -37,3 +38,47 @@ class AdministratorOnlyEditingMixin:
         if not is_administrator(request.user):
             cl.list_editable = ()
         return cl
+
+
+class ModuleAdminMixin:
+    """For every page of an optional module in Manage data: the person must be able to open the whole module, as for
+    the module's own pages. The role alone is not enough. Put this first in the class's bases."""
+
+    def _opens(self, request):
+        return opens_app(request.user, self.opts.app_label)
+
+    def has_module_permission(self, request):
+        return self._opens(request) and super().has_module_permission(request)
+
+    def has_view_permission(self, request, obj=None):
+        return self._opens(request) and super().has_view_permission(request, obj)
+
+    def has_add_permission(self, request, *args):
+        return self._opens(request) and super().has_add_permission(request, *args)
+
+    def has_change_permission(self, request, obj=None):
+        return self._opens(request) and super().has_change_permission(request, obj)
+
+    def has_delete_permission(self, request, obj=None):
+        return self._opens(request) and super().has_delete_permission(request, obj)
+
+
+class ProjectFieldMixin:
+    """For records that can belong to a project: only projects the person may see are offered, and a confidential
+    project already on the record is left off the page (and kept when the record is saved)."""
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name == "project":
+            from apps.projects.rules import visible
+
+            kwargs["queryset"] = visible(request.user)
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+    def get_fieldsets(self, request, obj=None):
+        from apps.projects.rules import can_see
+
+        sets = super().get_fieldsets(request, obj)
+        if obj is None or obj.project_id is None or can_see(request.user, obj.project):
+            return sets
+        return [(name, {**options, "fields": [f for f in options["fields"] if f != "project"]})
+                for name, options in sets]

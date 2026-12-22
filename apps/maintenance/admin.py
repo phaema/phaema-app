@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from django.contrib import admin
 
-from apps.core.admin_roles import RoleAdminMixin
+from apps.core.admin_roles import ModuleAdminMixin, ProjectFieldMixin, RoleAdminMixin
 
 from .models import Component, Contract, Contractor, Job, PlannedTask
 
 
 @admin.register(Contractor)
-class ContractorAdmin(RoleAdminMixin, admin.ModelAdmin):
+class ContractorAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("name", "trades", "approved", "insurance_expires", "active")
     list_filter = ("approved", "active")
     search_fields = ("name", "trades", "company_number")
@@ -24,14 +24,14 @@ class ContractorAdmin(RoleAdminMixin, admin.ModelAdmin):
 
 
 @admin.register(Contract)
-class ContractAdmin(RoleAdminMixin, admin.ModelAdmin):
+class ContractAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("title", "contractor", "starts", "ends", "annual_value", "retender_due")
     search_fields = ("title", "reference", "contractor__name")
     autocomplete_fields = ("contractor", "properties")
 
 
 @admin.register(Component)
-class ComponentAdmin(RoleAdminMixin, admin.ModelAdmin):
+class ComponentAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("name", "property", "category", "condition", "replace_year", "replacement_cost")
     list_filter = ("category", "condition", "capital")
     search_fields = ("name", "property__reference", "property__name", "uniclass")
@@ -49,7 +49,7 @@ class ComponentAdmin(RoleAdminMixin, admin.ModelAdmin):
 
 
 @admin.register(PlannedTask)
-class PlannedTaskAdmin(RoleAdminMixin, admin.ModelAdmin):
+class PlannedTaskAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("title", "property", "frequency_months", "statutory", "next_due", "contractor", "active")
     list_filter = ("statutory", "category", "active")
     search_fields = ("title", "property__reference", "property__name")
@@ -60,7 +60,7 @@ class PlannedTaskAdmin(RoleAdminMixin, admin.ModelAdmin):
 
 
 @admin.register(Job)
-class JobAdmin(RoleAdminMixin, admin.ModelAdmin):
+class JobAdmin(ModuleAdminMixin, ProjectFieldMixin, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("__str__", "property", "priority", "status", "contractor", "target_date")
     list_filter = ("status", "priority", "responsibility")
     search_fields = ("title", "number", "property__reference", "contractor__name")

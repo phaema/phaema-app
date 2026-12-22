@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from django.contrib import admin
 
-from apps.core.admin_roles import RoleAdminMixin
+from apps.core.admin_roles import ModuleAdminMixin, RoleAdminMixin
 
 from .models import (
     BUILDING_TYPES,
@@ -56,7 +56,7 @@ def _back_to_building(obj):
 
 
 @admin.register(Occupier)
-class OccupierAdmin(admin.ModelAdmin):
+class OccupierAdmin(ModuleAdminMixin, admin.ModelAdmin):
     list_display = ("name", "level", "parent", "external_kind", "cost_centre", "head_of_service", "liaison_shown",
                     "active")
     list_filter = ("level", "external_kind", "active")
@@ -86,7 +86,7 @@ class OccupierAdmin(admin.ModelAdmin):
 
 
 @admin.register(Space)
-class SpaceAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+class SpaceAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("name", "building", "kind", "floor", "use", "area_sqm", "capacity")
     list_filter = ("kind", "use")
     search_fields = ("name", "building__reference", "building__name")
@@ -101,7 +101,7 @@ class SpaceAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
 
 
 @admin.register(Occupation)
-class OccupationAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+class OccupationAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("occupier", "building", "space", "share", "basis", "starts", "ends")
     list_filter = ("basis", "occupier")
     search_fields = ("occupier__name", "building__reference", "building__name", "space__name")
@@ -121,7 +121,7 @@ class OccupationAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
 
 
 @admin.register(Headcount)
-class HeadcountAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+class HeadcountAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("occupier", "building", "counted_on", "people", "fte", "source", "entered_by", "checked")
     list_filter = ("occupier", "from_department")
     autocomplete_fields = ("building",)
@@ -142,7 +142,7 @@ class HeadcountAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
 
 
 @admin.register(UseMeasure)
-class UseMeasureAdmin(admin.ModelAdmin):
+class UseMeasureAdmin(ModuleAdminMixin, admin.ModelAdmin):
     list_display = ("name", "unit", "order", "active")
     list_editable = ("order", "active")
 
@@ -153,7 +153,7 @@ class UseMeasureAdmin(admin.ModelAdmin):
 
 
 @admin.register(UseFigure)
-class UseFigureAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+class UseFigureAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("building", "measure", "period_start", "period_end", "value", "available", "source",
                     "entered_by", "checked")
     list_filter = ("measure", "from_department")
@@ -266,7 +266,7 @@ class CostSharingAdmin(_CostsOnly, _BuildingChoices, admin.ModelAdmin):
 
 
 @admin.register(OccupancyCount)
-class OccupancyCountAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+class OccupancyCountAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
     list_display = ("building", "space", "occupier", "counted_at", "present", "places", "from_department")
     list_filter = ("from_department", "occupier")
     autocomplete_fields = ("building",)
@@ -276,7 +276,7 @@ class OccupancyCountAdmin(_BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
 
 
 @admin.register(YearlyConfirmation)
-class YearlyConfirmationAdmin(admin.ModelAdmin):
+class YearlyConfirmationAdmin(ModuleAdminMixin, admin.ModelAdmin):
     """Answers from departments: read here, dealt with from the confirmation page (not changed in Manage data)."""
     list_display = ("occupier", "building", "year_starting", "answer", "confirmed_on", "dealt_with_on")
     list_filter = ("year_starting", "answer")

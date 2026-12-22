@@ -50,7 +50,9 @@ under **Manage data**, **Access areas**. When access areas arrived, everyone was
 disappeared; narrow each person's access from there.
 
 If someone opens a module their areas do not include, even by typing its address, PHAEMA refuses and tells them to
-ask an administrator. Menus, dashboards, reports and the change log only show what they can open.
+ask an administrator. Menus, dashboards, reports, the change log and
+**Manage data** only show what they can open. In Manage data and the change log, that means people who can open the
+whole module, not only their own patch.
 
 **Their own patch.** People in the Estates area see rent, arrears and service charges for:
 

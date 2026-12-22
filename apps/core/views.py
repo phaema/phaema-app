@@ -214,21 +214,27 @@ def change_detail(request, pk):
             try:
                 field = model._meta.get_field(name)
                 label = str(field.verbose_name)
-                before_txt, after_txt = _display(field, before), _display(field, after)
+                before_txt, after_txt = _display(field, before, request.user), _display(field, after, request.user)
             except Exception:  # noqa: S110 - field removed since the change was made: show the raw name
                 pass
         rows.append((label, before_txt, after_txt))
     return render(request, "core/change_detail.html", {"entry": entry, "rows": rows, "target_url": _target(entry)})
 
 
-def _display(field, value):
+def _display(field, value, user):
     if value in (None, ""):
         return ""
     if field.choices:
         return dict((str(k), v) for k, v in field.flatchoices).get(str(value), value)
     if field.is_relation and field.related_model is not None:
         try:
-            return str(field.related_model.objects.get(pk=value))
+            related = field.related_model.objects.get(pk=value)
+            if field.related_model._meta.label == "projects.Project":
+                from apps.projects.rules import can_see
+
+                if not can_see(user, related):
+                    return _("A confidential project")
+            return str(related)
         except Exception:
             return f"{value} (no longer exists)"
     if field.get_internal_type() == "BooleanField":

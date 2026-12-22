@@ -84,6 +84,11 @@ def is_registered(model):
     return model in _REGISTERED
 
 
+def registered_models(app_label):
+    """The models of one app whose changes are logged."""
+    return [model for model in _REGISTERED if model._meta.app_label == app_label]
+
+
 def audited_update(queryset, **changes):
     """QuerySet.update() that also writes a change log entry for each record whose values change."""
     from django.db import transaction

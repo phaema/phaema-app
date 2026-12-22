@@ -233,7 +233,18 @@ def can_see_rent(user, lease):
 # ------------------------------------------------------------------ the change log and reports
 
 APP_MODULES = {"ledger": "ledger", "servicecharges": "servicecharges", "maintenance": "maintenance",
-               "compliance": "compliance", "valuations": "valuations", "energy": "energy"}
+               "compliance": "compliance", "valuations": "valuations", "space": "space", "energy": "energy"}
+SPACE_COST_MODELS = ("costline", "buildingcost", "costsharing", "fixedshare")
+
+
+def opens_app(user, app_label):
+    """Whether this person may see an optional module's records outside its own pages (Manage data, the change log,
+    reports), which show the whole module rather than a patch. Administrators may even when the module is switched
+    off, so they can set it up first. Apps that belong to no optional module are open to every role."""
+    module = APP_MODULES.get(app_label)
+    if module is None or role_of(user) == ADMINISTRATORS:
+        return True
+    return scope(user, module) == "full"
 
 
 def hidden_apps(user):
@@ -242,6 +253,20 @@ def hidden_apps(user):
 
 
 def audit_visible(user, qs):
-    """Change log entries this person may see: none about records in modules they cannot open in full."""
+    """Change log entries this person may see. Left out: records in modules they cannot open in full, confidential
+    projects (and budgets they may not see) and everything recorded under them, confidential case notes, and what
+    tenants send through the portal unless they are the staff who answer it."""
     hidden = hidden_apps(user)
-    return qs.exclude(content_type__app_label__in=hidden) if hidden else qs
+    if hidden:
+        qs = qs.exclude(content_type__app_label__in=hidden)
+    if "space" not in hidden and scope(user, "spacecosts") != "full":
+        qs = qs.exclude(content_type__app_label="space", content_type__model__in=SPACE_COST_MODELS)
+    role = role_of(user)
+    if role == ADMINISTRATORS:
+        return qs
+    if role != SURVEYORS:
+        qs = qs.exclude(content_type__app_label="portal")
+    from apps.cases.workflow import audit_hidden_notes
+    from apps.projects.rules import audit_shown
+
+    return qs.filter(audit_shown(user)).exclude(audit_hidden_notes(user))
