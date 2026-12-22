@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from django import forms
 from django.contrib import admin
 
 from apps.core.admin_roles import ModuleAdminMixin, ProjectFieldMixin, RoleAdminMixin
 
 from .models import Component, Contract, Contractor, Job, PlannedTask
+from .responsibility import covers
 
 
 @admin.register(Contractor)
@@ -59,8 +61,19 @@ class PlannedTaskAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
         return obj.get_absolute_url()
 
 
+class JobForm(forms.ModelForm):
+    def clean(self):
+        data = super().clean()
+        lease, prop = data.get("lease"), data.get("property")
+        if lease and prop and {"lease", "property"} & set(self.changed_data) and not covers(lease, prop):
+            self.add_error("lease", "This agreement does not cover the job's property. A repair can be charged only to "
+                                    "a tenant of the property, the building it is in, or part of it.")
+        return data
+
+
 @admin.register(Job)
 class JobAdmin(ModuleAdminMixin, ProjectFieldMixin, RoleAdminMixin, admin.ModelAdmin):
+    form = JobForm
     list_display = ("__str__", "property", "priority", "status", "contractor", "target_date")
     list_filter = ("status", "priority", "responsibility")
     search_fields = ("title", "number", "property__reference", "contractor__name")

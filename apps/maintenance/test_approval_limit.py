@@ -134,3 +134,86 @@ def test_a_recharge_is_raised_inside_a_transaction(monkeypatch, setup):  # noqa:
     workflow.complete(job, date(2026, 11, 3), Decimal("500"))
     assert workflow.raise_recharge(job) and seen == [depth + 1]
     assert workflow.raise_recharge(Job.objects.get(pk=job.pk)) is None
+
+
+def test_reopening_does_not_skip_the_limit_or_the_works_order(client, setup, head):  # noqa: F811
+    from apps.maintenance.models import Contractor
+
+    surveyor, other = setup["surveyor"], Contractor.objects.create(name="Other firm")
+
+    def cancelled():
+        job = _job(setup, estimate=Decimal("100"))
+        _post(client, surveyor, job, action="issue_order")
+        _post(client, surveyor, job, action="cancel")
+        return job
+
+    job = cancelled()
+    _post(client, surveyor, job, action="reopen")
+    assert job.status == "ordered"  # the same order
+    job = cancelled()
+    _post(client, surveyor, job, action="order_details", contractor=other.pk, estimate="100")
+    _post(client, surveyor, job, action="reopen")
+    assert job.status == "reported" and job.ordered_on is None  # another firm needs its own order
+    job = cancelled()
+    _post(client, surveyor, job, action="order_details", contractor=setup["contractor"].pk, estimate="90000")
+    _post(client, surveyor, job, action="reopen")
+    assert job.status == "reported"
+    _post(client, surveyor, job, action="issue_order")
+    assert job.status == "reported"  # needs approval
+
+
+def test_a_completed_job_is_closed_not_cancelled_and_reopens_as_completed(client, setup, head):  # noqa: F811
+    job = _job(setup, estimate=Decimal("100"))
+    _post(client, setup["surveyor"], job, action="complete", cost="90")
+    _post(client, setup["surveyor"], job, action="cancel")
+    assert job.status == "completed"
+    _post(client, setup["surveyor"], job, action="close")
+    _post(client, setup["surveyor"], job, action="complete", cost="90000")
+    assert job.status == "closed" and job.actual_cost == Decimal("90")
+    _post(client, setup["surveyor"], job, action="reopen")
+    assert job.status == "completed"
+
+
+def test_a_recharge_needs_the_cost_approved_and_the_right_tenant(client, setup, head):  # noqa: F811
+    from apps.core.models import ModuleSettings
+    from apps.leases.models import Lease
+    from apps.ledger.models import Charge
+    from apps.properties.models import Property
+
+    ModuleSettings.objects.update(rent_ledger_enabled=True)
+    surveyor = setup["surveyor"]
+    job = _job(setup, lease=setup["lease"], responsibility="recharge")
+    _post(client, surveyor, job, action="complete", cost="90000")
+    page = client.get(job.get_absolute_url()).content.decode()
+    assert "Recharge the cost to" not in page and "before it can be recharged" in page
+    _post(client, surveyor, job, action="recharge")
+    assert not Charge.objects.exists()
+    _post(client, surveyor, job, action="request_approval")
+    _post(client, head, job, action="approve")
+    elsewhere = Property.objects.create(reference="Z9", name="Elsewhere", property_type="building")
+    stranger = Lease.objects.create(reference="L-Z9", agreement_type="lease", counterparty=setup["lease"].counterparty,
+                                    direction="out", term_start=date(2024, 1, 1))
+    stranger.properties.add(elsewhere)
+    Job.objects.filter(pk=job.pk).update(lease=stranger)
+    _post(client, surveyor, job, action="recharge")
+    assert not Charge.objects.exists()
+    Job.objects.filter(pk=job.pk).update(lease=setup["lease"])
+    _post(client, surveyor, job, action="recharge")
+    assert Charge.objects.get().lease == setup["lease"]
+
+
+def test_manage_data_refuses_an_agreement_for_another_property(client, setup):  # noqa: F811
+    from apps.maintenance.admin import JobForm
+    from apps.properties.models import Property
+
+    job = _job(setup)
+    client.force_login(setup["surveyor"])
+    form = client.get(f"/admin/maintenance/job/{job.pk}/change/").context["adminform"].form
+    assert isinstance(form, JobForm)
+    elsewhere = Property.objects.create(reference="Z9", name="Elsewhere", property_type="building")
+    for prop, fine in ((setup["building"], True), (elsewhere, False)):
+        data = {k: ("" if v is None else v) for k, v in form.initial.items()} | {"lease": setup["lease"].pk,
+                                                                                "property": prop.pk}
+        bound = type(form)(data, instance=Job.objects.get(pk=job.pk))
+        bound.is_valid()
+        assert ("lease" not in bound.errors) == fine

@@ -11,6 +11,13 @@ Run `python manage.py migrate` after every update; the installer's update script
 ## Unreleased
 
 ### Security
+- Works orders: reopening a cancelled job no longer skips the approval limit or passes the job to a new contractor
+  without a new works order. A closed job reopens as completed. A cost over the limit is approved before it is recharged
+  or added to a service charge.
+- A repair can be charged only to a tenant whose agreement covers the job's property, its building or part of it.
+- Parties: for a tenant with a live agreement, only a surveyor who manages one of their properties, or an administrator,
+  can change the email, phone and address.
+- Tenant portal accounts: surveyors can give Facilities only if they can open the modules it shows.
 - `./phaema.sh update` also fetches security updates for the parts under PHAEMA (Python, Django, the database, the web
   server). The new `./phaema.sh refresh` fetches them without a new release, after a backup, and goes back if PHAEMA does
   not start. The server installer runs it on the first Sunday of each month. On a server installed earlier, run the

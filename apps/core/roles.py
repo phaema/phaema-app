@@ -128,6 +128,21 @@ def manages(user, prop):
     return prop is not None and prop.managing_surveyor_id == user.pk
 
 
+CONTACT_FIELDS = ("email", "phone", "address")
+
+
+def can_edit_contact(user, party):
+    """Can this user change where a party's letters, emails and rent demands go? Any surveyor can for most parties,
+    but for a tenant with a live agreement only a surveyor who manages one of their properties, or an administrator."""
+    if not can_edit(user, party) or is_administrator(user) or party.pk is None:
+        return can_edit(user, party)
+    from apps.leases.models import Lease
+
+    live = Lease.objects.filter(counterparty=party, direction=Lease.Direction.OUT,
+                                status__in=(Lease.Status.CURRENT, Lease.Status.HOLDING_OVER))
+    return not live.exists() or live.filter(properties__managing_surveyor=user).exists()
+
+
 def can_edit(user, obj):
     """Can this user change this particular record?"""
     role = role_of(user)
@@ -147,7 +162,7 @@ def can_edit(user, obj):
     if isinstance(obj, (BreakOption, LeaseOption, LeaseDocument, LeaseEvent, RentScheduleEntry)):
         return can_edit(user, obj.lease)
     if isinstance(obj, Party):
-        return True  # contact details are shared; changes are in the audit trail
+        return True  # shared; changes are in the audit trail. See can_edit_contact for the email, phone and address
     from apps.maintenance.models import Component, Job, JobDocument, PlannedTask
 
     if isinstance(obj, (Component, PlannedTask)):

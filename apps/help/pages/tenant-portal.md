@@ -28,9 +28,10 @@ choose **Add**, pick the tenant, and enter the person's name and their own email
   the tenant provides. It also shows key dates and shared documents.
 
 Surveyors can add accounts for tenants of properties they manage; administrators for any tenant. You can tick
-**Finance** only if you can see that tenant's rent account yourself. Otherwise leave it unticked, or ask an
-administrator. If an account already has Finance and you cannot see the rent, you can stop it but not change its
-email address.
+**Finance** only if you can see that tenant's rent account yourself, and **Facilities** only if you can open the modules
+it shows: service charges, compliance and maintenance, where your council uses them. Otherwise leave them unticked, or
+ask an administrator. If an account already has one that you cannot see yourself, you can stop the account but not change
+its email address.
 
 PHAEMA emails an invitation when you save. To send it again, tick the account and choose **Send the invitation
 email again**. To stop someone signing in, untick **Active**: they are signed out at their next click. Accounts are

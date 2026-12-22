@@ -66,6 +66,8 @@ def contractor_changed(job):
     one, the order must be approved again where it needs approval, and a new works order must be issued before the
     new firm sees the job."""
     job.approval_status, job.approved_amount = "", None
+    if job.status == Job.Status.CANCELLED:
+        job.ordered_on = None  # reopening it starts again from "reported"
     if job.is_open:
         job.contractor_response, job.contractor_response_at, job.attend_on = "", None, None
         if job.status == Job.Status.ORDERED:
@@ -148,6 +150,19 @@ def complete(job, on, cost=None, notes="", invoice=""):
             task.record_done(on)
 
 
+def reopen(job):
+    """Undo closing or cancelling. A closed job goes back to "completed". A cancelled one goes back to "ordered" only
+    if its works order still stands: the same firm, and nothing waiting for approval."""
+    if job.status == Job.Status.CLOSED and job.completed_on:
+        job.status = Job.Status.COMPLETED
+    elif job.status in (Job.Status.CLOSED, Job.Status.CANCELLED):
+        if job.ordered_on and job.contractor_id and not needs_order_approval(job):
+            job.status = Job.Status.ORDERED
+        else:
+            job.status, job.ordered_on = Job.Status.REPORTED, None
+    job.save(update_fields=["status", "ordered_on", "updated_at"])
+
+
 # ------------------------------------------------------------------ who pays
 
 @transaction.atomic
@@ -159,7 +174,9 @@ def raise_recharge(job, issue_date=None):
     # Locked, so that two people pressing the button at once raise one charge.
     if Job.objects.select_for_update().values_list("recharge_id", flat=True).get(pk=job.pk):
         return None
-    if not job.lease_id or not job.actual_cost:
+    if not job.lease_id or not job.actual_cost or needs_order_approval(job):
+        return None
+    if not responsibility.covers(job.lease, job.property):
         return None
     issue_date = issue_date or date.today()
     rate = settings_row().vat_rate if job.lease.vat_chargeable else Decimal("0")
@@ -194,7 +211,7 @@ def add_to_service_charge(job, year, heading):
     if Job.objects.select_for_update().values_list("expenditure_id", flat=True).get(pk=job.pk):
         return None
     type(year).objects.select_for_update().get(pk=year.pk)
-    if not job.actual_cost or not service_charge_years(job).filter(pk=year.pk).exists():
+    if not job.actual_cost or needs_order_approval(job) or not service_charge_years(job).filter(pk=year.pk).exists():
         return None
     item = Expenditure.objects.create(
         year=year, heading=heading, spent_on=job.completed_on or date.today(),
