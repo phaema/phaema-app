@@ -178,6 +178,10 @@ order value, the details, the officer to contact and the **Before you visit** ha
   documents, and the job's owner is emailed. Check the work and the cost as for any completed job before closing
   it or raising a recharge.
 
+**Passing a job to another firm.** Choose the new contractor in the order details. The first firm loses sight of the
+job, and its answer is cleared. The new firm sees the job only once you issue a new works order, which needs approval
+again if it is over the limit. It never sees the first firm's notes, photos or documents.
+
 Everything a contractor sends appears on the job under **From the contractor**, and the change log names the person
 and the portal.
 

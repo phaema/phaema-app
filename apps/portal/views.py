@@ -17,6 +17,7 @@ from apps.core import notify
 from apps.core.audit import audited_update
 from apps.core.models import ModuleSettings
 from apps.core.throttle import client_ip
+from apps.leases.dealings import tenant_since
 from apps.leases.models import LeaseDocument
 
 from . import access
@@ -103,7 +104,7 @@ def home(request):
         from apps.ledger import billing
 
         for lease in leases:
-            acc = billing.account(lease)
+            acc = billing.tenant_account(lease)
             rows.append((lease, acc.balance, acc.overdue))
     else:
         rows = [(lease, None, None) for lease in leases]
@@ -116,12 +117,13 @@ def _lease(request, pk):
 
 def _plan_view(lease, today):
     """The tenant's payment plan, if one is in place or was broken recently: instalments and progress."""
-    from apps.ledger import creditcontrol
+    from apps.ledger import billing, creditcontrol
 
+    since = tenant_since(lease)
     plan = creditcontrol.active_plan(lease) or lease.payment_plans.filter(status="broken").order_by("-agreed_on").first()
-    if plan is None:
+    if plan is None or (since and plan.agreed_on < since):
         return None
-    state = creditcontrol.plan_state(plan, today)
+    state = creditcontrol.plan_state(plan, today, billing.tenant_account(lease, today))
     return {"plan": plan, "state": state, "instalments": list(plan.instalments.all()),
             "paid": max(plan.amount - state.remaining, 0)}
 
@@ -140,7 +142,9 @@ def _money_view(lease, settings, today):
     from apps.ledger import billing, creditcontrol
     from apps.ledger.emails import payment_url
 
-    acc = billing.account(lease, today)
+    acc = billing.tenant_account(lease, today)
+    since = tenant_since(lease)
+    plan = creditcontrol.active_plan(lease)
     demands = []
     for line in acc.lines:
         if line.kind == "charge" and line.outstanding > 0:
@@ -149,15 +153,17 @@ def _money_view(lease, settings, today):
                             "pay": payment_url(settings, c.reference, line.outstanding, lease.reference)})
     out = {"account": acc, "demands": demands, "aged": [(label, amount) for label, amount in acc.aged if amount],
            "lines": [_statement_line(line) for line in reversed(acc.lines)]}
-    if creditcontrol.active_plan(lease) is not None:
+    if plan is not None and not (since and plan.agreed_on < since):
         out["plan"] = True
-    elif acc.overdue > 0:
+    elif acc.overdue > 0 and acc.overdue == billing.account(lease, today).overdue:
+        # Not where a former tenant's debt is still on the account: the step then belongs to that debt.
         due = creditcontrol.due_actions(today, type(lease).objects.filter(pk=lease.pk))
         out["next_step"] = due[0].stage if due else None
     if lease.interest_basis and acc.overdue > 0:
         from apps.ledger import interest
 
-        result = interest.calculate(lease, today)
+        result = interest.calculate(lease, today, [x.obj for x in acc.lines if x.kind == "charge"],
+                                    [x.obj for x in acc.lines if x.kind == "receipt"])
         if result.ok and result.total > 0:
             out["interest"] = result
     if acc.balance > 0:
@@ -174,18 +180,19 @@ def agreement(request, pk):
     ctx = {"lease": lease, "today": today, "settings": settings_row,
            "key_dates": [d for d in lease.key_dates(today) if d[0] >= today],
            "documents": lease.documents.filter(shared_with_tenant=True),
-           "waiting_change": lease.contact_changes.filter(status=ContactChange.Status.WAITING).first()}
+           "waiting_change": lease.contact_changes.filter(status=ContactChange.Status.WAITING,
+                                                          account__party_id=account.party_id).first()}
     if account.finance and settings_row.rent_ledger_enabled:
         ctx.update(_money_view(lease, settings_row, today))
     from apps.cases import requests as asks
 
     ctx["insurance"] = {"who": lease.get_insurance_display(), "tenant": lease.insurance == lease.Insurance.TENANT,
-                        "certificate": lease.insurance_certificate()}
-    ctx["unread"] = lease.portal_messages.filter(direction="out", read_at__isnull=True).count()
+                        "certificate": _own_insurance(lease, account)}
+    ctx["unread"] = access.own(lease.portal_messages, account, lease).filter(direction="out", read_at__isnull=True).count()
     if account.finance:
         from apps.leases.models import deposit_account
 
-        rows, balance = deposit_account(lease)
+        rows, balance = deposit_account(lease, tenant_since(lease))
         if rows:
             ctx["deposit_rows"], ctx["deposit_balance"] = rows, balance
         if settings_row.rent_ledger_enabled:
@@ -196,15 +203,24 @@ def agreement(request, pk):
     if account.facilities and settings_row.service_charges_enabled:
         from apps.servicecharges.tenant import published_years
 
-        ctx["sc_years"] = published_years(lease)
+        ctx["sc_years"] = published_years(lease, tenant_since(lease))
     if account.facilities and settings_row.compliance_enabled:
         from apps.compliance.workflow import statuses
 
         ctx["certificates"] = statuses(_tenant_requirements(lease), today)
     if account.facilities and settings_row.maintenance_enabled:
         ctx["can_report"] = True
-        ctx["repairs"] = list(lease.repair_reports.select_related("job").order_by("-created_at")[:20])
+        ctx["repairs"] = list(access.own(lease.repair_reports, account, lease, "portal_account")
+                              .select_related("job").order_by("-created_at")[:20])
     return render(request, "portal/agreement.html", ctx)
+
+
+def _own_insurance(lease, account):
+    """The latest insurance certificate held, leaving out one from before the present tenant took the agreement."""
+    doc, since = lease.insurance_certificate(), tenant_since(lease)
+    if doc is None or since is None or (doc.portal_account and doc.portal_account.party_id == account.party_id):
+        return doc
+    return doc if doc.portal_account is None and doc.document_date and doc.document_date >= since else None
 
 
 def _repairs_on():
@@ -277,7 +293,7 @@ def _facilities(request, flag):
 def _member_year(lease, year_pk):
     from apps.servicecharges.tenant import published_years
 
-    found = next(((m, y, b, st) for m, y, b, st in published_years(lease) if y.pk == year_pk), None)
+    found = next(((m, y, b, st) for m, y, b, st in published_years(lease, tenant_since(lease)) if y.pk == year_pk), None)
     if found is None:
         raise Http404
     return found
@@ -417,8 +433,9 @@ def messages_page(request, pk):
     if request.method == "POST" and form.is_valid():
         messaging.from_tenant(lease, account, form.cleaned_data["text"], form.cleaned_data["case"])
         return redirect(f"{reverse('portal:messages', args=[lease.pk])}#latest")
-    thread = list(lease.portal_messages.select_related("case", "author", "account"))
-    audited_update(lease.portal_messages.filter(direction=PortalMessage.Direction.TO_TENANT, read_at__isnull=True),
+    mine = access.own(lease.portal_messages, account, lease)
+    thread = list(mine.select_related("case", "author", "account"))
+    audited_update(mine.filter(direction=PortalMessage.Direction.TO_TENANT, read_at__isnull=True),
                    read_at=timezone.now())
     return render(request, "portal/messages.html", {"lease": lease, "thread": thread, "form": form})
 

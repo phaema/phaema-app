@@ -252,7 +252,10 @@ def _do(request, job, action):
         estimate = _money(post.get("estimate", ""))
         if estimate != job.estimate and job.approval_status == "approved":
             job.approval_status = ""  # a changed estimate needs approving again
+        previous = job.contractor
         job.contractor, job.estimate = contractor, estimate
+        if previous is not None and contractor != previous:
+            workflow.contractor_changed(job)
         job.po_number = post.get("po_number", "").strip()[:40]
         job.save()
         if contractor and not contractor.insurance_ok():

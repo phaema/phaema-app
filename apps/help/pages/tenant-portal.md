@@ -63,6 +63,25 @@ For each agreement the council lets to them:
 Agreements stay visible for 12 months after they end, so deposit and dilapidations can be settled. Agreements still
 at heads of terms are never shown.
 
+## When an agreement is assigned
+
+Record the change under **Dealings** on the agreement (see [agreements](leases.md)). From then on the new tenant's
+portal shows only their own time: nothing from before the assignment, including messages, requests, repair reports,
+rent charges, payments, the rent deposit and any balance the former tenant left. The former tenant's access to the
+agreement stops. Staff still see everything.
+
+- **Documents** stop being shared, including the lease itself. Choose **Share with tenant** again for any the new
+  tenant should have.
+- **The billing contact** is cleared, so demands go to the new tenant's main contact until you record another.
+- **If the new tenant takes on a balance**, credit the old charge and add a new one dated from the assignment.
+- **Rent charged from the assignment date** is the new tenant's. A payment from that date counts as theirs unless it
+  quotes an earlier charge, so if the former tenant pays late, make sure the payment quotes the charge it is for.
+- **Service charge** years still running on the assignment date stay visible, because the new tenant pays the
+  year-end balance.
+
+If you change the tenant by editing the agreement instead, messages, requests, reports and documents are kept apart
+in the same way, but the rent account is not. Use that only to correct a mistake.
+
 ## Messages
 
 Tenants can send the estates team a message about an agreement, or about one of their requests, from **Messages

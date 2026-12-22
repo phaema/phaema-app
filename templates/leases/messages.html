@@ -7,6 +7,7 @@
 <span class="govuk-caption-l">{{ object.reference }} {{ object.counterparty.name }}</span>
 <h1 class="govuk-heading-l">{% translate "Messages with the tenant" %}</h1>
 <p class="govuk-body">{% translate "From the tenant portal. Answered by:" %} {% for u in answerers %}{{ u.get_full_name|default:u.username }}{% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}. {% translate "The tenant is emailed that there is a reply; the text stays in PHAEMA." %}</p>
+{% if tenant_from %}<div class="govuk-inset-text">{% blocktranslate with name=object.counterparty.name on=tenant_from|date:"j F Y" %}{{ name }} became the tenant in PHAEMA on {{ on }}. They cannot see earlier messages from staff, or anything a former tenant sent.{% endblocktranslate %}</div>{% endif %}
 {% include "portal/_thread.html" %}
 <form method="post" novalidate>{% csrf_token %}
   {% if cases %}<div class="govuk-form-group"><label class="govuk-label" for="case">{% translate "About" %}</label><select class="govuk-select" id="case" name="case"><option value="">{% translate "The agreement" %}</option>{% for c in cases %}<option value="{{ c.pk }}">{{ c.display_reference }} {{ c.case_type.name }}</option>{% endfor %}</select></div>{% endif %}

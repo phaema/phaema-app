@@ -1,14 +1,17 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Who is signed in to the tenant portal, and what they may see. Every portal view gets its agreements from
-`agreements_for`, so a tenant can never reach another tenant's records."""
+`agreements_for`, so a tenant can never reach another tenant's records. An agreement can change hands: after an
+assignment the new tenant sees nothing from the former tenant's time, so messages and repair reports go through
+`own`, requests through `cases.requests.tenant_cases` and money through `billing.tenant_account`."""
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from functools import wraps
 
 from django.conf import settings
 from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import redirect
+from django.utils import timezone
 
 from apps.core.middleware import set_api_user
 from apps.core.models import ModuleSettings
@@ -36,6 +39,33 @@ def agreements_for(account, today=None):
             .filter(Q(term_end__isnull=True) | Q(term_end__gte=cutoff) | Q(status__in=[Lease.Status.CURRENT,
                                                                                          Lease.Status.HOLDING_OVER]))
             .order_by("reference"))
+
+
+def sent_from(lease):
+    """When the present tenant became the tenant, or None if they always were: the moment the change was recorded,
+    so that anything written to the former tenant before it stays with them."""
+    from django.contrib.contenttypes.models import ContentType
+
+    from apps.core.models import AuditEntry
+    from apps.leases.dealings import tenant_since
+
+    entry = (AuditEntry.objects.filter(content_type=ContentType.objects.get_for_model(Lease), object_id=str(lease.pk),
+                                       action=AuditEntry.Action.UPDATE, changes__has_key="counterparty")
+             .order_by("-timestamp").first())
+    if entry is not None:
+        return entry.timestamp
+    since = tenant_since(lease)
+    return timezone.make_aware(datetime.combine(since, datetime.min.time())) if since else None
+
+
+def own(qs, account, lease, field="account"):
+    """Of records on an agreement (messages, repair reports), those this tenant may see: what its own people sent,
+    and what staff wrote since it became the tenant. Never what a former tenant sent."""
+    staff = Q(**{f"{field}__isnull": True})
+    start = sent_from(lease)
+    if start is not None:
+        staff &= Q(created_at__gte=start)
+    return qs.filter(staff | Q(**{f"{field}__party_id": account.party_id}))
 
 
 def may_sign_in(account):
