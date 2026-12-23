@@ -279,6 +279,25 @@ def _has_ledger():
     return (Exists(Charge.objects.filter(lease=OuterRef("pk"))) | Exists(Receipt.objects.filter(lease=OuterRef("pk"))))
 
 
+def _may_be_overdue(today, leases):
+    """Ids of the leases that could have overdue rent: where what was charged and is past due is more than everything
+    received. Payments go to the oldest debt first, so where receipts cover all of it nothing can be overdue. Credit
+    notes are left out, so this can include an account that turns out to owe nothing, but never misses one."""
+    charges, receipts = Charge.objects.filter(gross__gt=0, due_date__lt=today), Receipt.objects.all()
+    if leases is not None:
+        charges, receipts = charges.filter(lease__in=leases), receipts.filter(lease__in=leases)
+    received = dict(receipts.order_by().values_list("lease").annotate(t=Sum("amount")))
+    return [pk for pk, charged in charges.order_by().values_list("lease").annotate(t=Sum("gross"))
+            if charged > received.get(pk, 0)]
+
+
+def overdue_accounts(today=None, leases=None):
+    """The accounts with overdue rent, most first: balances and arrears only (see `light` below)."""
+    today = today or date.today()
+    maybe = Lease.objects.filter(pk__in=_may_be_overdue(today, leases))
+    return sorted((a for a in accounts(today, maybe, light=True) if a.overdue > 0), key=lambda a: -a.overdue)
+
+
 def accounts(today=None, leases=None, light=False):
     """Accounts for every lease with ledger activity, loaded efficiently. light=True gives balances and arrears
     only: each line's obj is then a plain copy of the charge or receipt with just the fields the sums use, which is
@@ -303,11 +322,12 @@ def accounts(today=None, leases=None, light=False):
     return [account(lease, today, lease.charges.all(), lease.receipts.all()) for lease in qs]
 
 
-def arrears_summary(today=None, leases=None):
-    """Totals across all accounts (or just these leases): overdue debt by age, and the number of leases in arrears."""
-    rows = [a for a in accounts(today, leases, light=True) if a.overdue > 0]
+def arrears_summary(today=None, leases=None, rows=None):
+    """Totals across all accounts (or just these leases): overdue debt by age, and the number of leases in arrears.
+    `rows` are the overdue accounts, if the caller already has them."""
+    rows = overdue_accounts(today, leases) if rows is None else rows
     bands = [(label, sum((dict(a.aged)[label] for a in rows), Decimal("0"))) for _l, label in AGE_BANDS]
-    return {"accounts": sorted(rows, key=lambda a: -a.overdue), "total": sum((a.overdue for a in rows), Decimal("0")),
+    return {"accounts": rows, "total": sum((a.overdue for a in rows), Decimal("0")),
             "bands": bands, "count": len(rows)}
 
 

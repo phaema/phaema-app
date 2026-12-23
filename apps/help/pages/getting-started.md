@@ -100,10 +100,10 @@ read, and ask for one to be read again, under **Administration**, **Scanned docu
 
 ## Making PHAEMA easier to read
 
-Under the menu there are three settings that PHAEMA remembers on your computer:
+Select **Text size, colours and style** under the menu. PHAEMA remembers three settings on your computer:
 
 ![The style, theme and text size settings under the menu](/static/help/settings-bar.jpg)
-*Style, theme and text size are under the menu.*
+*Style, theme and text size, opened from **Text size, colours and style**.*
 
 
 - **Theme**: Standard, Dark, High contrast (yellow on black), or Match my device, which follows your computer's

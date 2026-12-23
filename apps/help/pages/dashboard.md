@@ -6,7 +6,8 @@ summary: What the dashboard figures mean and where they come from.
 # The dashboard
 
 The dashboard is the first page you see after signing in. Everything on it is a link to the records behind it.
-It has two tabs: **My work** and **Whole estate**. Surveyors start on My work and everyone else on Whole estate.
+It has two tabs: **My work** and **Whole estate**. Surveyors and contributors start on My work, and everyone else on
+Whole estate.
 PHAEMA remembers the tab you last chose.
 
 ## My work
@@ -23,12 +24,16 @@ Your own work in one place:
   certificates, and audit queries to answer.
 - **Coming up in the next 90 days**: the same things falling due soon, plus certificates expiring and valuations
   assigned to you.
-- **Open cases** you own, with how each is doing against its target.
+- **Open cases** you own, with how each is doing against its target, and cases you are helping with.
 - **Properties managed**: the properties you are managing surveyor for, with their parts, live lettings and rent.
   A surveyor who manages an estate or building also manages everything within it.
 - **My projects**: projects you lead or are on the team of, with their phase and status. Your overdue
   project tasks and missed project milestones appear under Needs attention now. See [projects](projects.md).
 - **Compliance**, **rent arrears** and **open repairs** on your properties, when those modules are on.
+
+**Finance officers** who manage no properties see rent instead: what is overdue, the accounts to chase and the next step
+for each, charges to send to finance, when the next rent has to be raised, and service charge deadlines. This needs an
+access area that includes the whole rent ledger and finance actions.
 
 Supervisors can choose someone they supervise under **Show the work of**, for example to cover absence or for
 one-to-ones. Administrators can see anyone's.

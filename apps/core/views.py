@@ -46,6 +46,7 @@ def dashboard(request):
 
 def _my_work(request):
     from . import mywork
+    from .roles import SURVEYORS, role_of
 
     people = mywork.viewable(request.user)
     person = request.user
@@ -56,7 +57,9 @@ def _my_work(request):
             raise PermissionDenied
     context = mywork.build(person, viewer=request.user)
     context.update({"view": "mine", "people": people if len(people) > 1 else [], "person": person,
-                    "is_me": person == request.user})
+                    "is_me": person == request.user,
+                    # Tell a surveyor who has no properties yet why the page is empty; others are not expected to.
+                    "manages_expected": role_of(person) == SURVEYORS and "finance" not in context})
     return render(request, "core/my_work.html", context)
 
 
@@ -140,11 +143,7 @@ def _estate(request):
     if service:
         from apps.servicecharges.deadlines import upcoming
 
-        deadlines = upcoming()
-        if service == "patch":
-            mine = set(access.patch_leases(request.user).values_list("pk", flat=True))
-            deadlines = [d for d in deadlines if d.schedule.members.filter(lease_id__in=mine).exists()]
-        context["service_deadlines"] = deadlines
+        context["service_deadlines"] = upcoming(user=request.user)
     ledger = access.scope(request.user, "ledger", settings)
     if ledger:
         from apps.ledger import billing

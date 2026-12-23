@@ -92,6 +92,8 @@ def sign_out(request):
 def home(request):
     account = request.portal_account
     leases = list(access.agreements_for(account).prefetch_related("properties"))
+    if len(leases) == 1:  # nothing to choose, so go straight to it
+        return redirect("portal:agreement", leases[0].pk)
     rows = []
     if account.finance and ModuleSettings.load().rent_ledger_enabled:
         from apps.ledger import billing
@@ -171,6 +173,7 @@ def agreement(request, pk):
     settings_row = ModuleSettings.load()
     today = date.today()
     ctx = {"lease": lease, "today": today, "settings": settings_row,
+           "only_one": access.agreements_for(account).count() == 1,
            "key_dates": [d for d in lease.key_dates(today) if d[0] >= today],
            "documents": lease.documents.filter(shared_with_tenant=True),
            "waiting_change": lease.contact_changes.filter(status=ContactChange.Status.WAITING,

@@ -9,7 +9,7 @@ from collections import namedtuple
 from datetime import date
 from decimal import Decimal
 
-from django.db.models import Q
+from django.db.models import Prefetch, Q
 
 from apps.leases.models import Lease
 from apps.properties.models import Property
@@ -52,16 +52,25 @@ def _latest(code):
     """The latest certificate of a kind for each property, from one query."""
     latest = {}
     for cert in (Certificate.objects.filter(requirement__kind__code=code, requirement__active=True)
-                 .select_related("requirement").order_by("requirement__property_id", "-issued_on", "-pk")):
+                 .select_related("requirement__property").defer("requirement__property__boundary").order_by("requirement__property_id", "-issued_on", "-pk")):
         latest.setdefault(cert.requirement.property_id, cert)
     return latest
 
 
-def _nearest(prop, latest):
+def _parents():
+    """{property id: id of what it is part of}, from one query. Following each letting's parents one at a time took
+    twenty seconds on a county's estate."""
+    return dict(Property.objects.filter(parent__isnull=False).order_by().values_list("pk", "parent_id"))
+
+
+def _nearest(prop, latest, parents):
     """The property's own certificate, or else the nearest one above it (a unit's building)."""
-    for p in [prop, *reversed(prop.ancestors())]:
-        if p.pk in latest:
-            return p, latest[p.pk]
+    pk, seen = prop.pk, set()
+    while pk is not None and pk not in seen:  # stops even if bad data made a loop
+        if pk in latest:
+            return (prop if pk == prop.pk else latest[pk].requirement.property), latest[pk]
+        seen.add(pk)
+        pk = parents.get(pk)
     return None, None
 
 
@@ -74,12 +83,12 @@ def _in_scope(lease):
     return True
 
 
-def premises_status(prop, epcs, exemptions, today):
-    epc_property, cert = _nearest(prop, epcs)
+def premises_status(prop, epcs, exemptions, today, parents):
+    epc_property, cert = _nearest(prop, epcs, parents)
     subject = epc_property or prop
     area = _area(subject)
     exemption = None
-    _p, ex = _nearest(prop, exemptions)
+    _p, ex = _nearest(prop, exemptions, parents)
     if ex is not None and ex.expires_on and ex.expires_on >= today:
         exemption = ex
     if cert is None:
@@ -98,15 +107,16 @@ def lettings(today=None):
     """Every current lease the council grants of a building or unit, with the EPC standing of each part of the
     premises, worst first."""
     today = today or date.today()
-    epcs, exemptions = _latest("epc"), _latest(EXEMPTION_CODE)
+    epcs, exemptions, parents = _latest("epc"), _latest(EXEMPTION_CODE), _parents()
     rows = []
     leases = (Lease.objects.filter(direction=Lease.Direction.OUT, status__in=("current", "holding_over"),
                                    agreement_type__in=(Lease.AgreementType.LEASE, Lease.AgreementType.TENANCY_AT_WILL))
-              .select_related("counterparty").prefetch_related("properties").order_by("reference"))
+              .select_related("counterparty")
+              .prefetch_related(Prefetch("properties", Property.objects.defer("boundary"))).order_by("reference"))
     for lease in leases:
         if not _in_scope(lease):
             continue
-        parts = [premises_status(p, epcs, exemptions, today) for p in lease.properties.all()
+        parts = [premises_status(p, epcs, exemptions, today, parents) for p in lease.properties.all()
                  if p.property_type in BUILDINGS]
         if not parts:
             continue

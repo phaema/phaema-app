@@ -25,6 +25,11 @@ body, .phaema-header, .phaema-stat { font-family: arial, sans-serif; }
 .phaema-header__go:focus { color: #0b0c0c; background: #fd0; outline: none; }
 .phaema-header__find ~ .phaema-header__tools { margin-left: 0; }
 .phaema-found li { margin-bottom: 12px; }
+/* Tenant portal: what the tenant can do, first on the page and easy to tap. */
+.phaema-actions { margin-bottom: 30px; border-top: 1px solid #b1b4b6; }
+.phaema-actions ul { list-style: none; margin: 0; padding: 0; }
+.phaema-actions li { border-bottom: 1px solid #b1b4b6; font-family: arial, sans-serif; font-size: 1.1875rem; font-weight: 700; }
+.phaema-actions a { display: inline-block; padding: 12px 0; }
 /* Long lists you can type in (static/js/phaema.js, accessible-autocomplete). */
 .phaema-finder { max-width: 30em; }
 .phaema-finder .autocomplete__input, .phaema-finder .autocomplete__hint { background-color: transparent; color: inherit; border-color: var(--ph-input-border, #0b0c0c); }

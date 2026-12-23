@@ -70,6 +70,11 @@ Run `python manage.py migrate` after every update; the installer's update script
 - Surveyors get the energy module's permissions as soon as PHAEMA is installed or updated, not at the next start.
 
 ### Added
+- My work for finance officers: rent overdue, accounts to chase and the next step, charges to send to finance, when to raise
+  the next rent, and service charge deadlines. It also lists cases a person is helping with, and leaves out panels about
+  properties for people who manage none.
+- Tenant portal: a tenant with one agreement goes straight to it, and reporting a repair, messages and requests come first.
+- Text size, colours and style are behind one link under the menu.
 - **Search PHAEMA**, a box on every page: properties, leases, tenants, cases, repair jobs and projects by name, address,
   postcode, phone number or reference. It shows only what the person can open.
 - The lists' own searches find words in any order, references without their zeros and postcodes without their space.
@@ -121,6 +126,8 @@ Run `python manage.py migrate` after every update; the installer's update script
   file or estimate, so nothing is counted twice.
 
 ### Fixed
+- The whole-estate dashboard, rent arrears and credit control open much faster on a large estate.
+- Tenant portal: tables no longer make the page wider than a phone.
 - Forms: **Start a case**, **Report a repair**, new condition surveys, contractors' portal accounts and corrections after a
   site visit have full-size boxes again, and fit a phone. Boxes are tied to their hints and errors for screen readers.
 - Pages that are refused, missing or out of date, and faults in PHAEMA, now say what happened and what to do next. Faults

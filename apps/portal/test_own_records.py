@@ -83,14 +83,14 @@ def test_the_new_tenant_sees_nothing_from_before(world):
     lease = world["lease"]
     olive, url = _client(world["olive"]), f"/tenant/agreements/{lease.pk}/"
     before = olive.get(url).content.decode()
-    for text in ("The signed lease", "Olive&#x27;s leak", "Former quarter", "777", "Olive&#x27;s request"):
+    for text in ("The signed lease", "Olive&#x27;s leak", "Former quarter", "£777", "Olive&#x27;s request"):
         assert text in before, text
     _assign(world)
     _charge(lease, TODAY - timedelta(10), "300", "New quarter")
     nina = _client(world["nina"])
     page = nina.get(url).content.decode()
     assert "New quarter" in page and "£300" in page
-    for text in ("The signed lease", "Olive", "Former quarter", "777", "1,000", "1,300", "olive@old.example"):
+    for text in ("The signed lease", "Olive", "Former quarter", "£777", "1,000", "1,300", "olive@old.example"):
         assert text not in page, text
     assert "1,300" not in nina.get("/tenant/").content.decode()
     thread = nina.get(url + "messages/").content.decode()
