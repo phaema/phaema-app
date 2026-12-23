@@ -102,7 +102,7 @@
   <div class="govuk-checkboxes govuk-checkboxes--small govuk-!-margin-bottom-6">
     <div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="sort_descending" name="sort_descending" type="checkbox" value="1"{% if report.sort_descending %} checked{% endif %}><label class="govuk-label govuk-checkboxes__label" for="sort_descending">{% translate "Largest or latest first" %}</label></div>
     <div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="show_totals" name="show_totals" type="checkbox" value="1"{% if report.show_totals %} checked{% endif %}><label class="govuk-label govuk-checkboxes__label" for="show_totals">{% translate "Show totals for money and area columns" %}</label></div>
-    {% if not report.starter %}<div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="shared" name="shared" type="checkbox" value="1"{% if report.shared %} checked{% endif %}><label class="govuk-label govuk-checkboxes__label" for="shared">{% translate "Share this report with everyone" %}</label></div>{% endif %}
+    {% if can_share and not report.starter %}<div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="shared" name="shared" type="checkbox" value="1"{% if report.shared %} checked{% endif %}><label class="govuk-label govuk-checkboxes__label" for="shared">{% translate "Share this report with everyone" %}</label></div>{% endif %}
   </div>
   <div class="govuk-button-group">
     <button class="govuk-button" data-module="govuk-button">{% translate "Save and run" %}</button>

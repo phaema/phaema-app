@@ -35,7 +35,7 @@
 </div>{% endif %}
 
 <h2 class="govuk-heading-m">{% translate "Budget and spending" %}</h2>
-<p class="govuk-body-s">{% translate "Download:" %} <a class="govuk-link" href="?format=xlsx">Excel</a> · <a class="govuk-link" href="?format=csv">CSV</a> · <a class="govuk-link" href="{% url 'servicecharges:matrix' year.pk %}">{% translate "Apportionment matrix" %}</a></p>
+<p class="govuk-body-s">{% if can_download %}{% translate "Download:" %} <a class="govuk-link" href="?format=xlsx">Excel</a> · <a class="govuk-link" href="?format=csv">CSV</a> · {% endif %}<a class="govuk-link" href="{% url 'servicecharges:matrix' year.pk %}">{% translate "Apportionment matrix" %}</a></p>
 <table class="govuk-table">
   <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">{% translate "Heading" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Budget" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Actual" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Difference" %}</th></tr></thead>
   <tbody class="govuk-table__body">

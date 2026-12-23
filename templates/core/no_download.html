@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "You cannot download reports and lists" %}{% endblock %}
+{% block help_page %}users-and-roles#surveyor-levels{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-l">{% translate "You cannot download reports and lists" %}</h1>
+<p class="govuk-body">{% if level %}{% blocktranslate with name=level.name %}Your council does not let people at your level ({{ name }}) download records from PHAEMA. You can still see everything on screen.{% endblocktranslate %}{% else %}{% translate "Your council does not let contributors and viewers download records from PHAEMA. You can still see everything on screen." %}{% endif %}</p>
+<p class="govuk-body">{% translate "If you need the file for your work, ask your supervisor to send it, or ask a PHAEMA administrator." %}</p>
+<p class="govuk-body"><a class="govuk-link" href="{% url 'dashboard' %}">{% translate "Go to your dashboard" %}</a></p>
+{% endblock %}

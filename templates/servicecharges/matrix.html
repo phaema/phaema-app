@@ -6,7 +6,7 @@
 <h1 class="govuk-heading-l">{% translate "Apportionment matrix" %}</h1>
 <p class="govuk-body">{% if matrix.basis == "actual" %}{% translate "How each heading's actual cost is shared between the leases and the council." %}{% else %}{% translate "How each heading's budget is shared between the leases and the council. Actual costs replace the budget once spending is recorded." %}{% endif %}
   {% if year.apportionment %}<strong>{% translate "Fixed at reconciliation" %} {{ year.reconciled_on|date:"j M Y" }}.</strong>{% endif %}
-  {% translate "Download:" %} <a class="govuk-link" href="?format=xlsx">Excel</a> · <a class="govuk-link" href="?format=csv">CSV</a></p>
+  {% if can_download %}{% translate "Download:" %} <a class="govuk-link" href="?format=xlsx">Excel</a> · <a class="govuk-link" href="?format=csv">CSV</a>{% endif %}</p>
 <div class="phaema-table-scroll"><table class="govuk-table phaema-report">
   <thead class="govuk-table__head"><tr class="govuk-table__row">
     <th scope="col" class="govuk-table__header">{% translate "Lease" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Share" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Days" %}</th>

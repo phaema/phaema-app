@@ -10,6 +10,7 @@ API (properties, titles, leases, parties) is refused everywhere else.
 """
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
+from .levels import can_download
 from .models import ApiToken
 from .roles import can_edit, has_role, is_administrator
 
@@ -29,6 +30,9 @@ class PhaemaPermission(BasePermission):
                 self.message = "This API token is read only."
                 return False
         if request.method in SAFE_METHODS:
+            if token is None and not can_download(user):  # an administrator makes tokens, and chooses what for
+                self.message = "Your council does not let you take records out of PHAEMA."
+                return False
             return True
         if is_administrator(user):
             return True

@@ -13,7 +13,7 @@
   {% include "core/_place_filters.html" %}
   <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">{% translate "Show" %}</button>
 </form>
-<p class="govuk-body-s"><a class="govuk-link" href="?{{ query }}{% if query %}&amp;{% endif %}format=xlsx">{% translate "Download to Excel" %}</a></p>
+{% if can_download %}<p class="govuk-body-s"><a class="govuk-link" href="?{{ query }}{% if query %}&amp;{% endif %}format=xlsx">{% translate "Download to Excel" %}</a></p>{% endif %}
 <p class="govuk-body-l">{% blocktranslate with t=summary.total|floatformat:0|intcomma %}£{{ t }} of backlog maintenance{% endblocktranslate %}</p>
 <div class="govuk-grid-row">
 <div class="govuk-grid-column-one-half">

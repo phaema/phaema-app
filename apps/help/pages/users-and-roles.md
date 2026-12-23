@@ -11,7 +11,8 @@ Anyone with a role can see the core of PHAEMA: properties, leases, events, cases
 
 | | Administrator | Surveyor | Contributor | Viewer |
 |---|---|---|---|---|
-| See the core of PHAEMA, run reports, download | Yes | Yes | Yes | Yes |
+| See the core of PHAEMA, run reports | Yes | Yes | Yes | Yes |
+| Download reports and lists | Yes | Depends on [level](#surveyor-levels) | If the council allows it | If the council allows it |
 | Start cases and work on them | All | Their own, or on properties they manage | No | No |
 | Add notes, documents and emails to cases | All | As above | Cases they are added to | No |
 | See confidential case notes | Yes | Cases they own | No | No |
@@ -31,6 +32,31 @@ that property and the events on those agreements.
 cases. Add them to a case in its **People** section.
 
 Someone who can sign in but has no role sees a "no access" page until an administrator gives them one.
+
+## Surveyor levels
+
+Each surveyor is at one of three levels, for example junior, surveyor and senior. The council gives the levels its own
+names and decides what each can do. Levels never change which records a person sees, or which properties they can change.
+
+**To name the levels and set what they can do**, an administrator opens **Administration**, **Surveyor levels**. All three are
+on one page: change the names and ticks, then select **Save**. To begin with:
+
+| Level | Name | Download reports and lists | Share reports with everyone |
+|---|---|---|---|
+| First | Junior Surveyor | No | No |
+| Second | Surveyor | Yes | Yes |
+| Third | Senior Surveyor | Yes | Yes |
+
+**To set a person's level**, open their user record and choose it under **Staff details**. Everyone starts at the second.
+The person sees the name of their level beside their own name at the top of each page.
+
+- **Download reports and lists** covers Excel and CSV files of records, finance exports, and Word reports on the whole estate
+  such as the pipeline and the board report. Everything is still there on screen. A finance officer who sends exports to
+  finance needs a level with this ticked.
+- Letters, site visit sheets, a report on one property and documents stored in PHAEMA are always open: they are everyday
+  work.
+- Stopping downloads limits copying in bulk. It cannot stop someone copying or printing what is on their screen.
+- For contributors and viewers there is one setting, in **Module settings**, **Security**.
 
 ## Access areas
 

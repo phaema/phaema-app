@@ -6,7 +6,7 @@
 {% include "space/_nav.html" %}
 <p class="govuk-body">{% translate "What it costs each department and outside organisation to occupy the council's buildings. Each building's costs are shared by the method set for it; vacant space stays with the corporate landlord. These figures show the cost of occupation; they are not recharges." %}</p>
 {% include "space/_year.html" %}
-<p class="govuk-body-s"><a class="govuk-link" href="?year={{ year }}&amp;format=xlsx">{% translate "Download for finance (Excel)" %}</a>{% if is_admin %} · <a class="govuk-link" href="{% url 'admin:space_costline_changelist' %}">{% translate "Cost lines" %}</a>{% endif %}</p>
+<p class="govuk-body-s">{% if can_download %}<a class="govuk-link" href="?year={{ year }}&amp;format=xlsx">{% translate "Download for finance (Excel)" %}</a>{% endif %}{% if is_admin %} · <a class="govuk-link" href="{% url 'admin:space_costline_changelist' %}">{% translate "Cost lines" %}</a>{% endif %}</p>
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-one-third"><p class="govuk-body"><span class="govuk-heading-l govuk-!-margin-bottom-0">£{{ cash|floatformat:0|intcomma }}</span>{% translate "cash cost of the buildings" %}</p></div>
   {% if notional %}<div class="govuk-grid-column-one-third"><p class="govuk-body"><span class="govuk-heading-l govuk-!-margin-bottom-0">£{{ notional|floatformat:0|intcomma }}</span>{% translate "notional rent on freehold buildings" %}</p></div>{% endif %}

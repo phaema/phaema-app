@@ -72,10 +72,11 @@ class CoreConfig(AppConfig):
 
         # Access areas and cover go in the change log, so it is clear who could see what, and when.
         from . import audit
-        from .models import AccessArea, ApiToken, Cover
+        from .models import AccessArea, ApiToken, Cover, SurveyorLevel
 
         audit.register(Cover)
         audit.register(AccessArea)
+        audit.register(SurveyorLevel)
         audit.register(ApiToken)  # made, renamed and cancelled; the key's hash and last use are not logged
 
         def members_changed(sender, instance, action, reverse, pk_set, **kwargs):

@@ -27,6 +27,7 @@ SECTIONS = {
 ON_PAGE = {
     "auth.user": (PEOPLE, _("Add people, set their role, reset a password or two-step sign-in.")),
     "core.accessarea": (PEOPLE, _("Which modules each group of people can open.")),
+    "core.surveyorlevel": (PEOPLE, _("Name the three levels of surveyor, and choose who can download and share reports.")),
     "auth.group": (PEOPLE, _("PHAEMA's four roles, to read only.")),
     "connectors.ssogroupmapping": (PEOPLE, _("Give roles and access areas from the council's sign-in groups.")),
     "core.cover": (PEOPLE, _("Everyone covering for someone else, now and in the past.")),

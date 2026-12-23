@@ -12,6 +12,7 @@ from .models import (
     ModuleSettings,
     OutgoingEmail,
     SecurityEvent,
+    SurveyorLevel,
     TextCopy,
 )
 
@@ -59,7 +60,7 @@ class ModuleSettingsAdmin(admin.ModelAdmin):
         ("Estate strategy", {"fields": ["strategy_review_years"],
                              "description": "The lists of holding purpose sub-categories and asset strategies are "
                                             "in Administration."}),
-        ("Security", {"fields": ["two_step_required", "outside_access_months"]}),
+        ("Security", {"fields": ["two_step_required", "outside_access_months", "viewers_can_download"]}),
         ("Single sign-on", {"fields": ["sso_enabled", "sso_passwords", "sso_create_accounts"],
                             "description": "Sign in with Microsoft 365 or another sign-in service. See Help, "
                                            "Users and roles. Roles and access areas can follow the service's "
@@ -118,6 +119,38 @@ class AccessAreaForm(forms.ModelForm):
     class Meta:
         model = AccessArea
         fields = ["name", "code", "description", "modules", "own_patch_finance", "finance_actions", "members", "order"]
+
+
+@admin.register(SurveyorLevel)
+class SurveyorLevelAdmin(admin.ModelAdmin):
+    """All three on one page, changed in place. The council renames them; it does not add or remove any."""
+
+    list_display = ("position", "name", "can_download", "can_share_reports", "people")
+    list_editable = ("name", "can_download", "can_share_reports")
+    fields = ("name", "can_download", "can_share_reports")
+    actions = None
+
+    @admin.display(description="Level", ordering="order")
+    def position(self, obj):
+        return obj.get_code_display()
+
+    @admin.display(description="Surveyors at this level")
+    def people(self, obj):
+        from django.contrib.auth import get_user_model
+        from django.db.models import Q
+
+        from .roles import SURVEYORS
+
+        at = Q(staff_profile__level=obj.code)
+        if obj.code == SurveyorLevel.Code.STANDARD:
+            at |= Q(staff_profile__isnull=True)
+        return get_user_model().objects.filter(at, is_active=True, groups__name=SURVEYORS).distinct().count()
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(AccessArea)

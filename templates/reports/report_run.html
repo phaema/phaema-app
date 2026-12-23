@@ -14,8 +14,8 @@
 <p class="govuk-body">{% blocktranslate count n=count %}{{ n }} record{% plural %}{{ n }} records{% endblocktranslate %}
   {% if filter_summary %}<br><span class="govuk-body-s">{% translate "Filters:" %} {{ filter_summary|join:"; " }}</span>{% endif %}</p>
 <div class="govuk-button-group">
-  <a class="govuk-button" href="?format=xlsx" data-module="govuk-button">{% translate "Download Excel" %}</a>
-  <a class="govuk-button govuk-button--secondary" href="?format=csv" data-module="govuk-button">{% translate "Download CSV" %}</a>
+  {% if can_download %}<a class="govuk-button" href="?format=xlsx" data-module="govuk-button">{% translate "Download Excel" %}</a>
+  <a class="govuk-button govuk-button--secondary" href="?format=csv" data-module="govuk-button">{% translate "Download CSV" %}</a>{% endif %}
   {% if can_change %}<a class="govuk-link" href="{% url 'reports:edit' report.pk %}">{% translate "Change this report" %}</a>{% endif %}
   <form method="post" action="{% url 'reports:copy' report.pk %}" class="govuk-!-display-inline">{% csrf_token %}<button class="phaema-link-button govuk-body">{% translate "Copy to my reports" %}</button></form>
   {% if can_change and not report.starter %}<form method="post" action="{% url 'reports:delete' report.pk %}" class="govuk-!-display-inline">{% csrf_token %}<button class="phaema-link-button govuk-body">{% translate "Delete" %}</button></form>{% endif %}

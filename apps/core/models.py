@@ -80,6 +80,10 @@ class ModuleSettings(models.Model):
     vat_code_standard = models.CharField(_("VAT code: standard rated"), max_length=10, default="S")
     vat_code_exempt = models.CharField(_("VAT code: exempt"), max_length=10, default="E")
     service_charges_enabled = models.BooleanField(_("service charge ledger"), default=False)
+    viewers_can_download = models.BooleanField(
+        _("contributors and viewers can download reports and lists"), default=True,
+        help_text=_("Excel and CSV files of records. For surveyors, set this for each level under Administration, "
+                    "Surveyor levels."))
     maintenance_enabled = models.BooleanField(_("maintenance"), default=False)
     order_approval_limit = models.DecimalField(
         _("works orders needing approval (£, over)"), max_digits=10, decimal_places=2, default=5000,
@@ -346,10 +350,46 @@ class AuditEntry(models.Model):
         raise ValueError("Audit entries cannot be deleted.")
 
 
+class SurveyorLevel(models.Model):
+    """One of the three levels a surveyor can be at. The council names them and decides what each can do; there are
+    always three, made when PHAEMA is set up. See levels.py."""
+
+    class Code(models.TextChoices):
+        JUNIOR = "junior", _("First level")
+        STANDARD = "standard", _("Second level")
+        SENIOR = "senior", _("Third level")
+
+    ORDER = {"junior": 1, "standard": 2, "senior": 3}
+
+    code = models.CharField(_("position"), max_length=10, choices=Code.choices, unique=True, editable=False)
+    order = models.PositiveSmallIntegerField(default=0, editable=False)
+    name = models.CharField(_("name"), max_length=60, unique=True,
+                            help_text=_("What your council calls people at this level, for example Graduate Surveyor."))
+    can_download = models.BooleanField(
+        _("can download reports and lists"), default=True,
+        help_text=_("Excel and CSV files of records, and Word reports on the whole estate. Letters, visit sheets and "
+                    "stored documents are always open."))
+    can_share_reports = models.BooleanField(
+        _("can share reports with everyone"), default=True,
+        help_text=_("Without this, the reports they make are only for themselves."))
+
+    class Meta:
+        ordering = ["order"]
+        verbose_name = _("surveyor level")
+        verbose_name_plural = _("surveyor levels")
+
+    def __str__(self):
+        return self.name
+
+
 class StaffProfile(models.Model):
     """Extra details for a PHAEMA user: who supervises them and approves their work."""
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="staff_profile")
     job_title = models.CharField(_("job title"), max_length=100, blank=True)
+    level = models.CharField(
+        _("surveyor level"), max_length=10, choices=SurveyorLevel.Code.choices, default=SurveyorLevel.Code.STANDARD,
+        help_text=_("For surveyors only. An administrator sets what each level can do, and its name, under "
+                    "Administration, Surveyor levels."))
     is_external = models.BooleanField(
         _("outside user"), default=False,
         help_text=_("Tick for anyone who is not council staff, such as a consultant, contractor or tenant's "

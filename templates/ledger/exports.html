@@ -17,7 +17,7 @@
   {% for b in batches %}<tr class="govuk-table__row">
     <td class="govuk-table__cell">{{ b.pk }}</td><td class="govuk-table__cell">{{ b.created_at|date:"j M Y H:i" }}{% if b.created_by %}<br><span class="govuk-body-s">{{ b.created_by.get_full_name|default:b.created_by.username }}</span>{% endif %}</td>
     <td class="govuk-table__cell govuk-table__cell--numeric">{{ b.n }}</td><td class="govuk-table__cell govuk-table__cell--numeric">£{{ b.t|floatformat:2|intcomma }}</td>
-    <td class="govuk-table__cell"><a class="govuk-link" href="{% url 'ledger:export' b.pk %}">Excel</a> · <a class="govuk-link" href="{% url 'ledger:export' b.pk %}?format=csv">CSV</a></td>
+    <td class="govuk-table__cell">{% if can_download %}<a class="govuk-link" href="{% url 'ledger:export' b.pk %}">Excel</a> · <a class="govuk-link" href="{% url 'ledger:export' b.pk %}?format=csv">CSV</a>{% endif %}</td>
   </tr>{% empty %}<tr class="govuk-table__row"><td class="govuk-table__cell" colspan="5">{% translate "No exports yet." %}</td></tr>{% endfor %}
   </tbody>
 </table>

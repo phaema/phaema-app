@@ -10,6 +10,13 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### Added
+- Three levels of surveyor, for example junior, surveyor and senior. The council names them and decides, under
+  **Administration**, **Surveyor levels**, who can download reports and lists and who can share a report with everyone. Each
+  person's level is on their user record. When you update, every surveyor is at the second level, which can do what surveyors
+  could before, so nothing changes until you choose.
+- A setting for whether contributors and viewers can download reports and lists (**Module settings**, **Security**). On, as before.
+
 ### Changed
 - My work shows the finance officer's rent and service charge tasks only to people who are not in the Estates access area.
   Before, a head of estates or a new surveyor in both Estates and Finance, managing no properties, was shown them.
