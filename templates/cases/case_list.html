@@ -3,6 +3,7 @@
 {% block help_page %}cases{% endblock %}
 {% block content %}
 <h1 class="govuk-heading-xl">{% translate "Cases" %}</h1>
+{% include "core/_whose.html" %}
 {% include "core/_hint.html" with summary=_("What is a case?") text=_("A case is a piece of estate work with an owner, stages, tasks and an outcome: a consent request, a rent review, a dispute, an enquiry. PHAEMA opens cases for rent reviews, breaks and expiries automatically ahead of the date.") page="cases" %}
 <p class="govuk-body"><a class="govuk-link" href="?owner=me">{% translate "My cases" %}</a> · <a class="govuk-link" href="?when=past">{% translate "Past target" %}</a>
   {% if can_open %} · <a class="govuk-link" href="{% url 'cases:new' %}">{% translate "Start a case" %}</a>{% endif %}</p>
@@ -23,6 +24,7 @@
         </select>
       </div>
       {% endfor %}
+      {% if whose == "mine" %}<input type="hidden" name="whose" value="mine">{% endif %}
       {% if request.GET.sort %}<input type="hidden" name="sort" value="{{ request.GET.sort }}">{% endif %}
       <button class="govuk-button govuk-!-margin-bottom-2" data-module="govuk-button">{% translate "Apply" %}</button>
       <p class="govuk-body-s govuk-!-margin-bottom-0"><a class="govuk-link" href="{% url 'cases:list' %}">{% translate "Clear filters" %}</a></p>
@@ -47,6 +49,7 @@
       {% endfor %}
       </tbody>
     </table>
+    {% include "core/_nothing_found.html" %}
     {% include "core/_pagination.html" %}
   </div>
 </div>

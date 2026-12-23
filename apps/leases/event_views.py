@@ -14,9 +14,10 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 from django.views.generic import ListView
 
-from apps.core import places
+from apps.core import find, places
 from apps.core.roles import can_edit, has_role
 from apps.core.tables import sortable
+from apps.core.whose import WhoseMixin
 from apps.reports.mixins import ExportMixin
 
 from . import forms as f
@@ -36,11 +37,15 @@ STATUS_FILTERS = [("open", _("To do or in progress")), ("done", _("Completed")),
                   ("all", _("All"))]
 
 
-class EventListView(LoginRequiredMixin, ExportMixin, ListView):
+class EventListView(LoginRequiredMixin, WhoseMixin, ExportMixin, ListView):
     model = LeaseEvent
     export_dataset, export_title = "events", "Lease events"
     paginate_by = 50
     template_name = "leases/event_list.html"
+
+    def mine(self, user):
+        """Given to them, or given to nobody on a property they manage."""
+        return Q(assigned_to=user) | Q(assigned_to__isnull=True, lease__properties__managing_surveyor=user)
 
     def get_queryset(self):
         get = self.request.GET
@@ -75,8 +80,8 @@ class EventListView(LoginRequiredMixin, ExportMixin, ListView):
             qs = qs.filter(due_date__gte=today, due_date__lte=today + timedelta(days=int(window)))
         q = get.get("q", "").strip()
         if q:
-            qs = qs.filter(Q(lease__reference__icontains=q) | Q(lease__counterparty__name__icontains=q)
-                           | Q(title__icontains=q) | Q(lease__properties__name__icontains=q)).distinct()
+            qs = qs.filter(find.words(q, *find.EVENT)).distinct()
+        qs = self.only_mine(qs)
         ordering, self.headings = sortable(self.request, COLUMNS, "due")
         return qs.order_by(*ordering)
 

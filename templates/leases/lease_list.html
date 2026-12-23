@@ -3,6 +3,7 @@
 {% block help_page %}leases{% endblock %}
 {% block content %}
 <h1 class="govuk-heading-xl">{% translate "Leases and licences" %}</h1>
+{% include "core/_whose.html" %}
 {% if live_only %}<p class="govuk-body"><strong class="govuk-tag govuk-tag--blue">{% translate "Current and holding over only" %}</strong> <a class="govuk-link govuk-body-s" href="{% url 'leases:list' %}">{% translate "Show all" %}</a></p>{% endif %}
 {% if event_label %}<p class="govuk-body"><strong class="govuk-tag govuk-tag--orange">{{ event_label }}</strong> <a class="govuk-link govuk-body-s" href="{% url 'leases:list' %}">{% translate "Show all" %}</a></p>{% endif %}
 <div class="govuk-grid-row">
@@ -23,6 +24,7 @@
       </div>
       {% endfor %}
       {% if live_only %}<input type="hidden" name="live" value="1">{% endif %}
+      {% if whose == "mine" %}<input type="hidden" name="whose" value="mine">{% endif %}
       {% if request.GET.sort %}<input type="hidden" name="sort" value="{{ request.GET.sort }}">{% endif %}
       <button class="govuk-button govuk-!-margin-bottom-2" data-module="govuk-button">{% translate "Apply" %}</button>
       <p class="govuk-body-s govuk-!-margin-bottom-0"><a class="govuk-link" href="{% url 'leases:list' %}">{% translate "Clear filters" %}</a></p>
@@ -53,6 +55,7 @@
       {% endfor %}
       </tbody>
     </table>
+    {% include "core/_nothing_found.html" %}
     {% include "core/_pagination.html" %}
   </div>
 </div>

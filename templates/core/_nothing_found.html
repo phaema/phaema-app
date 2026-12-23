@@ -1,0 +1,3 @@
+{% load i18n %}{# Under an empty list: where else to look. #}
+{% if not page_obj and whose == "mine" %}<p class="govuk-body">{% translate "These are only your own records." %} <a class="govuk-link" href="{{ whose_links.all }}">{% translate "Look in everyone's" %}</a></p>{% endif %}
+{% if not page_obj and q %}<p class="govuk-body"><a class="govuk-link" href="{% url 'find' %}?q={{ q|urlencode }}">{% blocktranslate %}Search all of PHAEMA for “{{ q }}”{% endblocktranslate %}</a></p>{% endif %}

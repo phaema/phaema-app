@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if find_text %}{{ find_text }} – {% endif %}{% translate "Search" %}{% endblock %}
+{% block help_page %}searching{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl">{% if searched %}{% blocktranslate %}Results for “{{ find_text }}”{% endblocktranslate %}{% else %}{% translate "Search" %}{% endif %}</h1>
+{% if too_short %}<p class="govuk-body">{% translate "Type at least two characters in the box at the top." %}</p>
+{% elif not searched %}<p class="govuk-body">{% translate "Use the box at the top. Type a name, address, postcode, phone number or reference." %}</p>
+{% elif not groups %}
+<p class="govuk-body">{% translate "Nothing found." %}</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>{% translate "Check the spelling, or type fewer words. Part of a word is enough." %}</li>
+  <li>{% translate "Events, documents, certificates and rent payments are not included. Use their own pages." %}</li>
+</ul>
+{% endif %}
+{% for group in groups %}
+<section aria-labelledby="found-{{ forloop.counter }}">
+<h2 class="govuk-heading-m" id="found-{{ forloop.counter }}">{{ group.title }} <span class="govuk-body">({{ group.total }})</span></h2>
+<ul class="govuk-list phaema-found">
+  {% for row in group.rows %}<li><a class="govuk-link" href="{{ row.url }}">{{ row.name }}</a>{% if row.tag %} <strong class="govuk-tag govuk-tag--grey">{{ row.tag }}</strong>{% endif %}<br><span class="govuk-body-s">{% for part in row.detail %}{% if part %}{{ part }}{% if not forloop.last %} · {% endif %}{% endif %}{% endfor %}</span></li>
+  {% endfor %}
+</ul>
+{% if group.more %}<p class="govuk-body"><a class="govuk-link" href="{{ group.more }}">{% blocktranslate with n=group.total what=group.title|lower %}See all {{ n }} {{ what }}{% endblocktranslate %}</a></p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}

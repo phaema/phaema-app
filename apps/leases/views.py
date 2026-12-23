@@ -12,8 +12,9 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 from django.views.generic import DetailView, ListView
 
-from apps.core import places
+from apps.core import find, places
 from apps.core.tables import sortable
+from apps.core.whose import WhoseMixin
 from apps.reports.mixins import ExportMixin
 
 from . import events
@@ -38,23 +39,23 @@ EXPIRY_WINDOWS = [("6", _("Within 6 months")), ("12", _("Within 12 months")), ("
                   ("past", _("Already passed (holding over or ended)"))]
 
 
-class LeaseListView(LoginRequiredMixin, ExportMixin, ListView):
+class LeaseListView(LoginRequiredMixin, WhoseMixin, ExportMixin, ListView):
     model = Lease
     export_dataset, export_title = "leases", "Leases and licences"
     paginate_by = 50
     template_name = "leases/lease_list.html"
     FILTERS = ("direction", "agreement_type", "status", "security_of_tenure")
 
+    def mine(self, user):
+        return Q(properties__managing_surveyor=user)
+
     def get_queryset(self):
         qs = Lease.objects.select_related("counterparty").prefetch_related("properties")
         get = self.request.GET
         q = get.get("q", "").strip()
         if q:
-            qs = qs.filter(
-                Q(reference__icontains=q) | Q(counterparty__name__icontains=q)
-                | Q(properties__name__icontains=q) | Q(properties__reference__icontains=q)
-                | Q(premises_description__icontains=q)
-            ).distinct()
+            qs = qs.filter(find.leases(q)).distinct()
+        qs = self.only_mine(qs)
         for f in self.FILTERS:
             if get.get(f):
                 qs = qs.filter(**{f: get[f]})
@@ -294,8 +295,7 @@ class PartyListView(LoginRequiredMixin, ExportMixin, ListView):
         get = self.request.GET
         q = get.get("q", "").strip()
         if q:
-            qs = qs.filter(Q(name__icontains=q) | Q(contact_name__icontains=q) | Q(email__icontains=q)
-                           | Q(company_number__iexact=q) | Q(finance_customer_ref__iexact=q))
+            qs = find.parties(qs, q)
         if get.get("party_type"):
             qs = qs.filter(party_type=get["party_type"])
         ordering, self.headings = sortable(self.request, PARTY_COLUMNS, "name")

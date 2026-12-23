@@ -70,6 +70,11 @@ Run `python manage.py migrate` after every update; the installer's update script
 - Surveyors get the energy module's permissions as soon as PHAEMA is installed or updated, not at the next start.
 
 ### Added
+- **Search PHAEMA**, a box on every page: properties, leases, tenants, cases, repair jobs and projects by name, address,
+  postcode, phone number or reference. It shows only what the person can open.
+- The lists' own searches find words in any order, references without their zeros and postcodes without their space.
+- **Mine** and **Everyone's** on the lists of properties, leases, events, cases and jobs. The choice is remembered.
+- Choosing a property, agreement or party in a form: type part of the name instead of scrolling through the list.
 - **Administration**: one page, for administrators, for people and access, council settings, the council's lists and
   templates, and checks on how PHAEMA is running. **Manage data** is now **Edit records**, and lists the everyday records
   each person can change, in the order of the main menu; the lists they can only read are one link away. Nobody's

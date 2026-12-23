@@ -44,6 +44,76 @@ if (menuButton) {
   });
 }
 
+// Long lists of records: type part of a name or reference instead of scrolling. Uses the GOV.UK "accessible
+// autocomplete". The list itself stays in the page, hidden, and is what the form sends; without JavaScript it is used
+// as it is.
+const LONG_LIST = 15;
+const longLists = [...document.querySelectorAll("select[data-find]")].filter((s) => s.options.length > LONG_LIST);
+if (longLists.length) {
+  const style = document.createElement("link");
+  style.rel = "stylesheet";
+  style.href = document.body.dataset.finderCss;
+  document.head.append(style);
+  const script = document.createElement("script");
+  script.src = document.body.dataset.finderJs;
+  script.addEventListener("load", () => longLists.forEach(makeFinder));
+  document.head.append(script);
+}
+function makeFinder(select) {
+  const id = select.id;
+  const text = (option) => option.textContent.trim().replace(/\s+/g, " ");
+  const options = [...select.options].filter((option) => option.value);
+  const names = options.map(text);
+  const plain = names.map((name) => name.toLowerCase());
+  const choose = (typed) => {
+    const at = names.indexOf(typed.trim());
+    select.value = at < 0 ? "" : options[at].value;
+    return at >= 0 || typed.trim() === "";
+  };
+  window.accessibleAutocomplete.enhanceSelectElement({
+    selectElement: select,
+    defaultValue: select.value ? text(select.selectedOptions[0]) : "",
+    autoselect: true, // Enter takes the first match
+    confirmOnBlur: false,
+    minLength: 1,
+    placeholder: t("Type to search"),
+    source: (typed, show) => {
+      const words = typed.toLowerCase().split(/\s+/).filter(Boolean);
+      show(names.filter((_, i) => words.every((word) => plain[i].includes(word))).slice(0, 50));
+    },
+    onConfirm: (name) => { if (name !== undefined) { choose(name); clearProblem(); } },
+    tNoResults: () => t("Nothing matches"),
+    tStatusQueryTooShort: (n) => t("Type %(n)s or more characters", { n }),
+    tStatusNoResults: () => t("Nothing matches"),
+    tStatusSelectedOption: (option, n, i) => t("%(option)s, %(i)s of %(n)s", { option, n, i: i + 1 }),
+    tStatusResults: (n, option) => t("%(n)s found.", { n }) + (option ? ` ${option}` : ""),
+    tAssistiveHint: () => t("As you type, matches appear below. Use the up and down arrows to look through them and Enter to choose one."),
+  });
+  const input = document.getElementById(id);
+  const box = input.closest(".autocomplete__wrapper").parentElement;
+  box.classList.add("phaema-finder");
+  // Words that match nothing in the list must not be lost quietly when the form is sent.
+  let problem = null;
+  function clearProblem() {
+    if (problem) { problem.remove(); problem = null; input.removeAttribute("aria-invalid"); }
+  }
+  input.addEventListener("input", () => { choose(input.value); clearProblem(); });
+  select.form.addEventListener("submit", (event) => {
+    if (choose(input.value)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (!problem) {
+      problem = document.createElement("p");
+      problem.className = "govuk-error-message";
+      problem.setAttribute("role", "alert");
+      problem.textContent = t("Choose one from the list, or clear the box.");
+      box.before(problem);
+      input.setAttribute("aria-invalid", "true");
+    }
+    input.focus();
+  });
+}
+
 // Collapsible panels. Each <section class="phaema-panel" data-panel="key"> gets a show/hide button in its
 // heading. Closed panels are remembered in this browser. Without JavaScript every panel stays open.
 const PANEL_STORE = "phaema_closed_panels";

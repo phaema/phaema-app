@@ -4,6 +4,7 @@
 {% block content %}
 <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{% translate "Jobs" %}</h1>
 {% include "maintenance/_nav.html" %}
+{% include "core/_whose.html" %}
 {% if can_raise %}<a class="govuk-button" href="{% url 'maintenance:job-new' %}" data-module="govuk-button">{% translate "Report a repair" %}</a>{% endif %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-one-quarter">
@@ -13,6 +14,7 @@
       <div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="f-{{ name }}">{{ label }}</label>
         <select class="govuk-select" id="f-{{ name }}" name="{{ name }}">{% if any %}<option value="">{% translate "Any" %}</option>{% endif %}{% for value, text in choices %}<option value="{{ value }}"{% if value == current %} selected{% endif %}>{{ text }}</option>{% endfor %}</select></div>
       {% endfor %}
+      {% if whose == "mine" %}<input type="hidden" name="whose" value="mine">{% endif %}
       {% if request.GET.sort %}<input type="hidden" name="sort" value="{{ request.GET.sort }}">{% endif %}
       <button class="govuk-button govuk-!-margin-bottom-2" data-module="govuk-button">{% translate "Apply" %}</button>
       <p class="govuk-body-s govuk-!-margin-bottom-0"><a class="govuk-link" href="{% url 'maintenance:jobs' %}">{% translate "Clear filters" %}</a></p>
@@ -37,6 +39,7 @@
       {% endfor %}
       </tbody>
     </table>
+    {% include "core/_nothing_found.html" %}
     {% include "core/_pagination.html" %}
   </div>
 </div>

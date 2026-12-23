@@ -16,6 +16,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 from django.views.generic import ListView
 
+from apps.core import find
 from apps.core.access import can_use
 from apps.core.roles import ADMINISTRATORS, CONTRIBUTORS, SURVEYORS, is_administrator
 from apps.core.tables import sortable
@@ -102,11 +103,7 @@ class ProjectListView(LoginRequiredMixin, ExportMixin, ListView):
             qs = qs.filter(property_links__property__in=places.subtree(int(building))).distinct()
         q = get.get("q", "").strip()
         if q:
-            number = q.upper().replace("PRJ-", "").split("-")[-1]
-            match = Q(name__icontains=q) | Q(description__icontains=q) | Q(site_address__icontains=q)
-            if number.isdigit():
-                match |= Q(number=int(number))
-            qs = qs.filter(match)
+            qs = qs.filter(find.words(q, *find.PROJECT) | find.number(q, "PRJ"))
         ordering, self.headings = sortable(self.request, COLUMNS, "-ref")
         return qs.order_by(*ordering).prefetch_related("milestones")
 
@@ -263,7 +260,8 @@ def project_detail(request, pk):
         "documents": project.documents.select_related("created_by"),
         "phase_choices": [(p, project.phase_label(p)) for p in PHASE_ORDER],
         "people": _people(ADMINISTRATORS, SURVEYORS, CONTRIBUTORS) if can_manage else [],
-        "properties": Property.objects.order_by("reference").only("pk", "reference", "name") if can_manage else [],
+        "properties": Property.objects.order_by("reference").only(
+            "reference", "name", "address_line_1", "town") if can_manage else [],
         "parties": Party.objects.order_by("name").only("pk", "name") if can_manage else [],
         "children": rules.visible(request.user, project.phases.all()),
         "statuses": [(Project.Status.ACTIVE, _("Active")), (Project.Status.PAUSED, _("Paused")),

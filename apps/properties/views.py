@@ -18,9 +18,11 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_http_methods
 from django.views.generic import DetailView, ListView
 
+from apps.core import find
 from apps.core.models import AuditEntry, ModuleSettings
 from apps.core.roles import administrators_only, can_edit
 from apps.core.tables import sortable
+from apps.core.whose import WhoseMixin
 from apps.reports.mixins import ExportMixin
 
 from . import importer
@@ -55,11 +57,7 @@ def filter_properties(request, qs):
     get = request.GET
     q = get.get("q", "").strip()
     if q:
-        qs = qs.filter(
-            Q(reference__icontains=q) | Q(name__icontains=q) | Q(uprn=q)
-            | Q(address_line_1__icontains=q) | Q(town__icontains=q)
-            | Q(postcode__icontains=q) | Q(titles__title_number__iexact=q.replace(" ", ""))
-        ).distinct()
+        qs = qs.filter(find.properties(q)).distinct()
     for f in FILTERS:
         value = get.get(f, "")
         if f == "portfolio":
@@ -162,21 +160,30 @@ def map_config():
     }
 
 
-class PropertyListView(LoginRequiredMixin, ExportMixin, ListView):
+class PropertyListView(LoginRequiredMixin, WhoseMixin, ExportMixin, ListView):
     model = Property
     export_dataset, export_title = "properties", "Properties"
     paginate_by = 50
     template_name = "properties/property_list.html"
 
+    def mine(self, user):
+        return Q(managing_surveyor=user)
+
     def get_queryset(self):
         qs = filter_properties(self.request, Property.objects.select_related("parent", "managing_surveyor",
                                                                               "portfolio"))
+        qs = self.only_mine(qs)
         ordering, self.headings = sortable(self.request, COLUMNS, "reference")
         return qs.order_by(*ordering)
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update(filter_context(self.request))
+        on_map = self.request.GET.copy()  # the map has a "Managed by" filter and no switch
+        on_map.pop("page", None)
+        if on_map.pop("whose", None) == ["mine"]:
+            on_map["surveyor"] = "me"
+        ctx["map_querystring"] = on_map.urlencode()
         ctx["headings"] = self.headings
         return ctx
 
