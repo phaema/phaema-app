@@ -88,7 +88,7 @@ def test_liabilities_and_the_copy_must_be_answered(client, ann, unit):
 
 
 def test_photos_of_the_pages_become_one_pdf(client, ann, unit):
-    from pypdf import PdfReader
+    import pikepdf
 
     client.force_login(ann)
     resp = client.post(NEW, answers(unit, status="proposed", agreement_file=[photo("1.jpg"), photo("2.jpg")],
@@ -96,7 +96,8 @@ def test_photos_of_the_pages_become_one_pdf(client, ann, unit):
     assert resp.status_code == 302
     docs = {d.document_type: d for d in Lease.objects.get().documents.all()}
     assert set(docs) == {"heads", "schedule"}  # proposed terms, so not the signed copy
-    assert len(PdfReader(docs["heads"].file).pages) == 2
+    with pikepdf.open(docs["heads"].file) as made:
+        assert len(made.pages) == 2
     unit.refresh_from_db()
     assert unit.occupation == "vacant"
 
