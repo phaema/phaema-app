@@ -4,11 +4,13 @@
     DATABASE_URL=... python training/capture.py http://localhost:8000 shots.json
     DATABASE_URL=... python training/capture.py http://localhost:8000 course   (every step in course.py)
     DATABASE_URL=... python training/capture.py http://localhost:8000 training/website-shots.json   (the website)
+    DATABASE_URL=... python training/capture.py http://localhost:8000 training/help-shots.json      (the help pages)
 
 shots.json is a list of {"name", "user", "url", "selector", "dest"}, an optional "click" (a part to click first,
 such as a details summary to open) and an optional "scale" (1.5 for the sharper 1920 by 1200 pictures on the
 website's home page); an empty selector keeps the top of the page. dest is "training" (saved as
-static/training/img/<name>.jpg, with the highlight box in training/boxes.json) or "website" (website/img/<name>.jpg).
+static/training/img/<name>.jpg, with the highlight box in training/boxes.json) "website" (website/img/<name>.jpg) or
+"help" (static/help/<name>.jpg).
 The script signs each user in by making a Django session for them (so it needs the same DATABASE_URL and settings as
 the server), opens the page at 1280 by 800, scrolls the selected part into view and records where it is.
 Start the server with PHAEMA_ENFORCE_TWO_STEP=False: administrators must otherwise set up two-step sign-in first,
@@ -125,10 +127,10 @@ def resolve(url):
 
 # Steps that need a state the script cannot set up (text typed into the PDF viewer's Find, a scan with its text
 # recognised), so their pictures are kept as they are when every step is re-captured.
-KEEP = {"leases-5", "find-4", "find-5"}
+KEEP = {"find-5"}
 
 # Steps whose highlighted part is inside something closed, which is clicked open first.
-CLICKS = {"rents-6": "#ifrs16 summary"}
+CLICKS = {"rents-6": "#ifrs16 summary", "start-5": "#display-settings summary"}
 
 
 def course_shots():
@@ -169,11 +171,13 @@ def main(base, spec_path):
     boxes = json.loads(boxes_path.read_text())
     sessions = {user: session_for(user) for user in {shot["user"] for shot in shots}}  # before the browser starts
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel=os.environ.get("CAPTURE_CHANNEL", "chrome"))
+        browser = p.chromium.launch(channel=os.environ.get("CAPTURE_CHANNEL", "chrome"),
+                                    env={**os.environ, "LANGUAGE": "en_GB", "LANG": "en_GB.UTF-8"},  # British dates
+                                    args=["--lang=en-GB"])
         for shot in shots:
             user = shot["user"]
             context = browser.new_context(viewport={"width": WIDTH, "height": HEIGHT},
-                                          device_scale_factor=shot.get("scale", 1))
+                                          device_scale_factor=shot.get("scale", 1), locale="en-GB")
             context.add_cookies([{"name": settings.SESSION_COOKIE_NAME, "value": sessions[user], "url": base}])
             page = context.new_page()
             response = page.goto(base + shot["url"], wait_until="networkidle")
@@ -205,6 +209,8 @@ def main(base, spec_path):
                 out = ROOT / "static" / "training" / "img" / f"{shot['name']}.jpg"
                 if box:
                     boxes[shot["name"]] = box
+            elif shot["dest"] == "help":
+                out = ROOT / "static" / "help" / f"{shot['name']}.jpg"
             else:
                 out = ROOT / "website" / "img" / f"{shot['name']}.jpg"
             page.screenshot(path=str(out), type="jpeg", quality=82)

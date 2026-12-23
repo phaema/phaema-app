@@ -1,6 +1,6 @@
 # PHAEMA roadmap
 
-PHAEMA is in beta (1.0.0-beta.2, released 17 December 2026). The first eight weeks built the core (below); the features agreed for the beta follow it, and all are built. The main aim of the beta is to find a pilot council. 1.0 is the first version a council runs live, after an independent security test.
+PHAEMA is in beta (1.0.0-beta.3, released 23 December 2026). The first eight weeks built the core (below); the features agreed for the beta follow it, and all are built. The main aim of the beta is to find a pilot council. 1.0 is the first version a council runs live, after an independent security test.
 
 ## The first eight weeks
 
@@ -46,6 +46,9 @@ PHAEMA is in beta (1.0.0-beta.2, released 17 December 2026). The first eight wee
 | 20 December 2026 | Energy and carbon: importing meters and supplier or bureau files with trial runs and control totals, an Excel download of each property's figures, energy per person, and a dashboard panel | Done |
 | 21 December 2026 | Energy and carbon: carbon targets with progress, energy-saving works with checked savings, energy in the annual health check | Done |
 | 21 December 2026 | Energy and carbon: Welsh net zero return and LGA tool exports; departments see their buildings' energy and send meter readings for the managing surveyor to check | Done |
+| 21 to 22 December 2026 | Two security reviews of the whole application by the developer, and every fault found fixed; monthly security updates for the parts under PHAEMA | Done |
+| 22 to 23 December 2026 | Usability audit and its fixes: one search box, an Administration page, one page to add a letting or a property, first pages for finance officers and tenants, clearer forms and errors, faster dashboards | Done |
+| 23 December 2026 | Release 1.0.0-beta.3 published, with energy and carbon as the sixteenth module and a sixth e-learning course | Done |
 | Beta | Find a pilot council; beta checklist (single sign-on and Microsoft 365 on a real account, a clean install by someone following only the guide, a finance officer's check); Welsh reviewed by a qualified translator | In progress |
 | Before 1.0 | A live council; CREST penetration test; independent accessibility audit; single sign-on on a live council tenant; a second maintainer or support partner | Planned |
 | With a pilot council | Optional AI assistant for staff (see below) | First two stages in testing, switched off |

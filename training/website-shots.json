@@ -197,5 +197,19 @@
   "url": "/valuations/",
   "selector": "",
   "dest": "website"
+ },
+ {
+  "name": "energy",
+  "user": "demo.trainer",
+  "url": "/energy/",
+  "selector": "",
+  "dest": "website"
+ },
+ {
+  "name": "new-letting",
+  "user": "demo.lchen",
+  "url": "/leases/new/",
+  "selector": "fieldset:has(> legend:has-text('Repairs and other'))",
+  "dest": "website"
  }
 ]

@@ -175,6 +175,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
     ["valuation", "Asset valuation", "The rolling programme", 1],
     ["repairs", "Maintenance", "Repairs and works orders", 1],
     ["compliance", "Compliance", "Certificates and the Golden Thread", 1],
+    ["energy", "Energy and carbon", "Meters, emissions, targets and returns", 1],
     ["space", "Space and occupiers", "Who occupies what, and what it costs", 1],
     ["portal", "Tenant portal", "Tenants&#8217; account, repairs, requests and messages", 1],
     ["reports", "Reports and open data", "Reports, exports and the API"]
@@ -193,7 +194,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       '<div><h3>Costly lock-in</h3><p>Each council pays separately for proprietary systems, and changing supplier means changing system.</p></div></div>' +
       rel([["hub", "How PHAEMA joins it up"], ["why-open", "Why open source helps"]]) + '</div></div>'},
     {id: "hub", ch: "intro", t: 14, html:
-      '<div class="scene scene--text" style="max-width:none"><div class="scene__text"><p class="eyebrow">One property record at the centre</p><h2>Fifteen parts, one system. Choose one to jump to it.</h2>' +
+      '<div class="scene scene--text" style="max-width:none"><div class="scene__text"><p class="eyebrow">One property record at the centre</p><h2>Sixteen parts, one system. Choose one to jump to it.</h2>' +
       '<div class="hub">' + MODULES.map(function (m) {
         return '<a class="tile' + (m[3] ? ' tile--opt' : '') + '" href="#' + m[0] + '"><b>' + m[1] + '</b><small>' + m[2] + '</small></a>';
       }).join('') + '</div><p class="key"><i></i>Optional modules: each council switches them on when it is ready, or keeps its existing system.</p></div></div>'},
@@ -357,6 +358,12 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       '<p>Fire, gas, electrical, water, asbestos, lift and EPC certificates, each with remedial actions. Higher-risk buildings are screened for their Golden Thread tier and keep building information with versions; full Golden Thread information management is planned.</p>' +
       rel([["repairs", "Raise a repair"], ["register", "The building"]]) + '</div>' +
       shot("compliance-2", "A building&#8217;s certificates with their status and remedial actions.", "A building&#8217;s certificates.") + '</div>'},
+    {id: "energy", ch: "buildings", t: 11, html:
+      '<div class="scene"><div class="scene__text"><p class="eyebrow">Energy and carbon &middot; optional</p><h2>What each building uses, and whether it is falling</h2>' +
+      '<p>Meters on each building, with use from bills, readings or the supplier&#8217;s file. Emissions are worked out by scope with the government&#8217;s yearly factors and compared with the council&#8217;s target.</p>' +
+      '<p>Energy-saving works are checked against the meters a year later. Every letting is checked against the minimum energy efficiency standards, and exports help with the Welsh net zero return and the LGA&#8217;s tool.</p>' +
+      rel([["compliance", "Certificates"], ["space", "Who uses the building"], ["projects", "Projects"]]) + '</div>' +
+      shot("energy", "The energy and carbon page for one year: tonnes of carbon for scopes 1, 2 and 3, and the energy used by the council&#8217;s buildings.", "The council&#8217;s buildings for one year. Demonstration data.") + '</div>'},
     {id: "space", ch: "buildings", t: 11, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Space and occupiers &middot; optional</p><h2>Who occupies each building, floor by floor</h2>' +
       '<p>A stacking plan shows each department, team and outside organisation, such as the NHS, on every floor, with shared and vacant space. Headcount against desks shows how well the space is used: the evidence for an estates strategy to stay, share, remodel or release.</p>' +
@@ -381,7 +388,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       '<p>Tenants the estates team invites sign in with a code emailed each time and see only their own agreements: what they owe and why, demands with a Pay now link to the council&#8217;s payment page, key dates, the documents you choose to share, service charges, deposit and payment plan.</p>' +
       '<p>They report repairs with photos, ask for consents, send certificates and message the managing surveyor. Everything waits for the estates team to decide, and demands and reminders go by email through GOV.UK Notify.</p>' +
       rel([["rents", "Rents and arrears"], ["repairs", "Repairs"], ["departments", "Departments"]]) + '</div>' +
-      shot("tour-portal", "An invented tenant&#8217;s agreement in the tenant portal: balance, overdue amount, next step and demands with Pay now links.", "A tenant&#8217;s agreement in the portal.") + '</div>'},
+      shot("tour-portal", "An invented tenant&#8217;s agreement in the tenant portal: what the tenant can do, then the balance, overdue amount, next step and demands to pay.", "A tenant&#8217;s agreement in the portal.") + '</div>'},
     {id: "reports", ch: "control", t: 10, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Reports and open data</p><h2>Your data, out whenever you want it</h2>' +
       '<p>Ready-made and custom reports to Excel and CSV, the Transparency Code land and assets list in one click, imports from spreadsheets, an open API and a change log of every edit.</p>' +
@@ -408,7 +415,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
     {id: "roadmap", ch: "open", t: 12, html:
       '<div class="scene scene--text"><div class="scene__text"><p class="eyebrow">Where it is going</p><h2>In beta, looking for a pilot council</h2>' +
       '<p>Built and in the beta: everything in this tour, including the contractor portal, condition surveys and email through the council&#8217;s Microsoft 365 mailbox.</p>' +
-      '<div class="cols"><div><h3>Now: beta</h3><ul><li>Finding a pilot council to use PHAEMA on a copy of its own records</li><li>A test programme run by council staff</li><li>Public test site, reset every 48 hours</li><li>A pilot of the tenant portal with a few tenants</li><li>Preparing for an independent penetration test and accessibility audit</li><li>Energy and carbon recording for each building (in development)</li></ul></div>' +
+      '<div class="cols"><div><h3>Now: beta</h3><ul><li>Finding a pilot council to use PHAEMA on a copy of its own records</li><li>A test programme run by council staff</li><li>Public test site, reset every 48 hours</li><li>A pilot of the tenant portal with a few tenants</li><li>Preparing for an independent penetration test and accessibility audit</li></ul></div>' +
       '<div><h3>Next: connectors</h3><ul><li>Ordnance Survey address, UPRN and EPC lookups</li><li>Texts and letters through GOV.UK Notify (email is built)</li><li>Notifications in Teams, Matrix or Nextcloud Talk</li><li>Documents kept in SharePoint or Nextcloud</li></ul></div>' +
       '<div><h3>Later</h3><ul><li>An optional AI assistant for staff, using the council&#8217;s own AI (experimental: first stages built but switched off)</li><li>Service level agreements with departments, for a corporate landlord model</li><li>Full Golden Thread information management</li><li>Live finance, legal and CRM connectors</li><li>Welsh translation reviewed</li></ul></div></div>' +
       '<p>Connectors use open standards, so they work with Microsoft 365 or with open-source alternatives such as Nextcloud.</p>' +

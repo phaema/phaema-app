@@ -8,7 +8,26 @@ changes that need action when updating, and these are listed under **Before upda
 
 Run `python manage.py migrate` after every update; the installer's update script does this for you.
 
-## Unreleased
+## 1.0.0-beta.3 (23 December 2026)
+
+The third beta. It fixes the faults found in two security reviews, adds energy and carbon as a sixteenth module, and makes
+everyday work easier: one search box, an Administration page, and one page to add a letting or a property. **Install it
+soon: it is a security release.**
+
+### Before updating
+- Take a backup first: `./phaema.sh backup`. The database changes are applied by themselves when PHAEMA starts.
+- The update takes longer than usual, because it also fetches new versions of the parts under PHAEMA.
+- On a server set up with the installer, run the install script again once, to add the monthly security updates.
+- If a job copies the `backups` folder elsewhere, run it as the account that runs PHAEMA: other accounts can no longer
+  read it.
+- Surveyors who used Manage data for an optional module (for example compliance or valuations) need the access area that
+  includes that module. Check **Administration**, **Users**.
+- Works orders over the approval limit whose cost has since gone up need approving again before the job can be closed.
+- Anyone using the AI assistant signs it in again after changing their password.
+- **Manage data** is now **Edit records**, and settings, users and lists are under **Administration**. Tell your staff.
+- Energy and carbon is off until an administrator switches it on in Module settings. Import the government's conversion
+  factors before using its figures.
+
 
 ### Security
 - Works orders: reopening a cancelled job no longer skips the approval limit or passes the job to a new contractor
@@ -153,11 +172,11 @@ Run `python manage.py migrate` after every update; the installer's update script
 - The email that gives someone their test site sign-in now says the site has four demonstration districts, not two.
 
 ### Documentation
-- The user manual, technical manual and test programme (still for 1.0.0-beta.2) now cover reinstatement costs for
-  insurance; the website's features, tour and overview mention them.
+- E-learning: a sixth course, **Energy and carbon**, and new steps in the others on search, adding a letting or a property,
+  reinstatement costs and Administration. Every course, help and website picture is retaken.
+- The user manual, technical manual and test programme are reissued for this release.
 - Roadmap: service level agreements with departments, for councils running a corporate landlord model, planned with
   a pilot council (roadmap, website and tour).
-- Roadmap: energy and carbon recording, in development (roadmap, website and tour).
 - Procurement pack: new document "PHAEMA and the corporate landlord model" (each part of the model mapped to
   PHAEMA, nine set-up steps, day-to-day running, who does what, and what stays in other systems), linked from the
   website's home and councils pages, the tour and the overview.

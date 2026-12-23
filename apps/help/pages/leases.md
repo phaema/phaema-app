@@ -16,6 +16,9 @@ farm business tenancies, wayleaves, easements and concessions. It covers both di
 For an agreement the council **lets out**, select **Add a letting** on the lease list or on the property's page. Have
 the agreement to hand. One page asks for:
 
+![The Add a letting page](/static/help/new-letting.jpg)
+*Add a letting asks for everything on one page.*
+
 - the **property**, and the **tenant**: one PHAEMA already holds, or a new one, whose details you enter there;
 - the **type**, **dates**, **reference** (PHAEMA suggests the next number), 1954 Act position and first **break**;
 - the **rent**, VAT and **rent review**. Give how often it is reviewed and PHAEMA works out the next review date;

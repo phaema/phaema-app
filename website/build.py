@@ -59,6 +59,8 @@ BRINGS_TOGETHER = [
     ("Estate strategy", "Each property's holding purpose, asset strategy and suitability, the Asset Challenge, the "
      "strategy's objectives and action plan, a five-year pipeline of property events and an annual health check, "
      "organised around the RICS guidance on public sector asset management."),
+    ("Energy and carbon", "Meters and use for each building, emissions worked out with the government's yearly factors, "
+     "progress against the council's targets, and whether energy-saving works did save energy."),
     ("Space and occupation costs", "Who occupies each operational building, floor by floor, how well the space is "
      "used, and what occupation costs each department. Departments see their own buildings, keep headcount and "
      "occupancy counts up to date, see where safety checks stand and confirm their details each April."),
@@ -194,7 +196,7 @@ SECURE_NOW = [
     ("Secure servers by default", "The installer sets up HTTPS, a firewall, automatic security updates and nightly "
      "backups. Keeping the server secure after that is the job of the council's IT team or its hosting supplier."),
     ("Open to inspection", "Every line of code, every automated test and the security policy are public."),
-    ("Numbered releases", "Each release is numbered (1.0.0-beta.2, 17 December 2026) with notes on what changed and what to do "
+    ("Numbered releases", "Each release is numbered (1.0.0-beta.3, 23 December 2026) with notes on what changed and what to do "
      "before updating, and a published period for security fixes."),
     ("Health checks and restore tests", "An hourly check emails administrators if housekeeping, backups, disk space "
      "or sign-ins need attention, and a restore test proves a backup can be brought back without touching live "
@@ -255,6 +257,10 @@ CAPABILITIES = [
      "Display Energy Certificates against their renewal dates. For the Golden Thread, higher-risk buildings are screened into tiers an "
      "officer confirms, and building information is kept by category with every version. Full Golden Thread "
      "information management is on the roadmap."),
+    ("Energy and carbon", "Meters on each building, with energy and water use from bills, readings or a supplier's file. "
+     "Emissions by scope with the government's yearly conversion factors, progress against the council's targets, and "
+     "energy-saving works checked against the meters a year later. Exports for the Welsh net zero return and the LGA's "
+     "accounting tool. Departments can see their buildings' energy and send readings."),
     ("Asset valuation", "The rolling valuation programme, internal or external valuers, Red Book records, impairment "
      "prompts, an initial valuation report drawn from the property record, and the year-end schedule for finance. "
      "Reinstatement costs for buildings insurance, indexed each year, with a schedule for the insurer and each "
@@ -302,14 +308,15 @@ ROADMAP = [
         "Cases, approvals and the document library",
         "Rent ledger and service charges",
         "Maintenance and compliance, with Golden Thread building tiers and versioned building information",
-        "Asset valuation",
+        "Asset valuation, with reinstatement costs for insurance",
+        "Energy and carbon: certificate checks, meters, emissions, targets, energy-saving works and annual returns",
         "Space, occupation and costs by occupier",
         "Estate strategy: asset strategies, the Asset Challenge and suitability",
         "Strategy objectives, action plan and board report; property events pipeline; annual health check",
         "Projects with gateways, budgets, risks and completion",
         "Access areas, cover and hand-over of work",
         "Reports, imports, open data and API",
-        "Help, user and technical manuals, and e-learning courses for surveyors, finance, maintenance, administrators and viewers",
+        "Help, user and technical manuals, and e-learning courses for surveyors, finance, maintenance, energy, administrators and viewers",
         "One-step server installation with HTTPS and nightly backups",
         "A public test site, reset every 48 hours",
         "Two-step sign-in (multi-factor authentication) and a published security policy",
@@ -334,7 +341,7 @@ ROADMAP = [
         "Map layers for QGIS, ArcGIS and other GIS (OGC API - Features), by API token",
         "A migration toolkit: trial runs, column mapping, control totals, documents and sign-off",
         "Assurance documents for councils: summary, responsibilities, assurance register, hosting schedule, data lifecycle",
-        "Release 1.0.0-beta.2, with a read-only mirror of the code on GitLab",
+        "Release 1.0.0-beta.3, with a read-only mirror of the code on GitLab",
     ]),
     ("now", "Now: beta", [
         "Finding a pilot council to use PHAEMA on a copy of its own records",
@@ -342,9 +349,6 @@ ROADMAP = [
         "Feedback from testers on the public test site",
         "Fixing what testing finds, and preparing for an independent penetration test and accessibility audit",
         "A pilot of the tenant portal with a few tenants",
-        "Energy and carbon recording: energy use and carbon for each building, progress against the council's "
-        "targets, and its energy-saving works (in development: energy certificate checks, meters, energy use and "
-        "emissions are built)",
     ]),
     ("next", "Next: connectors", [
         "Ordnance Survey address, UPRN and EPC lookups",
@@ -379,8 +383,8 @@ RESOURCES = [
     ("Test site", "Try PHAEMA with fictional data: a council estate, leases, cases and projects to explore. "
      "Request a sign-in on the site; the data is reset every 48 hours.",
      "test_site", "Open the test site"),
-    ("Training", "Interactive courses for surveyors, finance, maintenance, administrators and viewers, using the "
-     "real screens.", "training", "Start the training"),
+    ("Training", "Six interactive courses, for surveyors, finance, maintenance, energy, administrators and viewers, using "
+     "the real screens.", "training", "Start the training"),
     ("User manual", "How to do each task in PHAEMA, with worked examples from the demonstration data.",
      "user_manual", "Read the user manual"),
     ("Help pages", "The same help that appears inside PHAEMA, readable on GitHub.", "help_pages",
@@ -465,14 +469,15 @@ def cards(items, icons, tone="go"):
 FAMILIES = [
     ("Property", "go", ["Property register", "Document library", "Space and occupiers"]),
     ("Leases and income", "link", ["Leases and key dates", "Rents and arrears", "Service charges", "Tenant portal"]),
-    ("Buildings", "amber", ["Maintenance", "Compliance"]),
+    ("Buildings", "amber", ["Maintenance", "Compliance", "Energy and carbon"]),
     ("Strategy and value", "ink", ["Cases and approvals", "Projects", "Asset valuation", "Estate strategy",
                                    "Reports and open data", "People and access"]),
 ]
 CAPABILITY_ICONS = {
     "Property register": "pin", "Document library": "doc", "Space and occupiers": "building",
     "Leases and key dates": "calendar", "Rents and arrears": "pound", "Service charges": "list",
-    "Tenant portal": "users", "Maintenance": "shield", "Compliance": "check", "Cases and approvals": "clipboard",
+    "Tenant portal": "users", "Maintenance": "shield", "Compliance": "check", "Energy and carbon": "chart",
+    "Cases and approvals": "clipboard",
     "Projects": "route", "Asset valuation": "chart", "Estate strategy": "map", "Reports and open data": "layers",
     "People and access": "key",
 }
@@ -621,9 +626,9 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
   </div>
 
   <div class="navy-band"><ul class="wrap numbers" aria-label="PHAEMA in numbers">
-    <li><span class="num">15</span><span>modules built and documented</span></li>
-    <li><span class="num">850+</span><span>automated tests on every change (December 2026)</span></li>
-    <li><span class="num">5</span><span>e-learning courses: surveyors, finance, maintenance, administrators and viewers</span></li>
+    <li><span class="num">16</span><span>modules built and documented</span></li>
+    <li><span class="num">1000+</span><span>automated tests on every change (December 2026)</span></li>
+    <li><span class="num">6</span><span>e-learning courses: surveyors, finance, maintenance, energy, administrators and viewers</span></li>
     <li><span class="num num--go">£0</span><span>licence fee, now or later</span></li>
   </ul></div>
 
@@ -679,7 +684,7 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
   </div>
 
   <div class="tint-band"><div class="wrap section">
-    <h2>Fifteen modules, one record of the estate</h2>
+    <h2>Sixteen modules, one record of the estate</h2>
     <p class="lede">Switch on what you need. Rents and service charges are optional; the council's finance system keeps the general ledger.</p>
     <div class="families">
       <div class="family family--property">
@@ -692,7 +697,7 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
       </div>
       <div class="family family--buildings">
         <svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        <h3>Buildings</h3><p>Repairs and planned maintenance · condition surveys · contractor portal · compliance and Golden Thread</p>
+        <h3>Buildings</h3><p>Repairs and planned maintenance · condition surveys · contractor portal · compliance and Golden Thread · energy and carbon</p>
       </div>
       <div class="family family--strategy">
         <svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
@@ -726,7 +731,7 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
   <div class="sheet-band"><div class="wrap section">
     <h2>Where the project is</h2>
     <ol class="steps">
-      <li class="step step--done"><span class="step__when">Done</span><span class="step__what">Built</span><p>All fifteen modules, a contractor portal, condition surveys, GIS map layers, manuals, e-learning and a public test site.</p></li>
+      <li class="step step--done"><span class="step__when">Done</span><span class="step__what">Built</span><p>All sixteen modules, a contractor portal, condition surveys, GIS map layers, manuals, e-learning and a public test site.</p></li>
       <li class="step step--now"><span class="step__when">Now</span><span class="step__what">Beta</span><p>Finding pilot councils, a pilot of the tenant portal, and preparing for an independent penetration test and accessibility audit.</p></li>
       <li class="step"><span class="step__when">Next</span><span class="step__what">Connectors</span><p>Council mailboxes, Ordnance Survey, GOV.UK Notify texts and letters, Teams and SharePoint.</p></li>
       <li class="step"><span class="step__when">Later</span><span class="step__what">Wider reach</span><p>Full Golden Thread information management, and finance, legal and CRM connectors.</p></li>
@@ -838,12 +843,27 @@ __SUPPORT__
       <div>
         <p class="eyebrow">What it does</p>
         <h2 class="page-title" id="h-capabilities">What PHAEMA does</h2>
-        <p class="lede">Fifteen modules around one record of the estate. The optional modules (rents, service charges, maintenance, compliance, valuation, and space and costing) can each be switched on when a council is ready, or left to the systems it already has.</p>
+        <p class="lede">Sixteen modules around one record of the estate. The optional modules (rents, service charges, maintenance, compliance, valuation, space and costing, and energy and carbon) can each be switched on when a council is ready, or left to the systems it already has.</p>
       </div>
     </div>
   </div>
   <div class="wrap section">
-    <p class="eyebrow">New in November 2026</p>
+    <p class="eyebrow">New in December 2026</p>
+    <h2>Energy, and easier everyday work</h2>
+    <div class="feature">
+      <div class="feature__text">
+        <h3>Energy and carbon</h3>
+        <p>Record each building's meters and use, and PHAEMA works out its emissions with the government's yearly factors. See progress against the council's targets, which works saved energy, and any letting that falls below the minimum energy efficiency standard. Exports help with the Welsh net zero return and the LGA's tool.</p>
+      </div>
+      <div class="shot"><img src="img/energy.jpg" width="1280" height="800" loading="lazy" alt="The energy and carbon page for a year: tonnes of carbon for scopes 1, 2 and 3 and the energy used by the council's buildings."></div>
+    </div>
+    <div class="feature feature--flip">
+      <div class="feature__text">
+        <h3>Add a letting on one page</h3>
+        <p>The tenant, the term, the rent and who repairs, insures and pays for what, with a copy of the agreement. PHAEMA adds the key dates to the calendar. One search box finds any property, tenant or case.</p>
+      </div>
+      <div class="shot"><img src="img/new-letting.jpg" width="1280" height="800" loading="lazy" alt="Part of the Add a letting page: who repairs and decorates what, the schedule of condition, insurance and service charge."></div>
+    </div>
     <h2>Buildings, contractors and moving in</h2>
     <div class="feature">
       <div class="feature__text">

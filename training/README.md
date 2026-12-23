@@ -1,7 +1,7 @@
 # PHAEMA training courses
 
-Interactive e-learning for five roles (estates surveyor, finance officer, maintenance and compliance, system
-administrator, viewer and contributor). Each module has walkthrough steps with the relevant part of the real screen
+Interactive e-learning for six roles (estates surveyor, finance officer, maintenance and compliance, energy and
+carbon, system administrator, viewer and contributor). Each module has walkthrough steps with the relevant part of the real screen
 highlighted, a "try it yourself" exercise on the demonstration data, and a short quiz. Progress is kept in the
 learner's browser.
 

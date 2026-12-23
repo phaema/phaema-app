@@ -17,5 +17,5 @@ New to PHAEMA? Start with [Getting started](getting-started.md). Every page in P
 ## Training
 
 Interactive courses for each type of user (estates surveyor, finance officer, maintenance and compliance,
-system administrator, and viewer or contributor) walk you through the real screens, give you exercises on the
+energy and carbon, system administrator, and viewer or contributor) walk you through the real screens, give you exercises on the
 demonstration data and end with a short quiz. See [training courses](training.md).
