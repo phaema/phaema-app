@@ -173,7 +173,8 @@ soon: it is a security release.**
 
 ### Documentation
 - E-learning: a sixth course, **Energy and carbon**, and new steps in the others on search, adding a letting or a property,
-  reinstatement costs and Administration. Every course, help and website picture is retaken.
+  reinstatement costs and Administration. Every help picture and nearly every course picture is
+  retaken, with most of the website's.
 - The user manual, technical manual and test programme are reissued for this release.
 - Roadmap: service level agreements with departments, for councils running a corporate landlord model, planned with
   a pilot council (roadmap, website and tour).
