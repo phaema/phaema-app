@@ -627,7 +627,7 @@ BODY = r'''<div class="top"><div class="wrap top__inner">
 
   <div class="navy-band"><ul class="wrap numbers" aria-label="PHAEMA in numbers">
     <li><span class="num">16</span><span>modules built and documented</span></li>
-    <li><span class="num">1000+</span><span>automated tests on every change (December 2026)</span></li>
+    <li><span class="num">1,000+</span><span>automated tests on every change (December 2026)</span></li>
     <li><span class="num">6</span><span>e-learning courses: surveyors, finance, maintenance, energy, administrators and viewers</span></li>
     <li><span class="num num--go">£0</span><span>licence fee, now or later</span></li>
   </ul></div>
