@@ -3,7 +3,7 @@
    loads later. */
 body #header { flex-flow: row wrap; row-gap: 6px; background: var(--ph-brand, #1d3557); border-bottom: 8px solid #457b9d; }
 #site-name a:link, #site-name a:visited { color: #fff; font-weight: 700; letter-spacing: .05em; }
-.phaema-admin-nav { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.phaema-admin-nav { flex: 1 1 60%; display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .phaema-admin-nav a:link, .phaema-admin-nav a:visited { color: #fff; font-size: 1rem; font-weight: 700; line-height: 24px; text-decoration: underline; }
 .phaema-admin-nav a[aria-current] { text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .phaema-admin-nav a:focus { color: #0b0c0c; background: #fd0; outline: none; }
@@ -11,4 +11,9 @@ body #header { flex-flow: row wrap; row-gap: 6px; background: var(--ph-brand, #1
 /* Role and access areas have long descriptions: one line each, not a narrow column. */
 body .aligned #id_groups label, body .aligned #id_access_areas label { width: auto; }
 body #id_groups, body #id_access_areas { width: auto; max-width: 50em; }
+.phaema-admin-find { display: flex; gap: 4px; margin-left: auto; }
+@media (max-width: 767px) { .phaema-admin-nav, .phaema-admin-find { flex-basis: 100%; } }
+.phaema-admin-find input { width: 14em; max-width: 60vw; }
+.phaema-admin-find button { padding: 4px 10px; color: #fff; background: none; border: 1px solid #fff; cursor: pointer; }
+.phaema-admin-find button:focus { color: #0b0c0c; background: #fd0; outline: none; }
 @media print { .phaema-admin-nav { display: none; } }

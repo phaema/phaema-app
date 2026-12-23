@@ -11,6 +11,7 @@ PHAEMA uses different open licences for different parts of the project.
 
 ## Third-party components
 
+- **Accessible autocomplete** (`static/vendor/accessible-autocomplete/`): MIT licence, © Crown copyright.
 - **GOV.UK Frontend** (`static/vendor/govuk-frontend/`): MIT licence, © Crown copyright. Modified to remove the GDS Transport typeface, which is licensed only for GOV.UK services. PHAEMA does not use GOV.UK branding.
 - **Atkinson Hyperlegible** typeface (`static/vendor/fonts/atkinson-hyperlegible/`): SIL Open Font License 1.1, © Braille Institute of America. Used by the Clear style.
 - **Bricolage Grotesque** typeface (`static/vendor/fonts/bricolage-grotesque/`): SIL Open Font License 1.1, © The Bricolage Grotesque Project Authors. Used for headings in the e-learning course.

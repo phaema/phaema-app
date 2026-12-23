@@ -8,7 +8,15 @@ from rest_framework.routers import DefaultRouter
 from apps.ai import oauth_views as ai_oauth
 from apps.ai import views as ai_views
 from apps.connectors import views as connector_views
-from apps.core import account_requests, administration, cover_views, handover_views, password_reset, two_step_views
+from apps.core import (
+    account_requests,
+    administration,
+    cover_views,
+    find,
+    handover_views,
+    password_reset,
+    two_step_views,
+)
 from apps.core import views as core_views
 from apps.leases import event_views
 from apps.leases.api import LeaseViewSet, PartyViewSet
@@ -61,6 +69,7 @@ urlpatterns = [
     path("health/full/", core_views.health_full, name="health-full"),
     path("request-account/", account_requests.request_account, name="request-account"),
     path("changes/", core_views.change_list, name="changes"),
+    path("search/", find.find, name="find"),
     path("administration/", administration.administration, name="administration"),
     path("people/hand-over/", handover_views.hand_over, name="hand-over"),
     path("people/cover/", cover_views.cover, name="cover"),

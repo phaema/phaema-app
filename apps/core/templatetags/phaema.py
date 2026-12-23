@@ -94,6 +94,8 @@ def govuk(field):
         kind += f" {kind.split(' ')[0]}--error"
     if kind:
         attrs["class"] = kind
+    if kind.startswith("govuk-select") and getattr(field.field, "queryset", None) is not None:
+        attrs["data-find"] = ""  # records, so perhaps thousands: static/js/phaema.js makes long ones a box to type in
     described = [f"{field.auto_id}-{part}" for part, there in (("hint", field.help_text), ("error", field.errors))
                  if there]
     if described and "aria-describedby" not in widget.attrs:

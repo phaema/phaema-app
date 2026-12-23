@@ -3,6 +3,7 @@
 {% block help_page %}events{% endblock %}
 {% block content %}
 <h1 class="govuk-heading-xl">{% translate "Lease events" %}</h1>
+{% include "core/_whose.html" %}
   {% include "core/_hint.html" with summary=_("Where do these events come from?") text=_("PHAEMA creates rent reviews, break notice deadlines, breaks and expiries from each agreement's terms and keeps them up to date. You can add other events on an agreement's page.") page="events" %}
 <p class="govuk-body"><a class="govuk-link" href="{% url 'leases:events' %}?assigned=me">{% translate "My events" %}</a> ·
   <a class="govuk-link" href="{% url 'leases:events' %}?window=overdue">{% translate "Overdue" %}</a> ·
@@ -25,6 +26,7 @@
         </select>
       </div>
       {% endfor %}
+      {% if whose == "mine" %}<input type="hidden" name="whose" value="mine">{% endif %}
       {% if request.GET.sort %}<input type="hidden" name="sort" value="{{ request.GET.sort }}">{% endif %}
       <button class="govuk-button govuk-!-margin-bottom-2" data-module="govuk-button">{% translate "Apply" %}</button>
       <p class="govuk-body-s govuk-!-margin-bottom-0"><a class="govuk-link" href="{% url 'leases:events' %}">{% translate "Clear filters" %}</a></p>
@@ -49,6 +51,7 @@
       {% endfor %}
       </tbody>
     </table>
+    {% include "core/_nothing_found.html" %}
     {% include "core/_pagination.html" %}
   </div>
 </div>

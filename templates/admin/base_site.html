@@ -12,4 +12,9 @@
   <a href="{% url 'admin:index' %}"{% if not from_administration %} aria-current="true"{% endif %}>{% translate "Edit records" %}</a>
   {% if is_administrator %}<a href="{% url 'administration' %}"{% if from_administration %} aria-current="true"{% endif %}>{% translate "Administration" %}</a>{% endif %}
   <a href="{% url 'help:index' %}">{% translate "Help" %}</a>
-</nav>{% endif %}{% endblock %}
+</nav>
+<form method="get" action="{% url 'find' %}" class="phaema-admin-find" role="search">
+  <label class="visually-hidden" for="find">{% translate "Search PHAEMA" %}</label>
+  <input id="find" name="q" type="search" placeholder="{% translate 'Search PHAEMA' %}" maxlength="100">
+  <button>{% translate "Search" %}</button>
+</form>{% endif %}{% endblock %}

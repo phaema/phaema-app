@@ -1,0 +1,4 @@
+{% load i18n %}{% if whose_offered %}<nav aria-label="{% translate 'Whose records' %}"><ul class="phaema-tabs">
+  <li><a class="govuk-link" href="{{ whose_links.mine }}&amp;keep=1"{% if whose == "mine" %} aria-current="page"{% endif %}>{% translate "Mine" %}</a></li>
+  <li><a class="govuk-link" href="{{ whose_links.all }}&amp;keep=1"{% if whose == "all" %} aria-current="page"{% endif %}>{% translate "Everyone's" %}</a></li>
+</ul></nav>{% endif %}

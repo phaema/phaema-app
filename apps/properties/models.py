@@ -466,6 +466,13 @@ class Property(TimeStampedModel):
         return reverse("properties:detail", args=[self.pk])
 
     @property
+    def pick_label(self):
+        """How the property reads in a list to choose from: many units are only "Unit 5", so with where it is."""
+        place = self.address_line_1
+        named = place if place.lower().startswith(self.name.lower()) else ", ".join(filter(None, (self.name, place)))
+        return f"{self.reference} – {', '.join(filter(None, (named, self.town)))}"
+
+    @property
     def address(self):
         parts = [self.address_line_1, self.address_line_2, self.town, self.postcode]
         return ", ".join(p for p in parts if p)

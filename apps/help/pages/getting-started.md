@@ -47,6 +47,7 @@ At the top right, beside the council's name:
 
 | Item | What it is for |
 |---|---|
+| Search PHAEMA | Find a property, tenant, agreement, case, job or project from any page. See [searching](searching.md). |
 | Edit records | Administrators and surveyors: add and correct records. It lists what you can change; **Also show lists I can only read** shows the rest. |
 | Administration | Administrators only: people, settings, the council's lists and checks. See [administration](administration.md). |
 | Help | This manual. |
@@ -55,6 +56,9 @@ At the top right, beside the council's name:
 On a phone, select **Menu** to open both.
 
 ## Finding records
+
+Use **Search PHAEMA** at the top of any page if you are not sure where to look. [Searching](searching.md) explains it, and how
+lists can show only your own records.
 
 Every list (properties, leases, parties, events) has filters on the left and a search box. Choose your filters
 and select **Apply**. Select a column heading to sort by it; select it again to reverse the order.

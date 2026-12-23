@@ -17,7 +17,26 @@ body, .phaema-header, .phaema-stat { font-family: arial, sans-serif; }
 .phaema-header__work { flex-basis: 100%; margin-left: 0; }
 .phaema-header__toggle { display: none; margin-left: auto; padding: 6px 12px; min-height: 44px; color: #fff; background: none; border: 1px solid #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .phaema-header__toggle:focus { color: #0b0c0c; background: #fd0; outline: none; }
+.phaema-header__find { display: flex; flex: 0 1 22em; margin-left: auto; }
+.phaema-header__box { flex: 1 1 auto; min-width: 0; height: 34px; padding: 4px 8px; font: inherit; font-size: 1rem; color: #0b0c0c; background: #fff; border: 1px solid #fff; border-radius: 0; }
+.phaema-header__box::placeholder { color: #505a5f; opacity: 1; }
+.phaema-header__box:focus { outline: 3px solid #fd0; outline-offset: 0; box-shadow: inset 0 0 0 2px #0b0c0c; }
+.phaema-header__go { padding: 4px 12px; color: #fff; background: none; border: 1px solid #fff; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.phaema-header__go:focus { color: #0b0c0c; background: #fd0; outline: none; }
+.phaema-header__find ~ .phaema-header__tools { margin-left: 0; }
+.phaema-found li { margin-bottom: 12px; }
+/* Long lists you can type in (static/js/phaema.js, accessible-autocomplete). */
+.phaema-finder { max-width: 30em; }
+.phaema-finder .autocomplete__input, .phaema-finder .autocomplete__hint { background-color: transparent; color: inherit; border-color: var(--ph-input-border, #0b0c0c); }
+.phaema-finder .autocomplete__input { color: var(--ph-text, #0b0c0c); }
+.phaema-finder .autocomplete__menu { background-color: var(--ph-input-bg, #fff); color: var(--ph-text, #0b0c0c); border-color: var(--ph-input-border, #0b0c0c); }
+.phaema-finder .autocomplete__option--odd, .phaema-finder .autocomplete__option--no-results { background-color: var(--ph-panel, #f3f2f1); color: var(--ph-text, #0b0c0c); }
+.phaema-finder .autocomplete__option--focused, .phaema-finder .autocomplete__option:hover { background-color: #1d70b8; color: #fff; }
 @media (max-width: 640px) {
+  .phaema-header__org { order: 1; flex-basis: 100%; }
+  .phaema-header__find { order: 2; flex: 1 1 100%; margin-left: 0; }
+  .phaema-header__toggle ~ .phaema-header__nav { order: 3; }
+  .phaema-header__box, .phaema-header__go { height: 44px; }
   /* The menu folds away behind a button; without JavaScript it stays open. */
   .js-enabled .phaema-header__toggle:not([hidden]) { display: inline-block; }
   .js-enabled .phaema-header__toggle[aria-expanded="false"] ~ .phaema-header__nav { display: none; }

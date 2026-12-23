@@ -17,11 +17,12 @@ from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_POST
 from django.views.generic import ListView
 
-from apps.core import places
+from apps.core import find, places
 from apps.core.access import module_view
 from apps.core.models import ModuleSettings, supervisor_of
 from apps.core.roles import SURVEYORS, can_edit, is_administrator
 from apps.core.tables import sortable
+from apps.core.whose import WhoseMixin
 from apps.properties.models import Property
 from apps.reports.export import csv_response, xlsx_response
 from apps.reports.mixins import ExportMixin
@@ -105,11 +106,14 @@ COLUMNS = {
 
 
 @method_decorator(maintenance_view, name="dispatch")
-class JobListView(LoginRequiredMixin, ExportMixin, ListView):
+class JobListView(LoginRequiredMixin, WhoseMixin, ExportMixin, ListView):
     model = Job
     export_dataset, export_title = "jobs", "Maintenance jobs"
     paginate_by = 50
     template_name = "maintenance/job_list.html"
+
+    def mine(self, user):
+        return Q(owner=user) | Q(owner__isnull=True, property__managing_surveyor=user)
 
     def get_queryset(self):
         get, today = self.request.GET, date.today()
@@ -135,12 +139,8 @@ class JobListView(LoginRequiredMixin, ExportMixin, ListView):
             qs = qs.filter(status="completed", responsibility=Responsibility.RECHARGE, recharge__isnull=True)
         q = get.get("q", "").strip()
         if q:
-            number = q.upper().replace("JOB-", "").split("-")[-1]
-            match = Q(title__icontains=q) | Q(property__reference__icontains=q) | Q(property__name__icontains=q) \
-                | Q(contractor__name__icontains=q) | Q(po_number__icontains=q)
-            if number.isdigit():
-                match |= Q(number=int(number))
-            qs = qs.filter(match)
+            qs = qs.filter(find.words(q, *find.JOB) | find.number(q, "JOB"))
+        qs = self.only_mine(qs)
         ordering, self.headings = sortable(self.request, COLUMNS, "-ref")
         return qs.order_by(*ordering)
 
@@ -190,7 +190,7 @@ class JobForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["property"].label_from_instance = lambda p: f"{p.reference} – {p.name}"
+        self.fields["property"].label_from_instance = lambda p: p.pick_label
 
 
 @maintenance_view

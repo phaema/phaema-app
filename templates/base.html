@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="{% static 'css/skins.css' %}">
   {% if brand_colour %}<style>:root { --ph-brand: {{ brand_colour }}; }</style>{% endif %}
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body" data-finder-js="{% static 'vendor/accessible-autocomplete/accessible-autocomplete.min.js' %}" data-finder-css="{% static 'vendor/accessible-autocomplete/accessible-autocomplete.min.css' %}">
   <script nonce="{{ request.csp_nonce }}">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">{% translate "Skip to main content" %}</a>
 
@@ -21,6 +21,11 @@
       <span class="phaema-header__org">{{ organisation_name }}</span>
       {% if user.is_authenticated and role %}
       <button type="button" class="phaema-header__toggle" aria-expanded="false" aria-controls="phaema-tools phaema-main-menu" hidden>{% translate "Menu" %}</button>
+      <form method="get" action="{% url 'find' %}" class="phaema-header__find" role="search">
+        <label class="govuk-visually-hidden" for="find">{% translate "Search PHAEMA" %}</label>
+        <input class="phaema-header__box" id="find" name="q" type="search" value="{{ find_text|default:'' }}" placeholder="{% translate 'Search PHAEMA' %}" maxlength="100">
+        <button class="phaema-header__go">{% translate "Search" %}</button>
+      </form>
       <nav class="phaema-header__nav phaema-header__tools" id="phaema-tools" aria-label="{% translate 'Tools and your account' %}">
         {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Edit records" %}</a>{% endif %}
         {% if is_administrator %}<a href="{% url 'administration' %}">{% translate "Administration" %}</a>{% endif %}

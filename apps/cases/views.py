@@ -17,8 +17,10 @@ from django.utils.translation import gettext_lazy, ngettext
 from django.views.decorators.http import require_POST
 from django.views.generic import ListView
 
+from apps.core import find
 from apps.core.roles import ADMINISTRATORS, CONTRIBUTORS, SURVEYORS, is_administrator
 from apps.core.tables import sortable
+from apps.core.whose import WhoseMixin
 from apps.leases.models import Lease, LeaseEvent
 from apps.properties.models import Property
 from apps.reports.mixins import ExportMixin
@@ -39,11 +41,14 @@ def _people(*roles):
     return get_user_model().objects.filter(is_active=True, groups__name__in=roles).distinct().order_by("first_name")
 
 
-class CaseListView(LoginRequiredMixin, ExportMixin, ListView):
+class CaseListView(LoginRequiredMixin, WhoseMixin, ExportMixin, ListView):
     model = Case
     export_dataset, export_title = "cases", "Cases"
     paginate_by = 50
     template_name = "cases/case_list.html"
+
+    def mine(self, user):
+        return Q(owner=user) | Q(contributors=user)
 
     def get_queryset(self):
         get, today = self.request.GET, date.today()
@@ -74,12 +79,8 @@ class CaseListView(LoginRequiredMixin, ExportMixin, ListView):
             qs = qs.exclude(status=Case.Status.CLOSED).filter(target_date__lt=today, decision_on__isnull=True)
         q = get.get("q", "").strip()
         if q:
-            number = q.upper().replace("CAS-", "").split("/")[0].split("-")[-1]
-            match = Q(title__icontains=q) | Q(lease__reference__icontains=q) | Q(party__name__icontains=q) \
-                | Q(property__reference__icontains=q) | Q(property__name__icontains=q)
-            if number.isdigit():
-                match |= Q(number=int(number))
-            qs = qs.filter(match)
+            qs = qs.filter(find.words(q, *find.CASE) | find.number(q, "CAS"))
+        qs = self.only_mine(qs)
         ordering, self.headings = sortable(self.request, COLUMNS, "-ref")
         return qs.order_by(*ordering)
 
@@ -127,7 +128,7 @@ class NewCaseForm(forms.Form):
         super().__init__(*args, **kwargs)
         self.fields["case_type"].label_from_instance = lambda t: f"{t.get_group_display()}: {t.name}"
         self.fields["lease"].label_from_instance = lambda lease: f"{lease.reference} – {lease.counterparty.name}"
-        self.fields["property"].label_from_instance = lambda p: f"{p.reference} – {p.name}"
+        self.fields["property"].label_from_instance = lambda p: p.pick_label
 
 
 def _place_filters(get):

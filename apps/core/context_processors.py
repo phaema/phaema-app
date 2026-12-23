@@ -16,7 +16,11 @@ ROLE_LABELS = {"Administrators": _("administrator"), "Surveyors": _("surveyor"),
 SCRIPT_TEXT = [
     gettext_noop("Hide"), gettext_noop("Show"), gettext_noop("Hide all"), gettext_noop("Show all"),
     gettext_noop("Background map"), gettext_noop("Not found"), gettext_noop("Photo %(n)s of %(total)s"),
-    gettext_noop("%(n)s of %(total)s"),
+    gettext_noop("%(n)s of %(total)s"), gettext_noop("Type to search"), gettext_noop("Nothing matches"),
+    gettext_noop("Type %(n)s or more characters"), gettext_noop("%(option)s, %(i)s of %(n)s"),
+    gettext_noop("%(n)s found."), gettext_noop("Choose one from the list, or clear the box."),
+    gettext_noop("As you type, matches appear below. Use the up and down arrows to look through them and Enter to "
+                 "choose one."),
 ]
 
 
