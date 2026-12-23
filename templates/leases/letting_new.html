@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if form.errors %}{% translate "Error:" %} {% endif %}{% translate "Add a letting" %}{% endblock %}
+{% block help_page %}leases{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-l">{% translate "Add a letting" %}</h1>
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">{% translate "For a lease, licence or other agreement the council lets out. Have the agreement to hand. You can add the rest from the agreement's own page afterwards." %}</p>
+<p class="govuk-body-s">{% translate "For property the council holds as tenant, or to see every box," %} <a class="govuk-link" href="{% url 'admin:leases_lease_add' %}">{% translate "use the full form" %}</a>.</p>
+{% include "core/_error_list.html" %}
+{% if form.errors and choose_again %}<div class="govuk-inset-text">{% translate "Choose your files again before you save: the browser does not keep them." %}</div>{% endif %}
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+{% for title, intro, fields in form.sections %}
+  <fieldset class="govuk-fieldset govuk-!-margin-bottom-7"{% if intro %} aria-describedby="part-{{ forloop.counter }}"{% endif %}>
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m"><h2 class="govuk-fieldset__heading">{{ title }}</h2></legend>
+    {% if intro %}<p class="govuk-body" id="part-{{ forloop.counter }}">{{ intro }}</p>{% endif %}
+    {% for field in fields %}{% if field.name == "who" %}
+    <div class="govuk-form-group"><fieldset class="govuk-fieldset">
+      <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">{{ field.label }}</legend>
+      <div class="govuk-radios" data-module="govuk-radios">
+        <div class="govuk-radios__item"><input class="govuk-radios__input" id="id_who_0" name="who" type="radio" value="held" data-aria-controls="who-held"{% if field.value != "new" %} checked{% endif %}>
+          <label class="govuk-label govuk-radios__label" for="id_who_0">{% translate "Someone PHAEMA already holds" %}</label></div>
+        <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="who-held">{% include "core/_field.html" with field=form.tenant %}</div>
+        <div class="govuk-radios__item"><input class="govuk-radios__input" id="id_who_1" name="who" type="radio" value="new" data-aria-controls="who-new"{% if field.value == "new" %} checked{% endif %}>
+          <label class="govuk-label govuk-radios__label" for="id_who_1">{% translate "Someone new" %}</label></div>
+        <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="who-new">{% for part in form.new_tenant %}{% include "core/_field.html" with field=part %}{% endfor %}</div>
+      </div>
+    </fieldset></div>
+    {% else %}{% include "core/_field.html" %}{% endif %}{% endfor %}
+  </fieldset>
+{% endfor %}
+  <div class="govuk-button-group">
+    <button class="govuk-button" data-module="govuk-button" data-prevent-double-click="true">{% translate "Add the letting" %}</button>
+    <a class="govuk-link" href="{% url 'leases:list' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+</div></div>
+{% endblock %}

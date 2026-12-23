@@ -13,12 +13,25 @@ farm business tenancies, wayleaves, easements and concessions. It covers both di
 
 ## Adding an agreement
 
-Select **Add a lease or licence** on the lease list, or use **Edit records**. You need:
+For an agreement the council **lets out**, select **Add a letting** on the lease list or on the property's page. Have
+the agreement to hand. One page asks for:
 
-- a unique **reference**;
-- the **tenant or landlord** (a [party](parties.md)), and a guarantor if there is one;
-- the **premises**: one or more properties from the register;
-- the **term start**, and the **term end** unless the agreement is periodic.
+- the **property**, and the **tenant**: one PHAEMA already holds, or a new one, whose details you enter there;
+- the **type**, **dates**, **reference** (PHAEMA suggests the next number), 1954 Act position and first **break**;
+- the **rent**, VAT and **rent review**. Give how often it is reviewed and PHAEMA works out the next review date;
+- **who is responsible**: repairs, insurance, service charge and business rates. These must be answered, but repairs and
+  insurance can be *Not known yet*. Use **Who repairs and decorates what** for the detail, for example who decorates and
+  how often, or who holds the gas and electrical certificates;
+- the **use**, assignment, underletting and alterations;
+- a **copy of the agreement**: a PDF, or photos or scans of the pages, which PHAEMA joins into one PDF. For proposed
+  terms, add the heads of terms. If you have no copy, tick the box and add it later under [documents](#documents). Save
+  a Word file as a PDF first.
+
+When you save, PHAEMA opens the agreement, adds its dates to the [events](events.md), and changes a vacant property to
+let. It tells you if the property has another live agreement. Add anything else with **Edit this agreement**: more
+premises, options, [stepped rents](rent-schedule.md), index terms or the deposit account.
+
+For property the council **holds as tenant**, or to see every box, choose **use the full form** at the top of the page.
 
 To add many agreements at once, see [importing leases](import-export.md#leases-and-licences).
 
@@ -32,6 +45,7 @@ To add many agreements at once, see [importing leases](import-export.md#leases-a
 | Review basis and interval | How and how often the rent is reviewed. The next review date creates a [rent review event](events.md#rent-reviews). |
 | Time is of the essence | Tick if the lease makes time of the essence for the rent review, so that missing a date in the review timetable can lose the review. The review is then flagged in red on the [dashboard](dashboard.md#lease-events), the events list and My work. |
 | Repairing and insurance | Who repairs and insures. Where the **tenant insures**, the agreement page shows whether an insurance certificate is held and offers a case to get one (see [documents](#documents)). |
+| Who repairs and decorates what | The detail behind the repairing obligation, in your own words. |
 | Rent demands on hold | Stops [demand runs](rent-ledger.md#raising-rent) charging the agreement, with the reason. |
 | Arrears passed to | Record when the debt has gone to external debt collectors or to legal, the date and their reference. Shown on the [arrears list](rent-ledger.md#arrears). |
 | Billing contact | Who rent demands go to. Leave blank to use the tenant's main contact; fill in only what differs (for example an accounts email). |

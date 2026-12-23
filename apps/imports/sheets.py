@@ -140,6 +140,8 @@ class LeaseSheet(Sheet):
         Column("Incentives", "incentives", example="Six months rent free"),
         Column("Alterations", "alterations", example="Internal non-structural alterations without consent"),
         Column("Special rights", "special_rights", example="Two parking spaces"),
+        Column("Repair details", "repair_details", example="Tenant decorates inside every 5 years",
+               guidance="Who repairs and decorates what."),
         Column("Deposit held", "deposit_held"),
         Column("Deposit interest", "deposit_interest"),
         Column("Time is of the essence", "time_of_essence", "bool",

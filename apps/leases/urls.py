@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from django.urls import path
 
-from . import event_views, index_views, views
+from . import event_views, index_views, new_letting, views
 
 app_name = "leases"
 
 urlpatterns = [
     path("", views.LeaseListView.as_view(), name="list"),
+    path("new/", new_letting.new_letting, name="new"),
     path("<int:pk>/", views.LeaseDetailView.as_view(), name="detail"),
     path("<int:pk>/files/", views.lease_files, name="files"),
     path("documents/<int:pk>/share/", views.document_share, name="document-share"),

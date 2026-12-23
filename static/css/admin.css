@@ -17,3 +17,6 @@ body #id_groups, body #id_access_areas { width: auto; max-width: 50em; }
 .phaema-admin-find button { padding: 4px 10px; color: #fff; background: none; border: 1px solid #fff; cursor: pointer; }
 .phaema-admin-find button:focus { color: #0b0c0c; background: #fd0; outline: none; }
 @media print { .phaema-admin-nav { display: none; } }
+
+/* Links inside a line of text are underlined, so that colour is not the only sign of one. */
+div.breadcrumbs a, .readonly a, #content p a { text-decoration: underline; }

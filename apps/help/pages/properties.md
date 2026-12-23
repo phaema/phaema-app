@@ -23,6 +23,15 @@ Properties form a hierarchy. Each property can be **part of** another:
 
 A property's page lists its parts. Lettable parts are shown in bold.
 
+## Adding a property
+
+Select **Add a property** on the property list, or **Add a part of this property** on the page of the estate, site or
+building it belongs to. One page asks what it is, where it is, how the council holds it, its use and size, and any
+hazards for visitors. Only the reference, name and type are needed. Afterwards, use **Edit this property** to add
+photos, plans, titles, the [boundary](maps.md) and anything else. A property a surveyor adds is theirs to manage.
+
+To add many at once, see [importing properties](import-export.md).
+
 ## Key facts
 
 | Field | Meaning |

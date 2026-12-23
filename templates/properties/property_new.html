@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if form.errors %}{% translate "Error:" %} {% endif %}{% translate "Add a property" %}{% endblock %}
+{% block help_page %}properties{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-l">{% translate "Add a property" %}</h1>
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">{% translate "Only the reference, name and type are needed. You can add the rest from the property's own page afterwards." %}</p>
+<p class="govuk-body-s"><a class="govuk-link" href="{% url 'admin:properties_property_add' %}">{% translate "Use the full form" %}</a></p>
+{% include "core/_error_list.html" %}
+<form method="post" novalidate>{% csrf_token %}
+{% for title, intro, fields in form.sections %}
+  <fieldset class="govuk-fieldset govuk-!-margin-bottom-7"{% if intro %} aria-describedby="part-{{ forloop.counter }}"{% endif %}>
+    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m"><h2 class="govuk-fieldset__heading">{{ title }}</h2></legend>
+    {% if intro %}<p class="govuk-body" id="part-{{ forloop.counter }}">{{ intro }}</p>{% endif %}
+    {% for field in fields %}{% include "core/_field.html" %}{% endfor %}
+  </fieldset>
+{% endfor %}
+  <div class="govuk-button-group">
+    <button class="govuk-button" data-module="govuk-button" data-prevent-double-click="true">{% translate "Add the property" %}</button>
+    <a class="govuk-link" href="{% url 'properties:list' %}">{% translate "Cancel" %}</a>
+  </div>
+</form>
+</div></div>
+{% endblock %}

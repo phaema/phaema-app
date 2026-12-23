@@ -2,6 +2,7 @@
 {% comment %}The Django admin in PHAEMA's colours, with a way back to the rest of PHAEMA on every page.{% endcomment %}
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | PHAEMA{% endblock %}
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% if brand_colour %}<style>#header { --ph-brand: {{ brand_colour }}; }</style>{% endif %}{% endblock %}
+{% block extrahead %}{{ block.super }}<script src="{% static 'js/admin-labels.js' %}" defer></script>{% endblock %}
 {% block branding %}<div id="site-name"><a href="{% url 'dashboard' %}">PHAEMA</a></div>{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}{% endblock %}
 {% block nav-global %}{% if user.is_authenticated and role %}
 <nav class="phaema-admin-nav" aria-label="{% translate 'Main menu' %}">

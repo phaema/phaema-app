@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from django.urls import path
 
-from . import strategy_views, views
+from . import new_property, strategy_views, views
 
 app_name = "properties"
 
 urlpatterns = [
     path("", views.PropertyListView.as_view(), name="list"),
+    path("new/", new_property.new_property, name="new"),
     path("map/", views.register_map, name="map"),
     path("map.geojson", views.register_geojson, name="geojson"),
     path("inspire.geojson", views.inspire_geojson, name="inspire-geojson"),
