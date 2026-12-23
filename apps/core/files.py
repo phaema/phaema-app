@@ -90,6 +90,15 @@ def process_image(file):
     return ContentFile(out.getvalue(), name="photo.jpg")
 
 
+def images_to_pdf(files, name="Scanned pages.pdf"):
+    """Photos or scans of pages, in order, as one PDF with a page each. Location details in the photos are removed."""
+    import img2pdf
+
+    a4 = img2pdf.get_layout_fun((img2pdf.mm_to_pt(210), img2pdf.mm_to_pt(297)), auto_orient=True)
+    pages = [process_image(file).read() for file in files]
+    return ContentFile(img2pdf.convert(pages, layout_fun=a4), name=name)
+
+
 MAX_FILES_AT_ONCE = 20
 
 

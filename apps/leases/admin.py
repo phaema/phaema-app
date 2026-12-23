@@ -114,7 +114,7 @@ class LeaseAdmin(RoleAdminMixin, admin.ModelAdmin):
             "fields": ("billing_contact_name", "billing_email", "billing_phone", "billing_address"),
             "description": "Who rent demands go to. Leave blank to use the tenant's main contact; fill in only "
                            "the details that differ."}),
-        ("Terms", {"fields": ("repairing", "insurance", "service_charge_payable", "permitted_use",
+        ("Terms", {"fields": ("repairing", "repair_details", "insurance", "service_charge_payable", "permitted_use",
                               ("assignment_terms", "underletting_terms"), "dealings_with_part", "aga_on_assignment",
                               "alienation", "alterations", "special_rights")}),
         ("Notes", {"fields": ("notes",)}),

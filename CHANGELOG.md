@@ -70,6 +70,10 @@ Run `python manage.py migrate` after every update; the installer's update script
 - Surveyors get the energy module's permissions as soon as PHAEMA is installed or updated, not at the next start.
 
 ### Added
+- **Add a letting**: one page for a new lease or licence, with the tenant, term, rent, review, who repairs, insures and
+  pays for what, and a copy of the agreement. Photos of the pages are joined into one PDF. The full form is still there.
+- **Add a property**: one page with what every record needs, and **Add a part of this property**.
+- Agreements: **who repairs and decorates what**, in words. Also in the import workbook, reports and letters.
 - My work for finance officers: rent overdue, accounts to chase and the next step, charges to send to finance, when to raise
   the next rent, and service charge deadlines. It also lists cases a person is helping with, and leaves out panels about
   properties for people who manage none.
@@ -126,6 +130,7 @@ Run `python manage.py migrate` after every update; the installer's update script
   file or estimate, so nothing is counted twice.
 
 ### Fixed
+- Edit records: every box on the property and agreement forms has a name for screen readers.
 - The whole-estate dashboard, rent arrears and credit control open much faster on a large estate.
 - Tenant portal: tables no longer make the page wider than a phone.
 - Forms: **Start a case**, **Report a repair**, new condition surveys, contractors' portal accounts and corrections after a

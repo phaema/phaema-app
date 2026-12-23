@@ -214,12 +214,13 @@
     </tbody>
   </table>
   {% else %}<p class="govuk-body">{% translate "No leases or licences recorded for this property." %}</p>{% endif %}
-  {% if perms.leases.add_lease and user|can_edit:object %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'admin:leases_lease_add' %}?properties={{ object.pk }}">{% translate "Add a lease or licence" %}</a></p>{% endif %}
+  {% if perms.leases.add_lease and user|can_edit:object %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'leases:new' %}?property={{ object.pk }}">{% translate "Add a letting" %}</a></p>{% endif %}
 
   <h2 class="govuk-heading-m">{% translate "Parts of this property" %}</h2>
   {% if children %}
   <ul class="govuk-list">{% for c in children %}<li><a class="govuk-link" href="{{ c.get_absolute_url }}">{{ c.reference }} {{ c.name }}</a> – {{ c.get_property_type_display }}</li>{% endfor %}</ul>
   {% else %}<p class="govuk-body">{% translate "None recorded." %}</p>{% endif %}
+  {% if perms.properties.add_property and user|can_edit:object %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'properties:new' %}?part_of={{ object.pk }}">{% translate "Add a part of this property" %}</a></p>{% endif %}
 </div>
 <div class="govuk-grid-column-one-third">
   <h2 class="govuk-heading-m">{% translate "Location" %}</h2>

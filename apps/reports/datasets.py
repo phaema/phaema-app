@@ -298,6 +298,7 @@ def _lease_fields():
         Field("insurance_certificate", "Insurance certificate held", "bool",
               getter=lambda lease: lease.insurance_certificate() is not None),
         Field("repairing", "Repairing", "choice", "repairing", choices=_choices(L, "repairing")),
+        Field("repair_details", "Repair details", path="repair_details"),
         Field("insurance", "Insurance", "choice", "insurance", choices=_choices(L, "insurance")),
         Field("service_charge_payable", "Service charge payable", "bool", "service_charge_payable"),
         Field("permitted_use", "Permitted use", path="permitted_use"),

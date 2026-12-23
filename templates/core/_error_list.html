@@ -1,0 +1,9 @@
+{% load i18n %}{# The summary at the top of a form with form.problems: (where to go, label, message) in page order #}{% if form.errors %}
+<div class="govuk-error-summary" data-module="govuk-error-summary"><div role="alert">
+  <h2 class="govuk-error-summary__title">{% translate "There is a problem" %}</h2>
+  <div class="govuk-error-summary__body"><ul class="govuk-list govuk-error-summary__list">
+    {% for at, label, e in form.problems %}<li><a href="#{{ at }}">{{ label }}: {{ e }}</a></li>{% endfor %}
+    {% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}
+  </ul></div>
+</div></div>
+{% endif %}

@@ -341,6 +341,10 @@ class Lease(TimeStampedModel):
 
     # Terms
     repairing = models.CharField(_("repairing obligation"), max_length=20, choices=Repairing.choices, blank=True)
+    repair_details = models.TextField(
+        _("who repairs and decorates what"), blank=True,
+        help_text=_("For example: tenant decorates inside every 5 years; council keeps the roof and main walls; "
+                    "tenant services the heating and holds the gas and electrical certificates."))
     insurance = models.CharField(_("insurance"), max_length=20, choices=Insurance.choices, blank=True)
     service_charge_payable = models.BooleanField(_("service charge payable"), default=False)
     permitted_use = models.CharField(_("permitted use"), max_length=255, blank=True)
