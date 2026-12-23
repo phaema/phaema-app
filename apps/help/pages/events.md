@@ -43,7 +43,7 @@ see, for example, your overdue events or everything due in the next 3 months.
 Open the event and select **Record the outcome**. What PHAEMA asks for depends on the event.
 
 ![A rent review event with Record the outcome](/static/help/event.jpg)
-*A rent review ready for its outcome.*
+*A rent review event. The outcome is recorded here once the supervisor has approved the case.*
 
 
 ### Estimated rental value

@@ -5,7 +5,7 @@ says what PHAEMA is, how it is meant to be run, what protects the data, and what
 claim here is backed by the code, the tests or a document named in it; where evidence does not yet exist, it says so.
 The [assurance-status register](assurance-register.md) has the detail behind the last two sections.
 
-**Version:** 1.0.0-beta.2, released 17 December 2026. **Status:** suitable for evaluation and trials with test or
+**Version:** 1.0.0-beta.3, released 23 December 2026. **Status:** suitable for evaluation and trials with test or
 copied data. **Not yet suitable for live estate management**, until the independent tests in the register are done.
 
 ## What it is and how it is built

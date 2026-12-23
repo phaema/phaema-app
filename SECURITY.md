@@ -4,7 +4,7 @@ PHAEMA holds council property, lease and financial records, and some personal da
 This page says how to report a security problem, what protection is built in today, what is not yet done, and how
 security will be assured before councils use PHAEMA for live work.
 
-PHAEMA is in **beta** (release 1.0.0-beta.2). It has not yet had an independent penetration test or accessibility
+PHAEMA is in **beta** (release 1.0.0-beta.3). It has not yet had an independent penetration test or accessibility
 audit, and it should not be used for live estate management until it has.
 
 ## Reporting a vulnerability
@@ -34,14 +34,14 @@ Run a release, not whatever is on `main`, which is where development happens.
 
 | Version | Security fixes |
 |---|---|
-| 1.0.0-beta.2 (current) | Yes |
-| 1.0.0-beta.1 | No: update to 1.0.0-beta.2 |
+| 1.0.0-beta.3 (current) | Yes |
+| 1.0.0-beta.1 and 1.0.0-beta.2 | No: update to 1.0.0-beta.3 |
 | 0.10.x | Critical and high-severity problems only, until 5 March 2027 |
-| 0.9.x and earlier | No: update to 1.0.0-beta.2 |
+| 0.9.x and earlier | No: update to 1.0.0-beta.3 |
 
 While PHAEMA is below 1.0 (alpha and beta):
 
-- Security fixes are released in the next beta (for example 1.0.0-beta.3) as soon as they are ready.
+- Security fixes are released in the next beta (for example 1.0.0-beta.4) as soon as they are ready.
 - When a new minor version or the first beta comes out, the previous one still gets fixes for critical and
   high-severity problems for **three months**, so councils trying PHAEMA have time to update.
 - Each release says under **Before updating** what, if anything, has to be done.

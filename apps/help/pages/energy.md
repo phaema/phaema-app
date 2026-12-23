@@ -105,6 +105,9 @@ settings**. Meters the council pays and recharges are counted.
 
 ## The estate page
 
+![The Energy and carbon page for 2025-26](/static/help/energy.jpg)
+*The council's buildings for one year, by scope.*
+
 **Energy and carbon** shows, for the financial year chosen:
 
 - tonnes of CO2e for scopes 1, 2 and 3, kWh, kWh per square metre, cost and water;

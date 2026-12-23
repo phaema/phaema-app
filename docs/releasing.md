@@ -28,9 +28,11 @@ with notes, and an entry in [CHANGELOG.md](../CHANGELOG.md).
    `./phaema.sh update` only looks for tags that start with V. A beta or other pre-release is marked as a
    pre-release on GitHub.
 7. On GitHub, create a release from the tag. Paste the changelog entry as the notes.
-8. Reissue the user manual, technical manual and test programme for the release: set the release they describe and
+8. Before the release pull request, retake the pictures if screens have changed: help, e-learning and website, with
+   `training/capture.py` (see [training/README.md](../training/README.md)), then build the courses.
+9. Reissue the user manual, technical manual and test programme for the release: set the release they describe and
    their date, write in the changes since the last release, and publish them on the website (HTML and A4 PDF).
-9. Update the test site, then tell early adopters (mailing list or user group) with a link to the notes.
+10. Update the test site, then tell early adopters (mailing list or user group) with a link to the notes.
 
 The GitLab mirror (https://gitlab.com/phaema1/phaema-app) picks up `main` and the new tag by itself (below).
 
@@ -50,7 +52,7 @@ How long each release gets security fixes is in [SECURITY.md](../SECURITY.md#sup
 comes out, update the table there in the same pull request: the new version becomes current, and the previous one
 gets fixes for critical and high-severity problems for three months (while below 1.0).
 
-During the beta a security fix goes out as the next beta (for example 1.0.0-beta.3).
+During the beta a security fix goes out as the next beta (for example 1.0.0-beta.4).
 
 ## Security fixes
 

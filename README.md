@@ -4,7 +4,7 @@
 
 PHAEMA helps a council's estates team manage its land and property: the property register (terrier), titles, leases and lease events, rent and service charge accounts, maintenance and compliance, and the Golden Thread of building information. It is built on open standards and publishes open data.
 
-> **Status: beta (1.0.0-beta.2).** PHAEMA has the features agreed for the beta and is looking for a pilot council. It is
+> **Status: beta (1.0.0-beta.3).** PHAEMA has the features agreed for the beta and is looking for a pilot council. It is
 > not yet ready for live use: that follows a trial and an independent security test.
 >
 > **Try it online:** the test site at https://demo.phaema.co.uk holds fictional data and is reset every 48 hours.

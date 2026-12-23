@@ -16,6 +16,7 @@ Your progress is saved in your browser.
 | Estates surveyor | Surveyors and estates officers | Getting around; properties; leases and key dates; cases and approvals; lettings, renewals and dilapidations; index reviews, dealings, deposits, zoning and marketing; letters and notices; projects; estate strategy; space and occupiers |
 | Finance officer | Finance and income staff | Getting around; rents and arrears; credit control, payment plans and interest; service charges; valuations for the accounts; occupation costs; reports and exports |
 | Maintenance and compliance | Building surveyors, facilities and compliance officers | Getting around; repairs and works orders; planned maintenance and components; compliance and the Golden Thread |
+| Energy and carbon | Energy, sustainability and climate officers | Getting around; energy certificate checks; meters and recording use; conversion factors and emissions; targets and energy-saving works; annual returns and departments |
 | System administrator | Administrators | Getting around; users, roles, supervisors and handing over work; modules and settings; bringing data in; audit and the change log |
 | Viewer and contributor | Colleagues who look things up, and legal or other staff who add to cases | Getting around; finding information; contributing to a case |
 
@@ -42,6 +43,13 @@ Use a training copy of PHAEMA loaded with the demonstration data for the exercis
 - [ ] For each building, choose the certificates it needs and record the latest.
 - [ ] Add planned tasks from the library.
 - [ ] Record site hazards on any property with a known risk.
+
+**Energy or sustainability officer**
+
+- [ ] Ask an administrator to import this year's conversion factors and set the baseline year.
+- [ ] Check the meters on each building against the supplier's list, and who pays for each.
+- [ ] Clear anything under Gaps in the data.
+- [ ] Look at any letting shown as Below E.
 
 **System administrator**
 

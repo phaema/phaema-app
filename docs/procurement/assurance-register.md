@@ -5,7 +5,7 @@ each control has been assured, who owns the next step, what reduces the risk mea
 replaces the "known issues" table that used to be in the technical manual. Items stay on this page when they are
 closed, so councils can see what changed.
 
-**Updated:** 17 December 2026, for release 1.0.0-beta.2. **Owner:** the PHAEMA maintainer (stuart@phaema.co.uk). Reviewed at
+**Updated:** 23 December 2026, for release 1.0.0-beta.3. **Owner:** the PHAEMA maintainer (stuart@phaema.co.uk). Reviewed at
 each release.
 
 ## How far each item is assured
@@ -24,7 +24,7 @@ Nothing in PHAEMA is yet **independently assessed**. Owners are the **Developer*
 
 | ID | Item | Status | Owner | Mitigation meanwhile | Milestone |
 | --- | --- | --- | --- | --- | --- |
-| R01 | Independent penetration test (CREST or CHECK), covering staff pages, API, tenant and contractor portals | Not yet available | Developer, with funding from a pilot council or partner | Secure design, automated security testing on every change (CodeQL, Ruff security rules, dependency check) and a weekly OWASP ZAP scan of the running application as each role, open code. Use test or copied data only | Before 1.0; before any live use |
+| R01 | Independent penetration test (CREST or CHECK), covering staff pages, API, tenant and contractor portals | Not yet available | Developer, with funding from a pilot council or partner | Secure design, automated security testing on every change (CodeQL, Ruff security rules, dependency check) and a weekly OWASP ZAP scan of the running application as each role, open code. The developer's own reviews of the whole application on 21 and 22 December 2026 found access and approval faults, all fixed in 1.0.0-beta.3; they do not replace an independent test. Use test or copied data only | Before 1.0; before any live use |
 | R02 | Independent accessibility audit against WCAG 2.2 AA | Not yet available | Developer, with funding | Built on the GOV.UK Design System; template statement in this pack, which cannot yet be published as conformant | Before 1.0 |
 | R03 | Single sign-on with a live council's Microsoft Entra ID, including conditional access | Tested (against a stand-in sign-in service) | Developer and a pilot council's IT | PHAEMA accounts with two-step sign-in work without it | Beta pilot |
 | R04 | Microsoft 365 email and shared calendar with a live council tenant | Tested (against a stand-in service) | Developer and a pilot council's IT | Ordinary SMTP email and the private calendar feed | Beta pilot |
@@ -38,6 +38,7 @@ Nothing in PHAEMA is yet **independently assessed**. Owners are the **Developer*
 | R14 | Support: a second maintainer or a support partner | Not yet available | Developer | Open code under AGPL; a council keeps its code, database and files and can hand them to any supplier | Before 1.0 |
 | R15 | Release support periods after 1.0 | Implemented for alpha and beta (SECURITY.md); 12 months from 1.0 intended, not yet confirmed | Developer | Previous minor version gets critical and high fixes for three months | Before 1.0 |
 | R18 | AI assistant (experimental): tests against prompt injection and of how accurate its answers are, and templates for a council's DPIA and transparency record | Not yet available (sign-in, permissions and limits are built and tested) | Developer, with a pilot council | Switched off unless both the installer and an administrator turn it on; read only; individuals' names and free text withheld by default; every request logged. Use demonstration data only | Before any council uses it with real records |
+| R19 | Pillow 13.0.0, the library that handles photos, has a published vulnerability (CVE-2026-137940, in its ImageMath part) and the fixed version is not yet out | Not yet available (waiting for Pillow 13.1.0) | Developer | PHAEMA does not use ImageMath, and accepts only JPEG and PNG photos | The next release after 13.1.0 is published; `./phaema.sh refresh` also fetches it |
 
 ## Closed items
 

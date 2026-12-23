@@ -4,7 +4,7 @@ For councils that run, or are moving to, a corporate landlord model, and for the
 planning it. It sets out what the model needs from a property system, where each part is in PHAEMA, how to set it up
 and what stays in other systems.
 
-PHAEMA is in beta (1.0.0-beta.2). It is not yet for live use: an independent penetration test and accessibility
+PHAEMA is in beta (1.0.0-beta.3). It is not yet for live use: an independent penetration test and accessibility
 audit come first (see the [assurance register](assurance-register.md)).
 
 ## Summary
@@ -174,9 +174,9 @@ systems.
   against an agreed level of service for each department yet. Service level agreements with departments are on the
   [roadmap](../roadmap.md), to be designed with a pilot council: an agreement for each department, standards measured
   from repairs, space requests, compliance and planned maintenance, and a quarterly report for each department.
-- **Energy and carbon:** utility readings and carbon reporting are in development (see the [roadmap](../roadmap.md));
-  until then decarbonisation work is tracked through projects and maintenance. Lettings are already checked against
-  the minimum energy efficiency standards, and Display Energy Certificates against their renewal dates.
+- **Energy and carbon:** the optional module records each building's meters, energy use, emissions and energy-saving
+  works, and departments can see their buildings' energy and send readings. Automatic half-hourly and smart meter data,
+  and sharing energy costs by use, are not built (see the [roadmap](../roadmap.md)).
 - **Capital accounting:** asset values come from the valuation programme; fixed asset accounting stays in the finance
   system.
 - **Staff and structures:** moving posts into the corporate landlord is an HR matter; PHAEMA records only who uses it

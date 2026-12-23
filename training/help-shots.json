@@ -1,0 +1,255 @@
+[
+ {
+  "name": "admin",
+  "user": "demo.trainer",
+  "url": "/administration/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "arrears",
+  "user": "demo.trainer",
+  "url": "/rents/arrears/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "case-approval",
+  "user": "demo.head",
+  "url": "/cases/{case:Consultation room and new shop front, 1 The Precinct}/",
+  "selector": "text=Waiting for approval",
+  "dest": "help"
+ },
+ {
+  "name": "case",
+  "user": "demo.trainer",
+  "url": "/cases/{case:Consultation room and new shop front, 1 The Precinct}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "changes",
+  "user": "demo.trainer",
+  "url": "/changes/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "compliance-property",
+  "user": "demo.trainer",
+  "url": "/compliance/property/{property:DM-N04}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "compliance",
+  "user": "demo.trainer",
+  "url": "/compliance/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "components",
+  "user": "demo.trainer",
+  "url": "/maintenance/components/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "dilapidations",
+  "user": "demo.trainer",
+  "url": "/cases/{case:Dilapidations claim, Unit 4 Northfield Business Park}/",
+  "selector": "h2:has-text('Dilapidations')",
+  "dest": "help"
+ },
+ {
+  "name": "document-fill",
+  "user": "demo.trainer",
+  "url": "/documents/consent-approved/create/?case={case:CAS-2026-0001}",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "documents",
+  "user": "demo.trainer",
+  "url": "/documents/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "energy",
+  "user": "demo.trainer",
+  "url": "/energy/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "estate",
+  "user": "demo.trainer",
+  "url": "/?view=estate",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "event",
+  "user": "demo.trainer",
+  "url": "/leases/events/{event:DL-0501/review}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "events",
+  "user": "demo.trainer",
+  "url": "/leases/events/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "hand-over",
+  "user": "demo.trainer",
+  "url": "/people/hand-over/?from={user:demo.lchen}&to={user:demo.rbaker}",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "heads-of-terms",
+  "user": "demo.trainer",
+  "url": "/cases/{case:New licence of Studio 2, Innovation Hub}/",
+  "selector": "summary:has-text('Fill in the heads of terms')",
+  "dest": "help"
+ },
+ {
+  "name": "import",
+  "user": "demo.trainer",
+  "url": "/import/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "job",
+  "user": "demo.trainer",
+  "url": "/maintenance/jobs/{job:JOB-2026-0014}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "lease",
+  "user": "demo.trainer",
+  "url": "/leases/{lease:DL-0502}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "maintenance",
+  "user": "demo.trainer",
+  "url": "/maintenance/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "my-work",
+  "user": "demo.lchen",
+  "url": "/?view=mine",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "new-letting",
+  "user": "demo.lchen",
+  "url": "/leases/new/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "notice-dates",
+  "user": "demo.trainer",
+  "url": "/cases/{case:Renewal of Unit 7: opposed on ground (f)}/",
+  "selector": "h2:has-text('1954 Act notices')",
+  "dest": "help"
+ },
+ {
+  "name": "planned",
+  "user": "demo.trainer",
+  "url": "/maintenance/planned/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "property-list",
+  "user": "demo.trainer",
+  "url": "/properties/?q=Northfield",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "property",
+  "user": "demo.trainer",
+  "url": "/properties/{property:DM-N01}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "rent-account",
+  "user": "demo.trainer",
+  "url": "/rents/accounts/{lease:DL-0506}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "report-new",
+  "user": "demo.trainer",
+  "url": "/reports/new/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "reports",
+  "user": "demo.trainer",
+  "url": "/reports/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "sc-matrix",
+  "user": "demo.trainer",
+  "url": "/service-charges/years/{scyear:Northfield Business Park services/2025}/apportionment/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "sc-year",
+  "user": "demo.trainer",
+  "url": "/service-charges/years/{scyear:Northfield Business Park services/2025}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "service-charges",
+  "user": "demo.trainer",
+  "url": "/service-charges/schedules/{schedule:Northfield Business Park services}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "settings-bar",
+  "user": "demo.trainer",
+  "url": "/?view=estate",
+  "selector": "",
+  "dest": "help",
+  "click": "#display-settings summary"
+ },
+ {
+  "name": "valuation",
+  "user": "demo.trainer",
+  "url": "/valuations/{valuation:DM-N09}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "valuations",
+  "user": "demo.trainer",
+  "url": "/valuations/",
+  "selector": "",
+  "dest": "help"
+ }
+]
