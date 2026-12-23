@@ -33,11 +33,17 @@ class Deadline:
         return "red" if self.days < 0 else "orange" if self.days <= 30 else "yellow"
 
 
-def upcoming(today=None, window=WARN_DAYS):
-    """Deadlines not yet met that are overdue or fall within `window` days."""
+def upcoming(today=None, window=WARN_DAYS, user=None):
+    """Deadlines not yet met that are overdue or fall within `window` days. With `user`, only for the schedules that
+    person can open: someone limited to their own patch sees those with an agreement in it."""
+    from apps.core.access import patch_leases, scope
+
     today = today or date.today()
+    schedules = Schedule.objects.filter(active=True)
+    if user is not None and scope(user, "servicecharges") != "full":
+        schedules = schedules.filter(members__lease__in=patch_leases(user)).distinct()
     out = []
-    for schedule in Schedule.objects.filter(active=True).prefetch_related("years"):
+    for schedule in schedules.prefetch_related("years"):
         years = list(schedule.years.all())
         for year in years:
             if year.budget_issued_on is None and year.start > today - timedelta(days=365):

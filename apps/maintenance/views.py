@@ -343,8 +343,17 @@ def _do(request, job, action):
         if not job.is_open:
             messages.error(request, _("Only a job that is still open can be cancelled."))
             return
-        job.status = Job.Status.CANCELLED
-        job.save(update_fields=["status", "updated_at"])
+        reason = request.POST.get("reason", "").strip()
+        if not reason:
+            messages.error(request, _("The job was not cancelled. Say why it is no longer needed."))
+            return
+        job.status, job.cancel_reason = Job.Status.CANCELLED, reason
+        job.save(update_fields=["status", "cancel_reason", "updated_at"])
+        if job.ordered_on and job.contractor_id:
+            messages.success(request, _("Job cancelled. %(name)s had the works order: tell them, as PHAEMA does not "
+                                        "send them an email.") % {"name": job.contractor})
+        else:
+            messages.success(request, _("Job cancelled."))
     elif action == "reopen":
         workflow.reopen(job)
     elif action == "add_document":

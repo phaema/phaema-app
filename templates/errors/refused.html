@@ -1,0 +1,10 @@
+{% extends layout %}{% load i18n %}
+{% block title %}{% translate "You cannot open this page" %}{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-l">{% translate "You cannot open this page" %}</h1>
+{% if staff_page %}
+<p class="govuk-body">{% if reason %}{{ reason }}{% else %}{% translate "Your role or access areas do not include it, or it belongs to a property someone else manages." %}{% endif %}</p>
+<p class="govuk-body">{% translate "Nothing has been changed. If you need it for your work, ask a PHAEMA administrator, and tell them the address at the top of your browser." %}</p>
+<p class="govuk-body"><a class="govuk-link" href="{% url 'dashboard' %}">{% translate "Go to the dashboard" %}</a>{% if role %} · <a class="govuk-link" href="{% url 'help:page' 'users-and-roles' %}">{% translate "Who can do what" %}</a>{% endif %}</p>
+{% else %}<p class="govuk-body">{% translate "It is not part of your account. If you think it should be, ask the council officer you deal with." %}</p>{% endif %}
+{% endblock %}

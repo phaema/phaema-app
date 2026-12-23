@@ -124,7 +124,8 @@ def _outcome_form(event, data=None, calc=None):
         initial = {"new_rent": event.lease.annual_rent, "effective_from": event.due_date, "next_review_date": nxt}
         if calc is not None and calc.ok:
             initial.update(new_rent=calc.new_rent, notes=f"Index applied: {calc.summary()}.")
-        return f.ReviewOutcomeForm(data, initial=initial)
+        return f.ReviewOutcomeForm(data, initial=initial, lease=event.lease,
+                                   calculated=calc.new_rent if calc is not None and calc.ok else None)
     if event.event_type in (LeaseEvent.EventType.BREAK, LeaseEvent.EventType.BREAK_NOTICE):
         return f.BreakOutcomeForm(data, event=event)
     if event.event_type == LeaseEvent.EventType.EXPIRY:

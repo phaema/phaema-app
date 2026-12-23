@@ -1,0 +1,9 @@
+{% extends layout %}{% load i18n %}
+{% block title %}{% translate "Page not found" %}{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-l">{% translate "Page not found" %}</h1>
+<p class="govuk-body">{% translate "The address may be mistyped, or the record may have been deleted." %}</p>
+{% if staff_page %}<p class="govuk-body">{% translate "If you followed a link in PHAEMA, tell a PHAEMA administrator which page it was on." %}</p>
+<p class="govuk-body"><a class="govuk-link" href="{% url 'dashboard' %}">{% translate "Go to the dashboard" %}</a></p>
+{% else %}<p class="govuk-body">{% translate "Select the council's name at the top to go back to your first page." %}</p>{% endif %}
+{% endblock %}

@@ -21,6 +21,9 @@ router.register("titles", TitleViewSet)
 router.register("leases", LeaseViewSet)
 router.register("parties", PartyViewSet)
 
+handler403 = "apps.core.error_pages.refused"
+handler404 = "apps.core.error_pages.not_found"
+
 urlpatterns = [
     path("", core_views.dashboard, name="dashboard"),
     path("login/", two_step_views.PhaemaLoginView.as_view(), name="login"),

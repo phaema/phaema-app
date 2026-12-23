@@ -144,7 +144,7 @@ def test_reopening_does_not_skip_the_limit_or_the_works_order(client, setup, hea
     def cancelled():
         job = _job(setup, estimate=Decimal("100"))
         _post(client, surveyor, job, action="issue_order")
-        _post(client, surveyor, job, action="cancel")
+        _post(client, surveyor, job, action="cancel", reason="No longer needed")
         return job
 
     job = cancelled()
@@ -165,7 +165,7 @@ def test_reopening_does_not_skip_the_limit_or_the_works_order(client, setup, hea
 def test_a_completed_job_is_closed_not_cancelled_and_reopens_as_completed(client, setup, head):  # noqa: F811
     job = _job(setup, estimate=Decimal("100"))
     _post(client, setup["surveyor"], job, action="complete", cost="90")
-    _post(client, setup["surveyor"], job, action="cancel")
+    _post(client, setup["surveyor"], job, action="cancel", reason="No longer needed")
     assert job.status == "completed"
     _post(client, setup["surveyor"], job, action="close")
     _post(client, setup["surveyor"], job, action="complete", cost="90000")
