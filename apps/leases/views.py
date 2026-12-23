@@ -378,22 +378,26 @@ def document_share(request, pk):
 
 @login_required
 def rents_payable(request):
-    """Rents the council pays for property it holds as tenant, with the payments due in the next twelve months."""
+    """Rents the council pays for property it holds as tenant, with the payments due in the next twelve months.
+    Finance and administrators see them all; everyone else, those on the properties in their patch."""
+    from apps.core import access
+
     from . import payable
 
-    data = payable.gather()
+    everything = access.sees_all_payable(request.user)
+    data = payable.gather(leases=access.payable_leases(request.user))
     if request.GET.get("format") == "xlsx":
         response = HttpResponse(payable.to_xlsx(data),
                                 content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
         response["Content-Disposition"] = f'attachment; filename="Rents payable {data.today:%Y-%m-%d}.xlsx"'
         return response
-    from apps.core.access import can_do_finance
-
     from . import ifrs16
 
     this_year = ifrs16.current_year()
     return render(request, "leases/rents_payable.html", {
-        "data": data, "months": list(zip(data.months, data.by_month)), "can_finance": can_do_finance(request.user),
+        "data": data, "months": list(zip(data.months, data.by_month)),
+        "can_finance": access.can_do_finance(request.user),
+        "everything": everything,
         "ifrs16_years": [(y, ifrs16.year_label(y)) for y in range(this_year, this_year - 3, -1)]})
 
 

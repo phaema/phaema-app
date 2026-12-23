@@ -40,10 +40,13 @@ more than one, and administrators can always open everything the council has swi
 | Area | Opens | Typical people |
 |---|---|---|
 | Estates | Rent, arrears and service charges for their own patch (below) | Surveyors, Head of Estates |
-| Finance | Rent ledger, service charges, asset valuation, and maintenance to read. Surveyors in Finance can raise rent, credit notes and finance exports, approve service charge budgets and import receipts | Finance officers |
+| Finance | Rent ledger, all rents payable, service charges, asset valuation, and maintenance to read. Surveyors in Finance can raise rent, credit notes and finance exports, approve service charge budgets and import receipts | Finance officers |
 | Maintenance and compliance | Maintenance and compliance | Building and facilities staff |
 | Valuation | Asset valuation | Internal valuers |
 | Legal | Nothing beyond the core; contributors work on the cases they are added to | The legal team |
+
+Put finance officers in Finance but not Estates, so their **My work** shows the rent and service charge tasks. A surveyor
+or head of estates in both keeps the surveyor's My work, and can still raise rent.
 
 Tick a person's areas on their user record, under **Access areas**. Administrators can change what each area opens
 under **Administration**, **Access areas**. When access areas arrived, everyone was put in all of them, so nothing
@@ -54,7 +57,8 @@ ask an administrator. Menus, dashboards, reports, the change log and
 **Edit records** only show what they can open. In Edit records and the change log, that means people who can open the
 whole module, not only their own patch.
 
-**Their own patch.** People in the Estates area see rent, arrears and service charges for:
+**Their own patch.** People in the Estates area see rent, arrears and service charges, and every surveyor sees rents
+payable, for:
 
 - the properties they manage, and every part of them;
 - the properties managed by everyone below them in the supervision chain, so a Head of Estates sees their whole

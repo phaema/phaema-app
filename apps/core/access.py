@@ -83,6 +83,11 @@ def can_do_finance(user):
     return role == SURVEYORS and any(a.finance_actions for a in areas(user))
 
 
+def works_a_patch(user):
+    """In an area for people who look after properties (Estates): they see rent for their own patch."""
+    return any(a.own_patch_finance for a in areas(user))
+
+
 # ------------------------------------------------------------------ the patch
 
 def chain(user):
@@ -228,6 +233,27 @@ def ledger_leases(user, leases):
 def can_see_rent(user, lease):
     found = scope(user, "ledger")
     return found == "full" or (found == "patch" and lease_in_patch(user, lease))
+
+
+def sees_all_payable(user):
+    """Every rent the council pays: administrators and people in an area with the whole rent ledger (Finance). Not
+    tied to the rent ledger being switched on, because Rents payable is part of the core."""
+    return role_of(user) == ADMINISTRATORS or (
+        role_of(user) is not None and any("ledger" in (a.modules or []) or a.finance_actions for a in areas(user)))
+
+
+def offers_payable(user):
+    """Whether the menu shows Rents payable. Contributors and viewers manage nothing, so for them it would be empty."""
+    return sees_all_payable(user) or role_of(user) == SURVEYORS
+
+
+def payable_leases(user):
+    """The agreements this person sees on Rents payable: all of them, or those on properties in their patch."""
+    from apps.leases.models import Lease
+
+    if sees_all_payable(user):
+        return Lease.objects.all()
+    return Lease.objects.filter(pk__in=Lease.objects.filter(lease_filter(user)).values("pk"))
 
 
 # ------------------------------------------------------------------ the change log and reports

@@ -33,7 +33,8 @@ Your own work in one place:
 
 **Finance officers** who manage no properties see rent instead: what is overdue, the accounts to chase and the next step
 for each, charges to send to finance, when the next rent has to be raised, and service charge deadlines. This needs an
-access area that includes the whole rent ledger and finance actions.
+access area that includes the whole rent ledger and finance actions, such as Finance. Anyone who is also in Estates sees the
+surveyor's My work instead, and can still open the rent ledger from the **Finance** menu.
 
 Supervisors can choose someone they supervise under **Show the work of**, for example to cover absence or for
 one-to-ones. Administrators can see anyone's.

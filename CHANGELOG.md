@@ -8,6 +8,16 @@ changes that need action when updating, and these are listed under **Before upda
 
 Run `python manage.py migrate` after every update; the installer's update script does this for you.
 
+## Unreleased
+
+### Changed
+- My work shows the finance officer's rent and service charge tasks only to people who are not in the Estates access area.
+  Before, a head of estates or a new surveyor in both Estates and Finance, managing no properties, was shown them.
+  **If a finance officer is in both areas, untick Estates on their user record** to keep these tasks on their My work.
+- Rents payable, and its Excel download, show every rent the council pays only to people in the Finance access area and
+  administrators. Surveyors see those on properties managed by them, by people they supervise and by anyone they are
+  covering for. Before, everyone with a role saw them all.
+
 ## 1.0.0-beta.3 (23 December 2026)
 
 The third beta. It fixes the faults found in two security reviews, adds energy and carbon as a sixteenth module, and makes

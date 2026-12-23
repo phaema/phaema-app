@@ -34,13 +34,14 @@ def phaema(request):
     from .roles import ADMINISTRATORS, role_of
 
     role = role_of(request.user) if hasattr(request, "user") else None
-    from .access import ModulesForUser, can_do_finance
+    from .access import ModulesForUser, can_do_finance, offers_payable
 
     user = getattr(request, "user", None)
     return {
         "role": role,
         "is_administrator": role == ADMINISTRATORS,
         "can_finance": bool(user is not None and can_do_finance(user)),
+        "offers_payable": bool(user is not None and offers_payable(user)),
         "can_arrange_cover": _lazy_cover(user),
         # Each *_enabled flag is true only if the council has the module on AND this person can open it.
         "modules": ModulesForUser(modules, user) if modules is not None and user is not None else modules,

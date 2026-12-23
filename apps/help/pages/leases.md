@@ -154,6 +154,10 @@ schedule, so a stepped rent or a settled review is included, and none are shown 
 Reviews, breaks and expiry are shown beside each one, so the team can plan ahead. **Download as Excel** gives the
 same as a spreadsheet for finance. PHAEMA does not pay these rents: finance does.
 
+People in the **Finance** access area and administrators see every agreement. Surveyors see those on
+[their own patch](users-and-roles.md#access-areas): properties managed by them, by the people they supervise and by anyone
+they are covering for. The rent on a single agreement is on the agreement's page, which everyone with a role can open.
+
 ### IFRS 16 data pack
 
 Since 1 April 2024 the CIPFA Code has required councils to account for leases they hold under IFRS 16: a
