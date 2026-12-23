@@ -2,9 +2,11 @@
 """Rents payable: agreements where the council is the tenant, and what is due over the next twelve months."""
 from datetime import date
 from decimal import Decimal
+from io import BytesIO
 
 import pytest
 from django.test import Client
+from openpyxl import load_workbook
 
 from apps.leases import payable
 from apps.leases.models import Lease, Party, RentScheduleEntry
@@ -49,11 +51,38 @@ def test_payments_follow_the_schedule_and_rent_free(held):
 
 def test_page_and_download(held, make_user):
     client = Client(HTTP_HOST="localhost")
-    client.force_login(make_user("v.vic", "Viewers"))
+    client.force_login(make_user("v.ann", "Administrators"))
     page = client.get("/leases/rents-payable/").content.decode()
     assert "Rents payable" in page and "IN-1" in page and "OUT-1" not in page and "Example Estates Ltd" in page
     response = client.get("/leases/rents-payable/?format=xlsx")
     assert response["Content-Type"].startswith("application/vnd.openxmlformats")
+
+
+def test_finance_sees_them_all_and_others_their_own_patch(held, make_user, client):
+    """Without the Finance area: the agreements on properties the person, or someone they supervise, manages."""
+    from apps.core.models import AccessArea, StaffProfile
+
+    boss, sue, vic, fin = (make_user("boss", "Surveyors"), make_user("sue", "Surveyors"), make_user("vic", "Viewers"),
+                           make_user("fin", "Viewers"))
+    for user in (boss, sue, vic, fin):
+        user.access_areas.clear()
+    fin.access_areas.add(AccessArea.objects.create(name="Fin", code="fin-x", modules=["ledger"]))
+    StaffProfile.objects.update_or_create(user=sue, defaults={"supervisor": boss})
+
+    def shown(user):
+        client.force_login(user)
+        page = client.get("/leases/rents-payable/").content.decode()
+        book = load_workbook(BytesIO(client.get("/leases/rents-payable/?format=xlsx").content))
+        in_book = any("IN-1" in str(c) for sheet in book for row in sheet.iter_rows(values_only=True) for c in row)
+        assert in_book == ("IN-1" in page)
+        menu = client.get("/leases/").content.decode()
+        return "IN-1" in page, 'href="/leases/rents-payable/"' in menu
+
+    assert shown(fin) == (True, True)
+    assert shown(boss) == (False, True) and shown(sue) == (False, True) and shown(vic) == (False, False)
+    assert "None of those properties is held" in client.get("/leases/rents-payable/").content.decode()
+    Property.objects.filter(reference="H1").update(managing_surveyor=sue)
+    assert shown(sue)[0] and shown(boss)[0] and not shown(vic)[0]
 
 
 def test_finance_menu(held, make_user):

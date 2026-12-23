@@ -4,6 +4,7 @@
 {% block content %}
 <h1 class="govuk-heading-l">{% translate "Rents payable" %}</h1>
 <p class="govuk-body">{% translate "Rent the council pays for property it holds on a lease or licence (the council is the tenant). Payments come from each agreement's rent, how often it is paid and its rent schedule; none are shown before a rent-free period ends. Finance makes the payments: this is for checking what is due and planning ahead." %}</p>
+{% if not everything %}<p class="govuk-inset-text">{% translate "You see the agreements on properties managed by you, by people you supervise and by anyone you are covering for. Finance and administrators see them all." %}</p>{% endif %}
 <div class="govuk-button-group govuk-!-display-none-print">
   <a class="govuk-button" data-module="govuk-button" role="button" draggable="false" href="?format=xlsx">{% translate "Download as Excel" %}</a>
   <a class="govuk-button govuk-button--secondary" data-module="govuk-button" role="button" draggable="false" href="{% url 'leases:list' %}?direction=in">{% translate "All agreements held by the council" %}</a>
@@ -59,6 +60,8 @@
   <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">{% translate "Month" %}</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Due" %}</th></tr></thead>
   <tbody class="govuk-table__body">{% for month, amount in months %}<tr class="govuk-table__row"><td class="govuk-table__cell">{{ month|date:"F Y" }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{% if amount %}£{{ amount|floatformat:2|intcomma }}{% else %}–{% endif %}</td></tr>{% endfor %}</tbody>
 </table>
+{% elif not everything %}
+<p class="govuk-body">{% translate "None of those properties is held on a current lease or licence." %}</p>
 {% else %}
 <p class="govuk-body">{% translate "There are no current agreements where the council is the tenant. Add one under Leases, choosing “Held by the council (council is tenant)”." %}</p>
 {% endif %}

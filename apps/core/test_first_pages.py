@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
+from django.urls import reverse
 
 from apps.cases.models import Case, CaseType
 from apps.core.models import AccessArea, ModuleSettings
@@ -64,6 +65,17 @@ def test_only_a_finance_officer_who_manages_nothing_gets_it(client, world, make_
     world["fin"].access_areas.clear()
     client.force_login(world["fin"])
     assert "finance" not in client.get("/?view=mine").context
+
+
+def test_someone_in_estates_as_well_keeps_the_surveyors_dashboard(client, world):
+    """A head of estates who manages nothing and is also in Finance: no finance tasks, but still the whole ledger."""
+    _charge(world["leases"][0], 100, "500")
+    world["fin"].access_areas.add(AccessArea.objects.create(name="Est", code="est-x", own_patch_finance=True))
+    client.force_login(world["fin"])
+    response = client.get("/?view=mine")
+    assert "finance" not in response.context and "Accounts to chase" not in response.content.decode()
+    assert not [i for i in response.context["now"] + response.context["ahead"] if i.group == "money"]
+    assert client.get(reverse("ledger:credit-control")).status_code == 200
 
 
 def test_cases_a_person_is_helping_with(client, world, make_user):

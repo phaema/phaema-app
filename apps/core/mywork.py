@@ -342,11 +342,13 @@ def build(user, today=None, viewer=None):
 
 
 def _runs_finance(user):
-    """A finance officer: sees the whole rent ledger and can raise rent. An administrator has the same on the Whole
-    estate tab."""
-    from .access import can_do_finance, scope
+    """A finance officer: sees the whole rent ledger and can raise rent, and is not in Estates. A surveyor or head of
+    estates in both areas keeps the surveyor's dashboard, even while they manage no properties. An administrator has
+    the same figures on the Whole estate tab."""
+    from .access import can_do_finance, scope, works_a_patch
 
-    return not is_administrator(user) and can_do_finance(user) and scope(user, "ledger") == "full"
+    return (not is_administrator(user) and can_do_finance(user) and not works_a_patch(user)
+            and scope(user, "ledger") == "full")
 
 
 def _finance(user, today, horizon, now, ahead):
