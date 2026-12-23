@@ -1,0 +1,21 @@
+{% load static %}<!DOCTYPE html>
+{% comment %}A fault in PHAEMA. Django shows this with no database, menu or language, so it stands alone.{% endcomment %}
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <title>Something went wrong – PHAEMA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="{% static 'vendor/govuk-frontend/govuk-frontend.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/phaema.css' %}">
+</head>
+<body class="govuk-template__body">
+  <header class="phaema-header" role="banner"><div class="govuk-width-container phaema-header__inner"><a href="/" class="phaema-header__brand">PHAEMA</a></div></header>
+  <div class="govuk-width-container"><main class="govuk-main-wrapper" id="main-content" role="main">
+    <h1 class="govuk-heading-l">Something went wrong</h1>
+    <p class="govuk-body">PHAEMA could not finish what you asked. This is a fault in PHAEMA, not something you did, and what you just sent may not have been saved.</p>
+    <p class="govuk-body">Wait a minute, go back and try again. If it was updated in the last few minutes, it may still be starting.</p>
+    <p class="govuk-body">If it happens again, tell the person who looks after PHAEMA what you were doing and the time: <strong>{% now "j F Y, H:i" %}</strong>. The details are in PHAEMA's log.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/">Go to the first page</a></p>
+  </main></div>
+</body>
+</html>

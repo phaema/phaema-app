@@ -260,6 +260,7 @@ class Job(TimeStampedModel):
     completion_notes = models.TextField(_("work done"), blank=True)
     actual_cost = models.DecimalField(_("final cost (£, net)"), max_digits=12, decimal_places=2, null=True, blank=True)
     invoice_reference = models.CharField(_("contractor's invoice"), max_length=60, blank=True)
+    cancel_reason = models.TextField(_("why it was cancelled"), blank=True)
     contractor_response = models.CharField(_("contractor's answer"), max_length=10, blank=True, choices=[
         ("accepted", _("Accepted")), ("declined", _("Declined"))])
     contractor_response_at = models.DateTimeField(_("answered"), null=True, blank=True)

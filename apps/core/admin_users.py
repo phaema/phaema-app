@@ -6,13 +6,20 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from django.contrib.auth.models import Group
+from django.db import models
 
 from apps.core.models import AccessArea, StaffProfile, supervisor_of
 
-from .roles import ROLES
+from .roles import ADMINISTRATORS, CONTRIBUTORS, ROLES, SURVEYORS, VIEWERS, role_of
 
 AREAS_HELP = ("Which optional modules this person can open. Everyone with a role can use properties, leases, events, "
               "cases and documents. The role still decides what they can change.")
+
+
+ROLE_HELP = {ADMINISTRATORS: "can change everything, and manages people and settings",
+             SURVEYORS: "can change the properties they manage",
+             CONTRIBUTORS: "can work on the cases they are named on",
+             VIEWERS: "can only look"}
 
 
 class _AreasMixin(forms.Form):
@@ -30,12 +37,35 @@ class _AreasMixin(forms.Form):
             self.fields["access_areas"].initial = list(self.instance.access_areas.all())
 
 
+class RoleField(forms.ModelChoiceField):
+    """One role from a list. Django keeps it as a group, and a user can have several, so this reads and writes a list
+    of at most one. Someone given two roles in the past shows, and keeps, the one that counts."""
+
+    def __init__(self):
+        super().__init__(Group.objects.filter(name__in=ROLES), required=False, widget=forms.RadioSelect, blank=True,
+                         empty_label="No role (a department contact, or not decided yet)", label="Role")
+
+    def prepare_value(self, value):
+        if isinstance(value, list | tuple | models.QuerySet):
+            names = {group.name: group.pk for group in value}
+            return next((names[role] for role in ROLES if role in names), None)
+        return super().prepare_value(value)
+
+    def clean(self, value):
+        group = super().clean(value)
+        return [group] if group else []
+
+    def label_from_instance(self, group):
+        return f"{group.name.removesuffix('s')}: {ROLE_HELP[group.name]}"
+
+
 class PhaemaUserChangeForm(_AreasMixin, UserChangeForm):
-    pass
+    groups = RoleField()
 
 
 class PhaemaUserCreationForm(_AreasMixin, UserCreationForm):
-    pass
+    groups = RoleField()
+
 
 User = get_user_model()
 admin.site.unregister(User)
@@ -128,10 +158,25 @@ class PhaemaUserAdmin(UserAdmin):
             return "Superuser"
         return ", ".join(g.name for g in obj.groups.all()) or "None"
 
-    def formfield_for_manytomany(self, db_field, request, **kwargs):
-        if db_field.name == "groups":
-            kwargs["queryset"] = Group.objects.filter(name__in=ROLES).order_by("name")
-        return super().formfield_for_manytomany(db_field, request, **kwargs)
+    def _point_out_gaps(self, request, pk):
+        """Say so when an account is saved without something the person will need."""
+        user = User.objects.get(pk=pk)
+        if not user.is_active:
+            return
+        from django.contrib import messages
+
+        from apps.space import liaison
+
+        role, name = role_of(user), user.get_full_name() or user.username
+        if role is None and not liaison.is_contact(user):
+            messages.warning(request, f"This account has no role, so {name} can sign in but not see anything. Choose a role "
+                                      "below, or name them as a contact on a department.")
+        if not user.email:
+            messages.warning(request, f"This account has no email address, so PHAEMA cannot send {name} reminders or a "
+                                      "link to reset their password.")
+        if role in (SURVEYORS, CONTRIBUTORS, VIEWERS) and not user.access_areas.exists():
+            messages.warning(request, f"This account has no access area, so {name} can open properties, leases, events, "
+                                      "cases and documents, but none of the optional modules.")
 
     def get_readonly_fields(self, request, obj=None):
         fields = ["last_login", "date_joined"]
@@ -159,3 +204,4 @@ class PhaemaUserAdmin(UserAdmin):
         from .roles import sync_staff_status
 
         sync_staff_status(form.instance)
+        self._point_out_gaps(request, form.instance.pk)

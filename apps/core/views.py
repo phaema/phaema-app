@@ -31,13 +31,13 @@ DASHBOARDS = ("mine", "estate")
 
 @login_required
 def dashboard(request):
-    from .roles import SURVEYORS, role_of
+    from .roles import CONTRIBUTORS, SURVEYORS, role_of
 
     view = request.GET.get("view", "")
     if view not in DASHBOARDS:
         view = request.COOKIES.get("phaema_dashboard", "")
         if view not in DASHBOARDS:
-            view = "mine" if role_of(request.user) == SURVEYORS else "estate"
+            view = "mine" if role_of(request.user) in (SURVEYORS, CONTRIBUTORS) else "estate"
     response = _my_work(request) if view == "mine" else _estate(request)
     if request.GET.get("view") in DASHBOARDS:
         response.set_cookie("phaema_dashboard", view, max_age=365 * 24 * 3600, samesite="Lax")

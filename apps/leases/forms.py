@@ -48,6 +48,39 @@ class ReviewOutcomeForm(GovukMixin, forms.Form):
     notes = forms.CharField(label=_("Notes"), required=False, widget=forms.Textarea,
                             help_text=_("e.g. settled by agreement, by arbitration, or index applied."))
 
+    def __init__(self, *args, lease=None, calculated=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.lease, self.calculated = lease, calculated
+
+    def clean(self):
+        """Ask once more about a rent that looks like a slip. It can still be right, so it is a question, not a bar."""
+        data = super().clean()
+        rent = data.get("new_rent")
+        doubt = self._doubt(rent) if rent is not None and self.lease else ""
+        if doubt:
+            self.fields["confirm_rent"] = forms.BooleanField(
+                required=False, widget=forms.CheckboxInput(check_test=lambda value: False),  # never ticked for them
+                label=_("Yes, £%(rent)s a year is right") % {"rent": f"{rent:,.2f}"})
+            if self.data.get("confirm_rent") != f"{rent:.2f}":
+                self.fields["confirm_rent"].widget.attrs["value"] = f"{rent:.2f}"
+                self.add_error("confirm_rent", doubt)
+        return data
+
+    def _doubt(self, rent):
+        now, lease = self.lease.annual_rent, self.lease
+        if not now or rent == self.calculated:
+            return ""
+        figures = {"rent": f"{rent:,.2f}", "now": f"{now:,.2f}"}
+        upwards = (lease.review_basis == lease.ReviewBasis.OPEN_MARKET_UPWARDS
+                   or (lease.is_index_linked and lease.index_upward_only))
+        if rent < now and upwards:
+            return _("£%(rent)s is below the current rent of £%(now)s, and this review is upwards only. Check the "
+                     "figure, or tick to confirm it.") % figures
+        if rent > 2 * now or rent < now / 2:
+            return _("£%(rent)s is very different from the current rent of £%(now)s. Check the figure, or tick to "
+                     "confirm it.") % figures
+        return ""
+
 
 class BreakOutcomeForm(GovukMixin, forms.Form):
     outcome = forms.ChoiceField(label=_("Outcome"), widget=forms.RadioSelect)

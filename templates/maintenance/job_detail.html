@@ -7,9 +7,10 @@
 <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ job.reference }}</h1>
 <p class="govuk-body-l govuk-!-margin-bottom-2">{{ job.title }}</p>
 {% if project %}<p class="govuk-body">{% translate "Part of project" %} <a class="govuk-link" href="{{ project.get_absolute_url }}">{{ project.display_reference }} {{ project.name }}</a></p>{% endif %}
-<p class="govuk-body"><strong class="govuk-tag govuk-tag--{{ rag.0 }}">{{ rag.1 }}</strong> · {{ job.get_status_display }}{% if job.target_date and job.is_open %} · {% translate "Target" %} {{ job.target_date|date:"j M Y" }}{% endif %}</p>
+<p class="govuk-body"><strong class="govuk-tag govuk-tag--{{ rag.0 }}">{{ rag.1 }}</strong>{% if job.is_open %} · {{ job.get_status_display }}{% endif %}{% if job.target_date and job.is_open %} · {% translate "Target" %} {{ job.target_date|date:"j M Y" }}{% endif %}</p>
 
 <div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+{% if job.status == "cancelled" and job.cancel_reason %}<div class="govuk-inset-text"><strong>{% translate "Cancelled:" %}</strong> {{ job.cancel_reason|linebreaksbr }}</div>{% endif %}
 {% if job.description %}<p class="govuk-body">{{ job.description|linebreaksbr }}</p>{% endif %}
 
 {% if job.approval_status == "pending" %}
@@ -122,9 +123,12 @@
   <div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="doc-file">{% translate "File" %}</label><div class="govuk-hint">{% translate "Photo (JPEG or PNG), PDF, Word or Excel, up to 25 MB" %}</div><div class="govuk-drop-zone" data-module="govuk-file-upload"><input class="govuk-file-upload" id="doc-file" name="file" type="file"></div></div>
   <button class="govuk-button govuk-button--secondary" data-module="govuk-button">{% translate "Add" %}</button></form></div></details>{% endif %}
 
-{% if can_work %}<div class="govuk-button-group govuk-!-margin-top-6">
-  {% if job.is_open %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="cancel"><button class="govuk-button govuk-button--warning" data-module="govuk-button">{% translate "Cancel the job" %}</button></form>
-  {% elif job.status != "completed" %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="reopen"><button class="govuk-button govuk-button--secondary" data-module="govuk-button">{% translate "Reopen" %}</button></form>{% endif %}
+{% if can_work and job.is_open %}<details class="govuk-details govuk-!-margin-top-6" data-module="govuk-details"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">{% translate "Cancel the job" %}</span></summary><div class="govuk-details__text">
+<form method="post">{% csrf_token %}<input type="hidden" name="action" value="cancel">
+  <div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="cancel-reason">{% translate "Why is it no longer needed?" %}</label>{% if job.status == "ordered" %}<div class="govuk-hint" id="cancel-hint">{% translate "The contractor already has the works order. PHAEMA does not email them, so tell them yourself." %}</div>{% endif %}<textarea class="govuk-textarea" id="cancel-reason" name="reason" rows="2" required{% if job.status == "ordered" %} aria-describedby="cancel-hint"{% endif %}></textarea></div>
+  <button class="govuk-button govuk-button--warning" data-module="govuk-button">{% translate "Cancel the job" %}</button></form></div></details>
+{% elif can_work %}<div class="govuk-button-group govuk-!-margin-top-6">
+  {% if job.status != "completed" %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="reopen"><button class="govuk-button govuk-button--secondary" data-module="govuk-button">{% translate "Reopen" %}</button></form>{% endif %}
 </div>{% endif %}
 </div>
 <div class="govuk-grid-column-one-third">

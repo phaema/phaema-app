@@ -351,3 +351,16 @@ PHAEMA_M365_CALENDAR_MAILBOX = env("PHAEMA_M365_CALENDAR_MAILBOX", default="")
 # Fetch new monthly price index figures (CPI, CPIH, RPI) from the ONS website for index-linked rent reviews. Turn
 # off where the server cannot reach the internet, and upload the figures under Agreements, Index figures instead.
 PHAEMA_FETCH_INDICES = env.bool("PHAEMA_FETCH_INDICES", default=True)
+
+# A form whose security check fails (usually a page left open since before signing in) gets a page that says so.
+CSRF_FAILURE_VIEW = "apps.core.error_pages.out_of_date"
+
+# Faults go to the container's log with their full details, so "docker compose logs web" shows what went wrong. Django
+# on its own writes them down only in debug mode.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"plain": {"format": "%(asctime)s %(levelname)s %(name)s: %(message)s"}},
+    "handlers": {"stderr": {"class": "logging.StreamHandler", "formatter": "plain"}},
+    "loggers": {"django.request": {"handlers": ["stderr"], "level": "ERROR", "propagate": False}},
+}

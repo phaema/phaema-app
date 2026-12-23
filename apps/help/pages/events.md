@@ -58,6 +58,12 @@ Enter the new rent, the date it takes effect and the next review date. The new r
 [rent schedule](rent-schedule.md) and the next review event is created. If the rent did not change, enter the
 same rent.
 
+PHAEMA asks you to confirm a rent that is below the current one on an upwards-only review, or less than half or more
+than double it, in case of a slip.
+
+If the event has a case that needs approval, the form appears once the supervisor has approved the recommendation.
+Until then the page has a button to the case.
+
 ### Breaks
 
 For a **break notice deadline**, record either:

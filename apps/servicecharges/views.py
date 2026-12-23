@@ -52,7 +52,7 @@ def schedule_list(request):
         current = schedule.years.filter(start__lte=date.today()).first() or schedule.years.first()
         rows.append({"schedule": schedule, "current": _year_summary(current) if current else None})
     return render(request, "servicecharges/schedule_list.html", {
-        "rows": rows, "ledger_on": ModuleSettings.load().rent_ledger_enabled, "deadlines": deadlines.upcoming()})
+        "rows": rows, "ledger_on": ModuleSettings.load().rent_ledger_enabled, "deadlines": deadlines.upcoming(user=request.user)})
 
 
 @service_view

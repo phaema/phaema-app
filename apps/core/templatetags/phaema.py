@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-from django import template
+from django import forms, template
 from django.core.exceptions import FieldDoesNotExist
 
 register = template.Library()
@@ -68,3 +68,34 @@ def subtract(a, b):
         return a - b
     except TypeError:
         return None
+
+
+@register.filter
+def govuk(field):
+    """A form field drawn with the GOV.UK Design System's class for its kind of box, unless the form chose its own,
+    and tied to its hint and error message for screen readers. Used by core/_field.html, so no form can miss out."""
+    widget, attrs = field.field.widget, {}
+    if isinstance(widget, forms.CheckboxInput):
+        kind = "govuk-checkboxes__input"
+    elif isinstance(widget, forms.CheckboxSelectMultiple | forms.RadioSelect):
+        kind = ""
+    elif isinstance(widget, forms.Select):
+        kind = "govuk-select"
+    elif isinstance(widget, forms.Textarea):
+        kind = "govuk-textarea"
+    elif isinstance(widget, forms.FileInput):
+        kind = "govuk-file-upload"
+    elif isinstance(widget, forms.DateInput | forms.NumberInput):
+        kind = "govuk-input govuk-input--width-10"
+    else:
+        kind = "govuk-input"
+    kind = widget.attrs.get("class") or kind
+    if field.errors and kind.split(" ")[0] in ("govuk-select", "govuk-textarea", "govuk-input", "govuk-file-upload"):
+        kind += f" {kind.split(' ')[0]}--error"
+    if kind:
+        attrs["class"] = kind
+    described = [f"{field.auto_id}-{part}" for part, there in (("hint", field.help_text), ("error", field.errors))
+                 if there]
+    if described and "aria-describedby" not in widget.attrs:
+        attrs["aria-describedby"] = " ".join(described)
+    return field.as_widget(attrs=attrs)

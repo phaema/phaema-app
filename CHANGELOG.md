@@ -116,6 +116,16 @@ Run `python manage.py migrate` after every update; the installer's update script
   file or estimate, so nothing is counted twice.
 
 ### Fixed
+- Forms: **Start a case**, **Report a repair**, new condition surveys, contractors' portal accounts and corrections after a
+  site visit have full-size boxes again, and fit a phone. Boxes are tied to their hints and errors for screen readers.
+- Pages that are refused, missing or out of date, and faults in PHAEMA, now say what happened and what to do next. Faults
+  are written to the log with their details (`./phaema.sh logs`).
+- Rent reviews: PHAEMA asks you to confirm a rent that looks like a slip. While the case needs approval, the event page
+  leads to the case instead of showing a form that cannot be used.
+- Repair jobs: cancelling asks for a reason, keeps it on the job, and says whether a contractor has the works order.
+- Users: the role is one choice, and PHAEMA says if a new account has no role, email address or access area.
+- Service charges: someone who sees only their own properties is no longer shown deadlines for schedules they cannot open.
+- Contributors start on **My work** instead of the whole estate.
 - An update or refresh could leave PostgreSQL older than its mapping add-on (PostGIS) needs, and pages then gave a server
   error (500). The two are now updated together and tested while they are built. PHAEMA also checks the add-on when it
   starts, so a refresh goes back if it does not load.

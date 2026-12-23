@@ -1,0 +1,7 @@
+{% extends layout %}{% load i18n %}
+{% block title %}{% translate "This page was out of date" %}{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-l">{% translate "This page was out of date" %}</h1>
+<p class="govuk-body">{% translate "What you sent was not saved. This happens when a page has been open for a long time, or since before you last signed in." %}</p>
+<p class="govuk-body">{% translate "Go back, copy anything you typed, reload the page and send it again. If it keeps happening, check that your browser allows cookies." %}</p>
+{% endblock %}

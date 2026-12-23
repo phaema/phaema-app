@@ -8,4 +8,7 @@ body #header { flex-flow: row wrap; row-gap: 6px; background: var(--ph-brand, #1
 .phaema-admin-nav a[aria-current] { text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .phaema-admin-nav a:focus { color: #0b0c0c; background: #fd0; outline: none; }
 @media (max-width: 1024px) { body #branding { width: auto; } body #site-name { margin: 0; } }
+/* Role and access areas have long descriptions: one line each, not a narrow column. */
+body .aligned #id_groups label, body .aligned #id_access_areas label { width: auto; }
+body #id_groups, body #id_access_areas { width: auto; max-width: 50em; }
 @media print { .phaema-admin-nav { display: none; } }

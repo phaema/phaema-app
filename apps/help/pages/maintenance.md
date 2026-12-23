@@ -84,7 +84,10 @@ certificates as documents. Then, depending on who pays:
 A cost that needs your supervisor's approval must be approved before you can do either. A repair can be recharged only
 to a tenant whose agreement covers the job's property, the building it is in, or part of it.
 
-Close the job when everything is settled. **Reopen** puts a closed job back to completed. A cancelled job goes back to
+Close the job when everything is settled. **Reopen** puts a closed job back to completed.
+
+To cancel an open job, select **Cancel the job** and say why it is no longer needed. The reason is kept on the job. If
+the contractor already has the works order, tell them yourself: PHAEMA does not email them. **Reopen** puts a cancelled job back to
 ordered if its works order still stands, or to reported if you chose another contractor or the cost needs approval.
 
 ## Planned maintenance
