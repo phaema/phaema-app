@@ -88,7 +88,7 @@ def test_only_what_the_person_can_open(client, world, make_user):
 
 
 def test_odd_searches_are_harmless(client, world):
-    for text in ("", " ", "a", ",", "%%", "\x00\x00", "(", "x" * 500, "DL-(", "nothing like this"):
+    for text in ("", " ", "a", ",", "%%", "\x00\x00", "(", "x" * 500, "DL-(", "DL-" + "0" * 90, "CAS-2026-" + "9" * 40, "nothing like this"):
         assert _found(client, world["sue"], text) == {}
     client.logout()
     assert client.get("/search/?q=unit").status_code == 302

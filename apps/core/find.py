@@ -20,8 +20,8 @@ SHOWN = 8  # of each kind; "See all" opens the list with the same words
 LEAST = 2  # characters
 
 POSTCODE = re.compile(r"^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$", re.I)
-SHORT_REFERENCE = re.compile(r"^([A-Z]+)-0*(\d+)$", re.I)
-NUMBERED = re.compile(r"^(CAS|JOB|PRJ)-(\d{4})-0*(\d+)(?:/.*)?$", re.I)
+SHORT_REFERENCE = re.compile(r"^([A-Z]{1,12})-(\d{1,9})$", re.I)
+NUMBERED = re.compile(r"^(CAS|JOB|PRJ)-(\d{4})-(\d{1,6})(?:/.*)?$", re.I)
 
 PROPERTY = ("reference", "name", "address_line_1", "address_line_2", "town", "postcode", "parent__name")
 LEASE = ("reference", "counterparty__name", "premises_description",
@@ -53,7 +53,7 @@ def words(text, *fields):
         for field in fields:
             anywhere |= Q(**{f"{field}__icontains": word})
             if short and field.endswith("reference"):
-                anywhere |= Q(**{f"{field}__iregex": rf"^{short[1]}-0*{short[2]}$"})
+                anywhere |= Q(**{f"{field}__iregex": rf"^{short[1]}-0*{int(short[2])}$"})
         found &= anywhere
     return found
 
