@@ -1415,7 +1415,7 @@ def build(artifact=False):
             .replace("__ROADMAP__", roadmap_columns())
             .replace("__RESOURCES__", resource_list())
             .replace("__INVOLVE__", involve_list())
-            .replace("__BRINGS__", cards(BRINGS_TOGETHER, ["pin", "calendar", "shield", "pound", "clipboard", "chart",
+            .replace("__BRINGS__", cards(BRINGS_TOGETHER, ["pin", "calendar", "shield", "pound", "clipboard", "chart", "layers",
                                                            "building", "doc", "users"]))
             .replace("__WHO_FOR__", titled_list(WHO_FOR))
             .replace("__PILOT_STEPS__", pilot_steps())
