@@ -103,14 +103,15 @@ def episode_start(account, today):
     return min(overdue) if overdue else None
 
 
-def due_actions(today=None, leases=None):
-    """The next chasing step for every account that needs one, oldest debt first."""
+def due_actions(today=None, leases=None, accounts=None):
+    """The next chasing step for every account that needs one, oldest debt first. `accounts` are the overdue
+    accounts, if the caller already has them."""
     today = today or date.today()
     stages = list(ChaseStage.objects.all())
     if not stages:
         return []
     out = []
-    for acc in billing.accounts(today, leases):
+    for acc in billing.overdue_accounts(today, leases) if accounts is None else accounts:
         lease = acc.lease
         if acc.overdue <= 0 or lease.demands_on_hold or lease.arrears_referral:
             continue

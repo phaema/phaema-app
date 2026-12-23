@@ -72,7 +72,7 @@ def test_sign_in_with_emailed_code(world, client):
     assert ann.email == "ann@example.com"
     response = _sign_in(client, ann)
     assert response.status_code == 302 and response["Location"] == "/tenant/"
-    home = client.get("/tenant/")
+    home = client.get("/tenant/", follow=True)  # one agreement, so straight to it
     assert b"L-CAFE" in home.content and b"L-SHOP" not in home.content and b"01234 567890" in home.content
     recorded = OutgoingEmail.objects.get(kind="portal_code")
     assert "••••••" in recorded.body and not re.search(r"\b\d{6}\b", recorded.body)  # the code is not kept
@@ -116,7 +116,7 @@ def test_test_sites_can_show_the_code_when_notify_is_not_set_up(world, client):
     page = client.get("/tenant/sign-in/code/").content.decode()
     code = re.search(r"your code is (\d{6})", page).group(1)
     client.post("/tenant/sign-in/code/", {"code": code})
-    assert client.get("/tenant/").status_code == 200
+    assert client.get("/tenant/", follow=True).status_code == 200
 
 
 def test_tenants_only_see_their_own_agreements_and_shared_documents(world, client):
@@ -180,7 +180,7 @@ def test_access_ends_a_year_after_the_agreement(world, client):
     lease.status, lease.actual_end = Lease.Status.ENDED, date.today() - timedelta(days=200)
     lease.term_end = lease.actual_end
     lease.save()
-    assert client.get("/tenant/").status_code == 200  # within 12 months
+    assert client.get("/tenant/", follow=True).status_code == 200  # within 12 months
     lease.actual_end = lease.term_end = date.today() - timedelta(days=400)
     lease.save()
     assert client.get("/tenant/").status_code == 302  # no agreements left: signed out

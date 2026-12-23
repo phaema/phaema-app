@@ -77,7 +77,7 @@ explains how corrections are made.
 
 ## Themes and accessibility
 
-Each person can choose how PHAEMA looks, using the links under the menu. Your choice is remembered on that computer.
+Each person can choose how PHAEMA looks, under **Text size, colours and style** below the menu. Your choice is remembered on that computer.
 
 | Theme | Best for |
 |---|---|

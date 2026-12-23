@@ -22,6 +22,12 @@ for (const gallery of document.querySelectorAll("[data-phaema-gallery]")) {
   });
 }
 
+// After changing a display setting, keep the settings open to try another.
+if (location.hash === "#display-settings") {
+  const display = document.getElementById("display-settings");
+  if (display) { display.open = true; history.replaceState(null, "", location.pathname + location.search); }
+}
+
 // Header menus: one open at a time; close on Escape or a click elsewhere.
 const menus = document.querySelectorAll(".phaema-menu");
 menus.forEach((menu) => menu.addEventListener("toggle", () => {

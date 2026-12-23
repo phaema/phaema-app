@@ -67,3 +67,10 @@ html.govuk-template, body.govuk-template__body { background-color: var(--ph-bg);
 html[data-theme="dark"] .phaema-map canvas, html[data-theme="dark"] .phaema-gallery__main { filter: brightness(0.9); }
 .phaema-settings-bar { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: flex-end; padding-top: 10px; }
 .phaema-settings-bar .phaema-text-size { padding-top: 0; }
+.phaema-settings-bar { align-items: baseline; }
+.phaema-settings-bar .phaema-help-link { margin-right: auto; }
+.phaema-display > summary { margin: 0; min-height: 24px; line-height: 24px; color: var(--ph-link, #1d70b8); text-decoration: underline; cursor: pointer; }
+.phaema-display > summary:focus { color: #0b0c0c; background: #fd0; outline: none; box-shadow: 0 4px #0b0c0c; text-decoration: none; }
+.phaema-display[open] { flex-basis: 100%; }
+.phaema-display[open] > summary { width: fit-content; margin-left: auto; }
+.phaema-display__panel { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; }

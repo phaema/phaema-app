@@ -270,7 +270,11 @@ def build(user, today=None, viewer=None):
                               reverse("admin:core_apitoken_change", args=[tok.pk]),
                               _("Make a new token and give it to the other system before this date")))
 
-    data = {"today": today, "horizon": horizon, "cases": cases, "approvals": approvals,
+    # Cases someone else owns that they are helping with, such as a legal officer's.
+    helping = list(Case.objects.filter(contributors=user).exclude(owner=user).exclude(status=Case.Status.CLOSED)
+                   .select_related("case_type", "property", "lease").order_by("target_date", "pk").distinct())
+    data = {"today": today, "horizon": horizon, "cases": cases, "helping": helping,
+            "open_cases": len(cases) + len(helping), "approvals": approvals,
             "property_count": len(props), "jobs": None, "compliance": None, "arrears": None}
 
     if modules.maintenance_enabled:
@@ -323,15 +327,62 @@ def build(user, today=None, viewer=None):
         from apps.ledger import billing
 
         leases = Lease.objects.filter(properties__in=props).distinct()
-        accounts = [a for a in billing.accounts(today, leases=leases) if a.overdue > 0]
-        data["arrears"] = sorted(accounts, key=lambda a: -a.overdue)[:10]
+        accounts = billing.overdue_accounts(today, leases)
+        data["arrears"] = accounts[:10]
         data["arrears_total"] = sum((a.overdue for a in accounts), 0)
+
+    if (viewer or user) == user and not props and _runs_finance(user):
+        data["finance"] = _finance(user, today, horizon, now, ahead)
 
     key = lambda i: (i.when is not None, i.when or today)  # noqa: E731 - undated items (approvals) first
     data["now"], data["ahead"] = sorted(now, key=key), sorted(ahead, key=key)
     data["properties"] = _properties(user)
     data["projects"] = data_projects
     return data
+
+
+def _runs_finance(user):
+    """A finance officer: sees the whole rent ledger and can raise rent. An administrator has the same on the Whole
+    estate tab."""
+    from .access import can_do_finance, scope
+
+    return not is_administrator(user) and can_do_finance(user) and scope(user, "ledger") == "full"
+
+
+def _finance(user, today, horizon, now, ahead):
+    """The finance officer's figures, and what they have to do added to the two lists."""
+    from django.db.models import Count, Max, Sum
+
+    from apps.ledger import billing, creditcontrol, finance
+    from apps.ledger.models import DemandRun
+
+    from .access import scope
+
+    accounts = billing.overdue_accounts(today)
+    dues = creditcontrol.due_actions(today, accounts=accounts)
+    if dues:
+        now.append(Item(None, _("Credit control"), "money", _("Accounts to chase: %(n)s") % {"n": len(dues)},
+                        reverse("ledger:credit-control"), _("The next letter or step is due")))
+    raised_to = DemandRun.objects.aggregate(d=Max("due_to"))["d"]
+    if raised_to is None:
+        now.append(Item(None, _("Rent"), "money", _("Raise the first rent"), reverse("ledger:run-new"),
+                        _("No rent has been raised in PHAEMA yet")))
+    elif raised_to < horizon:
+        item = Item(raised_to + timedelta(days=1), _("Rent"), "money", _("Raise rent for the next period"),
+                    reverse("ledger:run-new"),
+                    _("Raised so far: payments due up to %(day)s") % {"day": f"{raised_to:%d %b %Y}"})
+        (now if item.when <= today else ahead).append(item)
+    if scope(user, "servicecharges") == "full":
+        from apps.servicecharges.deadlines import upcoming
+
+        for d in upcoming(today, window=AHEAD):
+            item = Item(d.due, _("Service charge"), "money", d.what, (d.year or d.schedule).get_absolute_url(),
+                        d.schedule.name)
+            (now if d.due < today else ahead).append(item)
+    arrears = billing.arrears_summary(today, rows=accounts)
+    return {"dues": dues[:10], "dues_count": len(dues), "overdue": arrears["total"], "overdue_count": arrears["count"],
+            "waiting": finance.unexported().aggregate(n=Count("pk"), t=Sum("gross")),
+            "collection": billing.collection(today)}
 
 
 def _properties(user):

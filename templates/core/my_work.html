@@ -22,11 +22,14 @@
     <span class="phaema-stat__value">{{ ahead|length }}</span>
     <a class="govuk-link govuk-body" href="#coming-up">{% translate "coming up in the next 90 days" %}</a></div></div>
   <div class="govuk-grid-column-one-quarter"><div class="phaema-stat">
-    <span class="phaema-stat__value">{{ cases|length }}</span>
+    <span class="phaema-stat__value">{{ open_cases }}</span>
     <a class="govuk-link govuk-body" href="{% url 'cases:list' %}?owner={% if is_me %}me{% else %}{{ person.pk }}{% endif %}">{% translate "open cases" %}</a></div></div>
-  <div class="govuk-grid-column-one-quarter"><div class="phaema-stat">
+  {% if finance %}<div class="govuk-grid-column-one-quarter"><div class="phaema-stat">
+    <span class="phaema-stat__value">£{{ finance.overdue|floatformat:0|intcomma }}</span>
+    <a class="govuk-link govuk-body" href="{% url 'ledger:arrears' %}">{% blocktranslate count n=finance.overdue_count %}rent overdue on {{ n }} agreement{% plural %}rent overdue on {{ n }} agreements{% endblocktranslate %}</a></div></div>
+  {% elif property_count %}<div class="govuk-grid-column-one-quarter"><div class="phaema-stat">
     <span class="phaema-stat__value">{{ property_count }}</span>
-    <a class="govuk-link govuk-body" href="{% url 'properties:list' %}?surveyor={% if is_me %}me{% else %}{{ person.pk }}{% endif %}">{% translate "properties managed, including their parts" %}</a></div></div>
+    <a class="govuk-link govuk-body" href="{% url 'properties:list' %}?surveyor={% if is_me %}me{% else %}{{ person.pk }}{% endif %}">{% translate "properties managed, including their parts" %}</a></div></div>{% endif %}
 </div>
 
 {% if is_me %}
@@ -40,27 +43,53 @@
     <section class="phaema-panel" data-panel="mine-now" data-area="cases" id="attention"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Needs attention now" %}</h2><div class="phaema-panel__body">
       {% include "core/_agenda.html" with items=now late=True empty=_("Nothing overdue.") %}
     </div></section>
+    {% if finance %}<section class="phaema-panel" data-panel="mine-chase" data-area="money" id="to-chase"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Accounts to chase" %}</h2><div class="phaema-panel__body">
+      {% if finance.dues %}<div class="phaema-table-scroll"><table class="govuk-table">
+        <thead class="govuk-table__head"><tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">{% translate "Agreement" %}</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Overdue" %}</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Days" %}</th>
+          <th scope="col" class="govuk-table__header">{% translate "Next step" %}</th></tr></thead>
+        <tbody class="govuk-table__body">{% for d in finance.dues %}{% with lease=d.account.lease %}<tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a class="govuk-link" href="{% url 'ledger:account' lease.pk %}">{{ lease.reference }}</a> {{ lease.counterparty.name }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">£{{ d.account.overdue|floatformat:2|intcomma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ d.days }}</td>
+          <td class="govuk-table__cell">{{ d.stage.name }}</td></tr>{% endwith %}{% endfor %}</tbody></table></div>
+      <p class="govuk-body"><a class="govuk-link" href="{% url 'ledger:credit-control' %}">{% blocktranslate count n=finance.dues_count %}Go to credit control ({{ n }} account){% plural %}Go to credit control ({{ n }} accounts){% endblocktranslate %}</a></p>
+      {% else %}<p class="govuk-body">{% translate "No account needs chasing today." %}</p>{% endif %}
+    </div></section>{% endif %}
     <section class="phaema-panel" data-panel="mine-ahead" data-area="leases" id="coming-up"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Coming up in the next 90 days" %}</h2><div class="phaema-panel__body">
       {% include "core/_agenda.html" with items=ahead empty=_("Nothing due in the next 90 days.") %}
     </div></section>
   </div>
   <div class="govuk-grid-column-one-third">
+    {% if finance %}<section class="phaema-panel" data-panel="mine-rent" data-area="money"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Rent" %}</h2><div class="phaema-panel__body">
+      <ul class="govuk-list">
+        <li>{% if finance.waiting.n %}<a class="govuk-link" href="{% url 'ledger:exports' %}">{% blocktranslate count n=finance.waiting.n %}{{ n }} charge to send to finance{% plural %}{{ n }} charges to send to finance{% endblocktranslate %}</a>, £{{ finance.waiting.t|floatformat:2|intcomma }}{% else %}{% translate "Every charge has gone to finance." %}{% endif %}</li>
+        {% if finance.collection.rate is not None %}<li>{% blocktranslate with rate=finance.collection.rate %}{{ rate }}% of rent collected in the last 12 months{% endblocktranslate %}</li>{% endif %}
+        <li><a class="govuk-link" href="{% url 'ledger:run-new' %}">{% translate "Raise rent" %}</a></li>
+        <li><a class="govuk-link" href="{% url 'ledger:receipts' %}">{% translate "Rent receipts" %}</a></li>
+        <li><a class="govuk-link" href="{% url 'ledger:home' %}">{% translate "Rents overview" %}</a></li>
+      </ul>
+    </div></section>{% endif %}
     <section class="phaema-panel" data-panel="mine-cases" data-area="cases"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Open cases" %}</h2><div class="phaema-panel__body">
       {% if cases %}<ul class="govuk-list govuk-body-s">{% for c in cases|slice:":12" %}{% with rag=c.rag %}
         <li><a class="govuk-link" href="{{ c.get_absolute_url }}">{{ c.display_reference }}</a> {{ c.title }}<br><strong class="govuk-tag govuk-tag--{{ rag.0 }}">{{ rag.1 }}</strong> {{ c.get_stage_display }}</li>{% endwith %}{% endfor %}</ul>
       {% if cases|length > 12 %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'cases:list' %}?owner={% if is_me %}me{% else %}{{ person.pk }}{% endif %}">{% blocktranslate count n=cases|length %}See all {{ n }} cases{% plural %}See all {{ n }} cases{% endblocktranslate %}</a></p>{% endif %}
-      {% else %}<p class="govuk-body">{% translate "No open cases." %}</p>{% endif %}
+      {% elif not helping %}<p class="govuk-body">{% translate "No open cases." %}</p>{% endif %}
+      {% if helping %}<h3 class="govuk-heading-s">{% translate "Cases you are helping with" %}</h3>
+      <ul class="govuk-list govuk-body-s">{% for c in helping|slice:":12" %}{% with rag=c.rag %}<li><a class="govuk-link" href="{{ c.get_absolute_url }}">{{ c.display_reference }}</a> {{ c.title }}<br><strong class="govuk-tag govuk-tag--{{ rag.0 }}">{{ rag.1 }}</strong> {{ c.get_stage_display }}</li>{% endwith %}{% endfor %}</ul>{% endif %}
     </div></section>
     {% if projects %}<section class="phaema-panel" data-panel="mine-projects" data-area="cases"><h2 class="govuk-heading-m phaema-panel__title">{% translate "My projects" %}</h2><div class="phaema-panel__body">
       <ul class="govuk-list">{% for p in projects %}{% with rag=p.rag %}<li><a class="govuk-link" href="{{ p.get_absolute_url }}">{{ p.display_reference }}</a> {{ p.name }}<br><span class="govuk-body-s">{{ p.phase_label }}</span> <strong class="govuk-tag govuk-tag--{{ rag.0 }}">{{ rag.1 }}</strong></li>{% endwith %}{% endfor %}</ul>
       <p class="govuk-body-s"><a class="govuk-link" href="{% url 'projects:list' %}?lead=me">{% translate "All my projects" %}</a></p>
     </div></section>{% endif %}
-    {% if compliance %}<section class="phaema-panel" data-panel="mine-compliance" data-area="buildings"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Compliance" %}</h2><div class="phaema-panel__body">
+    {% if compliance and property_count %}<section class="phaema-panel" data-panel="mine-compliance" data-area="buildings"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Compliance" %}</h2><div class="phaema-panel__body">
       {% if compliance.total %}<p class="govuk-body">{% blocktranslate with v=compliance.valid t=compliance.total %}{{ v }} of {{ t }} required certificates in date.{% endblocktranslate %}{% if compliance.problems %} {% blocktranslate count n=compliance.problems %}{{ n }} needs action.{% plural %}{{ n }} need action.{% endblocktranslate %}{% endif %}</p>
       <p class="govuk-body-s"><a class="govuk-link" href="{% url 'compliance:home' %}?surveyor={% if is_me %}me{% else %}{{ person.pk }}{% endif %}">{% translate "See the certificates" %}</a></p>
       {% else %}<p class="govuk-body">{% translate "No certificates are required on these properties yet." %}</p>{% endif %}
     </div></section>{% endif %}
-    {% if arrears is not None %}<section class="phaema-panel" data-panel="mine-arrears" data-area="money"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Rent arrears" %}</h2><div class="phaema-panel__body">
+    {% if arrears is not None and property_count %}<section class="phaema-panel" data-panel="mine-arrears" data-area="money"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Rent arrears" %}</h2><div class="phaema-panel__body">
       {% if arrears %}<p class="govuk-body"><strong>£{{ arrears_total|floatformat:0|intcomma }}</strong> {% translate "overdue on these properties" %}</p>
       <ul class="govuk-list govuk-body-s">{% for a in arrears %}<li><a class="govuk-link" href="{{ a.lease.get_absolute_url }}">{{ a.lease.reference }}</a> {{ a.lease.counterparty.name }}: £{{ a.overdue|floatformat:2|intcomma }}</li>{% endfor %}</ul>
       {% else %}<p class="govuk-body">{% translate "No rent overdue on these properties." %}</p>{% endif %}
@@ -68,7 +97,7 @@
   </div>
 </div>
 
-<section class="phaema-panel" data-panel="mine-properties" data-area="estate"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Properties managed" %}</h2><div class="phaema-panel__body">
+{% if properties or manages_expected %}<section class="phaema-panel" data-panel="mine-properties" data-area="estate"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Properties managed" %}</h2><div class="phaema-panel__body">
 {% if properties %}
 <div class="phaema-table-scroll"><table class="govuk-table">
   <thead class="govuk-table__head"><tr class="govuk-table__row">
@@ -89,9 +118,9 @@
   </tr>{% endfor %}</tbody>
 </table></div>
 {% else %}<p class="govuk-body">{% translate "No properties are managed by this person. Administrators set the managing surveyor on each property." %}</p>{% endif %}
-</div></section>
+</div></section>{% endif %}
 
-{% if jobs is not None %}<section class="phaema-panel" data-panel="mine-jobs" data-area="buildings"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Open repairs" %}</h2><div class="phaema-panel__body">
+{% if jobs or jobs is not None and property_count %}<section class="phaema-panel" data-panel="mine-jobs" data-area="buildings"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Open repairs" %}</h2><div class="phaema-panel__body">
 {% if jobs %}
 <div class="phaema-table-scroll"><table class="govuk-table">
   <thead class="govuk-table__head"><tr class="govuk-table__row">

@@ -93,33 +93,36 @@
     </div>
     <div class="phaema-settings-bar">
     {% block help_link %}{% if user.is_authenticated %}<p class="govuk-body-s govuk-!-margin-0 phaema-help-link"><a class="govuk-link" href="{% url 'help:index' %}{% block help_page %}{% endblock %}">{% translate "Help with this page" %}</a></p>{% endif %}{% endblock %}
-    <nav class="phaema-text-size" aria-label="{% translate 'Page style' %}">
-      <span class="govuk-body-s">{% translate "Style:" %}</span>
-      {% for key, label in skins.items %}
-        {% if key == skin %}<span class="govuk-body-s phaema-text-size__current" aria-current="true">{{ label }}</span>
-        {% else %}<a class="govuk-link govuk-body-s" href="{% url 'skin' key %}?next={{ request.get_full_path|urlencode }}">{{ label }}</a>{% endif %}
-      {% endfor %}
-    </nav>
-    <nav class="phaema-text-size" aria-label="{% translate 'Colour theme' %}">
-      <span class="govuk-body-s">{% translate "Theme:" %}</span>
-      {% for key, label in themes.items %}
-        {% if key == theme %}<span class="govuk-body-s phaema-text-size__current" aria-current="true">{{ label }}</span>
-        {% else %}<a class="govuk-link govuk-body-s" href="{% url 'theme' key %}?next={{ request.get_full_path|urlencode }}">{{ label }}</a>{% endif %}
-      {% endfor %}
-    </nav>
     {% if welsh_offered %}<nav class="phaema-text-size" aria-label="Language / Iaith">
       {% if LANG == "cy" %}<a class="govuk-link govuk-body-s" href="{% url 'language' 'en' %}?next={{ request.get_full_path|urlencode }}" lang="en" hreflang="en">English</a>
       <span class="govuk-body-s phaema-text-size__current" aria-current="true" lang="cy">Cymraeg</span>
       {% else %}<span class="govuk-body-s phaema-text-size__current" aria-current="true" lang="en">English</span>
       <a class="govuk-link govuk-body-s" href="{% url 'language' 'cy' %}?next={{ request.get_full_path|urlencode }}" lang="cy" hreflang="cy">Cymraeg</a>{% endif %}
     </nav>{% endif %}
+    <details class="phaema-display" id="display-settings"><summary class="govuk-body-s">{% translate "Text size, colours and style" %}</summary>
+    <div class="phaema-display__panel">
     <nav class="phaema-text-size" aria-label="{% translate 'Text size' %}">
       <span class="govuk-body-s">{% translate "Text size:" %}</span>
       {% for key, label in text_sizes.items %}
         {% if key == text_size %}<span class="govuk-body-s phaema-text-size__current phaema-text-size__{{ key }}" aria-current="true">{{ label }}</span>
-        {% else %}<a class="govuk-link govuk-body-s phaema-text-size__{{ key }}" href="{% url 'text-size' key %}?next={{ request.get_full_path|urlencode }}">{{ label }}</a>{% endif %}
+        {% else %}<a class="govuk-link govuk-body-s phaema-text-size__{{ key }}" href="{% url 'text-size' key %}?next={{ request.get_full_path|urlencode }}%23display-settings">{{ label }}</a>{% endif %}
       {% endfor %}
     </nav>
+    <nav class="phaema-text-size" aria-label="{% translate 'Page style' %}">
+      <span class="govuk-body-s">{% translate "Style:" %}</span>
+      {% for key, label in skins.items %}
+        {% if key == skin %}<span class="govuk-body-s phaema-text-size__current" aria-current="true">{{ label }}</span>
+        {% else %}<a class="govuk-link govuk-body-s" href="{% url 'skin' key %}?next={{ request.get_full_path|urlencode }}%23display-settings">{{ label }}</a>{% endif %}
+      {% endfor %}
+    </nav>
+    <nav class="phaema-text-size" aria-label="{% translate 'Colour theme' %}">
+      <span class="govuk-body-s">{% translate "Theme:" %}</span>
+      {% for key, label in themes.items %}
+        {% if key == theme %}<span class="govuk-body-s phaema-text-size__current" aria-current="true">{{ label }}</span>
+        {% else %}<a class="govuk-link govuk-body-s" href="{% url 'theme' key %}?next={{ request.get_full_path|urlencode }}%23display-settings">{{ label }}</a>{% endif %}
+      {% endfor %}
+    </nav>
+    </div></details>
     </div>
     {% block breadcrumbs %}{% endblock %}
     <main class="govuk-main-wrapper" id="main-content" role="main">

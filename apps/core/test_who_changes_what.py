@@ -163,7 +163,7 @@ def test_a_stranger_cannot_stop_a_tenant_signing_in(world, monkeypatch):
     ann.post("/tenant/sign-in/", ask)
     assert len(codes) == 7  # Ann can still ask for another
     assert ann.post("/tenant/sign-in/code/", {"code": mine}).status_code == 302  # and either of hers works
-    assert ann.get("/tenant/").status_code == 200
+    assert ann.get("/tenant/", follow=True).status_code == 200
 
 
 def test_every_try_counts_even_from_an_old_copy(world):
