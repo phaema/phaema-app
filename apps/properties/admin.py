@@ -192,6 +192,7 @@ class AssetStrategyOptionAdmin(admin.ModelAdmin):
 class AssetStrategyAdmin(RoleAdminMixin, admin.ModelAdmin):
     """Every asset strategy decision. Recorded from the property's page or an Asset Challenge; corrected here."""
 
+    belongs_to = "property"
     list_display = ("property", "strategy", "decided_on", "decided_by", "minute_reference", "source", "review_on")
     list_filter = ("strategy", "source")
     search_fields = ("property__reference", "property__name", "decided_by", "minute_reference", "reason")
@@ -203,6 +204,7 @@ class AssetStrategyAdmin(RoleAdminMixin, admin.ModelAdmin):
 
 @admin.register(SuitabilityAssessment)
 class SuitabilityAssessmentAdmin(RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "property"
     list_display = ("property", "grade", "assessed_on", "assessed_by")
     list_filter = ("grade",)
     search_fields = ("property__reference", "property__name", "notes")

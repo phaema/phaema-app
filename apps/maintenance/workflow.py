@@ -124,6 +124,8 @@ def decide_order(job, user, approve, comments=""):
 def issue_order(job, email_contractor=True, on=None, user=None):
     if job.contractor is None:
         raise ValueError("Choose the contractor first.")
+    if order_amount(job) < 0:
+        raise ValueError("The estimate cannot be less than zero.")
     if not job.estimate and job.priority != Job.Priority.EMERGENCY:
         raise ValueError("Enter an estimate first. Only emergencies can be ordered without one.")
     if needs_order_approval(job, user):
@@ -185,7 +187,7 @@ def raise_recharge(job, issue_date=None, user=None):
     # Locked, so that two people pressing the button at once raise one charge.
     if Job.objects.select_for_update().values_list("recharge_id", flat=True).get(pk=job.pk):
         return None
-    if not job.lease_id or not job.actual_cost or needs_order_approval(job, user):
+    if not job.lease_id or not job.actual_cost or job.actual_cost < 0 or needs_order_approval(job, user):
         return None
     if not responsibility.covers(job.lease, job.property):
         return None
@@ -222,7 +224,7 @@ def add_to_service_charge(job, year, heading, user=None):
     if Job.objects.select_for_update().values_list("expenditure_id", flat=True).get(pk=job.pk):
         return None
     type(year).objects.select_for_update().get(pk=year.pk)
-    if (not job.actual_cost or needs_order_approval(job, user)
+    if (not job.actual_cost or job.actual_cost < 0 or needs_order_approval(job, user)
             or not service_charge_years(job).filter(pk=year.pk).exists()):
         return None
     item = Expenditure.objects.create(

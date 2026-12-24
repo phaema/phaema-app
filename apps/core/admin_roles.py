@@ -1,11 +1,34 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Apply PHAEMA's roles inside 'Edit records' (the Django admin)."""
+from django.core.exceptions import ValidationError
+
 from apps.core.access import opens_app
 from apps.core.roles import can_edit, is_administrator
 
 
 class RoleAdminMixin:
-    """Records a user may view but not change open read-only."""
+    """Records a user may view but not change open read-only.
+
+    For records that belong to a property, an agreement or another record, set `belongs_to` to that field's name.
+    Surveyors can then add them only where they may change what they belong to, and cannot move them elsewhere. A test
+    checks that every kind of record a surveyor can add has either `belongs_to` or a reason not to."""
+
+    belongs_to = ""
+
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+        name, user = self.belongs_to, request.user
+        if not name or is_administrator(user):
+            return form
+
+        def check(self):
+            parent = self.cleaned_data.get(name)
+            if parent is not None and not can_edit(user, parent):
+                raise ValidationError("You can only add this to a property you manage, or to an agreement or record on "
+                                      "one.")
+            return parent
+
+        return type("SurveyorRecordForm", (form,), {f"clean_{name}": check})
 
     def has_change_permission(self, request, obj=None):
         return super().has_change_permission(request, obj) and (obj is None or can_edit(request.user, obj))

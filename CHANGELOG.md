@@ -10,6 +10,15 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### Security
+- A repair's estimate and final cost cannot be less than zero.
+- In Edit records, surveyors add certificates, requirements, components, planned tasks, asset strategies, spaces, events and
+  similar records only to properties they manage and agreements on them, and cannot move a record to someone else's.
+- In Edit records, surveyors no longer close a rent review, break, option or expiry, or change the date of an event PHAEMA made
+  from the agreement. Record what happened on the event's own page, as before.
+- Lists you type in to find a name show the name as plain text.
+- The AI assistant, where it is switched on, is refused to people whose level does not let them download.
+
 ### Documentation
 - Merging councils and the corporate landlord model are now pages on the website, made from the procurement pack's documents.
 - The website tour's page on portfolio managers explains how they link the estates team to the council's departments. The page on

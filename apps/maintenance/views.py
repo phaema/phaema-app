@@ -49,11 +49,18 @@ def _can_raise(user):
 
 
 def _money(text):
-    try:
-        return Decimal(str(text).replace(",", "").replace("£", "").strip()).quantize(Decimal("0.01")) \
-            if str(text).strip() else None
-    except InvalidOperation:
+    """An amount someone typed, or None if they left it blank. A cost below zero is refused: it would pass every
+    approval limit, and recharging it would credit the tenant."""
+    text = str(text).replace(",", "").replace("£", "").strip()
+    if not text:
         return None
+    try:
+        amount = Decimal(text).quantize(Decimal("0.01"))
+    except InvalidOperation:
+        amount = None
+    if amount is None or not amount.is_finite() or amount < 0 or amount >= 10 ** 10:
+        raise ValueError(_("Enter the amount in pounds, such as 1250.00. It cannot be less than zero."))
+    return amount
 
 
 def _date(text, default=None):
@@ -259,7 +266,11 @@ def _do(request, job, action):
     post = request.POST
     if action == "order_details":
         contractor = Contractor.objects.filter(pk=post.get("contractor") or 0).first()
-        estimate = _money(post.get("estimate", ""))
+        try:
+            estimate = _money(post.get("estimate", ""))
+        except ValueError as exc:
+            messages.error(request, str(exc))
+            return
         previous, changed = job.contractor, estimate != job.estimate
         job.contractor, job.estimate = contractor, estimate
         if changed:
@@ -295,7 +306,12 @@ def _do(request, job, action):
         if not job.is_open:
             messages.error(request, _("Only a job that is still open can be completed."))
             return
-        workflow.complete(job, _date(post.get("date"), date.today()), _money(post.get("cost", "")),
+        try:
+            cost = _money(post.get("cost", ""))
+        except ValueError as exc:
+            messages.error(request, str(exc))
+            return
+        workflow.complete(job, _date(post.get("date"), date.today()), cost,
                           post.get("notes", ""), post.get("invoice", ""), request.user)
         messages.success(request, _("Job completed."))
         if workflow.needs_order_approval(job, request.user):

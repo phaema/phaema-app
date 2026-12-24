@@ -129,7 +129,7 @@ def test_recording_outcomes(client, world, who, ok):
     other = LeaseEvent.objects.create(lease=lease, event_type="other", title="Call", due_date=TODAY)
     assert client.post(other.get_absolute_url(), {"record_outcome": "1", "status": "done", "notes": ""}).status_code == 302
     form = client.get(reverse("admin:leases_leaseevent_change", args=[expiry.pk])).context["adminform"].form
-    assert ("status" in form.fields) == ok and "assigned_to" in form.fields
+    assert "status" not in form.fields and "assigned_to" in form.fields  # recorded on the event's own page
 
 
 def test_a_supervisor_records_the_outcome_for_a_junior(client, world):

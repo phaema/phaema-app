@@ -314,3 +314,10 @@ def test_housekeeping_removes_old_log_entries(db, sue):
     ToolCall.objects.create(user=sue, tool="ping", outcome="ok")
     call_command("daily_tasks", verbosity=0)
     assert ToolCall.objects.count() == 1
+
+
+def test_someone_who_may_not_download_is_refused(client, key, sue):
+    """The assistant hands lists of records to another program, so it follows the right to download."""
+    assert post(client, key, {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}).status_code == 200
+    StaffProfile.objects.update_or_create(user=sue, defaults={"level": "junior"})
+    assert post(client, key, {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}).status_code == 403

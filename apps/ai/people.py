@@ -14,6 +14,7 @@ def enabled():
 def refusal(user):
     """Why this person may not use the AI assistant, or "" when they may."""
     from apps.core.access import can_use
+    from apps.core.levels import can_download
     from apps.core.outside import access_ended, is_external
     from apps.core.roles import role_of
 
@@ -28,4 +29,6 @@ def refusal(user):
     if not can_use(user, "assistant"):
         return ("This person has not been given the AI assistant. An administrator can give it with an access "
                 "area, or to a whole role in Module settings.")
+    if not can_download(user):  # it hands lists of records to another program, as the API does
+        return "This person's level does not let them take records out of PHAEMA, which includes the AI assistant."
     return ""
