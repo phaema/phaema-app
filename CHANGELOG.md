@@ -10,7 +10,8 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
-Nothing yet.
+### Documentation
+- Merging councils and the corporate landlord model are now pages on the website, made from the procurement pack's documents.
 
 ## 1.0.0-beta.4 (24 December 2026)
 

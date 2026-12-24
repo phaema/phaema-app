@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PHAEMA and the corporate landlord model · PHAEMA</title>
+<meta name="description" content="One estate record, with each department as an occupier of the council&#x27;s buildings.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* The PHAEMA house style (claude/design-website-home-page.md): navy header and bands, one green action colour,
+   red only in the logo mark. Shares its header, pilot band and footer with the website. */
+:root { --paper:#f6f8f7; --sheet:#fff; --ink:#13233a; --muted:#4a5864; --line:#cfd6d8; --edge:#c1272d;
+  --survey:#2c6a3e; --on-survey:#fff; --link:#1b5c89; --tint:#e8efec; --focus:#ffdd00; --amber:#8a5a00;
+  --navy:#13233a; --on-navy:#f6f8f7; --on-navy-muted:#cfd6d8; --go-navy:#7fc78f;
+  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif; --body:"Atkinson Hyperlegible",Verdana,Arial,sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --paper:#0e151d; --sheet:#15202b; --ink:#e6ecef; --muted:#a9b5be;
+  --line:#2d3b48; --edge:#ff6f69; --survey:#7fc78f; --on-survey:#0e151d; --link:#86bfe9; --tint:#1a2732;
+  --amber:#f2c46d; --navy:#0a1018; color-scheme:dark; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.0625rem/1.6 var(--body); }
+a { color:var(--link); text-underline-offset:.15em; }
+a:hover { text-decoration-thickness:3px; }
+a:focus-visible { outline:3px solid var(--focus); outline-offset:0; background:var(--focus); color:#0b0c0c; box-shadow:0 4px 0 #0b0c0c; }
+.skip { position:absolute; left:-9999px; } .skip:focus { left:16px; top:8px; z-index:20; background:var(--focus); color:#0b0c0c; padding:8px 12px; }
+.wrap { max-width:1180px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+
+.top { background:var(--navy); color:var(--on-navy); }
+.top__inner { display:flex; flex-wrap:wrap; align-items:center; gap:8px 28px; padding-block:12px; }
+.brand { color:var(--on-navy); text-decoration:none; font:800 1.35rem var(--display); letter-spacing:.14em; display:inline-flex; gap:10px; align-items:center; }
+.brand__mark { width:18px; height:14px; border:2.5px solid var(--edge); display:inline-block; }
+.nav { list-style:none; display:flex; flex-wrap:wrap; gap:4px 20px; margin:0; padding:0; flex:1; align-items:center; }
+.nav a { color:var(--on-navy-muted); font-weight:700; font-size:.97rem; text-decoration:none; }
+.nav a:hover { color:var(--on-navy); text-decoration:underline; }
+.nav a[aria-current="page"] { color:var(--on-navy); border-bottom:3px solid var(--go-navy); }
+.nav__cta { margin-left:auto; }
+.nav__cta a { background:var(--go-navy); color:#0e151d; padding:6px 14px; border-radius:3px; }
+
+.page-head { background:var(--tint); border-bottom:1px solid var(--line); }
+.page-head .wrap { padding-block:48px 40px; }
+.eyebrow { margin:0 0 .5em; font-weight:700; color:var(--survey); font-size:.9rem; letter-spacing:.07em; text-transform:uppercase; }
+.eyebrow a { color:inherit; }
+.page-head h1 { font:800 clamp(2.2rem,4.8vw,3.4rem)/1.05 var(--display); letter-spacing:-.02em; margin:0 0 .35em; }
+.lede { font-size:1.2rem; max-width:40em; margin:0 0 1.2em; }
+.meta { color:var(--muted); display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; margin:0; }
+.button { display:inline-block; background:var(--survey); color:var(--on-survey); font-weight:700; text-decoration:none; padding:10px 18px; border-radius:3px; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+.button--quiet { background:var(--sheet); color:var(--survey); box-shadow:inset 0 0 0 2px var(--survey); }
+
+.layout { display:grid; grid-template-columns:270px minmax(0,1fr); gap:40px; padding-block:40px 72px; }
+.toc { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto; font-size:.95rem;
+  background:var(--sheet); border:1px solid var(--line); border-top:4px solid var(--survey); border-radius:8px; padding:18px 20px; }
+.toc h2 { font:700 .85rem var(--body); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 .6em; border:0; padding:0; }
+.toc ul { list-style:none; padding:0; margin:0; } .toc li { margin:.45em 0; }
+article { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:36px clamp(18px,4vw,52px); min-width:0;
+  box-shadow:0 12px 32px rgba(19,35,58,.06); }
+article > :first-child { margin-top:0; }
+h1, h2, h3 { font-family:var(--display); line-height:1.15; margin:1.6em 0 .5em; text-wrap:balance; }
+article h2 { font-size:1.75rem; font-weight:800; border-top:1px solid var(--line); padding-top:1em; }
+article h2:first-child { border-top:0; padding-top:0; }
+article h3 { font-size:1.25rem; font-weight:600; }
+p, li { max-width:75ch; }
+code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9em; background:var(--tint); padding:0 .25em; border-radius:3px; }
+pre { background:var(--tint); padding:14px 16px; overflow:auto; border-radius:6px; } pre code { background:none; padding:0; }
+.table { overflow-x:auto; margin:1.2em 0; }
+table { border-collapse:collapse; width:100%; font-size:.95rem; }
+th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+th { background:var(--tint); }
+blockquote { margin:1.2em 0; padding:12px 18px; border-left:5px solid var(--survey); background:var(--tint); border-radius:0 6px 6px 0; }
+figure { margin:1.6em 0; }
+img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+figcaption { color:var(--muted); font-size:.92rem; margin-top:.5em; }
+article > img { display:block; margin:1.2em 0; }
+.fine { color:var(--muted); font-size:.92rem; margin-top:3em; border-top:1px solid var(--line); padding-top:1em; }
+
+.pilot-band { background:var(--navy); color:var(--on-navy); }
+.pilot { display:flex; flex-wrap:wrap; gap:24px 40px; align-items:center; justify-content:space-between; padding-block:64px; }
+.pilot > div:first-child { flex:1 1 480px; min-width:0; }
+.pilot h2 { font:800 clamp(1.75rem,3.4vw,2.5rem)/1.1 var(--display); margin:0 0 .4em; }
+.pilot p { color:var(--on-navy-muted); margin:0; }
+.pilot .cta { display:flex; flex-wrap:wrap; gap:12px; }
+.button--onnavy { background:var(--go-navy); color:#0e151d; box-shadow:0 3px 0 rgba(0,0,0,.45); }
+.button--quiet-onnavy { background:transparent; color:var(--on-navy); box-shadow:inset 0 0 0 2px var(--on-navy-muted); }
+.foot { background:#0e151d; color:#a9b5be; padding-block:56px 32px; font-size:.95rem; }
+.foot a { color:#a9b5be; } .foot a:hover { color:#f6f8f7; }
+.foot__cols { display:grid; grid-template-columns:2fr 1fr 1fr 1.3fr; gap:32px; }
+.foot h2 { font:700 1rem var(--body); color:#f6f8f7; margin:0 0 10px; }
+.foot ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.foot__brand { display:flex; align-items:center; gap:10px; color:#f6f8f7; font:800 1.2rem var(--display); letter-spacing:.14em; }
+.foot__brand .brand__mark { border-color:#ff6f69; }
+.foot__fine { border-top:1px solid #2d3b48; margin-top:40px; padding-top:16px; font-size:.85rem; max-width:none; }
+
+@media (max-width:900px) {
+  .layout { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .toc { position:static; max-height:none; }
+  .nav { flex-basis:100%; gap:4px 16px; }
+  .nav__cta { margin-left:0; }
+  .foot__cols { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) { .foot__cols { grid-template-columns:minmax(0,1fr); } .page-head .wrap { padding-block:32px 28px; } }
+@media print { .top, .toc, .meta .button, .pilot-band, .foot { display:none; } .page-head { background:none; }
+  .layout { display:block; padding:0; } article { border:0; box-shadow:none; } }
+.flow__steps { display:grid; grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.1fr) auto minmax(0,1fr); gap:10px; align-items:center; }
+.flow__box { background:var(--tint); border:1px solid var(--line); border-top:4px solid var(--survey); border-radius:6px; padding:14px 16px; font-size:.95rem; align-self:stretch; }
+.flow__box p { margin:.4em 0 0; } .flow__box ul { margin:.4em 0 0; padding-left:1.1em; }
+.flow__box .flow__results { list-style:none; padding:0; margin:0; display:grid; gap:8px; font-weight:700; }
+.flow__arrow { margin:0; color:var(--muted); font-size:.85rem; text-align:center; }
+.flow__arrow::after { content:"\2192" / ""; display:block; font-size:1.5rem; line-height:1; color:var(--survey); }
+.flow__back { margin:10px 0 0; max-width:none; text-align:center; border:2px dashed var(--survey); border-radius:6px; padding:8px 12px; font-size:.95rem; }
+.flow__back::before { content:"\2190" / ""; color:var(--survey); font-size:1.3rem; line-height:1; margin-right:.5em; }
+@media (max-width:700px) { .flow__steps { grid-template-columns:minmax(0,1fr); }
+  .flow__arrow::after { content:"\2193" / ""; } .flow__back::before { content:"\2191" / ""; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#doc">Skip to the document</a>
+<header class="top"><div class="wrap top__inner">
+  <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"></span>PHAEMA</a>
+  <ul class="nav" aria-label="Website">
+    <li><a href="index.html#councils" aria-current="page">For councils</a></li><li><a href="index.html#capabilities">What it does</a></li>
+    <li><a href="index.html#security">Security</a></li><li><a href="tour.html">Tour</a></li>
+    <li><a href="index.html#roadmap">Roadmap</a></li><li><a href="index.html#resources">Resources</a></li>
+    <li class="nav__cta"><a href="index.html#take-part">Take part</a></li>
+  </ul>
+</div></header>
+<main>
+<div class="page-head"><div class="wrap">
+  <p class="eyebrow"><a href="index.html#councils">For councils</a></p>
+  <h1>PHAEMA and the corporate landlord model</h1>
+  <p class="lede">One estate record, with each department as an occupier of the council&#x27;s buildings.</p>
+  <p class="meta"><span>Updated 24 December 2026</span><a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/README.md">Part of the procurement and assurance pack</a></p>
+</div></div>
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contents"><h2>Contents</h2><ul>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#what-the-corporate-landlord-model-means-for-a-council">What the corporate landlord model means for a council</a></li>
+<li><a href="#how-phaema-supports-each-part-of-the-model">How PHAEMA supports each part of the model</a></li>
+<li><a href="#setting-up-the-model-in-phaema">Setting up the model in PHAEMA</a></li>
+<li><a href="#running-the-model-day-to-day">Running the model day to day</a></li>
+<li><a href="#who-does-what">Who does what</a></li>
+<li><a href="#what-phaema-does-not-do">What PHAEMA does not do</a></li>
+<li><a href="#next-steps">Next steps</a></li>
+<li><a href="#sources">Sources</a></li>
+  </ul></nav>
+  <article id="doc">
+<p>For councils that run, or are moving to, a corporate landlord model, and for the estates, finance and service leads
+planning it. It sets out what the model needs from a property system, where each part is in PHAEMA, how to set it up
+and what stays in other systems.</p>
+<p>PHAEMA is in beta (1.0.0-beta.4). It is not yet for live use: an independent penetration test and accessibility
+audit come first (see the <a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/assurance-register.md">assurance register</a>).</p>
+<h2 id="summary">Summary</h2>
+<p>PHAEMA gives a council the one estate record, the departmental occupation and cost figures, and the request and
+review routes that a corporate landlord model depends on. Under the model, the council holds every building centrally
+and services become occupiers that ask the landlord for what they need.</p>
+<p>In PHAEMA each council department is an occupier of space in council buildings. Estates staff hold the property
+record, the leases, the maintenance and compliance programme and the asset strategy. Each department has a named
+liaison who sees only its own buildings, keeps headcount and use figures up to date, reports repairs and asks for
+space through a request that opens a case.</p>
+<p>PHAEMA works out each department's share of running costs, with or without notional rent, so the council can see what
+its property costs each service. It does not charge departments or hold budgets: the finance system stays the ledger.
+Because PHAEMA is in beta, a council would pilot the model on a copy of its records first.</p>
+<h2 id="what-the-corporate-landlord-model-means-for-a-council">What the corporate landlord model means for a council</h2>
+<p>Under a corporate landlord model, the council moves the ownership, management, maintenance and funding of its
+buildings from service departments to one central property function. Services stop acting as owners and become
+occupiers, who say what they need and receive it under an agreed level of service.</p>
+<p>What usually moves to the corporate landlord:</p>
+<ul>
+<li><strong>The estate record and strategy:</strong> one property register, the asset management plan, acquisitions and disposals.</li>
+<li><strong>Property budgets:</strong> repairs and maintenance, rent and rates, utilities and similar running costs.</li>
+<li><strong>Building responsibilities:</strong> planned and reactive maintenance, statutory compliance and fire safety, capital works
+  and decarbonisation.</li>
+<li><strong>Decisions about space:</strong> who occupies what, when space is shared, remodelled or released.</li>
+</ul>
+<p>What stays with services: running the service, telling the landlord what space it needs, keeping it informed about how
+the space is used, and reporting problems.</p>
+<p>The Vale of Glamorgan is a current example. Its cabinet considered the proposals on 4 September 2025, with all
+property budgets for repairs and maintenance, rent and rates and utilities moving to the new service, and the model
+meant to be running from the 2026/27 financial year
+(<a href="https://www.valeofglamorgan.gov.uk/Documents/_Committee%20Reports/Cabinet/2025/25-09-04/15-Corporate-Landlord-Report.pdf">Vale of Glamorgan cabinet report</a>;
+<a href="https://www.valeofglamorgan.gov.uk/StaffnetPlus/en/Corporate-Landlord/Corporate-Landlord-Service.aspx">staff page</a>).
+It describes its previous approach as highly devolved, and the new service as giving a better strategic overview of
+the estate.</p>
+<h2 id="how-phaema-supports-each-part-of-the-model">How PHAEMA supports each part of the model</h2>
+<p>Every part of the model maps to something PHAEMA already does; the space and costing module is the part built for
+departments as occupiers.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Part of the model</th>
+<th scope="col">What the corporate landlord needs</th>
+<th scope="col">Where it is in PHAEMA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One estate record</td>
+<td>Every site, building, floor and unit in one place, with titles, areas and maps</td>
+<td>Property register, with HM Land Registry titles, RICS and IPMS floor areas and maps</td>
+</tr>
+<tr>
+<td>Services as occupiers</td>
+<td>The council's structure, and who occupies which building, floor and room, from when</td>
+<td>Space and costing: directorates, departments and teams as occupiers, occupations with dates and shares, and a stacking plan for each building</td>
+</tr>
+<tr>
+<td>Outside partners</td>
+<td>Shared buildings with the NHS, police or charities</td>
+<td>Outside organisations as occupiers (the One Public Estate picture)</td>
+</tr>
+<tr>
+<td>Use of space</td>
+<td>Headcount, capacity and how full the space really is</td>
+<td>Headcount, occupancy counts with 28-day average and peak, public use figures</td>
+</tr>
+<tr>
+<td>Cost of property to each service</td>
+<td>Running costs shared between occupiers, with notional rent shown separately</td>
+<td>Building costs by cost line, shared by area, headcount or fixed percentages, with notional rent as its own line</td>
+</tr>
+<tr>
+<td>Maintenance held centrally</td>
+<td>Planned and reactive work, condition and backlog</td>
+<td>Maintenance: planned programme, repair reports in one triage queue, jobs, condition surveys and backlog, contractor portal</td>
+</tr>
+<tr>
+<td>Compliance held centrally</td>
+<td>Certificates, remedial actions, fire safety and higher-risk buildings</td>
+<td>Compliance: certificates and renewals, remedial actions, site hazards, Golden Thread tiers</td>
+</tr>
+<tr>
+<td>Requests from services</td>
+<td>A single way for services to ask for space or report problems</td>
+<td>Space request and repair forms for each department's liaison, opening a case or a repair report</td>
+</tr>
+<tr>
+<td>Strategy and challenge</td>
+<td>Why each property is held, and whether to keep, invest in or release it</td>
+<td>Estate strategy: holding purposes, asset strategy, the Asset Challenge, suitability, five-year pipeline, annual health check</td>
+</tr>
+<tr>
+<td>Leases in and out</td>
+<td>Space the council rents, and space it lets</td>
+<td>Leases: council as tenant and as landlord, key dates, rent reviews and breaks</td>
+</tr>
+<tr>
+<td>Valuations and insurance</td>
+<td>Asset values for the accounts, and sums insured for the buildings it now holds</td>
+<td>Valuation programme with Red Book records; reinstatement costs for buildings insurance</td>
+</tr>
+</tbody>
+</table></div>
+<p>Modules marked optional in PHAEMA (space and costing, maintenance, compliance, valuation) are switched on in Module
+settings, so a council can start with the register and occupations and add the rest.</p>
+<h2 id="setting-up-the-model-in-phaema">Setting up the model in PHAEMA</h2>
+<p>A council can set up the model in nine steps, starting with the estate record and ending with the yearly review.
+Steps 1 to 4 build the picture of who occupies what; steps 5 to 8 move responsibilities to the corporate landlord;
+step 9 keeps it under review.</p>
+<ol>
+<li><strong>Bring the estate record across.</strong> Import properties, leases and titles with the migration toolkit, running trial
+   imports and checking control totals against the old system before an administrator signs off.</li>
+<li><strong>Record why each property is held.</strong> Give every property a holding purpose (operational, investment, community
+   and so on) and an asset strategy, so the starting position is on record.</li>
+<li><strong>Set up the council's structure as occupiers.</strong> In Edit records, add directorates, departments and teams, each
+   "part of" the level above, with its cost centre, head of service and property liaison. Add outside partners that
+   share buildings.</li>
+<li><strong>Record who occupies what.</strong> For each operational building, add floors, rooms and shared space, then each
+   occupier's share by percentage or area, from a date. The stacking plan and vacant space follow.</li>
+<li><strong>Name a managing surveyor for each building.</strong> That person receives the department's figures, repair reports and
+   requests for the building, and answers them.</li>
+<li><strong>Bring maintenance and compliance to the centre.</strong> Set up each building's compliance requirements and the planned
+   maintenance programme, and record condition surveys so the backlog is known.</li>
+<li><strong>Enter building costs and choose how they are shared.</strong> For each building and year, enter costs by cost line
+   (rates, energy, cleaning, repairs, insurance) and notional rent from the valuer. Choose sharing by area, by
+   headcount or by fixed percentages agreed with finance.</li>
+<li><strong>Give departments their view.</strong> Create accounts for the liaisons and read-only heads of service (single sign-on
+   where the council uses it). Decide whether to switch on "Show departments their costs".</li>
+<li><strong>Set up the review cycle.</strong> Record the adopted estate strategy and action plan, plan the Asset Challenge for each
+   property, and run the annual health check.</li>
+</ol>
+<p>A council would normally do this first in a pilot, on a copy of its records for a few buildings, before moving the
+whole estate.</p>
+<h2 id="running-the-model-day-to-day">Running the model day to day</h2>
+<p>Once set up, the corporate landlord runs the estate from PHAEMA and departments deal with it through their liaison,
+not by owning buildings. Everything a department sends reaches the building's managing surveyor, and the answer comes
+back to the department's own page.</p>
+<figure class="flow">
+<div class="flow__steps">
+<div class="flow__box"><strong>Department liaison</strong><ul><li>Headcount and occupancy counts</li><li>Repair reports</li>
+<li>Space requests</li><li>April confirmation</li></ul></div>
+<p class="flow__arrow">sends</p>
+<div class="flow__box"><strong>Managing surveyor</strong><p>In the corporate landlord team. Each item arrives on their dashboard
+to check, answer or deal with.</p></div>
+<p class="flow__arrow">leads to</p>
+<div class="flow__box"><ul class="flow__results"><li>Figures checked</li><li>Space request case</li><li>Repair job raised</li></ul></div>
+</div>
+<p class="flow__back">The reply, progress and target are shown on the department's own page</p>
+<figcaption>How a department's figures, reports and requests reach the corporate landlord, and how the answer comes
+back.</figcaption>
+</figure>
+
+<p>The department sees its request on its own page from start to finish; it never changes the property record itself.</p>
+<p><strong>What departments do through their liaison:</strong></p>
+<ul>
+<li><strong>Keep figures up to date:</strong> headcount, occupancy counts taken on a phone, and public use figures. They count at
+  once and the managing surveyor checks them.</li>
+<li><strong>Report a repair:</strong> into the same triage queue as tenants' reports, with progress, target and reply shown back.</li>
+<li><strong>Ask for space:</strong> a space request opens a case owned by the managing surveyor, with its stages and target.</li>
+<li><strong>See building safety:</strong> each compliance requirement for their buildings and any open remedial actions, read only.</li>
+<li><strong>Confirm each April:</strong> a yearly confirmation that their occupation and figures are right, or a note of what has
+  changed.</li>
+</ul>
+<p><strong>What the corporate landlord does:</strong></p>
+<ul>
+<li>Works through the dashboard: figures to check, repair reports, requests and changes reported by departments.</li>
+<li>Runs planned maintenance, repairs and compliance centrally, with contractors using the contractor portal.</li>
+<li>Updates building costs each year and shares them between occupiers.</li>
+<li>Reviews the estate: utilisation against capacity, the Asset Challenge, the five-year pipeline, and the annual health
+  check with its board report.</li>
+</ul>
+<p><strong>Costs to departments.</strong> With costs on, the landlord sees each occupier's share of running costs, per square metre
+and per person, with and without notional rent. If the council switches on "Show departments their costs", each
+liaison sees their own department's share and the method used. PHAEMA shows these figures but does not charge
+departments: any recharge or budget transfer is made in the finance system.</p>
+<h2 id="who-does-what">Who does what</h2>
+<p>The corporate landlord team holds the PHAEMA roles that change records; departments are named on their occupier record
+instead, which lets them see only their own buildings.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Who</th>
+<th scope="col">How they use PHAEMA</th>
+<th scope="col">What they can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Head of the corporate landlord</td>
+<td>Administrator</td>
+<td>Sets up occupiers, modules and access; signs off imports; owns the estate strategy</td>
+</tr>
+<tr>
+<td>Estates surveyors</td>
+<td>Surveyor, managing surveyor for their buildings</td>
+<td>Keep the record, leases and occupations; check departments' figures; answer requests and repair reports</td>
+</tr>
+<tr>
+<td>Portfolio manager</td>
+<td>Surveyor, named on the portfolio with the departments it serves</td>
+<td>The departments' main contact in the estates team; sees and reports on the portfolio, while other surveyors manage the properties</td>
+</tr>
+<tr>
+<td>Facilities and maintenance staff</td>
+<td>Surveyor, with the Maintenance and compliance access area</td>
+<td>Triage repairs, raise jobs, run planned maintenance and compliance</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Viewer or surveyor, with the Finance access area</td>
+<td>See building costs and each occupier's share; take figures into the finance system</td>
+</tr>
+<tr>
+<td>Department property liaison</td>
+<td>Named on the occupier (no PHAEMA role)</td>
+<td>See their buildings; record headcount, counts and use; report repairs; ask for space; confirm each April</td>
+</tr>
+<tr>
+<td>Head of service</td>
+<td>Named as read only on the occupier</td>
+<td>See their department's buildings, figures and, if switched on, costs</td>
+</tr>
+<tr>
+<td>Contractors</td>
+<td>Contractor portal</td>
+<td>Accept jobs, add progress and photos, complete with cost and certificates</td>
+</tr>
+<tr>
+<td>Outside partners in shared buildings</td>
+<td>Outside users named on the occupier</td>
+<td>The same view as a department liaison, until their access end date</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every change is recorded in the change log under the person who made it, including figures entered by department
+liaisons.</p>
+<h2 id="what-phaema-does-not-do">What PHAEMA does not do</h2>
+<p>PHAEMA holds the estate, the occupations and the property work; money, staff and some building services stay in other
+systems.</p>
+<ul>
+<li><strong>Budgets and recharges:</strong> PHAEMA works out each department's share of costs but does not hold budgets, charge
+  departments or post to the ledger. The finance system does that.</li>
+<li><strong>Service levels to departments:</strong> cases and repair jobs carry targets, but there is no report of performance
+  against an agreed level of service for each department yet. Service level agreements with departments are on the
+  <a href="https://github.com/phaema/phaema-app/blob/main/docs/roadmap.md">roadmap</a>, to be designed with a pilot council: an agreement for each department, standards measured
+  from repairs, space requests, compliance and planned maintenance, and a quarterly report for each department.</li>
+<li><strong>Energy and carbon:</strong> the optional module records each building's meters, energy use, emissions and energy-saving
+  works, and departments can see their buildings' energy and send readings. Automatic half-hourly and smart meter data,
+  and sharing energy costs by use, are not built (see the <a href="https://github.com/phaema/phaema-app/blob/main/docs/roadmap.md">roadmap</a>).</li>
+<li><strong>Capital accounting:</strong> asset values come from the valuation programme; fixed asset accounting stays in the finance
+  system.</li>
+<li><strong>Staff and structures:</strong> moving posts into the corporate landlord is an HR matter; PHAEMA records only who uses it
+  and their access.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<p>PHAEMA has not yet had an independent security test, so a council's current systems stay live during a pilot. A
+council thinking about a corporate landlord model could:</p>
+<ol>
+<li>Try the space and occupiers pages on the test site at <a href="https://demo.phaema.co.uk">demo.phaema.co.uk</a>, where the
+   demonstration shows departments sharing a civic centre, with costs to departments switched on.</li>
+<li>Pick a few operational buildings with several occupying services for a pilot.</li>
+<li>Read <a href="index.html#councils-pilot">what a pilot involves</a>, then email
+   <a href="mailto:stuart@phaema.co.uk">stuart@phaema.co.uk</a> to talk it through.</li>
+</ol>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Vale of Glamorgan Council,
+  <a href="https://www.valeofglamorgan.gov.uk/Documents/_Committee%20Reports/Cabinet/2025/25-09-04/15-Corporate-Landlord-Report.pdf">Corporate Landlord cabinet report, 4 September 2025</a></li>
+<li>Vale of Glamorgan Council,
+  <a href="https://www.valeofglamorgan.gov.uk/StaffnetPlus/en/Corporate-Landlord/Corporate-Landlord-Service.aspx">Corporate Landlord Service staff page</a></li>
+<li>PHAEMA help pages: <a href="https://github.com/phaema/phaema-app/blob/main/apps/help/pages/space.md">Space and occupiers</a>,
+  <a href="https://github.com/phaema/phaema-app/blob/main/apps/help/pages/occupier-contacts.md">Your buildings (for departments)</a>,
+  <a href="https://github.com/phaema/phaema-app/blob/main/apps/help/pages/estate-strategy.md">Estate strategy</a>,
+  <a href="https://github.com/phaema/phaema-app/blob/main/apps/help/pages/valuations.md">Asset valuation</a></li>
+</ul>
+    <p class="fine">Questions or corrections:
+    <a href="mailto:stuart@phaema.co.uk">stuart@phaema.co.uk</a>.</p>
+  </article>
+</div>
+</main>
+<aside class="pilot-band" aria-labelledby="h-pilot"><div class="wrap pilot">
+  <div>
+    <h2 id="h-pilot">Help shape PHAEMA as a pilot council</h2>
+    <p>Run the test programme with your own staff and data, decide which connectors come first, and get help setting up and bringing records across.</p>
+  </div>
+  <div class="cta">
+    <a class="button button--onnavy" href="mailto:stuart@phaema.co.uk?subject=PHAEMA%20pilot%20council">Become a pilot council</a>
+    <a class="button button--quiet-onnavy" href="https://demo.phaema.co.uk">Try the test site</a>
+  </div>
+</div></aside>
+<footer class="foot"><div class="wrap">
+  <div class="foot__cols">
+    <div>
+      <p class="foot__brand"><span class="brand__mark" aria-hidden="true"></span>PHAEMA</p>
+      <p>Property Holding and Estate Management Application. In beta and not yet ready for live estate management.</p>
+    </div>
+    <div><h2>Project</h2><ul><li><a href="index.html#councils">For councils</a></li><li><a href="index.html#capabilities">What it does</a></li><li><a href="index.html#security">Security</a></li><li><a href="index.html#roadmap">Roadmap</a></li><li><a href="index.html#take-part">Take part</a></li></ul></div>
+    <div><h2>Use it</h2><ul><li><a href="https://demo.phaema.co.uk">Test site</a></li><li><a href="tour.html">Tour</a></li><li><a href="training/index.html">Training</a></li><li><a href="docs/user-manual.html">User manual</a></li><li><a href="https://github.com/phaema/phaema-app">Code on GitHub</a></li></ul></div>
+    <div><h2>Contact</h2><ul><li><a href="mailto:stuart@phaema.co.uk">stuart@phaema.co.uk</a></li><li><a href="https://github.com/phaema/phaema-app/blob/main/LICENSE">GNU AGPL v3.0 licence</a></li></ul></div>
+  </div>
+  <p class="foot__fine">PHAEMA is free software under the GNU Affero General Public License v3.0.</p>
+</div></footer>
+</body>
+</html>

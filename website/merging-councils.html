@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PHAEMA and local government reorganisation · PHAEMA</title>
+<meta name="description" content="Where PHAEMA fits in before and after vesting day, and how to bring two estates&#x27; records together.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* The PHAEMA house style (claude/design-website-home-page.md): navy header and bands, one green action colour,
+   red only in the logo mark. Shares its header, pilot band and footer with the website. */
+:root { --paper:#f6f8f7; --sheet:#fff; --ink:#13233a; --muted:#4a5864; --line:#cfd6d8; --edge:#c1272d;
+  --survey:#2c6a3e; --on-survey:#fff; --link:#1b5c89; --tint:#e8efec; --focus:#ffdd00; --amber:#8a5a00;
+  --navy:#13233a; --on-navy:#f6f8f7; --on-navy-muted:#cfd6d8; --go-navy:#7fc78f;
+  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif; --body:"Atkinson Hyperlegible",Verdana,Arial,sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --paper:#0e151d; --sheet:#15202b; --ink:#e6ecef; --muted:#a9b5be;
+  --line:#2d3b48; --edge:#ff6f69; --survey:#7fc78f; --on-survey:#0e151d; --link:#86bfe9; --tint:#1a2732;
+  --amber:#f2c46d; --navy:#0a1018; color-scheme:dark; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.0625rem/1.6 var(--body); }
+a { color:var(--link); text-underline-offset:.15em; }
+a:hover { text-decoration-thickness:3px; }
+a:focus-visible { outline:3px solid var(--focus); outline-offset:0; background:var(--focus); color:#0b0c0c; box-shadow:0 4px 0 #0b0c0c; }
+.skip { position:absolute; left:-9999px; } .skip:focus { left:16px; top:8px; z-index:20; background:var(--focus); color:#0b0c0c; padding:8px 12px; }
+.wrap { max-width:1180px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+
+.top { background:var(--navy); color:var(--on-navy); }
+.top__inner { display:flex; flex-wrap:wrap; align-items:center; gap:8px 28px; padding-block:12px; }
+.brand { color:var(--on-navy); text-decoration:none; font:800 1.35rem var(--display); letter-spacing:.14em; display:inline-flex; gap:10px; align-items:center; }
+.brand__mark { width:18px; height:14px; border:2.5px solid var(--edge); display:inline-block; }
+.nav { list-style:none; display:flex; flex-wrap:wrap; gap:4px 20px; margin:0; padding:0; flex:1; align-items:center; }
+.nav a { color:var(--on-navy-muted); font-weight:700; font-size:.97rem; text-decoration:none; }
+.nav a:hover { color:var(--on-navy); text-decoration:underline; }
+.nav a[aria-current="page"] { color:var(--on-navy); border-bottom:3px solid var(--go-navy); }
+.nav__cta { margin-left:auto; }
+.nav__cta a { background:var(--go-navy); color:#0e151d; padding:6px 14px; border-radius:3px; }
+
+.page-head { background:var(--tint); border-bottom:1px solid var(--line); }
+.page-head .wrap { padding-block:48px 40px; }
+.eyebrow { margin:0 0 .5em; font-weight:700; color:var(--survey); font-size:.9rem; letter-spacing:.07em; text-transform:uppercase; }
+.eyebrow a { color:inherit; }
+.page-head h1 { font:800 clamp(2.2rem,4.8vw,3.4rem)/1.05 var(--display); letter-spacing:-.02em; margin:0 0 .35em; }
+.lede { font-size:1.2rem; max-width:40em; margin:0 0 1.2em; }
+.meta { color:var(--muted); display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; margin:0; }
+.button { display:inline-block; background:var(--survey); color:var(--on-survey); font-weight:700; text-decoration:none; padding:10px 18px; border-radius:3px; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+.button--quiet { background:var(--sheet); color:var(--survey); box-shadow:inset 0 0 0 2px var(--survey); }
+
+.layout { display:grid; grid-template-columns:270px minmax(0,1fr); gap:40px; padding-block:40px 72px; }
+.toc { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto; font-size:.95rem;
+  background:var(--sheet); border:1px solid var(--line); border-top:4px solid var(--survey); border-radius:8px; padding:18px 20px; }
+.toc h2 { font:700 .85rem var(--body); text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 .6em; border:0; padding:0; }
+.toc ul { list-style:none; padding:0; margin:0; } .toc li { margin:.45em 0; }
+article { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:36px clamp(18px,4vw,52px); min-width:0;
+  box-shadow:0 12px 32px rgba(19,35,58,.06); }
+article > :first-child { margin-top:0; }
+h1, h2, h3 { font-family:var(--display); line-height:1.15; margin:1.6em 0 .5em; text-wrap:balance; }
+article h2 { font-size:1.75rem; font-weight:800; border-top:1px solid var(--line); padding-top:1em; }
+article h2:first-child { border-top:0; padding-top:0; }
+article h3 { font-size:1.25rem; font-weight:600; }
+p, li { max-width:75ch; }
+code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9em; background:var(--tint); padding:0 .25em; border-radius:3px; }
+pre { background:var(--tint); padding:14px 16px; overflow:auto; border-radius:6px; } pre code { background:none; padding:0; }
+.table { overflow-x:auto; margin:1.2em 0; }
+table { border-collapse:collapse; width:100%; font-size:.95rem; }
+th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+th { background:var(--tint); }
+blockquote { margin:1.2em 0; padding:12px 18px; border-left:5px solid var(--survey); background:var(--tint); border-radius:0 6px 6px 0; }
+figure { margin:1.6em 0; }
+img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+figcaption { color:var(--muted); font-size:.92rem; margin-top:.5em; }
+article > img { display:block; margin:1.2em 0; }
+.fine { color:var(--muted); font-size:.92rem; margin-top:3em; border-top:1px solid var(--line); padding-top:1em; }
+
+.pilot-band { background:var(--navy); color:var(--on-navy); }
+.pilot { display:flex; flex-wrap:wrap; gap:24px 40px; align-items:center; justify-content:space-between; padding-block:64px; }
+.pilot > div:first-child { flex:1 1 480px; min-width:0; }
+.pilot h2 { font:800 clamp(1.75rem,3.4vw,2.5rem)/1.1 var(--display); margin:0 0 .4em; }
+.pilot p { color:var(--on-navy-muted); margin:0; }
+.pilot .cta { display:flex; flex-wrap:wrap; gap:12px; }
+.button--onnavy { background:var(--go-navy); color:#0e151d; box-shadow:0 3px 0 rgba(0,0,0,.45); }
+.button--quiet-onnavy { background:transparent; color:var(--on-navy); box-shadow:inset 0 0 0 2px var(--on-navy-muted); }
+.foot { background:#0e151d; color:#a9b5be; padding-block:56px 32px; font-size:.95rem; }
+.foot a { color:#a9b5be; } .foot a:hover { color:#f6f8f7; }
+.foot__cols { display:grid; grid-template-columns:2fr 1fr 1fr 1.3fr; gap:32px; }
+.foot h2 { font:700 1rem var(--body); color:#f6f8f7; margin:0 0 10px; }
+.foot ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.foot__brand { display:flex; align-items:center; gap:10px; color:#f6f8f7; font:800 1.2rem var(--display); letter-spacing:.14em; }
+.foot__brand .brand__mark { border-color:#ff6f69; }
+.foot__fine { border-top:1px solid #2d3b48; margin-top:40px; padding-top:16px; font-size:.85rem; max-width:none; }
+
+@media (max-width:900px) {
+  .layout { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .toc { position:static; max-height:none; }
+  .nav { flex-basis:100%; gap:4px 16px; }
+  .nav__cta { margin-left:0; }
+  .foot__cols { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) { .foot__cols { grid-template-columns:minmax(0,1fr); } .page-head .wrap { padding-block:32px 28px; } }
+@media print { .top, .toc, .meta .button, .pilot-band, .foot { display:none; } .page-head { background:none; }
+  .layout { display:block; padding:0; } article { border:0; box-shadow:none; } }
+.flow__steps { display:grid; grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.1fr) auto minmax(0,1fr); gap:10px; align-items:center; }
+.flow__box { background:var(--tint); border:1px solid var(--line); border-top:4px solid var(--survey); border-radius:6px; padding:14px 16px; font-size:.95rem; align-self:stretch; }
+.flow__box p { margin:.4em 0 0; } .flow__box ul { margin:.4em 0 0; padding-left:1.1em; }
+.flow__box .flow__results { list-style:none; padding:0; margin:0; display:grid; gap:8px; font-weight:700; }
+.flow__arrow { margin:0; color:var(--muted); font-size:.85rem; text-align:center; }
+.flow__arrow::after { content:"\2192" / ""; display:block; font-size:1.5rem; line-height:1; color:var(--survey); }
+.flow__back { margin:10px 0 0; max-width:none; text-align:center; border:2px dashed var(--survey); border-radius:6px; padding:8px 12px; font-size:.95rem; }
+.flow__back::before { content:"\2190" / ""; color:var(--survey); font-size:1.3rem; line-height:1; margin-right:.5em; }
+@media (max-width:700px) { .flow__steps { grid-template-columns:minmax(0,1fr); }
+  .flow__arrow::after { content:"\2193" / ""; } .flow__back::before { content:"\2191" / ""; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#doc">Skip to the document</a>
+<header class="top"><div class="wrap top__inner">
+  <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"></span>PHAEMA</a>
+  <ul class="nav" aria-label="Website">
+    <li><a href="index.html#councils" aria-current="page">For councils</a></li><li><a href="index.html#capabilities">What it does</a></li>
+    <li><a href="index.html#security">Security</a></li><li><a href="tour.html">Tour</a></li>
+    <li><a href="index.html#roadmap">Roadmap</a></li><li><a href="index.html#resources">Resources</a></li>
+    <li class="nav__cta"><a href="index.html#take-part">Take part</a></li>
+  </ul>
+</div></header>
+<main>
+<div class="page-head"><div class="wrap">
+  <p class="eyebrow"><a href="index.html#councils">For councils</a></p>
+  <h1>PHAEMA and local government reorganisation</h1>
+  <p class="lede">Where PHAEMA fits in before and after vesting day, and how to bring two estates&#x27; records together.</p>
+  <p class="meta"><span>Updated 24 December 2026</span><a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/README.md">Part of the procurement and assurance pack</a></p>
+</div></div>
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contents"><h2>Contents</h2><ul>
+<li><a href="#when-phaema-fits-in">When PHAEMA fits in</a></li>
+<li><a href="#bringing-two-estates-together-or-splitting-one">Bringing two estates together, or splitting one</a></li>
+<li><a href="#phaema-in-the-contract-baseline">PHAEMA in the contract baseline</a></li>
+<li><a href="#the-cyber-assessment-framework">The Cyber Assessment Framework</a></li>
+  </ul></nav>
+  <article id="doc">
+<p>For councils planning the digital, data and cyber side of local government reorganisation (LGR), and for the teams
+that will run the new council's estate. It follows the questions in MHCLG's
+<a href="https://www.localdigital.gov.uk/playbook/">LGR Digital and Cyber Playbook</a>: when to change systems, what to record
+in the contract baseline, and how a system supports the Cyber Assessment Framework (CAF) for local government.</p>
+<p>PHAEMA is in beta (1.0.0-beta.4). It is not yet for live use: an independent penetration test and accessibility
+audit come first (see the <a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/assurance-register.md">assurance register</a>).</p>
+<h2 id="when-phaema-fits-in">When PHAEMA fits in</h2>
+<p>The playbook treats vesting day as a "minimum viable council": safe, legal and operational, with line-of-business
+systems left as they are at first, and the work of bringing systems together following in the months after. PHAEMA
+fits that pattern: it can be piloted in the shadow year and adopted as existing contracts end, rather than
+changed on vesting day. When and how a new council adopts it still depends on its own procurement, data governance and
+readiness.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Phase</th>
+<th scope="col">What a council can do with PHAEMA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before the decision, and in the shadow authority</td>
+<td>Try PHAEMA as a pilot council on a copy of each predecessor council's records, using the migration toolkit's trial runs and control totals. Nothing changes in the systems the councils use day to day</td>
+</tr>
+<tr>
+<td>Vesting day</td>
+<td>Keep the existing estates systems running. PHAEMA does not need to be in place on day one</td>
+</tr>
+<tr>
+<td>After vesting day</td>
+<td>Bring the predecessor councils' estates records into one PHAEMA as their estates contracts come up for renewal, or sooner if the new council chooses. Each import is a trial run first, checked against the old system's totals and signed off by a second administrator</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because PHAEMA has no licence, adopting it does not depend on a contract end date lining up, and the new council can
+run it alongside the old systems for as long as it needs to.</p>
+<h2 id="bringing-two-estates-together-or-splitting-one">Bringing two estates together, or splitting one</h2>
+<ul>
+<li><strong>Merging.</strong> Plan the import with the migration toolkit, one predecessor council at a time, with a trial run and
+  control totals for each. Give each council's property and lease references a prefix before importing (for example
+  <code>NW-</code> and <code>SE-</code>) so that references from different councils cannot clash, and use UPRNs to spot the same property
+  held by both. The toolkit warns when a new property has the same address as one already in PHAEMA.</li>
+<li><strong>Splitting.</strong> Where a council's estate is divided between new authorities, record each property's successor
+  council as its portfolio, then download that part from the property list filtered by portfolio (Excel or CSV),
+  and use the report builder for the related records. Splitting has not yet been tried on a real estate. The Government Property Data Standard export covers the whole estate, and a full database copy can be
+  given to each successor where the data sharing agreement allows. Check what each successor receives before
+  vesting day.</li>
+</ul>
+<h2 id="phaema-in-the-contract-baseline">PHAEMA in the contract baseline</h2>
+<p>The playbook asks councils to baseline every system's contract. For PHAEMA the answers are:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Baseline field</th>
+<th scope="col">PHAEMA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supplier</td>
+<td>None for the software: PHAEMA is open source. If a hosting or support supplier is used, its contract is baselined in the usual way (the <a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/hosting-schedule.md">hosting schedule</a> is a template)</td>
+</tr>
+<tr>
+<td>Service or system</td>
+<td>Estate management: property register, leases and key dates, cases, projects, and optional rents, service charges, maintenance, compliance, valuation and space modules</td>
+</tr>
+<tr>
+<td>Contract start and end, notice periods, break clauses</td>
+<td>None for the software. Any hosting or support contract sets its own</td>
+</tr>
+<tr>
+<td>Contract value and licence commitments</td>
+<td>No licence fee, now or later. Costs are hosting, setting up, bringing records across, training and any support bought (<a href="index.html#councils-costs">what adoption costs</a>)</td>
+</tr>
+<tr>
+<td>Procurement route</td>
+<td>None needed for the software. Hosting or support is bought through the council's usual route</td>
+</tr>
+<tr>
+<td>Hosting arrangements</td>
+<td>On the council's own servers or with a UK or EU hosting supplier it chooses</td>
+</tr>
+<tr>
+<td>Integration dependencies</td>
+<td>Listed in the <a href="https://github.com/phaema/phaema-app/blob/main/docs/integrations.md">integration catalogue</a>; all optional except email</td>
+</tr>
+<tr>
+<td>Data ownership and export rights</td>
+<td>The council owns all data. Every list exports to Excel and CSV, the whole estate to the Government Property Data Standard layout, and the database can be dumped in full (<a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/data-lifecycle.md">data lifecycle</a>)</td>
+</tr>
+<tr>
+<td>Data residency</td>
+<td>Wherever the council installs PHAEMA; the project holds no council data</td>
+</tr>
+<tr>
+<td>Assignment, novation and change of control</td>
+<td>Nothing to novate for the software: the AGPL licence lets any council use PHAEMA without anyone's permission, so the new authority simply carries on using it. A hosting contract may need novating in the usual way</td>
+</tr>
+<tr>
+<td>Owner and contract manager</td>
+<td>The council's estates lead and IT lead; there is no software supplier to manage</td>
+</tr>
+<tr>
+<td>Cyber assurance status</td>
+<td>See <a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/security-answers.md">security answers</a>, the <a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/assurance-register.md">assurance register</a> and the CAF table below. Independent penetration test planned before 1.0</td>
+</tr>
+<tr>
+<td>Incident notification</td>
+<td>Vulnerabilities in the software are fixed and announced by the project (targets in <a href="https://github.com/phaema/phaema-app/blob/main/SECURITY.md">SECURITY.md</a>). Incidents on an installation are handled by the host and council IT (<a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/responsibility-matrix.md">responsibility matrix</a>)</td>
+</tr>
+<tr>
+<td>Software version</td>
+<td>Numbered releases with notes; security fixes for the current release, and critical fixes for the previous one for three months (<a href="https://github.com/phaema/phaema-app/blob/main/SECURITY.md">SECURITY.md</a>)</td>
+</tr>
+<tr>
+<td>Access method and network dependencies</td>
+<td>A web browser over HTTPS; sign-in with PHAEMA accounts and two-step sign-in, or the council's single sign-on</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-cyber-assessment-framework">The Cyber Assessment Framework</h2>
+<p>The CAF assesses an organisation, not a product, so most of it belongs to the council and its host. This table shows
+what PHAEMA provides towards each CAF principle, what the council or host does, and what is not yet in place.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">CAF principle</th>
+<th scope="col">What PHAEMA provides</th>
+<th scope="col">Council or host</th>
+<th scope="col">Not yet in place</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 Governance</td>
+<td>A <a href="https://github.com/phaema/phaema-app/blob/main/GOVERNANCE.md">governance page</a>, security policy and published roadmap</td>
+<td>Owns the risk and decides on live use</td>
+<td>A second maintainer or support partner (R14)</td>
+</tr>
+<tr>
+<td>A2 Risk management</td>
+<td>An <a href="https://github.com/phaema/phaema-app/blob/main/docs/procurement/assurance-register.md">assurance register</a> listing every known gap with its owner and milestone</td>
+<td>Records its own risk decisions for vesting day and after</td>
+<td></td>
+</tr>
+<tr>
+<td>A3 Asset management</td>
+<td>A list of every connection PHAEMA makes (<a href="https://github.com/phaema/phaema-app/blob/main/docs/integrations.md">integration catalogue</a>) and numbered releases</td>
+<td>Records PHAEMA and its server in the council's application register</td>
+<td></td>
+</tr>
+<tr>
+<td>A4 Supply chain</td>
+<td>Open code anyone can review; dependency and code scanning on every change</td>
+<td>Assures any hosting or support supplier</td>
+<td>Independent penetration test (before 1.0)</td>
+</tr>
+<tr>
+<td>B1 Service protection policies</td>
+<td>Documented controls in <a href="https://github.com/phaema/phaema-app/blob/main/SECURITY.md">SECURITY.md</a> and the technical manual</td>
+<td>Applies its own policies</td>
+<td></td>
+</tr>
+<tr>
+<td>B2 Identity and access control</td>
+<td>Two-step sign-in (required for administrators by default), single sign-on, limits on password guessing, roles and access areas checked on the server, end dates for outside users, one-step hand-over for leavers, scoped API tokens</td>
+<td>Runs the identity provider, conditional access and access reviews</td>
+<td>Single sign-on proved on a live council tenant</td>
+</tr>
+<tr>
+<td>B3 Data security</td>
+<td>HTTPS only with HSTS; files served only to people who can open the record; a change log the application cannot alter; nightly backups</td>
+<td>Encrypts disks and off-server backup copies; sets retention</td>
+<td></td>
+</tr>
+<tr>
+<td>B4 System security</td>
+<td>Content Security Policy and other browser protections; upload checks; template language that cannot run code; automatic operating system updates from the installer</td>
+<td>Keeps the server, Docker and database up to date</td>
+<td></td>
+</tr>
+<tr>
+<td>B5 Resilient networks and systems</td>
+<td>One-command restore and a restore test; hourly health checks</td>
+<td>Sets recovery objectives; keeps copies off the server</td>
+<td></td>
+</tr>
+<tr>
+<td>B6 Staff awareness and training</td>
+<td>E-learning and manuals for each kind of job</td>
+<td>Trains staff</td>
+<td></td>
+</tr>
+<tr>
+<td>C1 Security monitoring</td>
+<td>A security log of sign-ins and pauses (kept a year); health-check alert emails</td>
+<td>Watches alerts; forwards logs to its security monitoring if wanted</td>
+<td></td>
+</tr>
+<tr>
+<td>C2 Proactive security event discovery</td>
+<td>Weekly OWASP ZAP scan of the running application by the project</td>
+<td>Commissions its own testing of its installation</td>
+<td></td>
+</tr>
+<tr>
+<td>D1 Response and recovery planning</td>
+<td>A <a href="https://github.com/phaema/phaema-app/blob/main/docs/backups.md">backup and recovery guide</a> and a responsibility matrix for incidents</td>
+<td>Owns incident response and breach reporting</td>
+<td></td>
+</tr>
+<tr>
+<td>D2 Lessons learned</td>
+<td>Fixes and their notes in the changelog</td>
+<td>Reviews incidents</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Questions about using PHAEMA in a reorganisation: <a href="mailto:stuart@phaema.co.uk">stuart@phaema.co.uk</a>.</p>
+    <p class="fine">Questions or corrections:
+    <a href="mailto:stuart@phaema.co.uk">stuart@phaema.co.uk</a>.</p>
+  </article>
+</div>
+</main>
+<aside class="pilot-band" aria-labelledby="h-pilot"><div class="wrap pilot">
+  <div>
+    <h2 id="h-pilot">Help shape PHAEMA as a pilot council</h2>
+    <p>Run the test programme with your own staff and data, decide which connectors come first, and get help setting up and bringing records across.</p>
+  </div>
+  <div class="cta">
+    <a class="button button--onnavy" href="mailto:stuart@phaema.co.uk?subject=PHAEMA%20pilot%20council">Become a pilot council</a>
+    <a class="button button--quiet-onnavy" href="https://demo.phaema.co.uk">Try the test site</a>
+  </div>
+</div></aside>
+<footer class="foot"><div class="wrap">
+  <div class="foot__cols">
+    <div>
+      <p class="foot__brand"><span class="brand__mark" aria-hidden="true"></span>PHAEMA</p>
+      <p>Property Holding and Estate Management Application. In beta and not yet ready for live estate management.</p>
+    </div>
+    <div><h2>Project</h2><ul><li><a href="index.html#councils">For councils</a></li><li><a href="index.html#capabilities">What it does</a></li><li><a href="index.html#security">Security</a></li><li><a href="index.html#roadmap">Roadmap</a></li><li><a href="index.html#take-part">Take part</a></li></ul></div>
+    <div><h2>Use it</h2><ul><li><a href="https://demo.phaema.co.uk">Test site</a></li><li><a href="tour.html">Tour</a></li><li><a href="training/index.html">Training</a></li><li><a href="docs/user-manual.html">User manual</a></li><li><a href="https://github.com/phaema/phaema-app">Code on GitHub</a></li></ul></div>
+    <div><h2>Contact</h2><ul><li><a href="mailto:stuart@phaema.co.uk">stuart@phaema.co.uk</a></li><li><a href="https://github.com/phaema/phaema-app/blob/main/LICENSE">GNU AGPL v3.0 licence</a></li></ul></div>
+  </div>
+  <p class="foot__fine">PHAEMA is free software under the GNU Affero General Public License v3.0.</p>
+</div></footer>
+</body>
+</html>

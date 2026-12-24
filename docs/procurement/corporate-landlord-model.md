@@ -64,7 +64,7 @@ departments as occupiers.
 | Requests from services | A single way for services to ask for space or report problems | Space request and repair forms for each department's liaison, opening a case or a repair report |
 | Strategy and challenge | Why each property is held, and whether to keep, invest in or release it | Estate strategy: holding purposes, asset strategy, the Asset Challenge, suitability, five-year pipeline, annual health check |
 | Leases in and out | Space the council rents, and space it lets | Leases: council as tenant and as landlord, key dates, rent reviews and breaks |
-| Valuations and insurance | Asset values for the accounts, and sums insured for the buildings it now holds | Valuation programme with Red Book records; reinstatement costs for buildings insurance (on `main`, in the next release) |
+| Valuations and insurance | Asset values for the accounts, and sums insured for the buildings it now holds | Valuation programme with Red Book records; reinstatement costs for buildings insurance |
 
 Modules marked optional in PHAEMA (space and costing, maintenance, compliance, valuation) are switched on in Module
 settings, so a council can start with the register and occupations and add the rest.
@@ -191,8 +191,8 @@ council thinking about a corporate landlord model could:
 1. Try the space and occupiers pages on the test site at [demo.phaema.co.uk](https://demo.phaema.co.uk), where the
    demonstration shows departments sharing a civic centre, with costs to departments switched on.
 2. Pick a few operational buildings with several occupying services for a pilot.
-3. Talk through a pilot by emailing stuart@phaema.co.uk;
-   [what a pilot involves](https://phaema.co.uk/#councils-pilot) is on the website.
+3. Read [what a pilot involves](https://phaema.co.uk/#councils-pilot), then email
+   [stuart@phaema.co.uk](mailto:stuart@phaema.co.uk) to talk it through.
 
 ## Sources
 
