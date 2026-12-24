@@ -36,6 +36,10 @@ Run `python manage.py migrate` after every update; the installer's update script
   administrators. Surveyors see those on properties managed by them, by people they supervise and by anyone they are
   covering for. Before, everyone with a role saw them all.
 
+### Documentation
+- The user manual, technical manual and test programme cover surveyor levels, giving out work, portfolio managers and who sees
+  finance tasks and rents payable, ahead of the next release. Each says so at the top.
+
 ## 1.0.0-beta.3 (23 December 2026)
 
 The third beta. It fixes the faults found in two security reviews, adds energy and carbon as a sixteenth module, and makes
