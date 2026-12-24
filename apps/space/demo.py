@@ -215,7 +215,7 @@ def _liaison(housing):
     from django.contrib.auth import get_user_model
 
     user, created = get_user_model().objects.get_or_create(username=LIAISON, defaults={
-        "first_name": "Priya", "last_name": "Shah", "email": "priya.shah@example.org"})
+        "first_name": "Grace", "last_name": "Bennett", "email": "grace.bennett@example.org"})
     if created:
         user.set_unusable_password()
         user.save()

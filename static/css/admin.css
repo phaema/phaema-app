@@ -8,6 +8,8 @@ body #header { flex-flow: row wrap; row-gap: 6px; background: var(--ph-brand, #1
 .phaema-admin-nav a[aria-current] { text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .phaema-admin-nav a:focus { color: #0b0c0c; background: #fd0; outline: none; }
 @media (max-width: 1024px) { body #branding { width: auto; } body #site-name { margin: 0; } }
+/* Takes most of the first row, so the menu always starts on a row of its own below. */
+body #branding { flex: 1 1 60%; }
 /* Role and access areas have long descriptions: one line each, not a narrow column. */
 body .aligned #id_groups label, body .aligned #id_access_areas label { width: auto; }
 body #id_groups, body #id_access_areas { width: auto; max-width: 50em; }
@@ -23,7 +25,8 @@ div.breadcrumbs a, .readonly a, #content p a { text-decoration: underline; }
 
 /* Surveyor levels: seven settings side by side, so the headings wrap instead of running off the page. */
 .model-surveyorlevel #result_list thead th, .model-surveyorlevel #result_list thead th a { white-space: normal; }
+.model-surveyorlevel #result_list th.sortable .text a { padding: 0; }
 .model-surveyorlevel #result_list th .text { padding: 8px 6px; }
 .model-surveyorlevel #result_list td { padding: 8px 6px; }
-.model-surveyorlevel #result_list td.field-name input { width: 10em; }
+.model-surveyorlevel #result_list td.field-name input { width: 9em; }
 .model-surveyorlevel #result_list td.field-order_limit input { width: 6em; }

@@ -51,6 +51,8 @@ on one page: change the names and ticks, then select **Save**. To begin with:
 | Give out their team's work | No | No | Yes |
 | Works orders without approval, up to | £0 | The council's limit | The council's limit |
 
+![The three surveyor levels on one page](/static/help/levels.jpg)
+
 **To set a person's level**, open their user record and choose it under **Staff details**. Everyone starts at the second.
 The person sees the name of their level beside their own name at the top of each page.
 
@@ -80,6 +82,8 @@ Surveyors whose level allows it can pass work between themselves and the people 
 **Give work to your team**, or choose a person under **Show the work of** and select **Give some of this work to someone
 else**. Tick the open cases, case tasks, agreement events and repairs to pass on, choose who to give them to, and select
 **Give out work**. Every change is in the [change log](change-log.md).
+
+![Giving out some of a colleague's work](/static/help/give-work.jpg)
 
 - The managing surveyor of the property stays the same. An administrator changes that, or uses
   [Hand over work](#handing-over-work) to move everything a person holds.

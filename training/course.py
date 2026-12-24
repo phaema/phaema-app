@@ -1,5 +1,6 @@
 # PHAEMA e-learning content. Steps: (user, url, selector, title, text). Exercises use the demonstration data.
 T, L, H = "demo.trainer", "demo.lchen", "demo.head"
+J, M = "demo.tevans", "demo.amorgan"  # a surveyor at the first level, and a portfolio manager
 
 START = {
     "id": "start", "title": "Getting around PHAEMA", "minutes": 10,
@@ -307,6 +308,41 @@ COURSES = [
             {"q": "You are visiting a building to check who is in it. What do you take?", "options": ["The property report, with its Checked on site column", "The change log", "A blank sheet"], "answer": 0,
              "why": "The report lists every floor and room with its occupier, ready to tick or correct."},
         ]}, {
+        "id": "team", "title": "Levels, team work and portfolios", "minutes": 15,
+        "intro": "What your surveyor level lets you do, how a supervisor gives out work, and what a portfolio manager does.",
+        "steps": [
+            (J, "/leases/{lease:DL-0614}/", "a:has-text('Add notes or documents')", "Your level",
+             "Each surveyor is at one of three levels, which the council names. The name of yours is beside your own name at the top of the page. To begin with, someone at the first level can add notes, documents and dates to an agreement, but not change its rent or terms, or download lists."),
+            (J, "/leases/events/{event:DL-0614/review}/", "h2:has-text('Record the outcome')", "Outcomes at the first level",
+             "Prepare the rent review as usual, on the event or its case. If your level does not include recording the outcome, the page says so: ask your supervisor or an administrator to record it here."),
+            (H, "/?view=mine&person={user:demo.tevans}", "a:has-text('Give some of this work to someone else')", "Looking at a colleague's work",
+             "Supervisors can choose someone they supervise under Show the work of. If their level allows it, they can also give some of that work to someone else, for example when a person is overloaded."),
+            (H, "/people/give-work/?person={user:demo.tevans}", "form:has(fieldset)", "Giving out work",
+             "Tick the open cases, tasks, events and repairs to pass on, choose who to give them to and select Give out work. The managing surveyor of each property stays the same. Cases with confidential notes are not listed."),
+            (T, "/properties/portfolios/", "table.govuk-table", "Portfolios",
+             "Portfolios, above the property register, lists each group of properties with its portfolio manager, the departments it serves and how many properties it has."),
+            (M, "/properties/portfolios/{portfolio:Corporate estate}/", "dl.govuk-summary-list", "A portfolio's page",
+             "The portfolio manager reports on the portfolio and is the main contact for its departments, while colleagues manage the properties. The page shows requests waiting, who is doing the work, key dates, cases, repairs and certificates. Being a portfolio manager gives no right to change colleagues' records."),
+            (M, "/properties/portfolios/{portfolio:Corporate estate}/", "a[href='?format=docx']", "The portfolio report",
+             "Download the page as Word, to take to a meeting with the department, or as Excel. It holds what you can see yourself, so check it before you send it on."),
+            ("demo.liaison", "/occupier/", "dl.govuk-summary-list", "What the department sees",
+             "A department's property liaison sees the portfolio manager's name and email address on Your buildings, so there is one person to contact about anything."),
+        ],
+        "exercise": {"q": "Open Properties, then Portfolios. Who is the portfolio manager of the Corporate estate?",
+                     "options": ["Alex Morgan", "Lena Chen", "Priya Shah", "Sam Hughes"], "answer": 0,
+                     "hint": "Priya Shah is the deputy."},
+        "quiz": [
+            {"q": "Your page has no box to record a rent review's outcome. What do you do?", "options": ["Prepare it, then ask your supervisor to record it", "Change the rent on the agreement instead", "Leave the event open"], "answer": 0,
+             "why": "Your level may not include recording outcomes. Your supervisor can record it on the event's page, if theirs does."},
+            {"q": "Who decides what each surveyor level can do?", "options": ["An administrator, on one page for the whole council", "Each surveyor", "It cannot be changed"], "answer": 0,
+             "why": "Administration, Surveyor levels holds the names and rights of all three."},
+            {"q": "You give a colleague's case to someone else. Who manages the property afterwards?", "options": ["The same managing surveyor as before", "The new owner of the case", "You"], "answer": 0,
+             "why": "Only the work moves. An administrator changes who manages a property."},
+            {"q": "You are portfolio manager for the libraries. Can you change the rent on a library's lease that a colleague manages?", "options": ["No", "Yes"], "answer": 0,
+             "why": "A portfolio manager sees and reports. The managing surveyor stays responsible for the records."},
+            {"q": "Tom is off sick for a week and Farah needs to see his rent accounts. What fits?", "options": ["Cover for absence", "Give out work", "Hand over work"], "answer": 0,
+             "why": "Cover lets Farah see his patch until a set date and then ends by itself; it moves nothing."},
+        ]}, {
         "id": "tenants", "title": "Tenants and departments online", "minutes": 20,
         "intro": "Answer what tenants and departments send you through the tenant portal and their building pages: messages, requests, repairs, contact changes, occupancy counts and the yearly check.",
         "steps": [
@@ -485,7 +521,7 @@ COURSES = [
             (T, "/reports/", "h2:has-text('Ready-made reports')", "Ready-made reports",
              "Dozens of reports grouped by topic, from the rent roll to arrears and service charge deadlines."),
             (T, "/reports/{report:Rent roll}/", "text=Download Excel", "Downloading",
-             "Every report downloads to Excel or CSV with every row, not just the first page."),
+             "Every report downloads to Excel or CSV with every row, not just the first page. If the link is missing, your surveyor level does not include downloads: ask your supervisor for the file."),
             (T, "/reports/", "text=Make a new report", "Your own reports",
              "Choose the records, columns, filters and sort order, then save and share with colleagues."),
             (T, "/rents/", "a:has-text('Finance exports')", "Finance exports",
@@ -516,7 +552,7 @@ COURSES = [
             (T, "/maintenance/jobs/{job:JOB-2026-0014}/", "text=Before you visit", "Before you visit",
              "Site hazards, asbestos information and open compliance actions for the property and its building."),
             (T, "/maintenance/jobs/{job:JOB-2026-0014}/", "h2:has-text('Works order')", "The works order",
-             "Choose the contractor, estimate and purchase order number, then issue the order. Larger orders need your supervisor's approval."),
+             "Choose the contractor, estimate and purchase order number, then issue the order. Orders over your limit need your supervisor's approval: the page shows the limit, which can depend on your surveyor level."),
             (H, "/maintenance/jobs/{job:JOB-2026-0019}/", "text=Order waiting for approval", "Approving an order",
              "Your supervisor approves the order or returns it with comments."),
             (T, "/maintenance/reports/", "h1", "Repairs reported by tenants and departments",
@@ -706,7 +742,7 @@ COURSES = [
         ]}]},
     {"id": "admin", "title": "System administrator", "who": "Administrators who set PHAEMA up, manage users and bring data in.",
      "modules": [START, {
-        "id": "users", "title": "Users, roles, supervisors and hand-overs", "minutes": 20,
+        "id": "users", "title": "Users, roles, levels and hand-overs", "minutes": 25,
         "intro": "Add people, give them a role, set who approves their work and hand over work when someone leaves.",
         "steps": [
             (T, "/admin/auth/user/", "#result_list", "Users",
@@ -715,10 +751,14 @@ COURSES = [
              "Choose one role: Administrators, Surveyors, Contributors or Viewers. Roles decide what each person can see and change."),
             (T, "/admin/auth/user/{user:demo.lchen}/change/", "h2:has-text('Staff details')", "Supervisor",
              "Set the person's supervisor and approver. Their approval requests go to this person."),
+            (T, "/admin/core/surveyorlevel/", "#result_list", "Surveyor levels",
+             "Three levels, such as junior, surveyor and senior, decide what a surveyor may do: download lists, change agreements, record outcomes, share with tenants, give out work, and order works without approval. Name them and set the ticks on this one page, then choose each person's level on their user record."),
+            (T, "/admin/properties/portfolio/{portfolio:Corporate estate}/change/", "fieldset:has(h2:has-text('Who looks after it'))", "Portfolio managers",
+             "Under Portfolios, name a portfolio manager for each portfolio, a deputy if there is one, and the departments it serves. They see the portfolio's figures and are the departments' contact, and gain no right to change records."),
             (T, "/admin/auth/user/", "#changelist-filter", "Outside users",
              "Consultants, contractors and agents get an account that ends on a set date: tick Outside user under Staff details and add their organisation. PHAEMA fills in the end date (six months unless the council changes it), warns them in their last 14 days and closes the account the night after."),
             (T, "/people/hand-over/?from={user:demo.lchen}&to={user:demo.rbaker}", "table.govuk-table", "Hand over work",
-             "When someone leaves or changes job, Hand over work (linked from their user record) moves their properties, "
+             "When someone leaves or changes job, Hand over work (linked from their user record) moves their properties, portfolios, "
              "open cases, tasks, lease events, jobs, approvals, projects and supervised staff to colleagues in one step. "
              "Choose a person for each kind of work, or limit it to one estate or building, and tick the box to stop a "
              "leaver signing in."),
@@ -735,6 +775,9 @@ COURSES = [
             {"q": "A finance officer needs to raise rent but should not manage users. What do you give them?",
              "options": ["The Surveyor role and the Finance access area", "The Administrator role", "The Viewer role"],
              "answer": 0, "why": "The role decides what they can change; the Finance area opens the ledger and its actions."},
+            {"q": "Every order a new graduate raises must be approved by their supervisor. How do you set that?",
+             "options": ["Put them at a level whose works order limit is 0", "Give them the Viewer role", "Lower the limit in Module settings for everyone"],
+             "answer": 0, "why": "Each surveyor level can have its own limit; 0 means every order with a price needs approval."},
             {"q": "Lena is on leave for two weeks. How does Rob see her tenants' arrears meanwhile?",
              "options": ["Arrange cover for absence until her return", "Hand over all her work", "Make Rob an administrator"],
              "answer": 0, "why": "Cover adds what Rob can see and ends by itself; it moves no work."},
@@ -827,7 +870,7 @@ COURSES = [
         "quiz": [
             {"q": "Find shows no matches in a scanned lease. What can you conclude?", "options": ["Not much: recognised text can have mistakes, so read the page", "The word is definitely not in the lease"], "answer": 0, "why": "OCR is good but not perfect, especially on faint scans."},
             {"q": "Can a Viewer change a lease?", "options": ["No", "Yes"], "answer": 0, "why": "Viewers can only read."},
-            {"q": "How do you get a list into Excel?", "options": ["The Excel link above the list", "Copy and paste only"], "answer": 0, "why": "Every list downloads."},
+            {"q": "How do you get a list into Excel?", "options": ["The Excel link above the list", "Copy and paste only"], "answer": 0, "why": "Every list downloads, unless your council has switched downloads off for viewers and contributors."},
             {"q": "Where is the manual?", "options": ["Help in the menu, or Help with this page", "There is none"], "answer": 0, "why": "Help is on every page."},
         ]}, {
         "id": "contribute", "title": "Contributing to a case", "minutes": 10,

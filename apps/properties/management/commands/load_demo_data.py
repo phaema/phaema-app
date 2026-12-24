@@ -230,6 +230,8 @@ SURVEYORS = {
     "demo.pshah": ("Priya", "Shah"),
     "demo.ojones": ("Owen", "Jones"),
 }
+# Surveyor levels other than the second, which everyone else has.
+DEMO_LEVELS = {"demo.head": "senior", "demo.tevans": "junior"}
 # Portfolio: (portfolio manager, deputy, departments served).
 DEMO_PORTFOLIO_MANAGERS = {
     "Corporate estate": ("demo.amorgan", "demo.pshah", ["Housing Services", "Customer Services"]),
@@ -371,6 +373,7 @@ class Command(BaseCommand):
 
         self.load_access_areas()
         self.load_portfolio_managers()
+        self.load_levels()
         from apps.projects import demo as project_demo
 
         project_demo.load(date.today())
@@ -433,6 +436,15 @@ class Command(BaseCommand):
             if name in names and obj.portfolio_id != names[name].pk:
                 obj.portfolio = names[name]
                 obj.save(update_fields=["portfolio"])
+
+    def load_levels(self):
+        """The head of estates at the third level, who can give out the team's work, and one surveyor at the first."""
+        from apps.core.models import StaffProfile
+
+        for username, level in DEMO_LEVELS.items():
+            user = get_user_model().objects.filter(username=username).first()
+            if user is not None:
+                StaffProfile.objects.update_or_create(user=user, defaults={"level": level})
 
     def load_portfolio_managers(self):
         """Portfolio managers who are the contact for departments while colleagues manage the buildings."""
