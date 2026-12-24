@@ -1,0 +1,1 @@
+{% load i18n %}{% for f in portfolios %}{{ f.manager.get_full_name|default:f.manager.username }}{% if f.manager.email %}, <a class="govuk-link" href="mailto:{{ f.manager.email }}">{{ f.manager.email }}</a>{% endif %} <span class="govuk-body-s">({{ f.name }})</span>{% if not forloop.last %}<br>{% endif %}{% endfor %}

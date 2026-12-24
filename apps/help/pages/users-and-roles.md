@@ -58,6 +58,13 @@ The person sees the name of their level beside their own name at the top of each
 - Stopping downloads limits copying in bulk. It cannot stop someone copying or printing what is on their screen.
 - For contributors and viewers there is one setting, in **Module settings**, **Security**.
 
+## Portfolio managers
+
+A surveyor or administrator can also be the **portfolio manager** for one or more portfolios: they report on the portfolio
+and are the contact for the departments it serves, while other surveyors manage the properties. It is set on the
+portfolio, not on the user record, and gives no rights to change anything. See
+[Portfolio managers](properties.md#portfolio-managers).
+
 ## Access areas
 
 Not everyone needs every module. Access areas are named groups that open the optional modules. A person can be in
@@ -89,7 +96,9 @@ payable, for:
 - the properties they manage, and every part of them;
 - the properties managed by everyone below them in the supervision chain, so a Head of Estates sees their whole
   team's, and the director above them sees all of that too;
-- the patch of anyone they are covering for (below).
+- the patch of anyone they are covering for (below);
+- the properties in any portfolio they are [portfolio manager](properties.md#portfolio-managers) or deputy for, to see
+  but not to change.
 
 A lease over several properties appears for every surveyor whose patch includes one of them. Properties with no
 managing surveyor appear only for Finance and administrators. Demand runs and finance exports need the whole rent
@@ -263,7 +272,7 @@ in one step with **Hand over work** in the menu (also linked from each user reco
 2. Select **Show their work**. PHAEMA counts what they hold: properties they manage, open cases they own, case
    tasks not yet done, case approvals waiting for them, open cases they contribute to, lease events assigned to
    them, maintenance jobs they own, works orders waiting for their approval, valuation audit queries, projects they lead, their places on
-   project teams, project tasks and risks they own, and the staff they supervise.
+   project teams, project tasks and risks they own, portfolios they manage or are deputy for, and the staff they supervise.
 3. For each kind of work, keep the person you chose, pick someone else, or choose **Leave with** to keep it where
    it is. Properties, cases and approvals can only go to surveyors and administrators, and maintenance jobs and valuation
    queries only to people whose access areas open those modules; contributors can also take

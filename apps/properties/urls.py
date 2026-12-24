@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from django.urls import path
 
-from . import new_property, strategy_views, views
+from . import new_property, portfolio_views, strategy_views, views
 
 app_name = "properties"
 
@@ -16,6 +16,8 @@ urlpatterns = [
     path("import/template.xlsx", views.import_template, name="import-template"),
     path("data-standard/", views.data_standard, name="data-standard"),
     path("strategy/", views.estate_strategy, name="estate-strategy"),
+    path("portfolios/", portfolio_views.portfolio_list, name="portfolios"),
+    path("portfolios/<int:pk>/", portfolio_views.portfolio, name="portfolio"),
     path("data-standard/estate.xlsx", views.data_standard_download, name="data-standard-download"),
     path("<int:pk>/", views.PropertyDetailView.as_view(), name="detail"),
     path("<int:pk>/report/", views.property_report, name="report"),

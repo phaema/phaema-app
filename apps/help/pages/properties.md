@@ -74,6 +74,39 @@ Children's services, Education, Adult social care, Highways and transport, Berea
 - A portfolio with properties in it cannot be deleted. Untick **In use** to stop offering it for new
   properties; properties already in it keep it.
 
+### Portfolio managers
+
+Each portfolio can have a **portfolio manager**: the person who reports on it and is the main contact for the
+departments it serves. Other surveyors can go on managing the properties and doing the work. It can also have a
+**deputy**, who sees the same.
+
+To choose them, an administrator opens **Administration**, **Portfolios**, selects the portfolio and fills in **Who looks
+after it**: the portfolio manager, the deputy and the departments served. Teams within a department are included. A
+portfolio such as Investment may serve no department.
+
+Being a portfolio manager is not a separate role. It gives someone:
+
+- the portfolio's rent, arrears and service charges to see, if they are in the Estates [access area](users-and-roles.md);
+- the portfolio on their [dashboard](dashboard.md), with the number of requests waiting from its departments;
+- their name and email address in front of those departments, on [their own pages](occupier-contacts.md).
+
+It does not let them change properties, agreements or accounts that other people manage, approve anything, or see
+confidential projects.
+
+### The page for each portfolio
+
+Select **Portfolios** above the property register, or the portfolio on a property's page. Everyone with a role can open it.
+It shows requests waiting from departments, who is doing the work, key dates in the next year, open cases, repairs,
+certificates needing attention and projects. Repairs, certificates, energy and arrears appear only for people whose access
+areas include them.
+
+**Portfolio report** downloads the same as a Word document, to take to a meeting with the department, or as Excel. It holds
+what you can see yourself, so check it before you send it to someone else. People whose
+[surveyor level](users-and-roles.md) does not allow downloads do not have these links.
+
+A unit or other part with no portfolio of its own counts with the property it is part of. The register's portfolio filter
+lists only the properties that have the portfolio set on their own record, so it can show fewer.
+
 ## Uses
 
 Each property has a **use** chosen from a list, so that properties can be counted and compared by use. Each

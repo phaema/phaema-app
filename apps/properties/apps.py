@@ -13,6 +13,7 @@ class PropertiesConfig(AppConfig):
         from .models import (
             AssetStrategy,
             AssetStrategyOption,
+            Portfolio,
             Property,
             PropertyPhoto,
             PropertyPlan,
@@ -23,5 +24,5 @@ class PropertiesConfig(AppConfig):
         )
 
         for model in (Property, Title, PropertyPhoto, TitleDocument, PropertyPlan, AssetStrategy, AssetStrategyOption,
-                      PurposeCategory, SuitabilityAssessment):
+                      PurposeCategory, SuitabilityAssessment, Portfolio):
             audit.register(model)

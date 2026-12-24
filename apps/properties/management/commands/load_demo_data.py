@@ -230,6 +230,11 @@ SURVEYORS = {
     "demo.pshah": ("Priya", "Shah"),
     "demo.ojones": ("Owen", "Jones"),
 }
+# Portfolio: (portfolio manager, deputy, departments served).
+DEMO_PORTFOLIO_MANAGERS = {
+    "Corporate estate": ("demo.amorgan", "demo.pshah", ["Housing Services", "Customer Services"]),
+    "Libraries": ("demo.pshah", None, ["Libraries and Culture"]),
+}
 # Which surveyor manages which demo property (children inherit unless listed).
 ASSIGNMENTS = {
     "DM-E01": "demo.amorgan", "DM-S11": "demo.amorgan", "DM-S07": "demo.amorgan",
@@ -365,6 +370,7 @@ class Command(BaseCommand):
         demo_strategy.load()
 
         self.load_access_areas()
+        self.load_portfolio_managers()
         from apps.projects import demo as project_demo
 
         project_demo.load(date.today())
@@ -427,6 +433,19 @@ class Command(BaseCommand):
             if name in names and obj.portfolio_id != names[name].pk:
                 obj.portfolio = names[name]
                 obj.save(update_fields=["portfolio"])
+
+    def load_portfolio_managers(self):
+        """Portfolio managers who are the contact for departments while colleagues manage the buildings."""
+        from apps.properties.models import Portfolio
+        from apps.space.models import Occupier
+
+        people = {u.username: u for u in get_user_model().objects.filter(username__in=SURVEYORS)}
+        for name, (manager, deputy, served) in DEMO_PORTFOLIO_MANAGERS.items():
+            portfolio = Portfolio.objects.filter(name=name, manager=None).first()
+            if portfolio is not None and manager in people:
+                portfolio.manager, portfolio.deputy = people[manager], people.get(deputy)
+                portfolio.save()
+                portfolio.departments.add(*Occupier.objects.filter(name__in=served))
 
     def load_access_areas(self):
         """Put the demonstration people in realistic access areas, and add a finance officer."""

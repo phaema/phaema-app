@@ -56,7 +56,7 @@ def sees_finance(user, party):
     from apps.core.roles import is_administrator
 
     return is_administrator(user) or all(
-        can_see_rent(user, lease) for lease in Lease.objects.filter(counterparty=party, direction=Lease.Direction.OUT))
+        can_see_rent(user, lease, acting=True) for lease in Lease.objects.filter(counterparty=party, direction=Lease.Direction.OUT))
 
 
 def sees_facilities(user, party):
@@ -68,7 +68,7 @@ def sees_facilities(user, party):
         reach = scope(user, module)
         if switched_on(module) and reach is None:
             return False
-        if reach == "patch" and not all(lease_in_patch(user, lease) for lease in Lease.objects.filter(
+        if reach == "patch" and not all(lease_in_patch(user, lease, acting=True) for lease in Lease.objects.filter(
                 counterparty=party, direction=Lease.Direction.OUT)):
             return False
     return True

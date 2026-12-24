@@ -56,7 +56,10 @@ def _my_work(request):
         if person is None:
             raise PermissionDenied
     context = mywork.build(person, viewer=request.user)
-    context.update({"view": "mine", "people": people if len(people) > 1 else [], "person": person,
+    from apps.properties import portfolios
+
+    context.update({"portfolios": portfolios.waiting(person),
+                    "view": "mine", "people": people if len(people) > 1 else [], "person": person,
                     "is_me": person == request.user,
                     # Tell a surveyor who has no properties yet why the page is empty; others are not expected to.
                     "manages_expected": role_of(person) == SURVEYORS and "finance" not in context})

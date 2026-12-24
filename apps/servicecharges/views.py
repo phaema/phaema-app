@@ -25,9 +25,19 @@ Col = namedtuple("Col", "label type")
 service_view = module_view("servicecharges", "servicecharges/off.html")  # switched on for the council and opened by an access area
 
 
+def _in_reach(request, schedule, acting):
+    return request.access_scope != "patch" or schedule.members.filter(
+        lease__in=patch_leases(request.user, acting=acting)).exists()
+
+
+def _may_change(request, schedule):
+    """A lease in it must be on a property they or their team manage, not only one in a portfolio they lead."""
+    return _in_reach(request, schedule, acting=True)
+
+
 def _check_schedule(request, schedule):
     """People who only see their own patch can open a schedule that includes at least one lease in it."""
-    if request.access_scope == "patch" and not schedule.members.filter(lease__in=patch_leases(request.user)).exists():
+    if not _in_reach(request, schedule, acting=request.method == "POST"):
         raise PermissionDenied
 
 
@@ -91,7 +101,7 @@ def year_detail(request, pk):
     return render(request, "servicecharges/year_detail.html", {
         "year": year, "rows": rows, "summary": _year_summary(year), "members": members, "void": void,
         "expenditure": year.expenditure.select_related("heading").order_by("-spent_on", "-pk")[:100],
-        "expenditure_count": year.expenditure.count(), "can_manage": can_do_finance(request.user),
+        "expenditure_count": year.expenditure.count(), "can_manage": can_do_finance(request.user) and _may_change(request, year.schedule),
         "today": date.today(), "income": apportion.income_total(year),
         "non_recoverable": apportion.non_recoverable_total(year), "net": apportion.actual_total(year),
     })
