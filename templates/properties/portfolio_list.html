@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Portfolios" %}{% endblock %}
+{% block help_page %}properties{% endblock %}
+{% block breadcrumbs %}<nav class="govuk-breadcrumbs" aria-label="Breadcrumb"><ol class="govuk-breadcrumbs__list">
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'properties:list' %}">{% translate "Properties" %}</a></li></ol></nav>{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl">{% translate "Portfolios" %}</h1>
+<p class="govuk-body">{% translate "Each portfolio groups properties by the service or purpose they belong to. Its portfolio manager reports on it and is the contact for the departments it serves; other surveyors may manage the properties." %}</p>
+{% if is_administrator %}<p class="govuk-body"><a class="govuk-link" href="{% url 'admin:properties_portfolio_changelist' %}">{% translate "Change portfolios and who manages them" %}</a></p>{% endif %}
+{% if rows %}
+<div class="phaema-table-scroll"><table class="govuk-table">
+  <caption class="govuk-table__caption govuk-visually-hidden">{% translate "Portfolios" %}</caption>
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "Portfolio" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Portfolio manager" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Departments served" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Properties" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for r in rows %}<tr class="govuk-table__row">
+    <th scope="row" class="govuk-table__header"><a class="govuk-link" href="{{ r.portfolio.get_absolute_url }}">{{ r.portfolio.name }}</a>{% if r.mine %} <strong class="govuk-tag govuk-tag--blue">{% translate "Yours" %}</strong>{% endif %}</th>
+    <td class="govuk-table__cell">{% if r.portfolio.manager %}{{ r.portfolio.manager.get_full_name|default:r.portfolio.manager.username }}{% else %}–{% endif %}{% if r.portfolio.deputy %}<br><span class="govuk-body-s">{% translate "Deputy:" %} {{ r.portfolio.deputy.get_full_name|default:r.portfolio.deputy.username }}</span>{% endif %}</td>
+    <td class="govuk-table__cell">{% for d in r.departments %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.count }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="govuk-body">{% translate "No portfolios are in use." %}</p>{% endif %}
+{% endblock %}

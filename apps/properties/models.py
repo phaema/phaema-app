@@ -36,6 +36,18 @@ class Portfolio(models.Model):
                                  help_text=_("Untick to stop it being offered for new properties; properties already "
                                              "in it keep it."))
     order = models.PositiveSmallIntegerField(_("order"), default=100, help_text=_("Lower numbers come first in lists."))
+    manager = models.ForeignKey(
+        settings.AUTH_USER_MODEL, verbose_name=_("portfolio manager"), null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="portfolios_managed",
+        help_text=_("Reports on the portfolio and is the main contact for the departments it serves. They see its rent "
+                    "and service charges if they are in Estates. They cannot change properties other people manage."))
+    deputy = models.ForeignKey(
+        settings.AUTH_USER_MODEL, verbose_name=_("deputy"), null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="portfolios_deputised", help_text=_("Sees the same as the portfolio manager."))
+    departments = models.ManyToManyField(
+        "space.Occupier", verbose_name=_("departments served"), blank=True, related_name="portfolios",
+        help_text=_("The departments the portfolio manager deals with. Teams within them are included. Leave empty for "
+                    "a portfolio such as Investment that serves no department."))
 
     class Meta:
         ordering = ["order", "name"]
@@ -44,6 +56,13 @@ class Portfolio(models.Model):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse("properties:portfolio", args=[self.pk])
+
+    def clean(self):
+        if self.deputy_id and self.deputy_id == self.manager_id:
+            raise ValidationError({"deputy": _("Choose someone other than the portfolio manager.")})
 
 
 class PropertyUse(models.Model):

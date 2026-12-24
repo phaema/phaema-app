@@ -9,7 +9,8 @@
 <h1 class="govuk-heading-l">{{ object.name }}</h1>
 <dl class="govuk-summary-list">
   <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Address" %}</dt><dd class="govuk-summary-list__value">{{ object.address|default:"–" }}</dd></div>
-  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Estates contact" %}</dt><dd class="govuk-summary-list__value">{% if surveyor %}{{ surveyor.get_full_name|default:surveyor.get_username }}{% if surveyor.email %}, <a class="govuk-link" href="mailto:{{ surveyor.email }}">{{ surveyor.email }}</a>{% endif %}{% else %}{% translate "The estates team" %}{% endif %}</dd></div>
+  {% if portfolios %}<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Portfolio manager" %}</dt><dd class="govuk-summary-list__value">{% include "space/_portfolio_contacts.html" %}</dd></div>{% endif %}
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% if portfolios %}{% translate "Surveyor for this building" %}{% else %}{% translate "Estates contact" %}{% endif %}</dt><dd class="govuk-summary-list__value">{% if surveyor %}{{ surveyor.get_full_name|default:surveyor.get_username }}{% if surveyor.email %}, <a class="govuk-link" href="mailto:{{ surveyor.email }}">{{ surveyor.email }}</a>{% endif %}{% else %}{% translate "The estates team" %}{% endif %}</dd></div>
 </dl>
 
 {% if confirm_due %}

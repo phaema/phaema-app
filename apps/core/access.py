@@ -126,27 +126,35 @@ def patch_people(user, today=None):
     return people
 
 
-def patch_property_ids(user, today=None):
-    """Properties in the patch, with every part of them (a surveyor who manages an estate manages its units)."""
+def patch_property_ids(user, today=None, acting=False):
+    """Properties in the patch, with every part of them (a surveyor who manages an estate manages its units).
+
+    To see: also the portfolios they are portfolio manager or deputy for, or are covering for someone who is.
+    To act (acting=True: credit a charge, chase, approve a budget): only properties managed by the patch's people. A
+    portfolio manager reports on colleagues' properties and does not change them."""
     from apps.properties.models import Property
 
     ids = set()
     for prop in Property.objects.filter(managing_surveyor_id__in=patch_people(user, today)):
         ids.add(prop.pk)
         ids.update(prop._descendant_ids())
+    if not acting and getattr(user, "pk", None):
+        from apps.properties import portfolios
+
+        ids |= portfolios.property_ids(portfolios.led_by({user.pk} | set(covering(user, today))))
     return ids
 
 
-def lease_filter(user, prefix="", today=None):
+def lease_filter(user, prefix="", today=None, acting=False):
     """A Q that keeps leases (or records with a lease, via prefix such as "lease__") in the person's patch.
     A lease over several premises is in the patch if any of them is."""
-    return Q(**{f"{prefix}properties__in": patch_property_ids(user, today)})
+    return Q(**{f"{prefix}properties__in": patch_property_ids(user, today, acting)})
 
 
-def lease_in_patch(user, lease, today=None):
+def lease_in_patch(user, lease, today=None, acting=False):
     from apps.leases.models import Lease
 
-    return Lease.objects.filter(pk=lease.pk).filter(lease_filter(user, today=today)).exists()
+    return Lease.objects.filter(pk=lease.pk).filter(lease_filter(user, today=today, acting=acting)).exists()
 
 
 # ------------------------------------------------------------------ guarding a module's pages
@@ -214,10 +222,10 @@ def require_full(request):
         raise PermissionDenied
 
 
-def patch_leases(user, today=None):
+def patch_leases(user, today=None, acting=False):
     from apps.leases.models import Lease
 
-    return Lease.objects.filter(lease_filter(user, today=today)).distinct()
+    return Lease.objects.filter(lease_filter(user, today=today, acting=acting)).distinct()
 
 
 def ledger_leases(user, leases):
@@ -230,9 +238,9 @@ def ledger_leases(user, leases):
     return leases.none()
 
 
-def can_see_rent(user, lease):
+def can_see_rent(user, lease, acting=False):
     found = scope(user, "ledger")
-    return found == "full" or (found == "patch" and lease_in_patch(user, lease))
+    return found == "full" or (found == "patch" and lease_in_patch(user, lease, acting=acting))
 
 
 def sees_all_payable(user):

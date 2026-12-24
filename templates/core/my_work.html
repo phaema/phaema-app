@@ -97,6 +97,10 @@
   </div>
 </div>
 
+{% if portfolios %}<section class="phaema-panel" data-panel="mine-portfolios" data-area="estate"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Portfolios" %}</h2><div class="phaema-panel__body">
+<ul class="govuk-list">{% for r in portfolios %}<li><a class="govuk-link" href="{{ r.portfolio.get_absolute_url }}">{{ r.portfolio.name }}</a>{% if r.deputy %} ({% translate "deputy" %}){% endif %}{% if r.requests %}, <a class="govuk-link" href="{{ r.portfolio.get_absolute_url }}#requests">{% blocktranslate count n=r.requests %}{{ n }} open request from its departments{% plural %}{{ n }} open requests from its departments{% endblocktranslate %}</a>{% endif %}{% if r.reports %}, {% blocktranslate count n=r.reports %}{{ n }} repair report to look at{% plural %}{{ n }} repair reports to look at{% endblocktranslate %}{% endif %}</li>{% endfor %}</ul>
+</div></section>{% endif %}
+
 {% if properties or manages_expected %}<section class="phaema-panel" data-panel="mine-properties" data-area="estate"><h2 class="govuk-heading-m phaema-panel__title">{% translate "Properties managed" %}</h2><div class="phaema-panel__body">
 {% if properties %}
 <div class="phaema-table-scroll"><table class="govuk-table">

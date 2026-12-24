@@ -85,9 +85,29 @@ class PropertyForm(forms.ModelForm):
 class PortfolioAdmin(admin.ModelAdmin):
     """Each council's own list of portfolios (Investment, Leisure, Adult social care and so on)."""
 
-    list_display = ("name", "description", "active", "order", "property_count")
+    list_display = ("name", "manager", "description", "active", "order", "property_count")
     list_editable = ("active", "order")
+    list_select_related = ("manager",)
     search_fields = ("name", "description")
+    filter_horizontal = ("departments",)
+    fieldsets = [
+        (None, {"fields": ("name", "description", "active", "order")}),
+        ("Who looks after it", {"fields": ("manager", "deputy", "departments")}),
+    ]
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name in ("manager", "deputy"):
+            from apps.core.handover import STAFF, candidates
+
+            kwargs["queryset"] = candidates(STAFF)
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+    def formfield_for_manytomany(self, db_field, request, **kwargs):
+        if db_field.name == "departments":
+            from apps.space.models import Occupier
+
+            kwargs["queryset"] = Occupier.objects.exclude(level=Occupier.Level.EXTERNAL)
+        return super().formfield_for_manytomany(db_field, request, **kwargs)
 
     def get_queryset(self, request):
         from django.db.models import Count

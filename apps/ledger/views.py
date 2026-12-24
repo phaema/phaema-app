@@ -211,11 +211,12 @@ def account(request, lease_pk):
         extras["chase_history"] = creditcontrol.history(lease, acc, today)
         due = creditcontrol.due_actions(today, Lease.objects.filter(pk=lease.pk))
         extras["chase_due"] = due[0] if due else None
-        extras["can_chase"] = _can_chase(request.user, lease)
+        extras["can_chase"] = _can_chase(request.user, lease) and _in_patch(request, lease)
         if acc.overdue > 0:
             extras["plan_first_due"] = today + timedelta(days=14)
     return render(request, "ledger/account.html", {
-        "lease": lease, "account": acc, "today": today, "can_credit": can_do_finance(request.user),
+        "lease": lease, "account": acc, "today": today,
+        "can_credit": can_do_finance(request.user) and _in_patch(request, lease),
         "statement": request.GET.get("print") == "1", **extras,
     })
 
@@ -344,7 +345,8 @@ def _can_chase(user, lease):
 
 
 def _in_patch(request, lease):
-    return request.access_scope != "patch" or lease_in_patch(request.user, lease)
+    """For changing something: a portfolio manager sees the account but does not act on it."""
+    return request.access_scope != "patch" or lease_in_patch(request.user, lease, acting=True)
 
 
 def _money(text):

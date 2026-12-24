@@ -15,6 +15,10 @@ Run `python manage.py migrate` after every update; the installer's update script
   **Administration**, **Surveyor levels**, who can download reports and lists and who can share a report with everyone. Each
   person's level is on their user record. When you update, every surveyor is at the second level, which can do what surveyors
   could before, so nothing changes until you choose.
+- Portfolio managers. An administrator can name a portfolio manager, a deputy and the departments served for each portfolio
+  (**Administration**, **Portfolios**). They report on the portfolio and are the departments' contact in the estates team, and
+  see its rent and service charges if they are in the Estates access area, while other surveyors manage the properties. It gives
+  no rights to change anything. Each portfolio has its own page, with a report in Word and Excel.
 - A setting for whether contributors and viewers can download reports and lists (**Module settings**, **Security**). On, as before.
 
 ### Changed

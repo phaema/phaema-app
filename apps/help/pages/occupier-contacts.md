@@ -17,7 +17,9 @@ places available.
 
 Open a building to see:
 
-- its address and your **estates contact**, the surveyor who manages it;
+- its address and your **portfolio manager**, your main contact in the estates team, if the council has named one for
+  your department;
+- the surveyor who manages the building;
 - the **stacking plan**: each floor, with every department and organisation in the building named;
 - **your space and people**: your own floor space, your share of shared space such as reception and meeting
   rooms, the people based there, the capacity, and how much of the capacity is in use.

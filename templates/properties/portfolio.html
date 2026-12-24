@@ -1,0 +1,112 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block title %}{{ portfolio.name }}{% endblock %}
+{% block help_page %}properties{% endblock %}
+{% block breadcrumbs %}<nav class="govuk-breadcrumbs" aria-label="Breadcrumb"><ol class="govuk-breadcrumbs__list">
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'properties:list' %}">{% translate "Properties" %}</a></li>
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'properties:portfolios' %}">{% translate "Portfolios" %}</a></li></ol></nav>{% endblock %}
+{% block content %}
+<span class="govuk-caption-xl">{% translate "Portfolio" %}</span>
+<h1 class="govuk-heading-xl">{{ portfolio.name }}</h1>
+{% if portfolio.description %}<p class="govuk-body">{{ portfolio.description }}</p>{% endif %}
+<p class="govuk-body"><a class="govuk-link" href="{% url 'properties:list' %}?portfolio={{ portfolio.pk }}">{% translate "Find its properties in the register" %}</a>
+  {% if can_download %}· {% translate "Portfolio report:" %} <a class="govuk-link" href="?format=docx">Word</a> · <a class="govuk-link" href="?format=xlsx">Excel</a>{% endif %}
+  {% if is_administrator %}· <a class="govuk-link" href="{% url 'admin:properties_portfolio_change' portfolio.pk %}">{% translate "Change who looks after it" %}</a>{% endif %}</p>
+<dl class="govuk-summary-list">{% for label, value in facts %}
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{{ label }}</dt><dd class="govuk-summary-list__value">{{ value }}</dd></div>{% endfor %}
+</dl>
+
+{% if p.departments %}
+<h2 class="govuk-heading-m" id="requests">{% translate "Requests waiting from departments" %}</h2>
+{% if p.requests or p.reports %}
+<div class="phaema-table-scroll"><table class="govuk-table">
+  <caption class="govuk-table__caption govuk-visually-hidden">{% translate "Requests and repair reports from departments" %}</caption>
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "Department" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Request" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Received" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Being dealt with by" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for c in p.requests %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell">{{ c.occupier.name }}</td>
+    <td class="govuk-table__cell"><a class="govuk-link" href="{{ c.get_absolute_url }}">{{ c.title }}</a>{% if c.property %}<br><span class="govuk-body-s">{{ c.property.reference }} {{ c.property.name }}</span>{% endif %}</td>
+    <td class="govuk-table__cell">{{ c.received_on|date:"j M Y" }}</td>
+    <td class="govuk-table__cell">{% if c.owner %}{{ c.owner.get_full_name|default:c.owner.username }}{% else %}{% translate "Nobody yet" %}{% endif %}</td></tr>{% endfor %}
+  {% for r in p.reports %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell">{{ r.occupier.name }}</td>
+    <td class="govuk-table__cell">{% translate "Repair:" %} <a class="govuk-link" href="{% url 'maintenance:home' %}">{{ r.description|truncatechars:80 }}</a><br><span class="govuk-body-s">{{ r.property.reference }} {{ r.property.name }}</span></td>
+    <td class="govuk-table__cell">{{ r.created_at|date:"j M Y" }}</td>
+    <td class="govuk-table__cell">{% if r.property.managing_surveyor %}{{ r.property.managing_surveyor.get_full_name|default:r.property.managing_surveyor.username }}{% else %}{% translate "Nobody yet" %}{% endif %}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="govuk-body">{% translate "Nothing is waiting." %}</p>{% endif %}
+{% endif %}
+
+<h2 class="govuk-heading-m">{% translate "Who is doing the work" %}</h2>
+{% if p.workers %}
+<div class="phaema-table-scroll"><table class="govuk-table">
+  <caption class="govuk-table__caption govuk-visually-hidden">{% translate "Work on this portfolio by person" %}</caption>
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "Person" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Properties" %}</th>
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Open cases" %}</th>
+    {% if p.jobs is not None %}<th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Open repairs" %}</th>{% endif %}
+    <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Dates overdue" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for w in p.workers %}<tr class="govuk-table__row">
+    <th scope="row" class="govuk-table__header">{% if w.person %}{{ w.person.get_full_name|default:w.person.username }}{% else %}{% translate "Not assigned" %}{% endif %}</th>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ w.properties }}</td>
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ w.cases }}</td>
+    {% if p.jobs is not None %}<td class="govuk-table__cell govuk-table__cell--numeric">{{ w.jobs }}</td>{% endif %}
+    <td class="govuk-table__cell govuk-table__cell--numeric">{{ w.overdue }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="govuk-body">{% translate "No properties are in this portfolio yet." %}</p>{% endif %}
+
+<h2 class="govuk-heading-m">{% translate "Key dates in the next year" %}</h2>
+{% if p.dates %}
+{% if p.overdue %}<p class="govuk-body">{% blocktranslate count n=p.overdue %}{{ n }} is overdue.{% plural %}{{ n }} are overdue.{% endblocktranslate %}</p>{% endif %}
+<div class="phaema-table-scroll"><table class="govuk-table">
+  <caption class="govuk-table__caption govuk-visually-hidden">{% translate "Key dates in the next year" %}</caption>
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "Date" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Event" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Agreement" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for e in p.dates|slice:":25" %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell">{{ e.due_date|date:"j M Y" }}{% if e.due_date < today %} <strong class="govuk-tag govuk-tag--red">{% translate "Overdue" %}</strong>{% endif %}</td>
+    <td class="govuk-table__cell"><a class="govuk-link" href="{{ e.get_absolute_url }}">{{ e.display_title }}</a></td>
+    <td class="govuk-table__cell">{{ e.lease.reference }} {{ e.lease.counterparty.name }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% if p.dates|length > 25 %}<p class="govuk-body-s">{% blocktranslate with n=p.dates|length %}The first 25 of {{ n }}. The portfolio report has them all.{% endblocktranslate %}</p>{% endif %}
+{% else %}<p class="govuk-body">{% translate "None." %}</p>{% endif %}
+
+<h2 class="govuk-heading-m">{% translate "Open cases" %}</h2>
+{% if p.cases %}
+<div class="phaema-table-scroll"><table class="govuk-table">
+  <caption class="govuk-table__caption govuk-visually-hidden">{% translate "Open cases" %}</caption>
+  <thead class="govuk-table__head"><tr class="govuk-table__row">
+    <th scope="col" class="govuk-table__header">{% translate "Case" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Property" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Target" %}</th>
+    <th scope="col" class="govuk-table__header">{% translate "Owner" %}</th></tr></thead>
+  <tbody class="govuk-table__body">{% for c in p.cases|slice:":25" %}<tr class="govuk-table__row">
+    <td class="govuk-table__cell"><a class="govuk-link" href="{{ c.get_absolute_url }}">{{ c.display_reference }}</a> {{ c.title }}<br><span class="govuk-body-s">{{ c.case_type.name }}</span></td>
+    <td class="govuk-table__cell">{{ c.property.name|default:"–" }}</td>
+    <td class="govuk-table__cell">{{ c.target_date|date:"j M Y"|default:"–" }}{% if c.target_date and c.target_date < today %} <strong class="govuk-tag govuk-tag--red">{% translate "Past target" %}</strong>{% endif %}</td>
+    <td class="govuk-table__cell">{% if c.owner %}{{ c.owner.get_full_name|default:c.owner.username }}{% else %}{% translate "Nobody yet" %}{% endif %}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% if p.cases|length > 25 %}<p class="govuk-body-s">{% blocktranslate with n=p.cases|length %}The first 25 of {{ n }}. The portfolio report has them all.{% endblocktranslate %}</p>{% endif %}
+{% else %}<p class="govuk-body">{% translate "None." %}</p>{% endif %}
+
+{% if p.jobs %}
+<h2 class="govuk-heading-m">{% translate "Open repairs" %}</h2>
+<ul class="govuk-list">{% for j in p.jobs|slice:":15" %}<li><a class="govuk-link" href="{{ j.get_absolute_url }}">{{ j.title }}</a>, {{ j.property.name }}{% if j.target_date %}, {% translate "due" %} {{ j.target_date|date:"j M Y" }}{% if j.target_date < today %} <strong class="govuk-tag govuk-tag--red">{% translate "Past target" %}</strong>{% endif %}{% endif %}</li>{% endfor %}</ul>
+{% if p.jobs|length > 15 %}<p class="govuk-body-s">{% blocktranslate with n=p.jobs|length %}The first 15 of {{ n }}. The portfolio report has them all.{% endblocktranslate %}</p>{% endif %}
+{% endif %}
+
+{% if p.problems %}
+<h2 class="govuk-heading-m">{% translate "Certificates needing attention" %}</h2>
+<ul class="govuk-list">{% for r, s in p.problems|slice:":15" %}<li><a class="govuk-link" href="{% url 'compliance:property' r.property_id %}">{{ r.property.name }}</a>: {{ r.kind.name }} <strong class="govuk-tag govuk-tag--{{ s.0 }}">{{ s.1 }}</strong></li>{% endfor %}</ul>
+{% if p.problems|length > 15 %}<p class="govuk-body-s">{% blocktranslate with n=p.problems|length %}The first 15 of {{ n }}. The portfolio report has them all.{% endblocktranslate %}</p>{% endif %}
+{% endif %}
+
+{% if p.projects %}
+<h2 class="govuk-heading-m">{% translate "Projects" %}</h2>
+<ul class="govuk-list">{% for x in p.projects %}<li><a class="govuk-link" href="{{ x.get_absolute_url }}">{{ x }}</a>{% if x.lead %}, {{ x.lead.get_full_name|default:x.lead.username }}{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

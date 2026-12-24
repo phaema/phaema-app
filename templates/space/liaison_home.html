@@ -5,6 +5,8 @@
 <h1 class="govuk-heading-l">{% translate "Your buildings" %}</h1>
 <p class="govuk-body">{% blocktranslate with names=named|join:", " %}The council buildings used by {{ names }}, from the estates team's records.{% endblocktranslate %}
   {% if can_record %}{% translate "Open a building to record how many people are based there." %}{% else %}{% translate "You can see these figures; your property liaison keeps them up to date." %}{% endif %}</p>
+{% if portfolios %}<dl class="govuk-summary-list"><div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{% translate "Portfolio manager" %}</dt><dd class="govuk-summary-list__value">{% include "space/_portfolio_contacts.html" %}</dd></div></dl>
+<p class="govuk-body">{% translate "Your portfolio manager is your main contact in the estates team, for anything to do with your buildings." %}</p>{% endif %}
 {% if rows %}
 <table class="govuk-table">
   <caption class="govuk-table__caption govuk-visually-hidden">{% translate "Your buildings" %}</caption>

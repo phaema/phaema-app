@@ -67,6 +67,18 @@ def _supervisee(profile, old, new):
     profile.save()
 
 
+def _portfolio(portfolio, old, new):
+    portfolio.manager = new
+    if portfolio.deputy_id == new.pk:
+        portfolio.deputy = None  # the deputy has taken over
+    portfolio.save()
+
+
+def _deputy(portfolio, old, new):
+    portfolio.deputy = None if portfolio.manager_id == new.pk else new
+    portfolio.save()
+
+
 def _swap_team_place(member, old, new):
     from apps.projects.models import ProjectMember
 
@@ -81,7 +93,7 @@ def items():
     from apps.cases.models import Approval, Case, CaseTask
     from apps.leases.models import LeaseEvent
     from apps.maintenance.models import Job
-    from apps.properties.models import Property
+    from apps.properties.models import Portfolio, Property
     from apps.valuations.models import AuditReview
 
     from .models import StaffProfile
@@ -90,6 +102,11 @@ def items():
     return [
         Item("properties", _("Properties they manage"), _("They become the managing surveyor."),
              lambda u: Property.objects.filter(managing_surveyor=u), ("pk",), field_name="managing_surveyor"),
+        Item("portfolios", _("Portfolios they manage"),
+             _("They become the portfolio manager and the contact for its departments."),
+             lambda u: Portfolio.objects.filter(manager=u), (), move=_portfolio),
+        Item("portfolio_deputy", _("Portfolios they are deputy for"), "",
+             lambda u: Portfolio.objects.filter(deputy=u), (), move=_deputy),
         Item("cases", _("Open cases they own"), _("Open and on-hold cases. Closed cases keep their history."),
              lambda u: Case.objects.filter(open_case, owner=u), ("property", "lease__properties"),
              field_name="owner"),

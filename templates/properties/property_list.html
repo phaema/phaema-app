@@ -18,7 +18,8 @@
     <p class="govuk-body">{% blocktranslate count n=paginator.count %}{{ n }} property{% plural %}{{ n }} properties{% endblocktranslate %}
       {% if perms.properties.add_property %}· <a class="govuk-link" href="{% url 'properties:new' %}">{% translate "Add a property" %}</a>{% endif %}
       {% if is_administrator %}· <a class="govuk-link" href="{% url 'admin:properties_property_changelist' %}">{% translate "Assign surveyors" %}</a> · <a class="govuk-link" href="{% url 'properties:import' %}">{% translate "Import from a spreadsheet" %}</a>{% endif %}
-      · <a class="govuk-link" href="{% url 'properties:map' %}{% if map_querystring %}?{{ map_querystring }}{% endif %}">{% translate "Show on a map" %}</a></p>
+      · <a class="govuk-link" href="{% url 'properties:map' %}{% if map_querystring %}?{{ map_querystring }}{% endif %}">{% translate "Show on a map" %}</a>
+      · <a class="govuk-link" href="{% url 'properties:portfolios' %}">{% translate "Portfolios" %}</a></p>
     {% include "core/_downloads.html" %}
     <table class="govuk-table">
       {% include "core/_sortable_head.html" %}

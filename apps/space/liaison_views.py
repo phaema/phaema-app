@@ -9,6 +9,8 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 
+from apps.properties import portfolios
+
 from . import department, liaison, summary
 from .models import Headcount, OccupancyCount, UseFigure, UseMeasure, YearlyConfirmation
 
@@ -40,6 +42,7 @@ def home(request):
     for row in rows:
         row["confirm_due"] = row["building"].pk in due
     return render(request, "space/liaison_home.html", {
+        "portfolios": portfolios.for_occupiers(liaison.named_on(request.user)),
         "named": liaison.named_on(request.user), "rows": rows, "can_record": bool(editable),
         "year_label": department.financial_year_label(department.current_year())})
 
@@ -58,7 +61,7 @@ def building(request, pk):
 
     ctx = {
         "object": prop, "rows": summary.stacking(prop), "holdings": own, "recordable": recordable,
-        "surveyor": prop.managing_surveyor, "today": date.today(),
+        "surveyor": prop.managing_surveyor, "portfolios": portfolios.for_occupiers(h.occupier for h in own), "today": date.today(),
         "history": Headcount.objects.filter(building=prop, occupier_id__in=mine).select_related("occupier")[:10],
     }
     from apps.cases import requests as asks

@@ -40,7 +40,7 @@ ON_PAGE = {
     "cases.casetype": (LISTS, _("Stages, approvals, fees, checklists and target times for each kind of case.")),
     "documents.documenttemplate": (LISTS, _("Wording of letters and notices.")),
     "projects.projecttype": (LISTS, _("Kinds of project and the names of their phases.")),
-    "properties.portfolio": (LISTS, _("The council's portfolios.")),
+    "properties.portfolio": (LISTS, _("The council's portfolios, who manages each one and the departments it serves.")),
     "properties.propertyuse": (LISTS, _("What properties are used for.")),
     "properties.purposecategory": (LISTS, _("Why the council holds property, in more detail.")),
     "properties.assetstrategyoption": (LISTS, _("The strategies a property can be given, such as retain or dispose.")),

@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404, render
 
 from apps.core.access import can_use, module_view
 from apps.core.roles import can_edit, is_administrator
+from apps.properties import portfolios
 from apps.properties.models import Property
 
 from . import costs, summary
@@ -124,7 +125,7 @@ def occupier(request, pk):
         "year": year, "years": _years(year) if cost_rows is not None else [],
         "area": sum((h.total for _b, h in places), ZERO),
         "people": sum((h.people or 0 for _b, h in places)),
-        "children": occ.children.filter(active=True),
+        "children": occ.children.filter(active=True), "portfolios": portfolios.for_occupiers([occ]),
     })
 
 
