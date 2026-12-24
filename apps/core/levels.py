@@ -2,8 +2,8 @@
 """Surveyor levels, and who may take records out of PHAEMA.
 
 A surveyor is at one of three levels. The council names them and decides what each can do, under Administration,
-Surveyor levels. Levels narrow what the Surveyor role allows; they never add to it, and never change which records a
-person sees.
+Surveyor levels. Levels narrow what the Surveyor role allows, and never change which records a person
+sees. One adds to it: giving out the work of the people they supervise (team_work.py).
 
 Downloads are stopped in one place, DownloadsMiddleware, which looks at what is about to be sent. Any spreadsheet or
 CSV file PHAEMA makes is caught, so a new page with a download needs no check of its own. Files people stored (a
@@ -11,7 +11,7 @@ document on a case, say) are not reports and stay open. Mark a Word report with 
 from django.http import FileResponse
 from django.shortcuts import render
 
-from .roles import ADMINISTRATORS, SURVEYORS, role_of
+from .roles import ADMINISTRATORS, SURVEYORS, can_edit, role_of
 
 SPREADSHEETS = ("text/csv", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 # Published data, the portals (which have their own people) and the blank templates and checks used to import records.
@@ -45,6 +45,46 @@ def can_share_reports(user):
     """Share a report they made with everyone. Contributors and viewers can, as before levels arrived."""
     level = level_of(user)
     return level.can_share_reports if level else role_of(user) is not None
+
+
+def may(user, right):
+    """One of the rights on SurveyorLevel that narrow the Surveyor role, such as "can_record_outcomes". Administrators
+    have them all; contributors and viewers none. It says nothing about which records: check that as well."""
+    level = level_of(user)
+    return getattr(level, right) if level else role_of(user) == ADMINISTRATORS
+
+
+def can_change_agreement(user, lease):
+    """Change an agreement's terms. can_edit() alone is enough for its notes, documents and dates added by hand."""
+    return may(user, "can_change_agreements") and can_edit(user, lease)
+
+
+def can_record_outcome(user, event):
+    """Record what happened at a review, break, option or expiry. Where the managing surveyor's level does not include
+    it, the people who supervise them can do it for them, so the work does not have to wait for an administrator."""
+    if not event.changes_agreement:
+        return can_edit(user, event)
+    if not may(user, "can_record_outcomes"):
+        return False
+    if can_edit(user, event):
+        return True
+    from django.contrib.auth import get_user_model
+
+    from .access import chain
+
+    below = get_user_model().objects.filter(pk__in=chain(user), managed_properties__leases=event.lease_id).distinct()
+    return any(role_of(u) == SURVEYORS and not may(u, "can_record_outcomes") for u in below)
+
+
+def order_limit(user=None):
+    """What this person may order without approval. With nobody to ask about (a contractor's own entry, say), the
+    council's limit."""
+    from .models import ModuleSettings
+
+    level = level_of(user) if user is not None else None
+    if level is not None and level.order_limit is not None:
+        return level.order_limit
+    return ModuleSettings.load().order_approval_limit
 
 
 def is_report(response):

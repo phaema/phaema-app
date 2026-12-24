@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n humanize %}
+{% extends "base.html" %}{% load i18n humanize phaema_roles %}
 {% block title %}{% translate "Leases and licences" %}{% endblock %}
 {% block help_page %}leases{% endblock %}
 {% block content %}
@@ -33,7 +33,7 @@
   <div class="govuk-grid-column-three-quarters">
     <p class="govuk-body">{% blocktranslate count n=paginator.count %}{{ n }} agreement{% plural %}{{ n }} agreements{% endblocktranslate %}{% if rent_total %} · {% translate "total rent" %} £{{ rent_total|floatformat:0|intcomma }} {% translate "a year" %}{% endif %}
       · <a class="govuk-link" href="{% url 'leases:parties' %}">{% translate "Tenants and other parties" %}</a>
-      {% if perms.leases.add_lease %}· <a class="govuk-link" href="{% url 'leases:new' %}">{% translate "Add a letting" %}</a>{% endif %}
+      {% if perms.leases.add_lease and user|may:"can_change_agreements" %}· <a class="govuk-link" href="{% url 'leases:new' %}">{% translate "Add a letting" %}</a>{% endif %}
       {% if is_administrator %}· <a class="govuk-link" href="{% url 'imports:upload' 'leases' %}">{% translate "Import from a spreadsheet" %}</a>{% endif %}</p>
     {% include "core/_downloads.html" %}
     <table class="govuk-table">

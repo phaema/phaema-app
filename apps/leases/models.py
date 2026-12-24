@@ -811,6 +811,9 @@ class LeaseEvent(TimeStampedModel):
         DONE = "done", _("Completed")
         LAPSED = "lapsed", _("Lapsed / not used")
 
+    # Recording what happened on these needs the right on the person's surveyor level.
+    OUTCOMES = (EventType.REVIEW, EventType.BREAK_NOTICE, EventType.BREAK, EventType.EXPIRY, EventType.OPTION)
+
     lease = models.ForeignKey(Lease, on_delete=models.CASCADE, related_name="events")
     event_type = models.CharField(_("event"), max_length=20, choices=EventType.choices)
     title = models.CharField(_("title"), max_length=200, blank=True)
@@ -835,6 +838,10 @@ class LeaseEvent(TimeStampedModel):
         ordering = ["due_date", "pk"]
         verbose_name = _("lease event")
         verbose_name_plural = _("lease events")
+
+    @property
+    def changes_agreement(self):
+        return self.event_type in self.OUTCOMES
 
     def __str__(self):
         return f"{self.display_title} – {self.lease.reference} ({self.due_date:%d %b %Y})"

@@ -19,6 +19,7 @@ from django.views.generic import ListView
 
 from apps.core import find, places
 from apps.core.access import module_view
+from apps.core.levels import order_limit
 from apps.core.models import ModuleSettings, supervisor_of
 from apps.core.roles import SURVEYORS, can_edit, is_administrator
 from apps.core.tables import sortable
@@ -243,8 +244,9 @@ def job_detail(request, pk):
     return render(request, "maintenance/job_detail.html", {
         "job": job, "project": project_for(request.user, job), "can_work": work, "today": date.today(), "rag": job.rag(), "section": "jobs",
         "contractors": Contractor.objects.filter(active=True),
-        "needs_approval": workflow.needs_order_approval(job), "order_amount": workflow.order_amount(job),
-        "needs_estimate": not job.estimate and job.priority != Job.Priority.EMERGENCY, "limit": workflow.approval_limit(),
+        "needs_approval": workflow.needs_order_approval(job, request.user), "order_amount": workflow.order_amount(job),
+        "needs_estimate": not job.estimate and job.priority != Job.Priority.EMERGENCY, "limit": order_limit(request.user),
+        "asked_limit": order_limit(job.approval_requested_by),
         "approver": supervisor_of(request.user), "can_approve": workflow.can_approve(request.user, job),
         "responsibilities": Responsibility.choices, "sc_years": years,
         "headings": CostHeading.objects.all() if years else [],
@@ -261,7 +263,7 @@ def _do(request, job, action):
         previous, changed = job.contractor, estimate != job.estimate
         job.contractor, job.estimate = contractor, estimate
         if changed:
-            workflow.amount_changed(job)
+            workflow.amount_changed(job, request.user)
         if previous is not None and contractor != previous:
             workflow.contractor_changed(job)
         job.po_number = post.get("po_number", "").strip()[:40]
@@ -269,7 +271,7 @@ def _do(request, job, action):
         if contractor and not contractor.insurance_ok():
             messages.warning(request, _("%(name)s's insurance has expired or is not recorded.") % {"name": contractor})
         messages.success(request, _("Order details saved."))
-        if job.status == Job.Status.ORDERED and workflow.needs_order_approval(job):
+        if job.status == Job.Status.ORDERED and workflow.needs_order_approval(job, request.user):
             messages.warning(request, _("The estimate is now over the approval limit, so it needs your supervisor's "
                                         "approval."))
     elif action == "request_approval":
@@ -284,7 +286,7 @@ def _do(request, job, action):
             messages.error(request, _("This job has already been ordered, completed or cancelled."))
             return
         try:
-            emailed = workflow.issue_order(job, email_contractor=post.get("email") == "1")
+            emailed = workflow.issue_order(job, email_contractor=post.get("email") == "1", user=request.user)
             messages.success(request, _("Works order issued and emailed to the contractor.") if emailed
                              else _("Works order issued."))
         except ValueError as exc:
@@ -294,9 +296,9 @@ def _do(request, job, action):
             messages.error(request, _("Only a job that is still open can be completed."))
             return
         workflow.complete(job, _date(post.get("date"), date.today()), _money(post.get("cost", "")),
-                          post.get("notes", ""), post.get("invoice", ""))
+                          post.get("notes", ""), post.get("invoice", ""), request.user)
         messages.success(request, _("Job completed."))
-        if workflow.needs_order_approval(job):
+        if workflow.needs_order_approval(job, request.user):
             messages.warning(request, _("The final cost is more than was approved. Ask your supervisor to approve it "
                                         "before closing the job."))
     elif action == "responsibility":
@@ -310,12 +312,12 @@ def _do(request, job, action):
         elif job.status != Job.Status.COMPLETED or job.responsibility not in (Responsibility.RECHARGE,
                                                                               Responsibility.TENANT):
             messages.error(request, _("Only a completed job that the tenant pays for can be recharged."))
-        elif workflow.needs_order_approval(job):
+        elif workflow.needs_order_approval(job, request.user):
             messages.error(request, COST_NEEDS_APPROVAL)
         elif job.lease and not responsibility.covers(job.lease, job.property):
             messages.error(request, _("%(ref)s does not cover this property, so its tenant cannot be charged.")
                            % {"ref": job.lease.reference})
-        elif workflow.raise_recharge(job):
+        elif workflow.raise_recharge(job, user=request.user):
             messages.success(request, _("Recharge %(n)s added to the rent account.") % {"n": job.recharge.reference})
         else:
             messages.error(request, _("Record the final cost, and link the agreement, first."))
@@ -327,14 +329,14 @@ def _do(request, job, action):
                 and ModuleSettings.load().service_charges_enabled):
             year = workflow.service_charge_years(job).filter(pk=post.get("year") or 0).first()
             heading = CostHeading.objects.filter(pk=post.get("heading") or 0).first()
-        if workflow.needs_order_approval(job):
+        if workflow.needs_order_approval(job, request.user):
             messages.error(request, COST_NEEDS_APPROVAL)
-        elif year and heading and workflow.add_to_service_charge(job, year, heading):
+        elif year and heading and workflow.add_to_service_charge(job, year, heading, request.user):
             messages.success(request, _("Added to the %(year)s service charge.") % {"year": year})
         else:
             messages.error(request, _("Record the final cost and choose the year and heading."))
     elif action == "close":
-        if workflow.needs_order_approval(job):
+        if workflow.needs_order_approval(job, request.user):
             messages.error(request, COST_NEEDS_APPROVAL)
             return
         job.status = Job.Status.CLOSED
@@ -355,7 +357,7 @@ def _do(request, job, action):
         else:
             messages.success(request, _("Job cancelled."))
     elif action == "reopen":
-        workflow.reopen(job)
+        workflow.reopen(job, request.user)
     elif action == "add_document":
         from django.core.exceptions import ValidationError
 

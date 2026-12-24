@@ -362,12 +362,15 @@ def document_share(request, pk):
     from django.shortcuts import get_object_or_404, redirect
     from django.utils.translation import gettext as _
 
+    from apps.core.levels import may
     from apps.core.roles import can_edit
 
     from .models import LeaseDocument
 
     doc = get_object_or_404(LeaseDocument.objects.select_related("lease"), pk=pk)
-    if not can_edit(request.user, doc.lease):
+    # Anyone who works on the agreement can stop sharing; starting to needs the right on their level.
+    if not can_edit(request.user, doc.lease) or (request.POST.get("share") == "1"
+                                                 and not may(request.user, "can_share_with_tenants")):
         raise PermissionDenied
     doc.shared_with_tenant = request.POST.get("share") == "1"
     doc.save(update_fields=["shared_with_tenant", "updated_at"])
@@ -410,13 +413,13 @@ def dealing_complete(request, pk):
     from django.shortcuts import get_object_or_404, redirect
     from django.utils.dateparse import parse_date
 
-    from apps.core.roles import can_edit
+    from apps.core.levels import can_change_agreement
 
     from . import dealings
     from .models import Dealing
 
     dealing = get_object_or_404(Dealing.objects.select_related("lease"), pk=pk)
-    if not can_edit(request.user, dealing.lease):
+    if not can_change_agreement(request.user, dealing.lease):
         raise PermissionDenied
     if not dealing.is_open:
         messages.error(request, _("This dealing is already closed."))

@@ -19,6 +19,13 @@ Run `python manage.py migrate` after every update; the installer's update script
   (**Administration**, **Portfolios**). They report on the portfolio and are the departments' contact in the estates team, and
   see its rent and service charges if they are in the Estates access area, while other surveyors manage the properties. It gives
   no rights to change anything. Each portfolio has its own page, with a report in Word and Excel.
+- More rights on each surveyor level (**Administration**, **Surveyor levels**): add agreements and change their terms; record
+  the outcomes of rent reviews, breaks, options and expiries; share documents with tenants and give them portal accounts;
+  and a works order limit of its own. The second and third levels start with all of these, as before. **The first level
+  starts without them, and its works orders need a supervisor's approval**: check the page if you already have surveyors at
+  the first level.
+- Give out work. A surveyor at a level that allows it (the third, to begin with) can pass open cases, tasks, events and
+  repairs between themselves and the people they supervise, from My work.
 - A setting for whether contributors and viewers can download reports and lists (**Module settings**, **Security**). On, as before.
 
 ### Changed

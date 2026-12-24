@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Give out work" %}{% endblock %}
+{% block help_page %}users-and-roles{% endblock %}
+{% block breadcrumbs %}<nav class="govuk-breadcrumbs" aria-label="Breadcrumb"><ol class="govuk-breadcrumbs__list">
+  <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{% url 'dashboard' %}?view=mine">{% translate "My work" %}</a></li></ol></nav>{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl">{% translate "Give out work" %}</h1>
+<p class="govuk-body">{% translate "Pass open cases, tasks, events and repairs between yourself and the people you supervise. The managing surveyor of each property stays the same: an administrator changes that." %}</p>
+<form method="get" class="phaema-filters">
+  <div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="person">{% translate "Whose work" %}</label>
+    <select class="govuk-select" id="person" name="person">{% for p in people %}<option value="{{ p.pk }}"{% if p == holder %} selected{% endif %}>{{ p.get_full_name|default:p.username }}{% if p == request.user %} ({% translate "you" %}){% endif %}</option>{% endfor %}</select></div>
+  <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">{% translate "Show their work" %}</button>
+</form>
+{% if holder %}
+<h2 class="govuk-heading-l">{% blocktranslate with name=holder.get_full_name|default:holder.username %}Open work with {{ name }}{% endblocktranslate %}</h2>
+{% if held_back %}<p class="govuk-body">{% blocktranslate count n=held_back %}{{ n }} case with confidential notes is not listed. Only its owner or an administrator can pass it on.{% plural %}{{ n }} cases with confidential notes are not listed. Only their owner or an administrator can pass them on.{% endblocktranslate %}</p>{% endif %}
+{% if groups %}
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="person" value="{{ holder.pk }}">
+  {% for item, rows in groups %}
+  <div class="govuk-form-group"><fieldset class="govuk-fieldset"><legend class="govuk-fieldset__legend govuk-fieldset__legend--m">{{ item.label }}</legend>
+    <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">{% for value, ref, title, due, url in rows %}
+      <div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" type="checkbox" id="w-{{ item.key }}-{{ forloop.counter }}" name="work" value="{{ value }}">
+        <label class="govuk-label govuk-checkboxes__label" for="w-{{ item.key }}-{{ forloop.counter }}">{{ ref }} {{ title }}{% if due %}, {% translate "due" %} {{ due|date:"j M Y" }}{% endif %}</label></div>{% endfor %}
+    </div></fieldset></div>
+  {% endfor %}
+  <div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="to">{% translate "Give what is ticked to" %}</label>
+    <select class="govuk-select" id="to" name="to"><option value="">{% translate "Choose a person" %}</option>{% for p in others %}<option value="{{ p.pk }}">{{ p.get_full_name|default:p.username }}{% if p == request.user %} ({% translate "you" %}){% endif %}</option>{% endfor %}</select></div>
+  <button class="govuk-button" data-module="govuk-button">{% translate "Give out work" %}</button>
+</form>
+{% else %}<p class="govuk-body">{% translate "There is no open work to pass on." %}</p>{% endif %}
+{% endif %}
+{% endblock %}

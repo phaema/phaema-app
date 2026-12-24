@@ -36,16 +36,20 @@ Someone who can sign in but has no role sees a "no access" page until an adminis
 ## Surveyor levels
 
 Each surveyor is at one of three levels, for example junior, surveyor and senior. The council gives the levels its own
-names and decides what each can do. Levels never change which records a person sees, or which properties they can change.
+names and decides what each can do. Levels never change which records a person sees, or which properties they work on.
 
 **To name the levels and set what they can do**, an administrator opens **Administration**, **Surveyor levels**. All three are
 on one page: change the names and ticks, then select **Save**. To begin with:
 
-| Level | Name | Download reports and lists | Share reports with everyone |
+| | First: Junior Surveyor | Second: Surveyor | Third: Senior Surveyor |
 |---|---|---|---|
-| First | Junior Surveyor | No | No |
-| Second | Surveyor | Yes | Yes |
-| Third | Senior Surveyor | Yes | Yes |
+| Download reports and lists | No | Yes | Yes |
+| Share reports with everyone | No | Yes | Yes |
+| Add agreements and change their terms | No | Yes | Yes |
+| Record outcomes of reviews, breaks, options and expiries | No | Yes | Yes |
+| Share with tenants | No | Yes | Yes |
+| Give out their team's work | No | No | Yes |
+| Works orders without approval, up to | £0 | The council's limit | The council's limit |
 
 **To set a person's level**, open their user record and choose it under **Staff details**. Everyone starts at the second.
 The person sees the name of their level beside their own name at the top of each page.
@@ -53,10 +57,34 @@ The person sees the name of their level beside their own name at the top of each
 - **Download reports and lists** covers Excel and CSV files of records, finance exports, and Word reports on the whole estate
   such as the pipeline and the board report. Everything is still there on screen. A finance officer who sends exports to
   finance needs a level with this ticked.
+- **Add agreements and change their terms** covers rent, term, breaks, dealings, deposits and who demands go to. Without it,
+  a surveyor can still add notes, documents and dates to agreements on the properties they manage, and start cases.
+  An administrator makes the changes, or another surveyor who manages one of the agreement's properties.
+- **Record outcomes**: without it, a surveyor prepares the review or break on the case, and their supervisor or an
+  administrator records it on the event's page. The supervisor's own level must include it.
+- **Share with tenants** covers documents in the tenant portal and giving tenants portal accounts. Anyone who works on the
+  agreement can stop sharing a document, or stop an account.
+- **Works orders without approval**: type an amount for the level. **0** means every order with a price needs the supervisor's
+  approval. Leave it blank to use the council's limit in **Module settings**. An emergency can still be ordered at once
+  without an estimate; its final cost then needs approval. Once someone has ordered work within their own limit, a
+  colleague with a lower limit can finish the job up to that amount.
+- **Give out their team's work**: see [below](#giving-out-your-teams-work).
 - Letters, site visit sheets, a report on one property and documents stored in PHAEMA are always open: they are everyday
   work.
 - Stopping downloads limits copying in bulk. It cannot stop someone copying or printing what is on their screen.
 - For contributors and viewers there is one setting, in **Module settings**, **Security**.
+
+## Giving out your team's work
+
+Surveyors whose level allows it can pass work between themselves and the people they supervise. On **My work**, select
+**Give work to your team**, or choose a person under **Show the work of** and select **Give some of this work to someone
+else**. Tick the open cases, case tasks, agreement events and repairs to pass on, choose who to give them to, and select
+**Give out work**. Every change is in the [change log](change-log.md).
+
+- The managing surveyor of the property stays the same. An administrator changes that, or uses
+  [Hand over work](#handing-over-work) to move everything a person holds.
+- A case with confidential notes is not listed: only its owner or an administrator can pass it on.
+- Repairs can go only to people whose access areas include maintenance.
 
 ## Portfolio managers
 

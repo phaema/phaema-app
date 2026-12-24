@@ -1,11 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from django.contrib import admin
+from django.contrib.admin.utils import flatten_fieldsets
 from django.core.exceptions import ValidationError
 from django.db.models import Count
 from django.urls import reverse
 from django.utils.html import format_html, format_html_join
 
 from apps.core.admin_roles import RoleAdminMixin, RoleInlineMixin
+from apps.core.levels import may
 from apps.core.roles import CONTACT_FIELDS, can_edit_contact, is_administrator
 
 from .models import (
@@ -23,25 +25,32 @@ from .models import (
 )
 
 
-class BreakInline(RoleInlineMixin, admin.TabularInline):
+class TermsInlineMixin(RoleInlineMixin):
+    """Rows that are terms of the agreement, so the person's level must let them change agreements."""
+
+    def _parent_ok(self, request, obj):
+        return may(request.user, "can_change_agreements") and super()._parent_ok(request, obj)
+
+
+class BreakInline(TermsInlineMixin, admin.TabularInline):
     model = BreakOption
     extra = 0
 
 
-class OptionInline(RoleInlineMixin, admin.StackedInline):
+class OptionInline(TermsInlineMixin, admin.StackedInline):
     model = LeaseOption
     extra = 0
     fields = (("option_type", "exercisable_by"), ("exercise_from", "exercise_by", "notice_months"), "terms")
 
 
-class RentScheduleInline(RoleInlineMixin, admin.TabularInline):
+class RentScheduleInline(TermsInlineMixin, admin.TabularInline):
     model = RentScheduleEntry
     extra = 0
     fields = ("effective_from", "annual_rent", "reason", "notes")
     verbose_name_plural = "Rent schedule (the current rent is taken from here)"
 
 
-class DealingInline(RoleInlineMixin, admin.StackedInline):
+class DealingInline(TermsInlineMixin, admin.StackedInline):
     model = Dealing
     fk_name = "lease"
     extra = 0
@@ -61,7 +70,7 @@ class DealingInline(RoleInlineMixin, admin.StackedInline):
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
 
-class DepositInline(RoleInlineMixin, admin.TabularInline):
+class DepositInline(TermsInlineMixin, admin.TabularInline):
     model = DepositEntry
     extra = 0
     fields = ("date", "kind", "amount", "reference", "notes")
@@ -72,6 +81,9 @@ class DocumentInline(RoleInlineMixin, admin.TabularInline):
     model = LeaseDocument
     extra = 1
     fields = ("document_type", "file", "description", "document_date", "review_date", "shared_with_tenant")
+
+    def get_readonly_fields(self, request, obj=None):
+        return () if may(request.user, "can_share_with_tenants") else ("shared_with_tenant",)
 
 
 @admin.register(Lease)
@@ -120,7 +132,12 @@ class LeaseAdmin(RoleAdminMixin, admin.ModelAdmin):
         ("Notes", {"fields": ("notes",)}),
     )
 
+    def has_add_permission(self, request):
+        return super().has_add_permission(request) and may(request.user, "can_change_agreements")
+
     def get_readonly_fields(self, request, obj=None):
+        if not may(request.user, "can_change_agreements"):
+            return tuple(f for f in flatten_fieldsets(self.fieldsets) if f != "notes")
         # Once a lease has a rent schedule, the current rent comes from it.
         return ("annual_rent",) if obj is not None and obj.rent_schedule.exists() else ()
 
@@ -222,6 +239,12 @@ class LeaseEventAdmin(RoleAdminMixin, admin.ModelAdmin):
     date_hierarchy = "due_date"
     readonly_fields = ("source", "completed_by")
     autocomplete_fields = ("lease",)
+
+    def get_readonly_fields(self, request, obj=None):
+        if may(request.user, "can_record_outcomes") or (obj is not None and not obj.changes_agreement):
+            return self.readonly_fields if may(request.user, "can_record_outcomes") else (
+                *self.readonly_fields, "event_type")
+        return (*self.readonly_fields, "status", "completed_on", *(("event_type",) if obj is not None else ()))
 
 
 class IndexFigureInline(admin.TabularInline):

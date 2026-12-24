@@ -18,7 +18,7 @@
     <td class="govuk-table__cell">{% if d.to_party %}<a class="govuk-link" href="{{ d.to_party.get_absolute_url }}">{{ d.to_party.name }}</a>{% else %}–{% endif %}{% if d.guarantor %}<br><span class="govuk-body-s">{% translate "Guarantor:" %} {{ d.guarantor.name }}</span>{% endif %}{% if d.underlease %}<br><a class="govuk-link govuk-body-s" href="{{ d.underlease.get_absolute_url }}">{{ d.underlease.reference }}</a>{% endif %}</td>
     <td class="govuk-table__cell">{{ d.get_status_display }}{% if d.completed_on %}<br><span class="govuk-body-s">{{ d.completed_on|date:"j M Y" }}</span>{% elif d.consent_on %}<br><span class="govuk-body-s">{% translate "consent" %} {{ d.consent_on|date:"j M Y" }}</span>{% endif %}</td>
     <td class="govuk-table__cell">{% if d.case %}<a class="govuk-link" href="{{ d.case.get_absolute_url }}">{{ d.case.display_reference }}</a>{% endif %}{% if d.licence %}<br><a class="govuk-link govuk-body-s" href="{{ d.licence.file.url }}" target="_blank" rel="noopener">{{ d.licence.description|default:d.licence.get_document_type_display }}</a>{% endif %}
-      {% if d.is_open and user|can_edit:object %}
+      {% if d.is_open and user|can_change_agreement:object %}
       <form method="post" action="{% url 'leases:dealing-complete' d.pk %}" class="govuk-!-margin-top-2" novalidate>{% csrf_token %}
         <label class="govuk-label govuk-body-s" for="done-{{ d.pk }}">{% translate "Completed on" %}</label>
         <input class="govuk-input govuk-input--width-10" id="done-{{ d.pk }}" name="completed_on" type="date" value="{{ today|date:'Y-m-d' }}">
@@ -27,6 +27,6 @@
   </tr>{% endfor %}</tbody></table></div>
 {% if rent_owed %}<div class="govuk-warning-text"><span class="govuk-warning-text__icon" aria-hidden="true">!</span><strong class="govuk-warning-text__text"><span class="govuk-visually-hidden">{% translate "Warning" %}</span>{% blocktranslate with owed=rent_owed|floatformat:2|intcomma %}£{{ owed }} is owed on the rent account. Arrears stay with the agreement, so they would show on the new tenant's account after the assignment: settle them first.{% endblocktranslate %}</strong></div>{% endif %}
 {% else %}<p class="govuk-body-s">{% translate "No assignments, underleases or other dealings recorded." %}</p>{% endif %}
-{% if user|can_edit:object %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'admin:leases_lease_change' object.pk %}#dealings-group">{% translate "Add or change dealings" %}</a> · <a class="govuk-link" href="{% url 'cases:new' %}?lease={{ object.pk }}&amp;type=assignment">{% translate "Start a consent to assign case" %}</a></p>{% endif %}
+{% if user|can_edit:object %}<p class="govuk-body-s">{% if user|can_change_agreement:object %}<a class="govuk-link" href="{% url 'admin:leases_lease_change' object.pk %}#dealings-group">{% translate "Add or change dealings" %}</a> · {% endif %}<a class="govuk-link" href="{% url 'cases:new' %}?lease={{ object.pk }}&amp;type=assignment">{% translate "Start a consent to assign case" %}</a></p>{% endif %}
 </div>
 {% endif %}

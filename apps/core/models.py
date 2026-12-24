@@ -87,7 +87,8 @@ class ModuleSettings(models.Model):
     maintenance_enabled = models.BooleanField(_("maintenance"), default=False)
     order_approval_limit = models.DecimalField(
         _("works orders needing approval (£, over)"), max_digits=10, decimal_places=2, default=5000,
-        help_text=_("Works orders estimated above this need the job owner's supervisor to approve them."))
+        help_text=_("Works orders above this need a supervisor to approve them. A surveyor level can have its own "
+                    "limit."))
     compliance_enabled = models.BooleanField(_("compliance"), default=True)
     golden_thread_enabled = models.BooleanField(_("Golden Thread"), default=True)
     valuation_enabled = models.BooleanField(_("asset valuation"), default=False)
@@ -372,6 +373,24 @@ class SurveyorLevel(models.Model):
     can_share_reports = models.BooleanField(
         _("can share reports with everyone"), default=True,
         help_text=_("Without this, the reports they make are only for themselves."))
+    can_change_agreements = models.BooleanField(
+        _("can add agreements and change their terms"), default=True,
+        help_text=_("Rent, term, breaks, dealings, deposits and who demands go to. Without this they can still add "
+                    "notes, documents and dates to agreements on the properties they manage."))
+    can_record_outcomes = models.BooleanField(
+        _("can record outcomes"), default=True,
+        help_text=_("Of rent reviews, breaks, options and lease expiries, which change the agreement."))
+    can_share_with_tenants = models.BooleanField(
+        _("can share with tenants"), default=True,
+        help_text=_("Share documents in the tenant portal, and give tenants portal accounts. Anyone can stop sharing."))
+    can_give_work = models.BooleanField(
+        _("can give out their team's work"), default=False,
+        help_text=_("Pass open cases, tasks, events and repairs between the people they supervise."))
+    order_limit = models.DecimalField(
+        _("works orders without approval, up to (£)"), max_digits=10, decimal_places=2, null=True, blank=True,
+        validators=[MinValueValidator(0)],
+        help_text=_("0 means every order with a price needs their supervisor's approval. Leave blank to use the "
+                    "council's limit in Module settings."))
 
     class Meta:
         ordering = ["order"]

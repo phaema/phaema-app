@@ -11,7 +11,7 @@
 <span class="govuk-caption-l">{{ object.reference }} · {{ object.get_agreement_type_display }} · {{ object.get_status_display }}</span>
 <h1 class="govuk-heading-xl">{{ object.counterparty.name }}</h1>
 {% if object.time_of_essence or object.demands_on_hold or object.arrears_referral %}<p class="govuk-body">{% if object.time_of_essence %}<strong class="govuk-tag govuk-tag--red">{% translate "Time is of the essence" %}</strong> {% endif %}{% if object.demands_on_hold %}<strong class="govuk-tag govuk-tag--yellow">{% translate "Rent demands on hold" %}</strong> {% endif %}{% if object.arrears_referral %}<strong class="govuk-tag govuk-tag--purple">{% translate "Arrears with" %} {{ object.get_arrears_referral_display|lower }}</strong>{% endif %}</p>{% endif %}
-<p class="govuk-body">{{ object.get_direction_display }}{% if user|can_edit:object %} · <a class="govuk-link" href="{% url 'admin:leases_lease_change' object.pk %}">{% translate "Edit this agreement" %}</a>{% endif %}</p>
+<p class="govuk-body">{{ object.get_direction_display }}{% if user|can_edit:object %} · <a class="govuk-link" href="{% url 'admin:leases_lease_change' object.pk %}">{% if user|may:"can_change_agreements" %}{% translate "Edit this agreement" %}{% else %}{% translate "Add notes or documents" %}{% endif %}</a>{% endif %}</p>
 
 <div class="govuk-grid-row">
 <div class="govuk-grid-column-two-thirds">
@@ -96,7 +96,7 @@
       <th scope="col" class="govuk-table__header">{% translate "From" %}</th>
       <th scope="col" class="govuk-table__header govuk-table__header--numeric">{% translate "Rent £ a year" %}</th>
       <th scope="col" class="govuk-table__header">{% translate "Reason" %}</th>
-      {% if user|can_edit:object %}<th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">{% translate "Actions" %}</span></th>{% endif %}
+      {% if user|can_change_agreement:object %}<th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">{% translate "Actions" %}</span></th>{% endif %}
     </tr></thead>
     <tbody class="govuk-table__body">
     {% for entry, is_current, is_future in schedule %}
@@ -104,12 +104,12 @@
         <td class="govuk-table__cell">{{ entry.effective_from|date:"j M Y" }}{% if is_current %} <strong class="govuk-tag govuk-tag--green">{% translate "Current" %}</strong>{% elif is_future %} <strong class="govuk-tag govuk-tag--blue">{% translate "Future" %}</strong>{% endif %}</td>
         <td class="govuk-table__cell govuk-table__cell--numeric">{{ entry.annual_rent|floatformat:2|intcomma }}</td>
         <td class="govuk-table__cell">{{ entry.get_reason_display }}{% if entry.notes %}<br><span class="govuk-body-s">{{ entry.notes }}</span>{% endif %}</td>
-        {% if user|can_edit:object %}<td class="govuk-table__cell">{% if schedule|length > 1 %}<form method="post" action="{% url 'leases:rent-delete' entry.pk %}">{% csrf_token %}<button class="phaema-link-button govuk-body-s" type="submit">{% translate "Remove" %}<span class="govuk-visually-hidden"> {{ entry }}</span></button></form>{% endif %}</td>{% endif %}
+        {% if user|can_change_agreement:object %}<td class="govuk-table__cell">{% if schedule|length > 1 %}<form method="post" action="{% url 'leases:rent-delete' entry.pk %}">{% csrf_token %}<button class="phaema-link-button govuk-body-s" type="submit">{% translate "Remove" %}<span class="govuk-visually-hidden"> {{ entry }}</span></button></form>{% endif %}</td>{% endif %}
       </tr>
     {% endfor %}
     </tbody>
   </table>
-  {% if user|can_edit:object %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'leases:rent-add' object.pk %}">{% translate "Add a rent step, concession or variation" %}</a></p>{% endif %}
+  {% if user|can_change_agreement:object %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'leases:rent-add' object.pk %}">{% translate "Add a rent step, concession or variation" %}</a></p>{% endif %}
   {% if payments %}
   <h3 class="govuk-heading-s">{% translate "Next payments due" %}</h3>
   <ul class="govuk-list govuk-body-s">{% for d, amount in payments %}<li>{{ d|date:"j M Y" }}: £{{ amount|floatformat:2|intcomma }}{% if object.vat_chargeable %} {% translate "plus VAT" %}{% endif %}</li>{% endfor %}</ul>
@@ -136,7 +136,7 @@
   {% if object.deposit and deposit_balance < object.deposit %}<div class="govuk-warning-text"><span class="govuk-warning-text__icon" aria-hidden="true">!</span><strong class="govuk-warning-text__text"><span class="govuk-visually-hidden">{% translate "Warning" %}</span>{% blocktranslate with held=deposit_balance|floatformat:2|intcomma due=object.deposit|floatformat:2|intcomma %}The deposit held (£{{ held }}) is below the £{{ due }} the deed requires: ask the tenant to top it up.{% endblocktranslate %}</strong></div>{% endif %}
   </div>
   {% endif %}
-  {% if user|can_edit:object %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'admin:leases_lease_change' object.pk %}#deposit_entries-group">{% if deposit_rows %}{% translate "Record money in or out of the rent deposit" %}{% else %}{% translate "Start a rent deposit account" %}{% endif %}</a></p>{% endif %}
+  {% if user|can_change_agreement:object %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'admin:leases_lease_change' object.pk %}#deposit_entries-group">{% if deposit_rows %}{% translate "Record money in or out of the rent deposit" %}{% else %}{% translate "Start a rent deposit account" %}{% endif %}</a></p>{% endif %}
   {% if doc_templates %}<p class="govuk-body-s">{% translate "Create a letter:" %} {% for t in doc_templates %}<a class="govuk-link" href="{% url 'documents:create' t.code %}?lease={{ object.pk }}">{{ t.name }}</a>{% if not forloop.last %} · {% endif %}{% endfor %} · <a class="govuk-link" href="{% url 'documents:library' %}">{% translate "Document library" %}</a></p>{% endif %}
   {% if modules.tenant_portal_enabled and object.is_let_out %}{% with n=object.portal_messages.count %}{% if n %}<p class="govuk-body"><a class="govuk-link" href="{% url 'leases:messages' object.pk %}">{% blocktranslate count n=n %}{{ n }} message with the tenant in the tenant portal{% plural %}{{ n }} messages with the tenant in the tenant portal{% endblocktranslate %}</a></p>{% endif %}{% endwith %}{% endif %}
   <h2 class="govuk-heading-m" id="documents">{% translate "Documents" %}</h2>
@@ -158,7 +158,7 @@
         <td class="govuk-table__cell">{{ d.document_date|date:"j M Y"|default:"–" }}</td>
         <td class="govuk-table__cell">{% with rag=d.review_rag %}{% if rag %}{{ d.review_date|date:"j M Y" }}{% if rag.0 != "green" %}<br><strong class="govuk-tag govuk-tag--{{ rag.0 }}">{{ rag.1 }}</strong>{% endif %}{% else %}–{% endif %}{% endwith %}</td>
         {% if modules.tenant_portal_enabled and object.is_let_out %}<td class="govuk-table__cell">{% if d.portal_account %}<span class="govuk-body-s">{% translate "Sent by the tenant" %}</span> {% endif %}{% if d.shared_with_tenant %}<strong class="govuk-tag govuk-tag--green">{% translate "Shared" %}</strong>{% else %}<span class="govuk-body-s">{% translate "Not shared" %}</span>{% endif %}
-          {% if user|can_edit:object %}<form method="post" action="{% url 'leases:document-share' d.pk %}" class="govuk-!-display-inline">{% csrf_token %}<input type="hidden" name="share" value="{% if d.shared_with_tenant %}0{% else %}1{% endif %}"><button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 govuk-!-margin-left-1" data-module="govuk-button">{% if d.shared_with_tenant %}{% translate "Stop sharing" %}{% else %}{% translate "Share with tenant" %}{% endif %}<span class="govuk-visually-hidden"> {{ d.description|default:d.get_document_type_display }}</span></button></form>{% endif %}</td>{% endif %}
+          {% if user|can_edit:object %}{% if d.shared_with_tenant or user|may:"can_share_with_tenants" %}<form method="post" action="{% url 'leases:document-share' d.pk %}" class="govuk-!-display-inline">{% csrf_token %}<input type="hidden" name="share" value="{% if d.shared_with_tenant %}0{% else %}1{% endif %}"><button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 govuk-!-margin-left-1" data-module="govuk-button">{% if d.shared_with_tenant %}{% translate "Stop sharing" %}{% else %}{% translate "Share with tenant" %}{% endif %}<span class="govuk-visually-hidden"> {{ d.description|default:d.get_document_type_display }}</span></button></form>{% endif %}{% endif %}</td>{% endif %}
       </tr>
     {% endfor %}
     </tbody>

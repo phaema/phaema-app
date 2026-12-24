@@ -125,16 +125,17 @@ class AccessAreaForm(forms.ModelForm):
 class SurveyorLevelAdmin(admin.ModelAdmin):
     """All three on one page, changed in place. The council renames them; it does not add or remove any."""
 
-    list_display = ("position", "name", "can_download", "can_share_reports", "people")
-    list_editable = ("name", "can_download", "can_share_reports")
-    fields = ("name", "can_download", "can_share_reports")
+    list_display = ("position", "name", "can_download", "can_share_reports", "can_change_agreements",
+                    "can_record_outcomes", "can_share_with_tenants", "can_give_work", "order_limit", "people")
+    list_editable = list_display[1:-1]
+    fields = list_display[1:-1]
     actions = None
 
     @admin.display(description="Level", ordering="order")
     def position(self, obj):
         return obj.get_code_display()
 
-    @admin.display(description="Surveyors at this level")
+    @admin.display(description="People")
     def people(self, obj):
         from django.contrib.auth import get_user_model
         from django.db.models import Q

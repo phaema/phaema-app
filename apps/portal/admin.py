@@ -3,7 +3,8 @@
 from django import forms
 from django.contrib import admin, messages
 
-from apps.core.roles import can_edit, is_administrator, is_surveyor
+from apps.core.levels import can_change_agreement, may
+from apps.core.roles import is_administrator, is_surveyor
 
 from . import access, emails
 from .models import ContactChange, PortalAccount
@@ -62,7 +63,7 @@ class PortalAccountAdmin(_EstatesOnly, admin.ModelAdmin):
     actions = ["send_invitations"]
 
     def has_add_permission(self, request):
-        return self._ok(request)
+        return self._ok(request) and may(request.user, "can_share_with_tenants")
 
     def has_change_permission(self, request, obj=None):
         return self._ok(request) and (obj is None or access.manages_tenant(request.user, obj.party))
@@ -70,6 +71,8 @@ class PortalAccountAdmin(_EstatesOnly, admin.ModelAdmin):
     def get_readonly_fields(self, request, obj=None):
         # An account that sees the finances or facilities: someone who cannot see them may stop it, but not point it
         # elsewhere.
+        if not may(request.user, "can_share_with_tenants"):  # they can stop an account, not start or change one
+            return [f for f in self.fields if f != "active" or obj is None or not obj.active]
         locked = []
         if obj is not None and obj.finance and not access.sees_finance(request.user, obj.party):
             locked.append("finance")
@@ -100,7 +103,7 @@ class PortalAccountAdmin(_EstatesOnly, admin.ModelAdmin):
     def send_invitations(self, request, queryset):
         n = 0
         for account in queryset.filter(active=True).select_related("party"):
-            if not access.manages_tenant(request.user, account.party):
+            if not access.manages_tenant(request.user, account.party) or not may(request.user, "can_share_with_tenants"):
                 continue
             emails.invite(account, request.user)
             n += 1
@@ -128,10 +131,10 @@ class ContactChangeAdmin(_EstatesOnly, admin.ModelAdmin):
 
     def _mine(self, request, queryset):
         waiting = list(queryset.filter(status=ContactChange.Status.WAITING).select_related("lease"))
-        mine = [c for c in waiting if can_edit(request.user, c.lease)]
+        mine = [c for c in waiting if can_change_agreement(request.user, c.lease)]
         if len(mine) < len(waiting):
-            self.message_user(request, f"{len(waiting) - len(mine)} left alone: only the managing surveyor or an "
-                                       "administrator can decide them.", messages.WARNING)
+            self.message_user(request, f"{len(waiting) - len(mine)} left alone: only an administrator, or the "
+                                       "managing surveyor if their level lets them change agreements, can decide them.", messages.WARNING)
         return mine
 
     @admin.action(description="Accept the selected changes (updates the agreement's contact for demands)")

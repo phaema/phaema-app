@@ -18,6 +18,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
 from apps.core.files import images_to_pdf, validate_image, validate_pdf
+from apps.core.levels import may
 from apps.core.roles import is_administrator, role_of
 from apps.properties.models import Property
 
@@ -311,7 +312,8 @@ class LettingForm(forms.ModelForm):
 
 @login_required
 def new_letting(request):
-    if role_of(request.user) is None or not request.user.has_perm("leases.add_lease"):
+    if role_of(request.user) is None or not request.user.has_perm("leases.add_lease") \
+            or not may(request.user, "can_change_agreements"):
         raise PermissionDenied
     initial = {"premises": request.GET.get("property", "")} if request.GET.get("property", "").isdecimal() else {}
     form = LettingForm(request.POST or None, request.FILES or None, user=request.user, initial=initial)
