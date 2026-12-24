@@ -5,6 +5,7 @@ import uuid
 from datetime import date
 
 from django.conf import settings
+from django.core.validators import MinValueValidator
 from django.db import models, transaction
 from django.db.models import Max
 from django.urls import reverse
@@ -125,7 +126,7 @@ class Component(TimeStampedModel):
     condition = models.CharField(_("condition"), max_length=1, choices=Condition.choices, blank=True)
     condition_on = models.DateField(_("condition assessed"), null=True, blank=True)
     replacement_cost = models.DecimalField(_("replacement cost (£)"), max_digits=12, decimal_places=0,
-                                           null=True, blank=True)
+                                           null=True, blank=True, validators=[MinValueValidator(0)])
     capital = models.BooleanField(_("replacement is capital spending"), default=True)
     notes = models.TextField(_("notes"), blank=True)
 
@@ -168,7 +169,7 @@ class PlannedTask(TimeStampedModel):
     last_done = models.DateField(_("last done"), null=True, blank=True)
     next_due = models.DateField(_("next due"))
     estimated_cost = models.DecimalField(_("estimated cost each time (£)"), max_digits=10, decimal_places=2,
-                                         null=True, blank=True)
+                                         null=True, blank=True, validators=[MinValueValidator(0)])
     raise_days_before = models.PositiveSmallIntegerField(
         _("raise a job (days before due)"), null=True, blank=True, default=28,
         help_text=_("PHAEMA raises a job for the contractor this many days ahead. Blank to raise jobs by hand."))
@@ -253,12 +254,14 @@ class Job(TimeStampedModel):
                               related_name="maintenance_jobs", verbose_name=_("job owner"))
     contractor = models.ForeignKey(Contractor, on_delete=models.PROTECT, null=True, blank=True, related_name="jobs",
                                    verbose_name=_("contractor"))
-    estimate = models.DecimalField(_("estimate (£, net)"), max_digits=12, decimal_places=2, null=True, blank=True)
+    estimate = models.DecimalField(_("estimate (£, net)"), max_digits=12, decimal_places=2, null=True, blank=True,
+                                   validators=[MinValueValidator(0)])
     ordered_on = models.DateField(_("order issued"), null=True, blank=True)
     po_number = models.CharField(_("purchase order number"), max_length=40, blank=True)
     completed_on = models.DateField(_("completed"), null=True, blank=True)
     completion_notes = models.TextField(_("work done"), blank=True)
-    actual_cost = models.DecimalField(_("final cost (£, net)"), max_digits=12, decimal_places=2, null=True, blank=True)
+    actual_cost = models.DecimalField(_("final cost (£, net)"), max_digits=12, decimal_places=2, null=True, blank=True,
+                                      validators=[MinValueValidator(0)])
     invoice_reference = models.CharField(_("contractor's invoice"), max_length=60, blank=True)
     cancel_reason = models.TextField(_("why it was cancelled"), blank=True)
     contractor_response = models.CharField(_("contractor's answer"), max_length=10, blank=True, choices=[
@@ -661,7 +664,7 @@ class SurveyItem(TimeStampedModel):
     grade = models.CharField(_("condition"), max_length=1, choices=Component.Condition.choices)
     priority = models.PositiveSmallIntegerField(_("priority"), choices=Priority.choices)
     estimated_cost = models.DecimalField(_("estimated cost (£)"), max_digits=12, decimal_places=0, null=True,
-                                         blank=True)
+                                         blank=True, validators=[MinValueValidator(0)])
     capital = models.BooleanField(_("capital spending"), default=False)
     due_year = models.PositiveSmallIntegerField(_("year due"), null=True, blank=True,
                                                 help_text=_("Left blank, set from the priority."))

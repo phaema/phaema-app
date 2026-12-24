@@ -233,6 +233,7 @@ class PartyAdmin(RoleAdminMixin, admin.ModelAdmin):
 
 @admin.register(LeaseEvent)
 class LeaseEventAdmin(RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "lease"
     list_display = ("due_date", "event_type", "title", "lease", "assigned_to", "status", "estimated_rental_value")
     list_filter = ("event_type", "status", "assigned_to")
     search_fields = ("lease__reference", "lease__counterparty__name", "title")
@@ -241,10 +242,19 @@ class LeaseEventAdmin(RoleAdminMixin, admin.ModelAdmin):
     autocomplete_fields = ("lease",)
 
     def get_readonly_fields(self, request, obj=None):
-        if may(request.user, "can_record_outcomes") or (obj is not None and not obj.changes_agreement):
-            return self.readonly_fields if may(request.user, "can_record_outcomes") else (
-                *self.readonly_fields, "event_type")
-        return (*self.readonly_fields, "status", "completed_on", *(("event_type",) if obj is not None else ()))
+        """For surveyors, the same rules as on the event's own page. What happened at a review, break, option or expiry
+        is recorded there, which asks for the outcome and any approval. The date of an event PHAEMA made from the
+        agreement follows the agreement."""
+        if is_administrator(request.user):
+            return self.readonly_fields
+        locked = list(self.readonly_fields)
+        if obj is None or obj.changes_agreement:
+            locked += ["status", "completed_on"]
+        if obj is not None:
+            locked.append("event_type")
+            if obj.source:
+                locked += ["lease", "title", "due_date"]
+        return locked
 
 
 class IndexFigureInline(admin.TabularInline):

@@ -21,6 +21,7 @@ class CertificateInline(admin.TabularInline):
 
 @admin.register(Requirement)
 class RequirementAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "property"
     list_display = ("kind", "property", "responsible", "active")
     list_filter = ("kind", "responsible", "active")
     search_fields = ("property__reference", "property__name")
@@ -33,6 +34,7 @@ class RequirementAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
 
 @admin.register(Certificate)
 class CertificateAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "requirement"
     list_display = ("__str__", "requirement", "issued_on", "expires_on", "result")
     list_filter = ("requirement__kind", "result")
     search_fields = ("requirement__property__reference", "reference")
@@ -41,6 +43,7 @@ class CertificateAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
 
 @admin.register(Action)
 class ActionAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "certificate"
     list_display = ("description", "priority", "due_on", "done_on")
     list_filter = ("priority",)
     raw_id_fields = ("certificate", "job")
@@ -48,6 +51,7 @@ class ActionAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
 
 @admin.register(BuildingSafety)
 class BuildingSafetyAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "property"
     list_display = ("property", "country", "height_m", "storeys", "residential_units", "tier", "confirmed_on")
     list_filter = ("tier", "country")
     autocomplete_fields = ("property",)
@@ -55,6 +59,7 @@ class BuildingSafetyAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
 
 @admin.register(BuildingDocument)
 class BuildingDocumentAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "property"
     list_display = ("title", "property", "category", "document_date")
     list_filter = ("category",)
     search_fields = ("title", "property__reference")

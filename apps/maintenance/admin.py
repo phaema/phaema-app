@@ -34,6 +34,7 @@ class ContractAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
 
 @admin.register(Component)
 class ComponentAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "property"
     list_display = ("name", "property", "category", "condition", "replace_year", "replacement_cost")
     list_filter = ("category", "condition", "capital")
     search_fields = ("name", "property__reference", "property__name", "uniclass")
@@ -52,6 +53,7 @@ class ComponentAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
 
 @admin.register(PlannedTask)
 class PlannedTaskAdmin(ModuleAdminMixin, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "property"
     list_display = ("title", "property", "frequency_months", "statutory", "next_due", "contractor", "active")
     list_filter = ("statutory", "category", "active")
     search_fields = ("title", "property__reference", "property__name")

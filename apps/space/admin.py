@@ -87,6 +87,7 @@ class OccupierAdmin(ModuleAdminMixin, admin.ModelAdmin):
 
 @admin.register(Space)
 class SpaceAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "building"
     list_display = ("name", "building", "kind", "floor", "use", "area_sqm", "capacity")
     list_filter = ("kind", "use")
     search_fields = ("name", "building__reference", "building__name")
@@ -102,6 +103,7 @@ class SpaceAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.Model
 
 @admin.register(Occupation)
 class OccupationAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "building"
     list_display = ("occupier", "building", "space", "share", "basis", "starts", "ends")
     list_filter = ("basis", "occupier")
     search_fields = ("occupier__name", "building__reference", "building__name", "space__name")
@@ -122,6 +124,7 @@ class OccupationAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.
 
 @admin.register(Headcount)
 class HeadcountAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "building"
     list_display = ("occupier", "building", "counted_on", "people", "fte", "source", "entered_by", "checked")
     list_filter = ("occupier", "from_department")
     autocomplete_fields = ("building",)
@@ -154,6 +157,7 @@ class UseMeasureAdmin(ModuleAdminMixin, admin.ModelAdmin):
 
 @admin.register(UseFigure)
 class UseFigureAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "building"
     list_display = ("building", "measure", "period_start", "period_end", "value", "available", "source",
                     "entered_by", "checked")
     list_filter = ("measure", "from_department")
@@ -267,6 +271,7 @@ class CostSharingAdmin(_CostsOnly, _BuildingChoices, admin.ModelAdmin):
 
 @admin.register(OccupancyCount)
 class OccupancyCountAdmin(ModuleAdminMixin, _BuildingChoices, RoleAdminMixin, admin.ModelAdmin):
+    belongs_to = "building"
     list_display = ("building", "space", "occupier", "counted_at", "present", "places", "from_department")
     list_filter = ("from_department", "occupier")
     autocomplete_fields = ("building",)

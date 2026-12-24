@@ -76,7 +76,14 @@ function makeFinder(select) {
     select.value = at < 0 ? "" : options[at].value;
     return at >= 0 || typed.trim() === "";
   };
+  // The autocomplete puts what it is given on the page as HTML, so names are escaped first.
+  const plainText = (name) => {
+    const holder = document.createElement("span");
+    holder.textContent = name || "";
+    return holder.innerHTML;
+  };
   window.accessibleAutocomplete.enhanceSelectElement({
+    templates: { inputValue: (name) => name || "", suggestion: plainText },
     selectElement: select,
     defaultValue: select.value ? text(select.selectedOptions[0]) : "",
     autoselect: true, // Enter takes the first match

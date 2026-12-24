@@ -217,3 +217,23 @@ def test_manage_data_refuses_an_agreement_for_another_property(client, setup):  
         bound = type(form)(data, instance=Job.objects.get(pk=job.pk))
         bound.is_valid()
         assert ("lease" not in bound.errors) == fine
+
+
+@pytest.mark.parametrize("amount", ["-5", "-0.01", "NaN", "Infinity", "about 200", "99999999999999"])
+def test_an_amount_that_is_not_one_is_refused(client, setup, head, amount):  # noqa: F811
+    """A cost below zero would pass every limit, and recharging it would credit the tenant."""
+    surveyor, job = setup["surveyor"], _job(setup, estimate=Decimal("400"))
+    _post(client, surveyor, job, action="order_details", contractor=setup["contractor"].pk, estimate=amount)
+    assert job.estimate == Decimal("400")
+    assert "cannot be less than zero" in client.get(job.get_absolute_url()).content.decode()
+    _post(client, surveyor, job, action="complete", date="2026-12-01", cost=amount)
+    assert job.status == "reported" and job.actual_cost is None
+
+
+def test_an_old_cost_below_zero_orders_and_charges_nothing(setup):  # noqa: F811
+    job = _job(setup, estimate=Decimal("-5"))
+    with pytest.raises(ValueError, match="less than zero"):
+        workflow.issue_order(job, user=setup["surveyor"])
+    job.status, job.actual_cost, job.lease = "completed", Decimal("-5000"), setup["lease"]
+    job.save()
+    assert workflow.raise_recharge(job) is None and job.recharge is None
