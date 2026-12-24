@@ -5,7 +5,7 @@
 <h1 class="govuk-heading-xl">{% translate "Rent arrears" %}</h1>
 {% include "ledger/_nav.html" with section="arrears" %}
 <p class="govuk-body">{% blocktranslate count n=summary.count with total=summary.total|floatformat:2|intcomma %}£{{ total }} overdue on {{ n }} agreement.{% plural %}£{{ total }} overdue on {{ n }} agreements.{% endblocktranslate %}
-  {% translate "Download:" %} <a class="govuk-link" href="?format=xlsx{% if referred %}&amp;referred={{ referred }}{% endif %}">Excel</a> · <a class="govuk-link" href="?format=csv{% if referred %}&amp;referred={{ referred }}{% endif %}">CSV</a></p>
+  {% if can_download %}{% translate "Download:" %} <a class="govuk-link" href="?format=xlsx{% if referred %}&amp;referred={{ referred }}{% endif %}">Excel</a> · <a class="govuk-link" href="?format=csv{% if referred %}&amp;referred={{ referred }}{% endif %}">CSV</a>{% endif %}</p>
 <form method="get" class="phaema-filters phaema-inline-fields">
   <div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="referred">{% translate "Debt recovery" %}</label>
     <select class="govuk-select" id="referred" name="referred"><option value="">{% translate "All arrears" %}</option>{% for value, text in referral_choices %}<option value="{{ value }}"{% if value == referred %} selected{% endif %}>{{ text }}</option>{% endfor %}</select></div>

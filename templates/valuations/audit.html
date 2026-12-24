@@ -6,7 +6,7 @@
 <h1 class="govuk-heading-xl">{% translate "Valuation audit" %}{% if year %} {{ year }}{% endif %}</h1>
 {% include "core/_hint.html" with summary=_("How does the audit process work?") text=_("An administrator flags a valuation on its page, with the auditor's query and a due date. The person preparing the response is emailed. They record the response and any evidence, and mark it reported to the auditor. When the auditor is satisfied, an administrator closes it with the outcome. If the valuation has to change, closing it reopens the valuation for amendment.") page="valuations" anchor="audit" %}
 {% if years|length > 1 %}<p class="govuk-body">{% for y in years %}{% if y == year %}<strong>{{ y }}</strong>{% else %}<a class="govuk-link" href="?year={{ y }}">{{ y }}</a>{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
-{% if year %}<p class="govuk-body-s"><a class="govuk-link" href="?year={{ year }}&amp;format=xlsx">{% translate "Download the audit log for the auditor (Excel)" %}</a></p>{% endif %}
+{% if can_download %}{% if year %}<p class="govuk-body-s"><a class="govuk-link" href="?year={{ year }}&amp;format=xlsx">{% translate "Download the audit log for the auditor (Excel)" %}</a></p>{% endif %}{% endif %}
 {% for label, items in groups %}
 <h2 class="govuk-heading-m">{{ label }} ({{ items|length }})</h2>
 {% if items %}<table class="govuk-table"><tbody class="govuk-table__body">{% for a in items %}<tr class="govuk-table__row">

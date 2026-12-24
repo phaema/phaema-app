@@ -10,6 +10,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
+from apps.core.levels import is_report
 from apps.core.roles import has_role, is_administrator
 from apps.projects.models import financial_year_label
 
@@ -145,6 +146,6 @@ def health_report(request, pk):
             data, content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
         response["Content-Disposition"] = (
             f'attachment; filename="Asset management health check {financial_year_label(check.year).replace("/", "-")}.docx"')
-        return response
+        return is_report(response)
     return render(request, "strategy/health_report.html", {
         "check": check, "body": mark_safe(doc_render.to_html(text, merge.context(user=request.user)))})  # noqa: S308

@@ -3,7 +3,7 @@
 {% block help_page %}reports{% endblock %}
 {% block content %}
 <h1 class="govuk-heading-xl">{% translate "Reports" %}</h1>
-<p class="govuk-body">{% translate "Run a report on screen or download it as an Excel or CSV file. Make your own by choosing the records, columns, filters and order you need." %}</p>
+<p class="govuk-body">{% if can_download %}{% translate "Run a report on screen or download it as an Excel or CSV file. Make your own by choosing the records, columns, filters and order you need." %}{% else %}{% translate "Run a report on screen. Make your own by choosing the records, columns, filters and order you need." %}{% endif %}</p>
 <a class="govuk-button" href="{% url 'reports:new' %}" data-module="govuk-button">{% translate "Make a new report" %}</a>
 <h2 class="govuk-heading-l govuk-!-margin-top-6">{% translate "Ready-made reports" %}</h2>
 {% for heading, reports in starter_groups %}

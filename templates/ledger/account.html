@@ -22,7 +22,7 @@
     {% if account.balance < 0 %}{% translate "in credit" %}{% else %}{% translate "balance" %}{% endif %}{% if account.overdue %}<br><strong class="govuk-tag govuk-tag--red">£{{ account.overdue|floatformat:2|intcomma }} {% translate "overdue" %}</strong>{% endif %}
   </div>
 </div>
-{% if not statement %}<p class="govuk-body govuk-!-display-none-print">{% translate "Download:" %} <a class="govuk-link" href="?format=xlsx">Excel</a> · <a class="govuk-link" href="?format=csv">CSV</a> · <a class="govuk-link" href="?print=1">{% translate "Printable statement" %}</a></p>{% endif %}
+{% if not statement %}<p class="govuk-body govuk-!-display-none-print">{% if can_download %}{% translate "Download:" %} <a class="govuk-link" href="?format=xlsx">Excel</a> · <a class="govuk-link" href="?format=csv">CSV</a> · {% endif %}<a class="govuk-link" href="?print=1">{% translate "Printable statement" %}</a></p>{% endif %}
 <table class="govuk-table phaema-report">
   <thead class="govuk-table__head"><tr class="govuk-table__row">
     <th scope="col" class="govuk-table__header">{% translate "Date" %}</th><th scope="col" class="govuk-table__header">{% translate "Reference" %}</th><th scope="col" class="govuk-table__header">{% translate "Details" %}</th>

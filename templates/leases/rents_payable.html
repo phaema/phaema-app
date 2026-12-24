@@ -6,10 +6,10 @@
 <p class="govuk-body">{% translate "Rent the council pays for property it holds on a lease or licence (the council is the tenant). Payments come from each agreement's rent, how often it is paid and its rent schedule; none are shown before a rent-free period ends. Finance makes the payments: this is for checking what is due and planning ahead." %}</p>
 {% if not everything %}<p class="govuk-inset-text">{% translate "You see the agreements on properties managed by you, by people you supervise and by anyone you are covering for. Finance and administrators see them all." %}</p>{% endif %}
 <div class="govuk-button-group govuk-!-display-none-print">
-  <a class="govuk-button" data-module="govuk-button" role="button" draggable="false" href="?format=xlsx">{% translate "Download as Excel" %}</a>
+  {% if can_download %}<a class="govuk-button" data-module="govuk-button" role="button" draggable="false" href="?format=xlsx">{% translate "Download as Excel" %}</a>{% endif %}
   <a class="govuk-button govuk-button--secondary" data-module="govuk-button" role="button" draggable="false" href="{% url 'leases:list' %}?direction=in">{% translate "All agreements held by the council" %}</a>
 </div>
-{% if can_finance %}
+{% if can_finance and can_download %}
 <details class="govuk-details govuk-!-display-none-print" data-module="govuk-details" id="ifrs16"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">{% translate "IFRS 16 data pack for finance" %}</span></summary>
 <div class="govuk-details__text">
   <p class="govuk-body">{% translate "A workbook for finance's lease accounting: every agreement the council holds that was in force in the financial year, with its lease term for IFRS 16, rent, options and review basis; every payment from the start of the year to the end of the term (undiscounted); and the year's changes. Finance adds the discount rate." %}</p>

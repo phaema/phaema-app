@@ -12,7 +12,7 @@
 <div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
 <p class="govuk-body-l">{% translate "The whole estate as one Excel workbook, with each column headed by the standard's field name and reference number." %}</p>
 <p class="govuk-body">{% blocktranslate with ref=standard.STANDARD_REF url=standard.STANDARD_URL %}PHAEMA's records are mapped to the <a class="govuk-link" href="{{ url }}">Government Property Data Standard</a> ({{ ref }}). The standard binds central government, not councils, so this is a mapping to it and not a certificate of compliance. A blank cell means the fact is not recorded: nothing is estimated.{% endblocktranslate %}</p>
-<p class="govuk-body"><a class="govuk-button" data-module="govuk-button" href="{% url 'properties:data-standard-download' %}">{% translate "Download the workbook (Excel)" %}</a></p>
+{% if can_download %}<p class="govuk-body"><a class="govuk-button" data-module="govuk-button" href="{% url 'properties:data-standard-download' %}">{% translate "Download the workbook (Excel)" %}</a></p>{% endif %}
 
 <h2 class="govuk-heading-m">{% translate "What is in it" %}</h2>
 <dl class="govuk-summary-list">

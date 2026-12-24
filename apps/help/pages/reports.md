@@ -5,7 +5,8 @@ summary: Ready-made reports, building your own, sharing them and downloading to 
 ---
 # Reports
 
-Select **Reports** in the menu. Any report can be viewed on screen or downloaded as an Excel or CSV file. A report
+Select **Reports** in the menu. Any report can be viewed on screen or, if your
+[level](users-and-roles.md#surveyor-levels) allows it, downloaded as an Excel or CSV file. A report
 always shows the data as it is now, so run it again to get up-to-date figures.
 
 ## Ready-made reports
@@ -159,7 +160,7 @@ Select **Save and run**. On screen, reports show 200 rows a page; downloads incl
 
 ## Sharing
 
-Tick **Share this report with everyone** to let colleagues run it. They see it under **Shared by colleagues**. Only
+Tick **Share this report with everyone** to let colleagues run it, if your level allows it. They see it under **Shared by colleagues**. Only
 you and administrators can change or delete it; colleagues can copy it.
 
 Reports you do not share are private to you, although administrators can see them.

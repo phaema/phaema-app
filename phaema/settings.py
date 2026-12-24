@@ -95,6 +95,7 @@ MIDDLEWARE = [
     "apps.core.middleware.AccessEndedMiddleware",
     "apps.core.middleware.RoleRequiredMiddleware",
     "apps.core.middleware.TwoStepRequiredMiddleware",
+    "apps.core.levels.DownloadsMiddleware",
 ]
 
 ROOT_URLCONF = "phaema.urls"

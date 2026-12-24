@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Edit records: names, for screen readers, the boxes that Django's admin leaves without one. A box in a table of rows
-// takes its column's heading; a type-to-find box takes the label beside it.
+// takes its column's heading (and in a list, its row); a type-to-find box takes the label beside it.
 const words = (el) => (el ? el.textContent.trim().replace(/\s+/g, " ").replace(/:$/, "") : "");
 function nameBoxes() {
   document.querySelectorAll(".tabular .form-row td").forEach((cell) => {
@@ -11,6 +11,15 @@ function nameBoxes() {
     if (!name) return;
     cell.querySelectorAll("input:not([type=hidden]), select, textarea").forEach((box) => {
       if (!box.labels?.length && !box.hasAttribute("aria-label")) box.setAttribute("aria-label", name);
+    });
+  });
+  // A list whose rows are changed in place: the column's heading, and which row it is.
+  document.querySelectorAll("#result_list tbody td[class^=field-]").forEach((cell) => {
+    const column = cell.className.split(" ")[0].replace("field-", "column-");
+    const name = words(document.querySelector(`#result_list thead th.${column} .text`));
+    const row = words(cell.parentElement.querySelector("th"));
+    cell.querySelectorAll("input:not([type=hidden]), select").forEach((box) => {
+      if (name && !box.labels?.length && !box.hasAttribute("aria-label")) box.setAttribute("aria-label", `${name}, ${row}`);
     });
   });
   document.querySelectorAll(".select2-container").forEach((finder) => {

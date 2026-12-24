@@ -54,7 +54,8 @@ def phaema(request):
         "skins": SKINS,
         "brand_colour": getattr(modules, "brand_colour", "") if modules else "",
         "welsh_offered": bool(getattr(modules, "welsh_enabled", False)),
-        "role_label": ROLE_LABELS.get(role, ""),
+        "role_label": _role_label(user, role),
+        "can_download": _lazy_download(user),
         "script_text": {key: gettext_now(key) for key in SCRIPT_TEXT},
         "phaema_version": settings.PHAEMA_VERSION,
         "phaema_release_url": f"https://github.com/phaema/phaema-app/releases/tag/V{settings.PHAEMA_VERSION}",
@@ -91,6 +92,28 @@ class _lazy_contact:
         from apps.space import liaison
 
         return bool(self.user is not None and liaison.is_contact(self.user))
+
+
+def _role_label(user, role):
+    """What the header calls this person: the council's name for their level if they are a surveyor."""
+    from .levels import level_of
+
+    level = level_of(user) if role == "Surveyors" else None
+    if level is None or level.name == "Surveyor":
+        return ROLE_LABELS.get(role, "")
+    return level.name
+
+
+class _lazy_download:
+    """True if this person may download reports and lists; worked out only when a template asks."""
+
+    def __init__(self, user):
+        self.user = user
+
+    def __bool__(self):
+        from .levels import can_download
+
+        return bool(self.user is not None and can_download(self.user))
 
 
 class _lazy_cover:

@@ -8,7 +8,7 @@ from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from django.contrib.auth.models import Group
 from django.db import models
 
-from apps.core.models import AccessArea, StaffProfile, supervisor_of
+from apps.core.models import AccessArea, StaffProfile, SurveyorLevel, supervisor_of
 
 from .roles import ADMINISTRATORS, CONTRIBUTORS, ROLES, SURVEYORS, VIEWERS, role_of
 
@@ -78,8 +78,13 @@ class StaffProfileInline(admin.StackedInline):
     extra = 1
     verbose_name = verbose_name_plural = "Staff details"
     max_num = 1
-    fields = ("job_title", "supervisor", "is_external", "organisation", "access_ends")
+    fields = ("job_title", "level", "supervisor", "is_external", "organisation", "access_ends")
     autocomplete_fields = ["supervisor"]
+
+    def formfield_for_choice_field(self, db_field, request, **kwargs):
+        if db_field.name == "level":  # the council's own names
+            kwargs["choices"] = list(SurveyorLevel.objects.values_list("code", "name"))
+        return super().formfield_for_choice_field(db_field, request, **kwargs)
 
 
 @admin.register(User)
@@ -88,9 +93,10 @@ class PhaemaUserAdmin(UserAdmin):
     add_form = PhaemaUserCreationForm
     inlines = [StaffProfileInline]
     search_fields = ("username", "first_name", "last_name", "email")
-    list_display = ("username", "first_name", "last_name", "email", "role", "outside", "supervisor", "two_step",
+    list_display = ("username", "first_name", "last_name", "email", "role", "level", "outside", "supervisor", "two_step",
                     "is_active", "last_login")
     actions = ["reset_two_step"]
+    list_select_related = ("staff_profile",)
     list_filter = ("groups", "staff_profile__is_external", "is_active", "is_superuser")
     fieldsets = (
         (None, {"fields": ("username", "password")}),
@@ -157,6 +163,12 @@ class PhaemaUserAdmin(UserAdmin):
         if obj.is_superuser:
             return "Superuser"
         return ", ".join(g.name for g in obj.groups.all()) or "None"
+
+    @admin.display(description="Surveyor level")
+    def level(self, obj):
+        from .levels import level_of
+
+        return level_of(obj) or "–"
 
     def _point_out_gaps(self, request, pk):
         """Say so when an account is saved without something the person will need."""

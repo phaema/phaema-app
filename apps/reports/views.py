@@ -13,6 +13,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from apps.core.levels import can_share_reports
 from apps.core.roles import ADMINISTRATORS, SURVEYORS, role_of
 
 from . import datasets, export
@@ -302,6 +303,8 @@ def _edit(request, ds, report, new=False):
     errors = []
     if request.method == "POST":
         data, errors = _read_form(request.POST, ds)
+        if not can_share_reports(request.user):
+            data["shared"] = report.shared  # as it was: not theirs to change
         for k, v in data.items():
             setattr(report, k, v)
         if not report.name:
@@ -313,7 +316,7 @@ def _edit(request, ds, report, new=False):
             messages.success(request, _("Report saved."))
             return redirect(report)
     ctx = _form_context(ds, report, errors)
-    ctx["new"] = new
+    ctx["new"], ctx["can_share"] = new, can_share_reports(request.user)
     return render(request, "reports/report_edit.html", ctx)
 
 

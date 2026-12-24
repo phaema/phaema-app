@@ -10,7 +10,7 @@
   <div class="govuk-form-group"><button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">{% translate "Apply" %}</button></div>
 </form>
 <p class="govuk-body">{% blocktranslate count n=page_obj.paginator.count %}{{ n }} payment{% plural %}{{ n }} payments{% endblocktranslate %}{% if total %}, £{{ total|floatformat:2|intcomma }}{% endif %}.
-  {% translate "Download:" %} <a class="govuk-link" href="?{{ querystring }}&amp;format=xlsx">Excel</a> · <a class="govuk-link" href="?{{ querystring }}&amp;format=csv">CSV</a>
+  {% if can_download %}{% translate "Download:" %} <a class="govuk-link" href="?{{ querystring }}&amp;format=xlsx">Excel</a> · <a class="govuk-link" href="?{{ querystring }}&amp;format=csv">CSV</a>{% endif %}
   {% if can_finance %} · <a class="govuk-link" href="{% url 'imports:upload' 'receipts' %}">{% translate "Import receipts from finance" %}</a>{% endif %}</p>
 <table class="govuk-table phaema-report">
   <thead class="govuk-table__head"><tr class="govuk-table__row">

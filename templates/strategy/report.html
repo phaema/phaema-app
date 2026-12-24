@@ -8,7 +8,7 @@
 <div class="govuk-!-display-none-print">
   <p class="govuk-body">{% translate "Progress on the estate strategy as it stands today. Download it as Word to add a covering report, then send it to the board." %}</p>
   <div class="govuk-button-group">
-    <a class="govuk-button" data-module="govuk-button" role="button" draggable="false" href="?strategy={{ strategy.pk }}&amp;format=docx">{% translate "Download as Word" %}</a>
+    {% if can_download %}<a class="govuk-button" data-module="govuk-button" role="button" draggable="false" href="?strategy={{ strategy.pk }}&amp;format=docx">{% translate "Download as Word" %}</a>{% endif %}
     <a class="govuk-button govuk-button--secondary" data-module="govuk-button" role="button" draggable="false" href="javascript:window.print()">{% translate "Print" %}</a>
   </div>
 </div>

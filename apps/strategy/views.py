@@ -11,6 +11,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 
+from apps.core.levels import is_report
 from apps.core.roles import ADMINISTRATORS, SURVEYORS, is_administrator
 
 from . import progress, report
@@ -158,7 +159,7 @@ def board_report(request):
             data, content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
         name = f"Estate strategy progress {date.today():%Y-%m-%d}"
         response["Content-Disposition"] = f'attachment; filename="{name}.docx"'
-        return response
+        return is_report(response)
     return render(request, "strategy/report.html", {
         "strategy": strategy, "body": mark_safe(doc_render.to_html(text, merge.context(user=request.user)))})  # noqa: S308
 
@@ -195,7 +196,7 @@ def pipeline_report(request):
         response = HttpResponse(
             data, content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
         response["Content-Disposition"] = f'attachment; filename="Property events pipeline {stamp}.docx"'
-        return response
+        return is_report(response)
     sections = [{"key": key, "title": title, "note": note, "groups": pipe.grouped(key),
                  "value_label": pipeline.VALUE_LABELS[key], "beyond": pipe.beyond.get(key, 0)}
                 for key, title, note in pipeline.SECTIONS]
