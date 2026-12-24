@@ -14,17 +14,17 @@
   "dest": "help"
  },
  {
-  "name": "case-approval",
-  "user": "demo.head",
-  "url": "/cases/{case:Consultation room and new shop front, 1 The Precinct}/",
-  "selector": "text=Waiting for approval",
-  "dest": "help"
- },
- {
   "name": "case",
   "user": "demo.trainer",
   "url": "/cases/{case:Consultation room and new shop front, 1 The Precinct}/",
   "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "case-approval",
+  "user": "demo.head",
+  "url": "/cases/{case:Consultation room and new shop front, 1 The Precinct}/",
+  "selector": "text=Waiting for approval",
   "dest": "help"
  },
  {
@@ -35,16 +35,16 @@
   "dest": "help"
  },
  {
-  "name": "compliance-property",
+  "name": "compliance",
   "user": "demo.trainer",
-  "url": "/compliance/property/{property:DM-N04}/",
+  "url": "/compliance/",
   "selector": "",
   "dest": "help"
  },
  {
-  "name": "compliance",
+  "name": "compliance-property",
   "user": "demo.trainer",
-  "url": "/compliance/",
+  "url": "/compliance/property/{property:DM-N04}/",
   "selector": "",
   "dest": "help"
  },
@@ -105,6 +105,13 @@
   "dest": "help"
  },
  {
+  "name": "give-work",
+  "user": "demo.head",
+  "url": "/people/give-work/?person={user:demo.tevans}",
+  "selector": "",
+  "dest": "help"
+ },
+ {
   "name": "hand-over",
   "user": "demo.trainer",
   "url": "/people/hand-over/?from={user:demo.lchen}&to={user:demo.rbaker}",
@@ -136,6 +143,13 @@
   "name": "lease",
   "user": "demo.trainer",
   "url": "/leases/{lease:DL-0502}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "levels",
+  "user": "demo.trainer",
+  "url": "/admin/core/surveyorlevel/",
   "selector": "",
   "dest": "help"
  },
@@ -175,9 +189,9 @@
   "dest": "help"
  },
  {
-  "name": "property-list",
-  "user": "demo.trainer",
-  "url": "/properties/?q=Northfield",
+  "name": "portfolio",
+  "user": "demo.amorgan",
+  "url": "/properties/portfolios/{portfolio:Corporate estate}/",
   "selector": "",
   "dest": "help"
  },
@@ -185,6 +199,13 @@
   "name": "property",
   "user": "demo.trainer",
   "url": "/properties/{property:DM-N01}/",
+  "selector": "",
+  "dest": "help"
+ },
+ {
+  "name": "property-list",
+  "user": "demo.trainer",
+  "url": "/properties/?q=Northfield",
   "selector": "",
   "dest": "help"
  },

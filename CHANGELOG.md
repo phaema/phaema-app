@@ -35,10 +35,15 @@ Run `python manage.py migrate` after every update; the installer's update script
 - Rents payable, and its Excel download, show every rent the council pays only to people in the Finance access area and
   administrators. Surveyors see those on properties managed by them, by people they supervise and by anyone they are
   covering for. Before, everyone with a role saw them all.
+- The menu on the Edit records pages starts on a line of its own, so the header is less crowded.
 
 ### Documentation
 - The user manual, technical manual and test programme cover surveyor levels, giving out work, portfolio managers and who sees
   finance tasks and rents payable, ahead of the next release. Each says so at the top.
+- The training courses have a new surveyor module, **Levels, team work and portfolios**, and the administrator's course covers
+  surveyor levels and portfolio managers. Every picture in the courses, the help pages and the website has been taken again.
+- In the demonstration data Sam Hughes is at the third surveyor level and Tom Evans at the first, and the Housing Services
+  liaison is now Grace Bennett, because she shared a name with a surveyor. Reload the demonstration data to see this.
 
 ## 1.0.0-beta.3 (23 December 2026)
 

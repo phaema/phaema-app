@@ -198,7 +198,7 @@ var COURSES = __DATA__;
     function step() {
       seen[i] = true;
       var s = m.steps[i];
-      var box = s.box ? 'left:' + (s.box[0] * 100) + '%;top:' + (s.box[1] * 100) + '%;width:' + (s.box[2] * 100) + '%;height:' + (s.box[3] * 100) + '%' : 'display:none';
+      var box = s.box ? 'left:calc(' + (s.box[0] * 100) + '% - 6px);top:calc(' + (s.box[1] * 100) + '% - 6px);width:calc(' + (s.box[2] * 100) + '% + 12px);height:calc(' + (s.box[3] * 100) + '% + 12px)' : 'display:none';
       var dots = m.steps.map(function (_, k) {
         return '<button type="button" data-k="' + k + '" class="' + (seen[k] ? 'seen' : '') + '"' + (k === i ? ' aria-current="step"' : '') + ' aria-label="Step ' + (k + 1) + '"></button>';
       }).join('');

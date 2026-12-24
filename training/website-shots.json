@@ -211,5 +211,136 @@
   "url": "/leases/new/",
   "selector": "fieldset:has(> legend:has-text('Repairs and other'))",
   "dest": "website"
+ },
+ {
+  "name": "start-3",
+  "user": "demo.lchen",
+  "url": "/?view=mine",
+  "selector": "#attention",
+  "dest": "website"
+ },
+ {
+  "name": "index-review",
+  "user": "demo.trainer",
+  "url": "/leases/events/{event:DL-0508/review}/",
+  "selector": "#index-linked",
+  "dest": "website"
+ },
+ {
+  "name": "dealings",
+  "user": "demo.trainer",
+  "url": "/leases/{lease:DL-0512}/",
+  "selector": "#dealings-section",
+  "dest": "website"
+ },
+ {
+  "name": "pdf-reader",
+  "user": "demo.trainer",
+  "url": "{leasefile:DL-0001/lease.pdf}",
+  "selector": "",
+  "dest": "website",
+  "find": "landlord"
+ },
+ {
+  "name": "cases-5",
+  "user": "demo.head",
+  "url": "/cases/{case:Consultation room and new shop front, 1 The Precinct}/",
+  "selector": "#approval-title",
+  "dest": "website"
+ },
+ {
+  "name": "filing",
+  "user": "demo.trainer",
+  "url": "/cases/{case:Consultation room and new shop front, 1 The Precinct}/",
+  "selector": ".phaema-drop",
+  "dest": "website"
+ },
+ {
+  "name": "lettings-1",
+  "user": "demo.trainer",
+  "url": "/cases/{case:New licence of Studio 2, Innovation Hub}/",
+  "selector": "h2:has-text('Heads of terms')",
+  "dest": "website"
+ },
+ {
+  "name": "letters-2",
+  "user": "demo.trainer",
+  "url": "/documents/consent-approved/create/?case={case:CAS-2026-0001}",
+  "selector": ".phaema-doc-preview",
+  "dest": "website"
+ },
+ {
+  "name": "marketing",
+  "user": "demo.trainer",
+  "url": "/cases/{case:Market 3 The Precinct to let}/",
+  "selector": "#marketing-section",
+  "dest": "website"
+ },
+ {
+  "name": "projects-6",
+  "user": "demo.trainer",
+  "url": "/projects/{project:PRJ-2026-003}/",
+  "selector": "[data-panel=project-completion]",
+  "dest": "website"
+ },
+ {
+  "name": "strategy",
+  "user": "demo.trainer",
+  "url": "/properties/{property:DM-S04}/",
+  "selector": "#strategy",
+  "dest": "website"
+ },
+ {
+  "name": "rents-4",
+  "user": "demo.trainer",
+  "url": "/rents/accounts/{lease:DL-0501}/",
+  "selector": "table",
+  "dest": "website"
+ },
+ {
+  "name": "service-3",
+  "user": "demo.trainer",
+  "url": "/service-charges/years/{scyear:Northfield Business Park services/2025}/apportionment/",
+  "selector": "table",
+  "dest": "website"
+ },
+ {
+  "name": "condition-survey",
+  "user": "demo.trainer",
+  "url": "/maintenance/surveys/{survey:DM-N04}/",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "contractor-portal",
+  "user": "contractor:Exampleton Roofing Ltd",
+  "url": "/contractor/jobs/{job:JOB-2026-0006}/",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "migration-run",
+  "user": "demo.trainer",
+  "url": "/import/runs/{trial:latest}/",
+  "selector": "caption:has-text('Records')",
+  "dest": "website",
+  "scale": 1.5
+ },
+ {
+  "name": "tour-departments-use",
+  "user": "demo.liaison",
+  "url": "/occupier/building/{property:DM-S30}/",
+  "selector": "h2:has-text('How the space is used')",
+  "dest": "website"
+ },
+ {
+  "name": "tour-portal",
+  "user": "portal:DL-0514",
+  "url": "/tenant/agreements/{lease:DL-0514}/",
+  "selector": "",
+  "dest": "website",
+  "scale": 1.5
  }
 ]

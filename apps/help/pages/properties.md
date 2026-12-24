@@ -100,6 +100,8 @@ It shows requests waiting from departments, who is doing the work, key dates in 
 certificates needing attention and projects. Repairs, certificates, energy and arrears appear only for people whose access
 areas include them.
 
+![The page for the Corporate estate portfolio](/static/help/portfolio.jpg)
+
 **Portfolio report** downloads the same as a Word document, to take to a meeting with the department, or as Excel. It holds
 what you can see yourself, so check it before you send it to someone else. People whose
 [surveyor level](users-and-roles.md) does not allow downloads do not have these links.

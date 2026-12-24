@@ -17,3 +17,11 @@ learner's browser.
   data it runs against. `python training/capture.py <address> course` re-captures every step; any it cannot
   capture are listed at the end, and their old pictures are kept. Screenshots are 1280 by 800, and the highlight box
   is the selected element's position as fractions of that.
+- Before `capture.py`, load fresh demonstration data (`python manage.py load_demo_data --reset`) and run
+  `python training/prepare.py`. It adds the few things the pictures need that the demonstration data does not have, such
+  as an administrator who has yet to set up two-step sign-in and a trial import. Use a copy of PHAEMA kept for this, never
+  a real one.
+- After changing the style sheets, run `python manage.py collectstatic --noinput`, or the pictures show the old style.
+- A step's user can also be `portal:<lease reference>` (a tenant in the portal) or `contractor:<name>` (a contractor's
+  page). `find` in a JSON shot types words into the document reader's search box first.
+- The help pages and the website have their own lists: `help-shots.json` and `website-shots.json`.

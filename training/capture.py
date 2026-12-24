@@ -7,13 +7,13 @@
     DATABASE_URL=... python training/capture.py http://localhost:8000 training/help-shots.json      (the help pages)
 
 shots.json is a list of {"name", "user", "url", "selector", "dest"}, an optional "click" (a part to click first,
-such as a details summary to open) and an optional "scale" (1.5 for the sharper 1920 by 1200 pictures on the
+such as a details summary to open), an optional "find" (words to look for in a PDF) and an optional "scale" (1.5 for the sharper 1920 by 1200 pictures on the
 website's home page); an empty selector keeps the top of the page. dest is "training" (saved as
 static/training/img/<name>.jpg, with the highlight box in training/boxes.json) "website" (website/img/<name>.jpg) or
 "help" (static/help/<name>.jpg).
 The script signs each user in by making a Django session for them (so it needs the same DATABASE_URL and settings as
 the server), opens the page at 1280 by 800, scrolls the selected part into view and records where it is.
-Start the server with PHAEMA_ENFORCE_TWO_STEP=False: administrators must otherwise set up two-step sign-in first,
+Run training/prepare.py once first, on the same database. Start the server with PHAEMA_ENFORCE_TWO_STEP=False: administrators must otherwise set up two-step sign-in first,
 and every page sends them to that instead. Needs Playwright (pip install playwright) and Chrome or Chromium.
 """
 import json
@@ -106,6 +106,18 @@ def _record(kind, key):
         return get_user_model().objects.get(username=key).pk
     if kind == "casetype":
         return CaseType.objects.get(code=key).pk
+    if kind == "portfolio":
+        from apps.properties.models import Portfolio
+
+        return Portfolio.objects.get(name=key).pk
+    if kind == "survey":  # a property's newest condition survey
+        from apps.maintenance.models import ConditionSurvey
+
+        return ConditionSurvey.objects.filter(property__reference=key).order_by("-surveyed_on").first().pk
+    if kind == "trial":  # latest: the newest trial import (training/prepare.py makes one)
+        from apps.imports.models import MigrationRun
+
+        return MigrationRun.objects.filter(mode="trial").order_by("-pk").first().pk
     if kind == "run":  # latest: the newest demand run
         from apps.ledger.models import DemandRun
 
@@ -125,9 +137,9 @@ def resolve(url):
     return re.sub(r"\{(\w+):([^}]+)\}", lambda m: str(_record(m.group(1), m.group(2))), url)
 
 
-# Steps that need a state the script cannot set up (text typed into the PDF viewer's Find, a scan with its text
-# recognised), so their pictures are kept as they are when every step is re-captured.
-KEEP = {"find-5"}
+# Steps that need a state the script cannot set up, so their pictures are kept when every step is re-captured. (None
+# now: training/prepare.py has the scans read first.)
+KEEP = set()
 
 # Steps whose highlighted part is inside something closed, which is clicked open first.
 CLICKS = {"rents-6": "#ifrs16 summary", "start-5": "#display-settings summary"}
@@ -152,6 +164,26 @@ def course_shots():
 
 
 def session_for(username):
+    """A signed-in session. "portal:<lease>" is that lease's tenant in the tenant portal, and "contractor:<name>" a
+    contractor in the contractor portal."""
+    import time
+
+    kind, _colon, key = username.partition(":")
+    if kind in ("portal", "contractor"):
+        if kind == "portal":
+            from apps.portal import access as portal
+            from apps.portal.models import PortalAccount
+
+            account = PortalAccount.objects.get(party__leases__reference=key)
+        else:
+            from apps.maintenance import contractor_portal as portal
+            from apps.maintenance.models import ContractorAccount
+
+            account = ContractorAccount.objects.get(contractor__name=key)
+        store = SessionStore()
+        store[portal.SESSION_KEY], store[portal.SEEN_KEY] = account.pk, int(time.time())
+        store.create()
+        return store.session_key
     user = get_user_model().objects.get(username=username)
     store = SessionStore()
     store[SESSION_KEY] = str(user.pk)
@@ -189,6 +221,12 @@ def main(base, spec_path):
                 problems.append(f"{shot['name']}: {shot['selector']} not found on {shot['url']}")
                 context.close()
                 continue
+            if shot.get("find"):  # words to look for in the PDF viewer
+                page.wait_for_timeout(1500)
+                page.locator("#pdf-find").fill(shot["find"])
+                page.keyboard.press("Enter")
+                page.wait_for_timeout(1500)
+                page.evaluate("window.scrollTo(0, 0)")
             if shot.get("click"):  # open a closed panel first, such as a details summary
                 page.locator(shot["click"]).first.click()
                 page.evaluate("document.activeElement && document.activeElement.blur()")
@@ -198,6 +236,9 @@ def main(base, spec_path):
                 element = page.locator(shot["selector"]).first
                 element.scroll_into_view_if_needed()
                 page.evaluate("window.scrollBy(0, -80)")  # a little context above the highlighted part
+                low = element.bounding_box()
+                if low and low["y"] > HEIGHT * 0.75:  # a heading at the foot of the picture: show what is under it
+                    page.evaluate("y => window.scrollBy(0, y)", low["y"] - 240)
                 page.wait_for_timeout(300)
                 found = element.bounding_box()
                 if found:
