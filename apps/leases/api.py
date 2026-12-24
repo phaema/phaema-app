@@ -3,6 +3,7 @@ from rest_framework import serializers, viewsets
 from rest_framework.exceptions import PermissionDenied
 
 from apps.core.api_validation import ModelCleanSerializer
+from apps.core.levels import may
 from apps.core.roles import CONTACT_FIELDS, can_edit_contact, is_administrator
 
 from .models import BreakOption, Lease, Party
@@ -49,6 +50,8 @@ class LeaseViewSet(viewsets.ModelViewSet):
     serializer_class = LeaseSerializer
 
     def perform_update(self, serializer):
+        if not may(self.request.user, "can_change_agreements"):
+            raise PermissionDenied("Your surveyor level does not include changing agreements.")
         new = serializer.validated_data.get("properties")
         if new is not None and not is_administrator(self.request.user):
             existing = set(serializer.instance.properties.values_list("pk", flat=True))

@@ -15,6 +15,7 @@ from django.views.decorators.http import require_POST
 from django.views.generic import ListView
 
 from apps.core import find, places
+from apps.core.levels import can_change_agreement, can_record_outcome
 from apps.core.roles import can_edit, has_role
 from apps.core.tables import sortable
 from apps.core.whose import WhoseMixin
@@ -144,19 +145,22 @@ def event_detail(request, pk):
                                                                 "completed_by"), pk=pk)
     editable = can_edit(request.user, event)
     calc = _index_calculation(event) if event.is_open else None
-    outcome_form = _outcome_form(event, calc=calc) if editable and event.is_open else None
+    may_record = can_record_outcome(request.user, event)
+    outcome_form = _outcome_form(event, calc=calc) if may_record and event.is_open else None
     edit_form = f.EventEditForm(instance=event) if editable and event.is_open else None
 
     if request.method == "POST":
-        if not editable:
+        if not (editable or may_record):
             raise PermissionDenied
-        if "save_details" in request.POST:
+        if "save_details" in request.POST and editable:
             edit_form = f.EventEditForm(request.POST, instance=event)
             if edit_form.is_valid():
                 edit_form.save()
                 messages.success(request, _("Event updated."))
                 return redirect(event)
         elif "record_outcome" in request.POST and event.is_open:
+            if not may_record:
+                raise PermissionDenied
             from apps.cases.workflow import event_blocked
 
             blocked = event_blocked(event)
@@ -179,7 +183,7 @@ def event_detail(request, pk):
                 messages.success(request, _("Outcome recorded."))
                 return redirect(event.lease)
     return render(request, "leases/event_detail.html", {
-        "event": event, "editable": editable, "outcome_form": outcome_form, "edit_form": edit_form,
+        "event": event, "editable": editable, "may_record": may_record, "outcome_form": outcome_form, "edit_form": edit_form,
         "rag": event.rag(), "blocked_case": _blocked(event), "index": calc,
     })
 
@@ -210,7 +214,7 @@ def event_add(request, lease_pk):
 @login_required
 def rent_step_add(request, lease_pk):
     lease = get_object_or_404(Lease, pk=lease_pk)
-    if not can_edit(request.user, lease):
+    if not can_change_agreement(request.user, lease):
         raise PermissionDenied
     form = f.RentStepForm(request.POST or None, lease=lease, initial={"reason": RentScheduleEntry.Reason.STEP})
     if request.method == "POST" and form.is_valid():
@@ -226,7 +230,7 @@ def rent_step_add(request, lease_pk):
 @require_POST
 def rent_step_delete(request, pk):
     entry = get_object_or_404(RentScheduleEntry, pk=pk)
-    if not can_edit(request.user, entry):
+    if not can_change_agreement(request.user, entry.lease):
         raise PermissionDenied
     if entry.lease.rent_schedule.count() == 1:
         messages.error(request, _("A lease must keep at least one rent. Change it instead."))

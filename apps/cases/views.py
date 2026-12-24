@@ -18,6 +18,7 @@ from django.views.decorators.http import require_POST
 from django.views.generic import ListView
 
 from apps.core import find
+from apps.core.levels import may
 from apps.core.roles import ADMINISTRATORS, CONTRIBUTORS, SURVEYORS, is_administrator
 from apps.core.tables import sortable
 from apps.core.whose import WhoseMixin
@@ -861,6 +862,9 @@ def document_share(request, pk):
     doc = get_object_or_404(CaseDocument.objects.select_related("case"), pk=pk,
                             case__how_received__in=(Case.Received.PORTAL, Case.Received.DEPARTMENT))
     if not workflow.can_work(request.user, doc.case):
+        raise PermissionDenied
+    if (doc.case.how_received == Case.Received.PORTAL and request.POST.get("share") == "1"
+            and not may(request.user, "can_share_with_tenants")):  # a department is part of the council
         raise PermissionDenied
     doc.shared_with_requester = request.POST.get("share") == "1"
     doc.save(update_fields=["shared_with_requester", "updated_at"])

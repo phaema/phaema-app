@@ -40,6 +40,9 @@
     {% for field in outcome_form %}{% include "core/_field.html" %}{% endfor %}
     <button class="govuk-button" name="record_outcome" value="1" data-module="govuk-button">{% translate "Record outcome" %}</button>
   </form>
+  {% elif editable and event.is_open and not may_record %}
+  <h2 class="govuk-heading-m">{% translate "Record the outcome" %}</h2>
+  <p class="govuk-body">{% translate "Your surveyor level does not include recording this outcome. Prepare it here or on the case, then ask your supervisor or an administrator to record it." %}</p>
   {% endif %}
 </div>
 <div class="govuk-grid-column-one-third">

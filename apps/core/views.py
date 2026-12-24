@@ -58,7 +58,11 @@ def _my_work(request):
     context = mywork.build(person, viewer=request.user)
     from apps.properties import portfolios
 
+    from .team_work import may_give, team
+
     context.update({"portfolios": portfolios.waiting(person),
+                    "can_give_work": may_give(request.user) and (
+                        person == request.user or team(request.user).filter(pk=person.pk).exists()),
                     "view": "mine", "people": people if len(people) > 1 else [], "person": person,
                     "is_me": person == request.user,
                     # Tell a surveyor who has no properties yet why the page is empty; others are not expected to.

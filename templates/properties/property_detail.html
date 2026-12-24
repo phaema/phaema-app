@@ -214,7 +214,7 @@
     </tbody>
   </table>
   {% else %}<p class="govuk-body">{% translate "No leases or licences recorded for this property." %}</p>{% endif %}
-  {% if perms.leases.add_lease and user|can_edit:object %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'leases:new' %}?property={{ object.pk }}">{% translate "Add a letting" %}</a></p>{% endif %}
+  {% if perms.leases.add_lease and user|can_change_agreement:object %}<p class="govuk-body-s"><a class="govuk-link" href="{% url 'leases:new' %}?property={{ object.pk }}">{% translate "Add a letting" %}</a></p>{% endif %}
 
   <h2 class="govuk-heading-m">{% translate "Parts of this property" %}</h2>
   {% if children %}

@@ -15,6 +15,7 @@ from apps.core import (
     find,
     handover_views,
     password_reset,
+    team_work,
     two_step_views,
 )
 from apps.core import views as core_views
@@ -72,6 +73,7 @@ urlpatterns = [
     path("search/", find.find, name="find"),
     path("administration/", administration.administration, name="administration"),
     path("people/hand-over/", handover_views.hand_over, name="hand-over"),
+    path("people/give-work/", team_work.give_work, name="give-work"),
     path("people/cover/", cover_views.cover, name="cover"),
     path("changes/<int:pk>/", core_views.change_detail, name="change"),
     path("text-size/<str:size>/", core_views.set_text_size, name="text-size"),

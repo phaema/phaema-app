@@ -59,7 +59,8 @@ printable copy. PHAEMA warns if the contractor's insurance has expired or is not
 unless the job is an emergency.
 
 Orders estimated above the approval limit (£5,000 unless an administrator changes it in **Module settings**)
-need approval first. Select **Ask *your supervisor* to approve the order**: your supervisor is emailed and sees it
+need approval first. Your [surveyor level](users-and-roles.md#surveyor-levels) can have its own limit: the job's page shows
+yours. Select **Ask *your supervisor* to approve the order**: your supervisor is emailed and sees it
 on their dashboard. Administrators can approve too, but nobody can approve an order for a job they own or an order
 they asked for.
 
