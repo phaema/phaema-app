@@ -210,12 +210,6 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       '<p>Everything else, leases, cases, repairs, certificates and valuations, hangs off this one record.</p>' +
       rel([["leases", "Its leases"], ["compliance", "Its certificates"], ["projects", "Projects on it"]]) + '</div>' +
       shot("properties-2", "A property record showing its key facts, map and related records.", "The property record.") + '</div>'},
-    {id: "itza", ch: "work", t: 10, html:
-      '<div class="scene"><div class="scene__text"><p class="eyebrow">Retail zoning</p><h2>Compare shops by the rent per m&#178; Zone A</h2>' +
-      '<p>The ITZA calculator zones a shop from the front and halves back, adds upper floors and stores at a fraction of Zone A, and keeps the figure and its workings on the property.</p>' +
-      '<p>With the shop let, the property and the lease show the rent per m&#178; Zone A, and per square foot.</p>' +
-      rel([["register", "The property record"], ["marketing", "Marketing a vacant shop"]]) + '</div>' +
-      shot("itza", "The ITZA calculator for a shop: the zone depth, the shop&#8217;s width and depth, and the result zone by zone.", "The ITZA, zone by zone.") + '</div>'},
     {id: "leases", ch: "work", t: 10, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Leases and key dates</p><h2>Key dates become events, with reminders</h2>' +
       '<p>Leases, licences and wayleaves, let out or held. Rent reviews, breaks, expiries and notice deadlines become events with email reminders at the lead times the council sets, and a calendar feed.</p>' +
@@ -277,7 +271,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Void marketing</p><h2>Get empty property back into use</h2>' +
       '<p>A marketing case records the agents instructed: the basis, the dates with a warning before a sole agency ends, the fee and the asking terms.</p>' +
       '<p>The instruction letter and the particulars are filled in from the property record, ready to check.</p>' +
-      rel([["itza", "Zoning a shop"], ["lettings", "The new letting"], ["letters", "Letters and particulars"]]) + '</div>' +
+      rel([["lettings", "The new letting"], ["letters", "Letters and particulars"]]) + '</div>' +
       shot("marketing", "A marketing case with an agent instructed on a sole agency, the fee, the asking rent and a warning that the instruction ends soon.", "Agents, fees and asking terms on the case.") + '</div>'},
     {id: "projects", ch: "work", t: 11, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Projects</p><h2>Developments, acquisitions and disposals</h2>' +
@@ -345,8 +339,15 @@ p { margin: 0 0 .9em; max-width: 60ch; }
     {id: "space-costs", ch: "money", t: 10, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Occupation costs &middot; optional</p><h2>What each department&#8217;s space really costs</h2>' +
       '<p>Each building&#8217;s costs, from rates and energy to a notional rent for freehold buildings, are shared between its occupiers by floor area, headcount or agreed percentages. Vacant space stays with the corporate landlord. Finance gets a workbook; departments see a realistic cost of occupancy.</p>' +
-      rel([["space", "Who occupies what"], ["valuation", "Where notional rent comes from"], ["reports", "Reports"]]) + '</div>' +
+      rel([["portfolios", "Who departments talk to"], ["space", "Who occupies what"], ["valuation", "Where notional rent comes from"]]) + '</div>' +
       shot("space-costs", "Costs by occupier for the year: each department&#8217;s area, cash cost, cost a square metre and cost a person.", "Costs by occupier.") + '</div>'},
+    {id: "portfolios", ch: "money", t: 13, html:
+      '<div class="scene"><div class="scene__text"><p class="eyebrow">Portfolio managers</p><h2>A named contact between estates and each department</h2>' +
+      '<p>The council names a surveyor as portfolio manager, with a deputy, and chooses the departments they serve. Each department can name its own property liaison, so both sides know who to talk to.</p>' +
+      '<p>Departments see their portfolio manager&#8217;s name and email on their own pages. The portfolio manager sees those departments&#8217; requests, key dates, repairs and certificates on one page, with a report in Word or Excel.</p>' +
+      '<p>Other surveyors still manage the properties, so a department has one contact however many people do the work.</p>' +
+      rel([["departments", "What departments see"], ["space-costs", "What their space costs"], ["people", "Who sees what"]]) + '</div>' +
+      shot("portfolio", "The page for an invented council&#8217;s Corporate estate portfolio, with its portfolio manager, deputy, the departments it serves and its main figures.", "A portfolio&#8217;s page.") + '</div>'},
     {id: "repairs", ch: "buildings", t: 10, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Maintenance &middot; optional</p><h2>Repairs that know the lease</h2>' +
       '<p>Who pays is worked out from the lease repairing terms. Works orders go to contractors, with approval above a set value, and recharges reach the rent account. Site hazards show before anyone visits.</p>' +
@@ -375,7 +376,7 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       '<p>Each department&#8217;s property liaison, and the head of service to read, sign in without a PHAEMA role and see only their own buildings: the stacking plan, their space, people and capacity, and the estates contact.</p>' +
       '<p>They keep their headcount up to date, report repairs and ask for more space, or give some back. The managing surveyor checks and decides from their dashboard.</p>' +
       '<p>This is how PHAEMA supports a corporate landlord model, with services as occupiers of the council&#8217;s buildings. <a href="corporate-landlord.html">PHAEMA and the corporate landlord model</a></p>' +
-      rel([["space", "The stacking plan"], ["portal", "The tenant portal"]]) + '</div>' +
+      rel([["portfolios", "Their portfolio manager"], ["space", "The stacking plan"], ["portal", "The tenant portal"]]) + '</div>' +
       shot("tour-departments", "A department&#8217;s view of an invented civic centre: the estates contact and a stacking plan of three floors.", "What a department&#8217;s liaison sees.") + '</div>'},
     {id: "departments-use", ch: "buildings", t: 11, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Space and occupiers &middot; for departments</p><h2>How the space is really used</h2>' +
@@ -399,11 +400,6 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       '<p>Four roles decide what people can change; access areas decide which modules they open. Three levels of surveyor, for example junior and senior, set who can download reports, change agreements or order works without approval. There are also supervision chains, cover for absence, accounts for outside consultants that end on a set date, and handing a leaver&#8217;s work to colleagues in one step.</p>' +
       rel([["portfolios", "Portfolio managers"], ["security", "Security and assurance"], ["cases", "Supervisor approval"]]) + '</div>' +
       shot("users-4", "Hand over work: one person&#8217;s properties, cases and tasks ready to pass to a colleague.", "Hand over work.") + '</div>'},
-    {id: "portfolios", ch: "control", t: 10, html:
-      '<div class="scene"><div class="scene__text"><p class="eyebrow">Portfolio managers</p><h2>One contact for each portfolio</h2>' +
-      '<p>A portfolio manager reports on a portfolio and is the main contact for the departments it serves, while other surveyors manage the properties. The portfolio&#8217;s page brings together departments&#8217; requests, key dates, cases, repairs and certificates, with a report in Word or Excel.</p>' +
-      rel([["departments", "Departments"], ["my-work", "My work"], ["people", "Who sees what"]]) + '</div>' +
-      shot("portfolio", "The page for an invented council&#8217;s Corporate estate portfolio, with its portfolio manager, deputy, the departments it serves and its main figures.", "A portfolio&#8217;s page.") + '</div>'},
     {id: "security", ch: "assurance", t: 13, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Security and assurance</p><h2>Secure by design, and open to check</h2>' +
       '<p><strong>In place now:</strong> two-step sign-in with an authenticator app, required for administrators by default; optional single sign-on with council accounts such as Microsoft 365; access by role and area, checked on the server; a log of every change; hosting in the UK or EU, with HTTPS, a firewall, security updates and nightly backups set up by the installer.</p>' +

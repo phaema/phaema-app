@@ -61,13 +61,6 @@
   "click": "#ifrs16 summary"
  },
  {
-  "name": "itza",
-  "user": "demo.trainer",
-  "url": "/properties/{property:DM-N02-U02}/itza/",
-  "selector": "",
-  "dest": "website"
- },
- {
   "name": "leases-2",
   "user": "demo.trainer",
   "url": "/leases/{lease:DL-0502}/",
