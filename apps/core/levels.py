@@ -87,6 +87,16 @@ def order_limit(user=None):
     return ModuleSettings.load().order_approval_limit
 
 
+def can_approve_order(user, amount):
+    """Whether this person may approve someone else's works order of this amount. Administrators may approve any; a
+    surveyor, up to the figure on their level, or else what they may order without approval themselves."""
+    role = role_of(user)
+    if role != SURVEYORS:
+        return role == ADMINISTRATORS
+    limit = level_of(user).approval_limit
+    return amount <= (order_limit(user) if limit is None else limit)
+
+
 def is_report(response):
     """Mark a Word document that reports on the whole estate, so it is treated as a download of records."""
     response.phaema_report = True

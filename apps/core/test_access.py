@@ -8,7 +8,7 @@ from django.core.management import call_command
 from django.test import Client
 
 from apps.core import access
-from apps.core.models import AccessArea, AuditEntry, Cover, ModuleSettings, StaffProfile
+from apps.core.models import AccessArea, AuditEntry, Cover, ModuleSettings, StaffProfile, SurveyorLevel
 from apps.leases.models import Lease
 
 pytestmark = pytest.mark.own_areas
@@ -257,6 +257,7 @@ def test_works_order_approver_must_open_maintenance(demo):
     StaffProfile.objects.update_or_create(user=worker, defaults={"supervisor": boss})
     job = Job.objects.filter(status__in=Job.OPEN).first()
     job.estimate = 9000  # over the limit
+    SurveyorLevel.objects.update(approval_limit=10000)
     with pytest.raises(ValueError, match="cannot open maintenance"):
         workflow.request_order_approval(job, worker)
     boss.access_areas.add(_area("maintenance"))

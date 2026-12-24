@@ -552,7 +552,7 @@ COURSES = [
             (T, "/maintenance/jobs/{job:JOB-2026-0014}/", "text=Before you visit", "Before you visit",
              "Site hazards, asbestos information and open compliance actions for the property and its building."),
             (T, "/maintenance/jobs/{job:JOB-2026-0014}/", "h2:has-text('Works order')", "The works order",
-             "Choose the contractor, estimate and purchase order number, then issue the order. Orders over your limit need your supervisor's approval: the page shows the limit, which can depend on your surveyor level."),
+             "Choose the contractor, estimate and purchase order number, then issue the order. Orders over your limit need approval: the page shows the limit, which can depend on your surveyor level, and who will be asked. An order too large for your supervisor goes to the next person up."),
             (H, "/maintenance/jobs/{job:JOB-2026-0019}/", "text=Order waiting for approval", "Approving an order",
              "Your supervisor approves the order or returns it with comments."),
             (T, "/maintenance/reports/", "h1", "Repairs reported by tenants and departments",

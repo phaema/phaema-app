@@ -17,7 +17,7 @@
 <div class="govuk-notification-banner" role="region" aria-labelledby="ap-title" data-module="govuk-notification-banner">
   <div class="govuk-notification-banner__header"><h2 class="govuk-notification-banner__title" id="ap-title">{% translate "Order waiting for approval" %}</h2></div>
   <div class="govuk-notification-banner__content">
-    <p class="govuk-body">{% blocktranslate with name=job.approver|person:"–" est=order_amount|floatformat:2|intcomma lim=asked_limit|floatformat:0|intcomma %}{{ name }} is asked to approve an order of £{{ est }}, over the £{{ lim }} limit.{% endblocktranslate %}</p>
+    <p class="govuk-body">{% translate "An administrator" as anyone %}{% blocktranslate with name=job.approver|person:anyone est=order_amount|floatformat:2|intcomma lim=asked_limit|floatformat:0|intcomma %}{{ name }} is asked to approve an order of £{{ est }}, over the £{{ lim }} limit.{% endblocktranslate %}</p>
     {% if can_approve %}<form method="post">{% csrf_token %}<input type="hidden" name="amount" value="{{ order_amount|unlocalize }}">
       <div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="comments">{% translate "Comments" %}</label><div class="govuk-hint">{% translate "Needed if you return it." %}</div><textarea class="govuk-textarea" id="comments" name="comments" rows="2"></textarea></div>
       <div class="govuk-button-group"><button class="govuk-button" name="action" value="approve" data-module="govuk-button">{% translate "Approve the order" %}</button><button class="govuk-button govuk-button--warning" name="action" value="return" data-module="govuk-button">{% translate "Return with comments" %}</button></div>

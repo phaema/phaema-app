@@ -31,7 +31,7 @@ PHAEMA has three roles. Give each person one role in **Administration > Users** 
 | See maintenance jobs, planned tasks, components, contractors and contracts | ✓ | ✓ | ✓ |
 | Report repairs | ✓ | ✓ | – |
 | Work on jobs (order, complete, recharge); add components and planned tasks | All | Properties they manage, and jobs they own | – |
-| Approve works orders over the limit | Any (not their own) | Orders from the people they supervise | – |
+| Approve works orders over the limit | Any (not their own) | Orders from the people they supervise, up to the amount on their level | – |
 | Add contractors and contracts | ✓ | – | – |
 | Record certificates, screen buildings, add building documents | All | Properties they manage | – |
 | Record valuations | All | Properties they manage | – |

@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from apps.core.models import ModuleSettings, StaffProfile
+from apps.core.models import ModuleSettings, StaffProfile, SurveyorLevel
 from apps.leases.models import Lease, Party
 from apps.maintenance import responsibility, workflow
 from apps.maintenance.models import Component, Contract, Contractor, Job, PlannedTask
@@ -83,6 +83,7 @@ def test_large_orders_need_approval(client, make_user, setup):
     job.refresh_from_db()
     assert job.approval_status == ""  # no supervisor yet
     StaffProfile.objects.create(user=setup["surveyor"], supervisor=head)
+    SurveyorLevel.objects.update(approval_limit=10000)
     client.post(url, {"action": "request_approval"})
     job.refresh_from_db()
     assert job.approval_status == "pending" and job.approver == head

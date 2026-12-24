@@ -438,8 +438,11 @@ class Command(BaseCommand):
                 obj.save(update_fields=["portfolio"])
 
     def load_levels(self):
-        """The head of estates at the third level, who can give out the team's work, and one surveyor at the first."""
-        from apps.core.models import StaffProfile
+        """The head of estates at the third level, who can give out the team's work and approve large orders, and one
+        surveyor at the first."""
+        from apps.core.models import StaffProfile, SurveyorLevel
+
+        SurveyorLevel.objects.filter(code="senior", approval_limit=None).update(approval_limit=50000)
 
         for username, level in DEMO_LEVELS.items():
             user = get_user_model().objects.filter(username=username).first()
