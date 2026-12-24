@@ -10,7 +10,10 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
-Nothing yet.
+### Documentation
+- Merging councils and the corporate landlord model are now pages on the website, made from the procurement pack's documents.
+- The website tour's page on portfolio managers explains how they link the estates team to the council's departments. The page on
+  zoning shops (ITZA) is removed.
 
 ## 1.0.0-beta.4 (24 December 2026)
 

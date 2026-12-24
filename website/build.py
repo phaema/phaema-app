@@ -12,6 +12,8 @@ import html
 import sys
 from pathlib import Path
 
+import build_pages
+
 AS_OF = "December 2026"
 
 # Where things live. An empty string shows "coming soon" instead of a link.
@@ -39,8 +41,8 @@ LINKS = {
     "procurement": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/README.md",
     "matrix": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/responsibility-matrix.md",
     "governance": "https://github.com/phaema/phaema-app/blob/main/GOVERNANCE.md",
-    "lgr": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/local-government-reorganisation.md",
-    "corporate": "https://github.com/phaema/phaema-app/blob/main/docs/procurement/corporate-landlord-model.md",
+    "lgr": "merging-councils.html",
+    "corporate": "corporate-landlord.html",
 }
 
 PILOT_SUBJECT = "PHAEMA pilot council"
@@ -775,8 +777,15 @@ __WHO_FOR__
     </div>
     <div class="panel panel--link">
       <div>
+        <h3>Merging with other councils?</h3>
+        <p>See when PHAEMA fits in before and after vesting day, how to bring two estates' records together or divide one, and ready answers for the contract baseline and the Cyber Assessment Framework.</p>
+      </div>
+      <div class="cta"><a class="button button--quiet" href="__LGR_URL__">PHAEMA and reorganisation</a></div>
+    </div>
+    <div class="panel panel--link">
+      <div>
         <h3>Running a corporate landlord model?</h3>
-        <p>PHAEMA treats each department as an occupier of the council's buildings: one estate record, who occupies what, departments' own view with requests that open a case, and each service's share of running costs. The procurement pack sets out each part of the model, nine set-up steps and what stays in other systems.</p>
+        <p>PHAEMA treats each department as an occupier of the council's buildings: one estate record, who occupies what, departments' own view with requests that open a case, and each service's share of running costs. See each part of the model, nine set-up steps and what stays in other systems.</p>
       </div>
       <div class="cta"><a class="button button--quiet" href="__CORPORATE_URL__">PHAEMA and the corporate landlord model</a></div>
     </div>
@@ -1480,3 +1489,5 @@ if __name__ == "__main__":
     out = here / ("artifact.html" if artifact else "index.html")
     out.write_text(build(artifact), encoding="utf-8")
     print(f"Wrote {out}")
+    if not artifact:
+        build_pages.build()

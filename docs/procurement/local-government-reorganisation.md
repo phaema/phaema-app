@@ -25,6 +25,18 @@ readiness.
 Because PHAEMA has no licence, adopting it does not depend on a contract end date lining up, and the new council can
 run it alongside the old systems for as long as it needs to.
 
+## Bringing two estates together, or splitting one
+
+- **Merging.** Plan the import with the migration toolkit, one predecessor council at a time, with a trial run and
+  control totals for each. Give each council's property and lease references a prefix before importing (for example
+  `NW-` and `SE-`) so that references from different councils cannot clash, and use UPRNs to spot the same property
+  held by both. The toolkit warns when a new property has the same address as one already in PHAEMA.
+- **Splitting.** Where a council's estate is divided between new authorities, record each property's successor
+  council as its portfolio, then download that part from the property list filtered by portfolio (Excel or CSV),
+  and use the report builder for the related records. Splitting has not yet been tried on a real estate. The Government Property Data Standard export covers the whole estate, and a full database copy can be
+  given to each successor where the data sharing agreement allows. Check what each successor receives before
+  vesting day.
+
 ## PHAEMA in the contract baseline
 
 The playbook asks councils to baseline every system's contract. For PHAEMA the answers are:
@@ -69,16 +81,4 @@ what PHAEMA provides towards each CAF principle, what the council or host does, 
 | D1 Response and recovery planning | A [backup and recovery guide](../backups.md) and a responsibility matrix for incidents | Owns incident response and breach reporting | |
 | D2 Lessons learned | Fixes and their notes in the changelog | Reviews incidents | |
 
-## Bringing two estates together, or splitting one
-
-- **Merging.** Plan the import with the migration toolkit, one predecessor council at a time, with a trial run and
-  control totals for each. Give each council's property and lease references a prefix before importing (for example
-  `NW-` and `SE-`) so that references from different councils cannot clash, and use UPRNs to spot the same property
-  held by both. The toolkit warns when a new property has the same address as one already in PHAEMA.
-- **Splitting.** Where a council's estate is divided between new authorities, record each property's successor
-  council as its portfolio, then download that part from the property list filtered by portfolio (Excel or CSV),
-  and use the report builder for the related records. Splitting has not yet been tried on a real estate. The Government Property Data Standard export covers the whole estate, and a full database copy can be
-  given to each successor where the data sharing agreement allows. Check what each successor receives before
-  vesting day.
-
-Questions about using PHAEMA in a reorganisation: stuart@phaema.co.uk.
+Questions about using PHAEMA in a reorganisation: [stuart@phaema.co.uk](mailto:stuart@phaema.co.uk).
