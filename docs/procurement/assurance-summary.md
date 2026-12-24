@@ -5,7 +5,7 @@ says what PHAEMA is, how it is meant to be run, what protects the data, and what
 claim here is backed by the code, the tests or a document named in it; where evidence does not yet exist, it says so.
 The [assurance-status register](assurance-register.md) has the detail behind the last two sections.
 
-**Version:** 1.0.0-beta.4, released 24 December 2026. **Status:** suitable for evaluation and trials with test or
+**Version:** 1.0.0-beta.5, released 25 December 2026. **Status:** suitable for evaluation and trials with test or
 copied data. **Not yet suitable for live estate management**, until the independent tests in the register are done.
 
 ## What it is and how it is built
@@ -34,7 +34,7 @@ recovery times and off-server backup copies are set by whoever hosts it (see the
   (ledger, service charges, valuations, compliance, maintenance), checked on the server for every page, download,
   report and API call. Outside users have an access end date.
 - The council also sets three **levels of surveyor**, which decide who can download reports and lists, change agreements,
-  record outcomes, share with tenants and order works without approval.
+  record outcomes, share with tenants, and order or approve works up to a set amount.
 - Three groups outside the estates team sign in to separate areas: **tenants** (`/tenant/`, if switched on),
   **contractors** (`/contractor/`, if switched on) and **department property liaisons**. Each sees only its own
   agreements, orders or buildings, and none can reach staff pages, the admin or the API.

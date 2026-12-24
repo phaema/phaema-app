@@ -4,7 +4,7 @@ For councils that run, or are moving to, a corporate landlord model, and for the
 planning it. It sets out what the model needs from a property system, where each part is in PHAEMA, how to set it up
 and what stays in other systems.
 
-PHAEMA is in beta (1.0.0-beta.4). It is not yet for live use: an independent penetration test and accessibility
+PHAEMA is in beta (1.0.0-beta.5). It is not yet for live use: an independent penetration test and accessibility
 audit come first (see the [assurance register](assurance-register.md)).
 
 ## Summary

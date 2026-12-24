@@ -10,7 +10,16 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+Nothing yet.
+
+## 1.0.0-beta.5 (25 December 2026)
+
+The fifth beta fixes the faults found in a security review of the fourth. None let anyone in without an account; they let
+surveyors do more than their rights allow. **Update as soon as you can.** Works orders now also go to someone who can approve
+the amount.
+
 ### Before updating
+- Take a backup first: `./phaema.sh backup`. The database changes are applied by themselves when PHAEMA starts.
 - **Set who can approve large works orders.** Under **Administration**, **Surveyor levels**, fill in **Approve orders, up to** for
   the level of whoever approves them, such as the head of estates. Until then a surveyor can approve only up to the amount they
   can order without approval, and larger orders go to the administrators.
@@ -30,6 +39,7 @@ Run `python manage.py migrate` after every update; the installer's update script
 - The AI assistant, where it is switched on, is refused to people whose level does not let them download.
 
 ### Documentation
+- The user manual, technical manual and test programme are reissued for this release.
 - Merging councils and the corporate landlord model are now pages on the website, made from the procurement pack's documents.
 - The website tour's page on portfolio managers explains how they link the estates team to the council's departments. The page on
   zoning shops (ITZA) is removed.

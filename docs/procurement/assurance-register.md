@@ -5,7 +5,7 @@ each control has been assured, who owns the next step, what reduces the risk mea
 replaces the "known issues" table that used to be in the technical manual. Items stay on this page when they are
 closed, so councils can see what changed.
 
-**Updated:** 24 December 2026, for release 1.0.0-beta.4. **Owner:** the PHAEMA maintainer (stuart@phaema.co.uk). Reviewed at
+**Updated:** 25 December 2026, for release 1.0.0-beta.5. **Owner:** the PHAEMA maintainer (stuart@phaema.co.uk). Reviewed at
 each release.
 
 ## How far each item is assured
