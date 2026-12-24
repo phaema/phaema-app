@@ -4,14 +4,16 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.core.mail import send_mail
 from django.db import transaction
+from django.db.models import Q
 from django.template.loader import render_to_string
 from django.utils import timezone
 
-from apps.core.levels import order_limit
+from apps.core.levels import can_approve_order, order_limit
 from apps.core.models import ModuleSettings, supervisor_of
-from apps.core.roles import is_administrator, manages
+from apps.core.roles import ADMINISTRATORS, is_administrator, manages
 
 from . import responsibility
 from .models import Job, PlannedTask, Responsibility
@@ -82,16 +84,48 @@ def contractor_changed(job):
             job.status, job.ordered_on = Job.Status.REPORTED, None
 
 
+def approver_for(job, user):
+    """Who is asked to approve this order: the first person up this one's line of supervisors who may approve the
+    amount and does not own the job. None when nobody in the line may: then any administrator can."""
+    amount, seen, person = order_amount(job), {user.pk}, supervisor_of(user)
+    while person is not None and person.pk not in seen:
+        if person.pk != job.owner_id and can_approve_order(person, amount):
+            return person
+        seen.add(person.pk)
+        person = supervisor_of(person)
+    return None
+
+
+def administrators():
+    return get_user_model().objects.filter(is_active=True).filter(
+        Q(groups__name=ADMINISTRATORS) | Q(is_superuser=True)).distinct()
+
+
+def waiting_for(user):
+    """Orders waiting for this person: those they were asked about and, for administrators, those that nobody in the
+    line of supervisors may approve."""
+    asked = Q(approver=user)
+    if is_administrator(user):
+        asked |= Q(approver__isnull=True)
+    return Job.objects.filter(asked, approval_status="pending").exclude(owner=user).exclude(approval_requested_by=user)
+
+
 def request_order_approval(job, user):
-    approver = supervisor_of(user)
-    if approver is None:
+    supervisor = supervisor_of(user)
+    if supervisor is None:
         raise ValueError("You have no supervisor in PHAEMA to approve this order. Ask an administrator to set one.")
-    if approver.pk == user.pk:
+    if supervisor.pk == user.pk:
         raise ValueError("You cannot approve your own order.")
     from apps.core.access import can_use
 
-    if not can_use(approver, "maintenance"):
-        raise ValueError(f"Your supervisor, {approver.get_full_name() or approver.username}, cannot open maintenance in "
+    approver = approver_for(job, user)
+    if approver is None:
+        others = administrators().exclude(pk__in=[pk for pk in (user.pk, job.owner_id) if pk])
+        if not others.exists():
+            raise ValueError("Nobody in PHAEMA can approve an order of this amount. Ask an administrator to raise the "
+                             "amount on a surveyor level.")
+    elif not can_use(approver, "maintenance"):
+        raise ValueError(f"{approver.get_full_name() or approver.username}, who would approve this, cannot open maintenance in "
                          "PHAEMA. Ask an administrator to add them to an access area that includes it.")
     if not needs_order_approval(job, user):
         raise ValueError("This order does not need approval.")
@@ -99,14 +133,16 @@ def request_order_approval(job, user):
     job.approval_requested_by = user
     job.save(update_fields=["approval_status", "approver", "approval_comments", "approval_requested_by",
                             "updated_at"])
-    _email(approver, f"Works order to approve: {job.reference}", "maintenance/email/approve_order.txt", job)
+    for person in [approver] if approver else others:
+        _email(person, f"Works order to approve: {job.reference}", "maintenance/email/approve_order.txt", job)
 
 
 def can_approve(user, job):
-    """The approver, or an administrator, but never the job's owner or the person who asked."""
+    """The approver, if the amount is within what they may approve, or an administrator, but never the job's owner or
+    the person who asked."""
     if job.approval_status != "pending" or user.pk in (job.owner_id, job.approval_requested_by_id):
         return False
-    return user.pk == job.approver_id or is_administrator(user)
+    return is_administrator(user) or (user.pk == job.approver_id and can_approve_order(user, order_amount(job)))
 
 
 def decide_order(job, user, approve, comments=""):
@@ -271,7 +307,7 @@ def summary(user=None, today=None):
         "emergency": open_jobs.filter(priority="emergency").count(),
         "past_target": open_jobs.filter(target_date__lt=today).count(),
         "mine": open_jobs.filter(owner=user).count() if user else 0,
-        "to_approve": Job.objects.filter(approval_status="pending", approver=user).count() if user else 0,
+        "to_approve": waiting_for(user).count() if user else 0,
         "tasks_overdue": tasks.filter(next_due__lt=today).count(),
         "statutory_overdue": tasks.filter(next_due__lt=today, statutory=True).count(),
         "tasks_due_30": tasks.filter(next_due__gte=today, next_due__lte=today + timedelta(days=30)).count(),

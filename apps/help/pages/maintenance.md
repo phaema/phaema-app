@@ -61,8 +61,9 @@ unless the job is an emergency.
 Orders estimated above the approval limit (£5,000 unless an administrator changes it in **Module settings**)
 need approval first. Your [surveyor level](users-and-roles.md#surveyor-levels) can have its own limit: the job's page shows
 yours. Select **Ask *your supervisor* to approve the order**: your supervisor is emailed and sees it
-on their dashboard. Administrators can approve too, but nobody can approve an order for a job they own or an order
-they asked for.
+on their dashboard. If the order is more than your supervisor can approve, the button names the next person up who can, or an
+administrator if nobody above you can. Administrators can approve any order, but nobody can approve an order for a job they
+own or an order they asked for.
 
 An approval covers the amount approved. If the estimate or the final cost goes above both that amount and the limit,
 it needs approving again, even after the order was issued. The job can be completed, but not closed until the final cost

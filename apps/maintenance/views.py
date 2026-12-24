@@ -98,7 +98,7 @@ def home(request):
         "section": "home", "summary": summary, "stats": stats, "urgent": urgent, "overdue": overdue,
         "soon": soon, "contracts": sorted(contracts, key=lambda c: c.retender_due), "insurance": insurance,
         "today": today, "can_raise": _can_raise(request.user),
-        "to_approve": Job.objects.filter(approval_status="pending", approver=request.user),
+        "to_approve": workflow.waiting_for(request.user),
     })
 
 
@@ -141,7 +141,7 @@ class JobListView(LoginRequiredMixin, WhoseMixin, ExportMixin, ListView):
         if get.get("when") == "past":
             qs = qs.filter(status__in=Job.OPEN, target_date__lt=today)
         if get.get("approval") == "mine":
-            qs = qs.filter(approval_status="pending", approver=self.request.user)
+            qs = qs.filter(pk__in=workflow.waiting_for(self.request.user).values("pk"))
         qs = places.apply(qs, get, self.request.user, "property")
         if get.get("recharge") == "due":
             qs = qs.filter(status="completed", responsibility=Responsibility.RECHARGE, recharge__isnull=True)
@@ -254,7 +254,8 @@ def job_detail(request, pk):
         "needs_approval": workflow.needs_order_approval(job, request.user), "order_amount": workflow.order_amount(job),
         "needs_estimate": not job.estimate and job.priority != Job.Priority.EMERGENCY, "limit": order_limit(request.user),
         "asked_limit": order_limit(job.approval_requested_by),
-        "approver": supervisor_of(request.user), "can_approve": workflow.can_approve(request.user, job),
+        "supervisor": supervisor_of(request.user), "approver": workflow.approver_for(job, request.user),
+        "can_approve": workflow.can_approve(request.user, job),
         "responsibilities": Responsibility.choices, "sc_years": years,
         "headings": CostHeading.objects.all() if years else [],
         "ledger_on": modules.rent_ledger_enabled, "sc_on": modules.service_charges_enabled,
@@ -288,8 +289,9 @@ def _do(request, job, action):
     elif action == "request_approval":
         try:
             workflow.request_order_approval(job, request.user)
-            messages.success(request, _("Sent to %(name)s for approval.")
-                             % {"name": job.approver.get_full_name() or job.approver.username})
+            messages.success(request, _("Sent to %(name)s for approval.") % {
+                "name": job.approver.get_full_name() or job.approver.username} if job.approver
+                else _("Sent to the administrators for approval."))
         except ValueError as exc:
             messages.error(request, str(exc))
     elif action == "issue_order":

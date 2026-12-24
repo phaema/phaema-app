@@ -279,6 +279,7 @@ def build(user, today=None, viewer=None):
 
     if modules.maintenance_enabled:
         from apps.maintenance.models import Job, PlannedTask
+        from apps.maintenance.workflow import waiting_for
 
         jobs = list(Job.objects.filter(status__in=Job.OPEN).filter(Q(owner=user) | Q(property__in=props))
                     .select_related("property").distinct().order_by("target_date", "pk"))
@@ -286,7 +287,7 @@ def build(user, today=None, viewer=None):
             if j.target_date and j.target_date < today:
                 now.append(Item(j.target_date, _("Repair past target"), "buildings", j.title, j.get_absolute_url(),
                                 j.property.reference))
-        to_approve = list(Job.objects.filter(approval_status="pending", approver=user).select_related("property"))
+        to_approve = list(waiting_for(user).select_related("property"))
         data["jobs_to_approve"] = len(to_approve)
         for job in to_approve:
             now.append(Item(None, _("Approve"), "buildings", job.title, job.get_absolute_url(),

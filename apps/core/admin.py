@@ -126,7 +126,7 @@ class SurveyorLevelAdmin(admin.ModelAdmin):
     """All three on one page, changed in place. The council renames them; it does not add or remove any."""
 
     list_display = ("position", "name", "can_download", "can_share_reports", "can_change_agreements",
-                    "can_record_outcomes", "can_share_with_tenants", "can_give_work", "order_limit", "people")
+                    "can_record_outcomes", "can_share_with_tenants", "can_give_work", "order_limit", "approval_limit", "people")
     list_editable = list_display[1:-1]
     fields = list_display[1:-1]
     actions = None

@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 from django.db import connection
 
-from apps.core.models import StaffProfile
+from apps.core.models import StaffProfile, SurveyorLevel
 from apps.maintenance import workflow
 from apps.maintenance.models import Job
 from apps.maintenance.test_maintenance import setup  # noqa: F401 - the same council, contractor and lease
@@ -16,6 +16,7 @@ from apps.maintenance.test_maintenance import setup  # noqa: F401 - the same cou
 def head(make_user, setup):  # noqa: F811
     head = make_user("head", "Surveyors", email="head@example.org")
     StaffProfile.objects.create(user=setup["surveyor"], supervisor=head)
+    SurveyorLevel.objects.update(approval_limit=100000)
     return head
 
 
@@ -237,3 +238,74 @@ def test_an_old_cost_below_zero_orders_and_charges_nothing(setup):  # noqa: F811
     job.status, job.actual_cost, job.lease = "completed", Decimal("-5000"), setup["lease"]
     job.save()
     assert workflow.raise_recharge(job) is None and job.recharge is None
+
+
+# ------------------------------------------------------------------ who is asked: up the line until someone may approve it
+
+@pytest.fixture
+def line(make_user, setup):  # noqa: F811
+    """The surveyor, their supervisor (second level), the head (third level) and an administrator."""
+    people = {"surveyor": setup["surveyor"]}
+    for name, level in (("lead", "standard"), ("chief", "senior")):
+        people[name] = make_user(name, "Surveyors", first_name=name.title(), last_name="Person", email=f"{name}@example.org")
+        StaffProfile.objects.create(user=people[name], level=level)
+    people["admin"] = make_user("ada", "Administrators", email="ada@example.org")
+    StaffProfile.objects.create(user=people["surveyor"], supervisor=people["lead"], level="junior")
+    StaffProfile.objects.filter(user=people["lead"]).update(supervisor=people["chief"])
+    SurveyorLevel.objects.filter(code="senior").update(approval_limit=50000)
+    return people
+
+
+@pytest.mark.parametrize("amount,who", [("4000", "lead"), ("5000", "lead"), ("5000.01", "chief"), ("50000", "chief"),
+                                        ("50000.01", None)])
+def test_an_order_goes_up_to_someone_who_may_approve_it(client, setup, line, mailoutbox, amount, who):  # noqa: F811
+    job = _job(setup, estimate=Decimal(amount))
+    _post(client, line["surveyor"], job, action="request_approval")
+    assert job.approval_status == "pending" and job.approver == line.get(who)
+    assert mailoutbox[-1].to == [f"{who}@example.org" if who else "ada@example.org"]
+    for name in ("lead", "chief", "admin"):
+        asked = name == who or (who is None and name == "admin")
+        assert workflow.waiting_for(line[name]).filter(pk=job.pk).exists() == asked
+        assert workflow.can_approve(line[name], job) == (asked or name == "admin")
+
+
+def test_a_supervisor_cannot_approve_more_than_their_amount(client, setup, line):  # noqa: F811
+    """Whatever put the order in front of them, such as an amount on their level that has since been lowered."""
+    job = _job(setup, estimate=Decimal("4000"))
+    _post(client, line["surveyor"], job, action="request_approval")
+    SurveyorLevel.objects.filter(code="standard").update(approval_limit=1000)
+    assert _post(client, type(line["lead"]).objects.get(pk=line["lead"].pk), job, action="approve").status_code == 403
+    assert job.approval_status == "pending"
+    _post(client, line["admin"], job, action="approve")
+    assert job.approval_status == "approved"
+
+
+def test_the_page_says_who_will_be_asked(client, setup, line):  # noqa: F811
+    job = _job(setup, estimate=Decimal("9000"))
+    client.force_login(line["surveyor"])
+    page = client.get(job.get_absolute_url()).content.decode()
+    assert "Ask Chief Person to approve the order" in page and "more than Lead Person can approve" in page
+    Job.objects.filter(pk=job.pk).update(estimate=90000)
+    assert "Ask an administrator to approve the order" in client.get(job.get_absolute_url()).content.decode()
+    client.post(job.get_absolute_url(), {"action": "request_approval"})
+    assert "An administrator is asked to approve" in client.get(job.get_absolute_url()).content.decode()
+
+
+def test_a_supervisor_who_owns_the_job_is_passed_over(setup, line):  # noqa: F811
+    job = _job(setup, estimate=Decimal("4000"), owner=line["lead"])
+    assert workflow.approver_for(job, line["surveyor"]) == line["chief"]
+
+
+def test_two_people_who_supervise_each_other_do_not_go_round_for_ever(setup, line):  # noqa: F811
+    StaffProfile.objects.filter(user=line["chief"]).update(supervisor=line["lead"])
+    assert workflow.approver_for(_job(setup, estimate=Decimal("90000")), line["surveyor"]) is None
+
+
+def test_handing_over_approvals_keeps_to_the_amount(client, setup, line):  # noqa: F811
+    from apps.core import handover
+
+    job = _job(setup, estimate=Decimal("9000"))
+    _post(client, line["surveyor"], job, action="request_approval")
+    handover.hand_over(line["chief"], {"job_approvals": line["lead"]})
+    job.refresh_from_db()
+    assert job.approver is None and workflow.can_approve(line["admin"], job)

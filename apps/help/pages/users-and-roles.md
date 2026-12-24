@@ -50,6 +50,7 @@ on one page: change the names and ticks, then select **Save**. To begin with:
 | Share with tenants | No | Yes | Yes |
 | Give out their team's work | No | No | Yes |
 | Works orders without approval, up to | £0 | The council's limit | The council's limit |
+| Approve orders, up to | £0 | The council's limit | The council's limit |
 
 ![The three surveyor levels on one page](/static/help/levels.jpg)
 
@@ -70,6 +71,10 @@ The person sees the name of their level beside their own name at the top of each
   approval. Leave it blank to use the council's limit in **Module settings**. An emergency can still be ordered at once
   without an estimate; its final cost then needs approval. Once someone has ordered work within their own limit, a
   colleague with a lower limit can finish the job up to that amount.
+- **Approve orders, up to**: the largest order someone at this level can approve for the people they supervise. Left blank, it
+  is the same as they can order without approval. **Set it for the level of whoever approves large orders**, such as £50,000
+  for the head of estates. An order above a supervisor's amount goes to their own supervisor, and so on up. If nobody in the
+  line can approve it, it goes to the administrators.
 - **Give out their team's work**: see [below](#giving-out-your-teams-work).
 - Letters, site visit sheets, a report on one property and documents stored in PHAEMA are always open: they are everyday
   work.

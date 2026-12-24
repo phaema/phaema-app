@@ -391,6 +391,11 @@ class SurveyorLevel(models.Model):
         validators=[MinValueValidator(0)],
         help_text=_("0 means every order with a price needs their supervisor's approval. Leave blank to use the "
                     "council's limit in Module settings."))
+    approval_limit = models.DecimalField(
+        _("approve orders, up to (£)"), max_digits=10, decimal_places=2, null=True, blank=True,
+        validators=[MinValueValidator(0)],
+        help_text=_("For the people they supervise. A larger order goes to the next supervisor up, or to an "
+                    "administrator. Leave blank for the same amount as they can order without approval."))
 
     class Meta:
         ordering = ["order"]

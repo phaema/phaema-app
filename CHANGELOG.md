@@ -10,6 +10,16 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### Before updating
+- **Set who can approve large works orders.** Under **Administration**, **Surveyor levels**, fill in **Approve orders, up to** for
+  the level of whoever approves them, such as the head of estates. Until then a surveyor can approve only up to the amount they
+  can order without approval, and larger orders go to the administrators.
+
+### Changed
+- A works order goes to someone who can approve its amount. Each surveyor level has **Approve orders, up to**. An order above a
+  supervisor's amount goes to the next supervisor up, or to the administrators if nobody in the line can approve it. The job's
+  page says who will be asked. Before, a supervisor could approve an order of any size.
+
 ### Security
 - A repair's estimate and final cost cannot be less than zero.
 - In Edit records, surveyors add certificates, requirements, components, planned tasks, asset strategies, spaces, events and

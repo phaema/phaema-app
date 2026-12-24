@@ -23,10 +23,10 @@ body #id_groups, body #id_access_areas { width: auto; max-width: 50em; }
 /* Links inside a line of text are underlined, so that colour is not the only sign of one. */
 div.breadcrumbs a, .readonly a, #content p a { text-decoration: underline; }
 
-/* Surveyor levels: seven settings side by side, so the headings wrap instead of running off the page. */
+/* Surveyor levels: eight settings side by side, so the headings wrap instead of running off the page. */
 .model-surveyorlevel #result_list thead th, .model-surveyorlevel #result_list thead th a { white-space: normal; }
 .model-surveyorlevel #result_list th.sortable .text a { padding: 0; }
 .model-surveyorlevel #result_list th .text { padding: 8px 6px; }
 .model-surveyorlevel #result_list td { padding: 8px 6px; }
-.model-surveyorlevel #result_list td.field-name input { width: 9em; }
-.model-surveyorlevel #result_list td.field-order_limit input { width: 6em; }
+.model-surveyorlevel #result_list td.field-name input { width: 8em; }
+.model-surveyorlevel #result_list td.field-order_limit input, .model-surveyorlevel #result_list td.field-approval_limit input { width: 5.5em; }

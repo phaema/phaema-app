@@ -62,6 +62,16 @@ def _case_approval(approval, old, new):
     workflow.reassign_approval(approval, new)
 
 
+def _job_approval(job, old, new):
+    """An order larger than the new person may approve goes to the administrators."""
+    from apps.maintenance.workflow import order_amount
+
+    from .levels import can_approve_order
+
+    job.approver = new if can_approve_order(new, order_amount(job)) else None
+    job.save()
+
+
 def _supervisee(profile, old, new):
     profile.supervisor = new
     profile.save()
@@ -132,9 +142,10 @@ def items():
         Item("jobs", _("Maintenance jobs they own"), _("Jobs not yet closed or cancelled."),
              lambda u: Job.objects.filter(owner=u).exclude(status__in=(Job.Status.CLOSED, Job.Status.CANCELLED)),
              ("property",), field_name="owner", module="maintenance"),
-        Item("job_approvals", _("Works orders waiting for their approval"), "",
+        Item("job_approvals", _("Works orders waiting for their approval"),
+             _("Orders larger than the new person can approve go to the administrators."),
              lambda u: Job.objects.filter(approver=u, approval_status="pending"), ("property",),
-             field_name="approver", module="maintenance"),
+             move=_job_approval, module="maintenance"),
         Item("audit_reviews", _("Audit queries they are answering"), _("Valuation audit queries still open."),
              lambda u: AuditReview.objects.filter(assigned_to=u, status=AuditReview.Status.OPEN),
              ("valuation__property",), field_name="assigned_to", module="valuations"),
