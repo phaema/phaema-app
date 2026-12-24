@@ -396,9 +396,14 @@ p { margin: 0 0 .9em; max-width: 60ch; }
       shot("reports-3", "Building a custom report by choosing records, columns and filters.", "Build your own report.") + '</div>'},
     {id: "people", ch: "control", t: 10, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">People and access</p><h2>The right people see the right things</h2>' +
-      '<p>Four roles decide what people can change; access areas decide which modules they open. Supervision chains, cover for absence, accounts for outside consultants that end on a set date, and handing a leaver&#8217;s work to colleagues in one step.</p>' +
-      rel([["security", "Security and assurance"], ["cases", "Supervisor approval"], ["reports", "The change log"]]) + '</div>' +
+      '<p>Four roles decide what people can change; access areas decide which modules they open. Three levels of surveyor, for example junior and senior, set who can download reports, change agreements or order works without approval. There are also supervision chains, cover for absence, accounts for outside consultants that end on a set date, and handing a leaver&#8217;s work to colleagues in one step.</p>' +
+      rel([["portfolios", "Portfolio managers"], ["security", "Security and assurance"], ["cases", "Supervisor approval"]]) + '</div>' +
       shot("users-4", "Hand over work: one person&#8217;s properties, cases and tasks ready to pass to a colleague.", "Hand over work.") + '</div>'},
+    {id: "portfolios", ch: "control", t: 10, html:
+      '<div class="scene"><div class="scene__text"><p class="eyebrow">Portfolio managers</p><h2>One contact for each portfolio</h2>' +
+      '<p>A portfolio manager reports on a portfolio and is the main contact for the departments it serves, while other surveyors manage the properties. The portfolio&#8217;s page brings together departments&#8217; requests, key dates, cases, repairs and certificates, with a report in Word or Excel.</p>' +
+      rel([["departments", "Departments"], ["my-work", "My work"], ["people", "Who sees what"]]) + '</div>' +
+      shot("portfolio", "The page for an invented council&#8217;s Corporate estate portfolio, with its portfolio manager, deputy, the departments it serves and its main figures.", "A portfolio&#8217;s page.") + '</div>'},
     {id: "security", ch: "assurance", t: 13, html:
       '<div class="scene"><div class="scene__text"><p class="eyebrow">Security and assurance</p><h2>Secure by design, and open to check</h2>' +
       '<p><strong>In place now:</strong> two-step sign-in with an authenticator app, required for administrators by default; optional single sign-on with council accounts such as Microsoft 365; access by role and area, checked on the server; a log of every change; hosting in the UK or EU, with HTTPS, a firewall, security updates and nightly backups set up by the installer.</p>' +

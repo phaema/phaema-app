@@ -10,20 +10,32 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+Nothing yet.
+
+## 1.0.0-beta.4 (24 December 2026)
+
+The fourth beta. It lets a council give surveyors different rights by level, for example junior and senior, and name a
+portfolio manager as each portfolio's main contact for the departments it serves.
+
+### Before updating
+- Take a backup first: `./phaema.sh backup`. The database changes are applied by themselves when PHAEMA starts.
+- Every surveyor starts at the second level, which can do what surveyors could before. Nothing changes until an
+  administrator gives someone another level or changes the ticks under **Administration**, **Surveyor levels**.
+- **If a finance officer is in both the Estates and Finance access areas, untick Estates on their user record**, or their
+  My work no longer shows the rent and service charge tasks.
+- Surveyors outside the Finance access area no longer see every rent the council pays under Rents payable. Give the Finance
+  access area to anyone who needs them all.
+
 ### Added
-- Three levels of surveyor, for example junior, surveyor and senior. The council names them and decides, under
-  **Administration**, **Surveyor levels**, who can download reports and lists and who can share a report with everyone. Each
-  person's level is on their user record. When you update, every surveyor is at the second level, which can do what surveyors
-  could before, so nothing changes until you choose.
+- Three levels of surveyor, for example junior, surveyor and senior. The council chooses the names and what each level can
+  do, under **Administration**, **Surveyor levels**: download reports and lists; share a report with everyone; add agreements
+  and change their terms; record the outcomes of rent reviews, breaks, options and expiries; share documents with tenants
+  and give them portal accounts; give out their team's work; and order works up to a limit without approval. The first level
+  starts without any of these, and its works orders need a supervisor's approval. Each person's level is on their user record.
 - Portfolio managers. An administrator can name a portfolio manager, a deputy and the departments served for each portfolio
   (**Administration**, **Portfolios**). They report on the portfolio and are the departments' contact in the estates team, and
   see its rent and service charges if they are in the Estates access area, while other surveyors manage the properties. It gives
   no rights to change anything. Each portfolio has its own page, with a report in Word and Excel.
-- More rights on each surveyor level (**Administration**, **Surveyor levels**): add agreements and change their terms; record
-  the outcomes of rent reviews, breaks, options and expiries; share documents with tenants and give them portal accounts;
-  and a works order limit of its own. The second and third levels start with all of these, as before. **The first level
-  starts without them, and its works orders need a supervisor's approval**: check the page if you already have surveyors at
-  the first level.
 - Give out work. A surveyor at a level that allows it (the third, to begin with) can pass open cases, tasks, events and
   repairs between themselves and the people they supervise, from My work.
 - A setting for whether contributors and viewers can download reports and lists (**Module settings**, **Security**). On, as before.
@@ -31,17 +43,16 @@ Run `python manage.py migrate` after every update; the installer's update script
 ### Changed
 - My work shows the finance officer's rent and service charge tasks only to people who are not in the Estates access area.
   Before, a head of estates or a new surveyor in both Estates and Finance, managing no properties, was shown them.
-  **If a finance officer is in both areas, untick Estates on their user record** to keep these tasks on their My work.
 - Rents payable, and its Excel download, show every rent the council pays only to people in the Finance access area and
   administrators. Surveyors see those on properties managed by them, by people they supervise and by anyone they are
   covering for. Before, everyone with a role saw them all.
 - The menu on the Edit records pages starts on a line of its own, so the header is less crowded.
 
 ### Documentation
-- The user manual, technical manual and test programme cover surveyor levels, giving out work, portfolio managers and who sees
-  finance tasks and rents payable, ahead of the next release. Each says so at the top.
+- The user manual, technical manual and test programme are reissued for this release. The user manual has new pictures.
 - The training courses have a new surveyor module, **Levels, team work and portfolios**, and the administrator's course covers
   surveyor levels and portfolio managers. Every picture in the courses, the help pages and the website has been taken again.
+- The website's features and tour, and the procurement pack, describe surveyor levels and portfolio managers.
 - In the demonstration data Sam Hughes is at the third surveyor level and Tom Evans at the first, and the Housing Services
   liaison is now Grace Bennett, because she shared a name with a surveyor. Reload the demonstration data to see this.
 

@@ -83,7 +83,7 @@ tenant representatives.]
 | Risk | Measures PHAEMA provides | Council measures | Residual risk |
 | --- | --- | --- | --- |
 | Unauthorised access | Two-step sign-in or single sign-on; limits on password guessing; sessions end after 10 hours or 2 hours idle; HTTPS only; security headers; files served only to signed-in users | [Network controls, hosting certification, penetration test] | [ ] |
-| Seeing too much | Roles and access areas; surveyors see finance only for their own patch; confidential case notes (case owner and administrators only); outside users with an access end date | [Who approves roles; periodic access review] | [ ] |
+| Seeing too much | Roles and access areas; surveyor levels and a setting for viewers and contributors limit who can download reports and lists; surveyors see finance only for their own patch; confidential case notes (case owner and administrators only); outside users with an access end date | [Who approves roles; periodic access review] | [ ] |
 | Special category data in notes | Confidential notes, seen only by the case owner and administrators | [Guidance and training] | [ ] |
 | Over-retention | Change log shows what is held; reports find ended agreements and closed cases | [Annual review against the retention schedule] | [ ] |
 | Data loss | Nightly backups kept 14 days by the installer; standard PostgreSQL | [Off-server copies, restore tests] | [ ] |
