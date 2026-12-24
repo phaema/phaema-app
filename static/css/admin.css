@@ -29,4 +29,4 @@ div.breadcrumbs a, .readonly a, #content p a { text-decoration: underline; }
 .model-surveyorlevel #result_list th .text { padding: 8px 6px; }
 .model-surveyorlevel #result_list td { padding: 8px 6px; }
 .model-surveyorlevel #result_list td.field-name input { width: 8em; }
-.model-surveyorlevel #result_list td.field-order_limit input, .model-surveyorlevel #result_list td.field-approval_limit input { width: 5.5em; }
+.model-surveyorlevel #result_list td.field-order_limit input, .model-surveyorlevel #result_list td.field-approval_limit input { width: 6.2em; }
