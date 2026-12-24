@@ -181,7 +181,8 @@ SECURE_NOW = [
      "ID) or another OpenID Connect service, so the council's own sign-in rules apply. Outside consultants can keep "
      "a PHAEMA sign-in. Tested against a stand-in service; not yet proved on a council's live tenant."),
     ("Access by role and area", "Roles decide what people can change and access areas decide what they can open, "
-     "checked on the server for every page, download, report and API call."),
+     "checked on the server for every page, download, report and API call. Three levels of surveyor, named by the "
+     "council, set who can download reports, change agreements and order works without approval."),
     ("A log of every change", "Who changed what and when, across properties, leases, cases, finance, access and "
      "sign-in. The database refuses changes to the log made through the application; someone with direct access "
      "to the database server could still alter it, so that access is kept to the host's administrators."),
@@ -196,7 +197,7 @@ SECURE_NOW = [
     ("Secure servers by default", "The installer sets up HTTPS, a firewall, automatic security updates and nightly "
      "backups. Keeping the server secure after that is the job of the council's IT team or its hosting supplier."),
     ("Open to inspection", "Every line of code, every automated test and the security policy are public."),
-    ("Numbered releases", "Each release is numbered (1.0.0-beta.3, 23 December 2026) with notes on what changed and what to do "
+    ("Numbered releases", "Each release is numbered (1.0.0-beta.4, 24 December 2026) with notes on what changed and what to do "
      "before updating, and a published period for security fixes."),
     ("Health checks and restore tests", "An hourly check emails administrators if housekeeping, backups, disk space "
      "or sign-ins need attention, and a restore test proves a backup can be brought back without touching live "
@@ -274,7 +275,10 @@ CAPABILITIES = [
      "and room, with a stacking plan, headcount and use of space, and each occupier's share of the building's "
      "costs, including a notional rent for freehold buildings. The property report sets it out for checking on "
      "site."),
-    ("People and access", "Four roles (administrator, surveyor, contributor and viewer) decide what people can change; access areas decide who sees each module. Supervision chains, cover for "
+    ("People and access", "Four roles (administrator, surveyor, contributor and viewer) decide what people can change; access areas decide who sees each module. "
+     "Three levels of surveyor, for example junior and senior, set who can download reports, change agreements or order "
+     "works without approval. A portfolio manager reports on a portfolio and is the main contact for the departments it "
+     "serves, while other surveyors manage the properties. Supervisors can give out their team's work. There is also cover for "
      "absence, accounts for outside consultants that end on a set date, and a hand-over of a leaver's work in one "
      "step."),
     ("Reports and open data", "Ready-made and custom reports to Excel and CSV, the Transparency Code land and assets "
@@ -314,7 +318,7 @@ ROADMAP = [
         "Estate strategy: asset strategies, the Asset Challenge and suitability",
         "Strategy objectives, action plan and board report; property events pipeline; annual health check",
         "Projects with gateways, budgets, risks and completion",
-        "Access areas, cover and hand-over of work",
+        "Surveyor levels, portfolio managers, access areas, cover and hand-over of work",
         "Reports, imports, open data and API",
         "Help, user and technical manuals, and e-learning courses for surveyors, finance, maintenance, energy, administrators and viewers",
         "One-step server installation with HTTPS and nightly backups",
@@ -341,7 +345,7 @@ ROADMAP = [
         "Map layers for QGIS, ArcGIS and other GIS (OGC API - Features), by API token",
         "A migration toolkit: trial runs, column mapping, control totals, documents and sign-off",
         "Assurance documents for councils: summary, responsibilities, assurance register, hosting schedule, data lifecycle",
-        "Release 1.0.0-beta.3, with a read-only mirror of the code on GitLab",
+        "Release 1.0.0-beta.4, with a read-only mirror of the code on GitLab",
     ]),
     ("now", "Now: beta", [
         "Finding a pilot council to use PHAEMA on a copy of its own records",

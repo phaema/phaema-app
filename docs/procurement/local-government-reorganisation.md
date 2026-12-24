@@ -5,7 +5,7 @@ that will run the new council's estate. It follows the questions in MHCLG's
 [LGR Digital and Cyber Playbook](https://www.localdigital.gov.uk/playbook/): when to change systems, what to record
 in the contract baseline, and how a system supports the Cyber Assessment Framework (CAF) for local government.
 
-PHAEMA is in beta (1.0.0-beta.3). It is not yet for live use: an independent penetration test and accessibility
+PHAEMA is in beta (1.0.0-beta.4). It is not yet for live use: an independent penetration test and accessibility
 audit come first (see the [assurance register](assurance-register.md)).
 
 ## When PHAEMA fits in

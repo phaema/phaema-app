@@ -342,5 +342,12 @@
   "selector": "",
   "dest": "website",
   "scale": 1.5
+ },
+ {
+  "name": "portfolio",
+  "user": "demo.amorgan",
+  "url": "/properties/portfolios/{portfolio:Corporate estate}/",
+  "selector": "",
+  "dest": "website"
  }
 ]

@@ -4,7 +4,7 @@ For councils that run, or are moving to, a corporate landlord model, and for the
 planning it. It sets out what the model needs from a property system, where each part is in PHAEMA, how to set it up
 and what stays in other systems.
 
-PHAEMA is in beta (1.0.0-beta.3). It is not yet for live use: an independent penetration test and accessibility
+PHAEMA is in beta (1.0.0-beta.4). It is not yet for live use: an independent penetration test and accessibility
 audit come first (see the [assurance register](assurance-register.md)).
 
 ## Summary
@@ -153,6 +153,7 @@ instead, which lets them see only their own buildings.
 | --- | --- | --- |
 | Head of the corporate landlord | Administrator | Sets up occupiers, modules and access; signs off imports; owns the estate strategy |
 | Estates surveyors | Surveyor, managing surveyor for their buildings | Keep the record, leases and occupations; check departments' figures; answer requests and repair reports |
+| Portfolio manager | Surveyor, named on the portfolio with the departments it serves | The departments' main contact in the estates team; sees and reports on the portfolio, while other surveyors manage the properties |
 | Facilities and maintenance staff | Surveyor, with the Maintenance and compliance access area | Triage repairs, raise jobs, run planned maintenance and compliance |
 | Finance | Viewer or surveyor, with the Finance access area | See building costs and each occupier's share; take figures into the finance system |
 | Department property liaison | Named on the occupier (no PHAEMA role) | See their buildings; record headcount, counts and use; report repairs; ask for space; confirm each April |
