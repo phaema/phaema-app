@@ -7,7 +7,8 @@ explains who maintains it and how decisions are made.
 
 1. Raise an issue describing the problem or improvement, so it can be discussed first. For questions, or if you are not sure where to start, email stuart@phaema.co.uk.
 2. Make your change on a branch and open a pull request.
-3. Make sure the tests pass (`python -m pytest`) and add tests for new behaviour.
+3. Make sure the tests pass (`python -m pytest`) and add tests for new behaviour. If the test of the API's agreed
+   description fails, read the [API change policy](docs/api-changes.md#for-people-changing-phaema).
 4. Sign off every commit (see below).
 
 ## Developer Certificate of Origin (DCO)

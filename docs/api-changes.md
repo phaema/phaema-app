@@ -43,6 +43,7 @@ A breaking change is one that could stop a working connection, or make it wrong 
 - removing or renaming an address, field, filter, column or dataset;
 - changing a field's type, unit or meaning, such as rent for a year becoming rent for a quarter;
 - making an optional field required, or refusing a value that was accepted;
+- leaving a field empty that was always filled;
 - removing a choice from a list;
 - changing how systems sign in, or what an existing token can do.
 
@@ -104,6 +105,21 @@ Some things change because the council changes them, not PHAEMA. This policy doe
 - Mark a deprecated part in the API's description, test both the old and the new, and say in the changelog when the old one
   can go.
 - Put every change to these interfaces under **API** in the changelog.
+
+What other systems rely on is written down in [api-contract.json](api-contract.json), and a test fails if PHAEMA no longer
+matches it. To see what you have changed, and whether it breaks anything:
+
+```
+python manage.py api_contract
+python manage.py api_contract --update
+```
+
+The second command records the change. It refuses a breaking change unless you add `--breaking "the reason"`, which is kept in the
+file. From 1.0, use that only when the notice has run out and the release is a major one, or for one of the
+[exceptions](#exceptions). Commit the file with your change.
+
+The check sees names, types, choices, limits and order. **It cannot see a change of meaning,** such as a rent for a year becoming a
+rent for a quarter, or a change to who can see what. Those still need a person to notice.
 
 ## Questions and requests
 

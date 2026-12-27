@@ -1,0 +1,895 @@
+{
+  "about": "What other systems rely on. Made by 'python manage.py api_contract --update': do not edit by hand. See docs/api-changes.md.",
+  "accepted breaking changes": [],
+  "interfaces": {
+    "finance export": {
+      "columns": [
+        ["Record type", "text"],
+        ["PHAEMA reference", "text"],
+        ["Invoice number", "text"],
+        ["Credit for", "text"],
+        ["Customer reference", "text"],
+        ["Customer name", "text"],
+        ["Customer address", "text"],
+        ["Lease reference", "text"],
+        ["Premises", "text"],
+        ["UPRN", "text"],
+        ["Description", "text"],
+        ["Period from", "date"],
+        ["Period to", "date"],
+        ["Issue date", "date"],
+        ["Due date", "date"],
+        ["Net", "money"],
+        ["VAT code", "text"],
+        ["VAT rate", "number"],
+        ["VAT", "money"],
+        ["Gross", "money"],
+        ["Income code", "text"],
+        ["Billing contact", "text"],
+        ["Billing email", "text"]
+      ]
+    },
+    "map layers": {
+      "co-ordinate systems": ["http://www.opengis.net/def/crs/EPSG/0/27700", "http://www.opengis.net/def/crs/OGC/1.3/CRS84"],
+      "collections": ["properties", "sites"],
+      "filters": ["holding_purpose", "occupation", "portfolio", "property_type", "tenure"],
+      "properties": [
+        "address",
+        "easting",
+        "gia_sqm",
+        "holding_purpose",
+        "managing_surveyor",
+        "name",
+        "nia_sqm",
+        "northing",
+        "occupation",
+        "parent",
+        "phaema_url",
+        "portfolio",
+        "postcode",
+        "property_type",
+        "reference",
+        "site_area_ha",
+        "tenure",
+        "town",
+        "uprn",
+        "use",
+        "use_class"
+      ]
+    },
+    "open data": {
+      "available-property": {
+        "columns": [
+          ["asset_reference", "Asset reference"],
+          ["uprn", "UPRN"],
+          ["name", "Property name"],
+          ["address", "Street address"],
+          ["town", "Town"],
+          ["postcode", "Postcode"],
+          ["easting", "Easting"],
+          ["northing", "Northing"],
+          ["use", "Use"],
+          ["use_class", "Use class"],
+          ["nia_sqm", "Net internal area (m²)"],
+          ["gia_sqm", "Gross internal area (m²)"],
+          ["site_area_ha", "Site area (ha)"]
+        ],
+        "formats": ["csv", "geojson", "json"]
+      },
+      "land-and-assets": {
+        "columns": [
+          ["asset_reference", "Asset reference"],
+          ["uprn", "UPRN"],
+          ["name", "Property name"],
+          ["address", "Street address"],
+          ["town", "Town"],
+          ["postcode", "Postcode"],
+          ["easting", "Easting"],
+          ["northing", "Northing"],
+          ["tenure", "Tenure"],
+          ["property_type", "Type"],
+          ["holding_purpose", "Purpose"],
+          ["occupation", "Occupation"],
+          ["site_area_ha", "Site area (ha)"],
+          ["gia_sqm", "Gross internal area (m²)"]
+        ],
+        "formats": ["csv", "geojson", "json"]
+      }
+    },
+    "other addresses": {
+      "health check": "/health/",
+      "health check, full": "/health/full/",
+      "map layers": "/api/ogc/",
+      "map layers, collections": "/api/ogc/collections",
+      "map layers, conformance": "/api/ogc/conformance",
+      "map layers, items": "/api/ogc/collections/properties/items",
+      "map layers, one collection": "/api/ogc/collections/properties",
+      "map layers, one item": "/api/ogc/collections/properties/items/EXAMPLE",
+      "open data": "/open-data/",
+      "open data, a dataset": "/open-data/land-and-assets.csv"
+    },
+    "rest api": {
+      "addresses": {
+        "DELETE /api/leases/{id}/": {
+          "answers": {"204": {}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "DELETE /api/parties/{id}/": {
+          "answers": {"204": {}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "DELETE /api/properties/{id}/": {
+          "answers": {"204": {}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "DELETE /api/titles/{id}/": {
+          "answers": {"204": {}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "GET /api/leases/": {
+          "answers": {"200": {"application/json": "PaginatedLeaseList"}},
+          "parameters": {"page": {"in": "query", "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "GET /api/leases/{id}/": {
+          "answers": {"200": {"application/json": "Lease"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "GET /api/parties/": {
+          "answers": {"200": {"application/json": "PaginatedPartyList"}},
+          "parameters": {"page": {"in": "query", "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "GET /api/parties/{id}/": {
+          "answers": {"200": {"application/json": "Party"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "GET /api/properties/": {
+          "answers": {"200": {"application/json": "PaginatedPropertyList"}},
+          "parameters": {
+            "holding_purpose": {"in": "query", "type": "string"},
+            "occupation": {"in": "query", "type": "string"},
+            "page": {"in": "query", "type": "integer"},
+            "portfolio": {"in": "query", "type": "integer"},
+            "property_type": {"in": "query", "type": "string"},
+            "uprn": {"in": "query", "type": "string"}
+          },
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "GET /api/properties/{id}/": {
+          "answers": {"200": {"application/json": "Property"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "GET /api/schema/": {
+          "answers": {
+            "200": {
+              "application/json": "object",
+              "application/vnd.oai.openapi": "object",
+              "application/vnd.oai.openapi+json": "object",
+              "application/yaml": "object"
+            }
+          },
+          "parameters": {
+            "format": {"choices": ["json", "yaml"], "in": "query", "type": "string"},
+            "lang": {"choices": ["cy", "en"], "in": "query", "type": "string"}
+          },
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "GET /api/titles/": {
+          "answers": {"200": {"application/json": "PaginatedTitleList"}},
+          "parameters": {"page": {"in": "query", "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "GET /api/titles/{id}/": {
+          "answers": {"200": {"application/json": "Title"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "PATCH /api/leases/{id}/": {
+          "accepts": {
+            "application/json": "PatchedLease",
+            "application/x-www-form-urlencoded": "PatchedLease",
+            "multipart/form-data": "PatchedLease"
+          },
+          "answers": {"200": {"application/json": "Lease"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "PATCH /api/parties/{id}/": {
+          "accepts": {
+            "application/json": "PatchedParty",
+            "application/x-www-form-urlencoded": "PatchedParty",
+            "multipart/form-data": "PatchedParty"
+          },
+          "answers": {"200": {"application/json": "Party"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "PATCH /api/properties/{id}/": {
+          "accepts": {
+            "application/json": "PatchedProperty",
+            "application/x-www-form-urlencoded": "PatchedProperty",
+            "multipart/form-data": "PatchedProperty"
+          },
+          "answers": {"200": {"application/json": "Property"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "PATCH /api/titles/{id}/": {
+          "accepts": {
+            "application/json": "PatchedTitle",
+            "application/x-www-form-urlencoded": "PatchedTitle",
+            "multipart/form-data": "PatchedTitle"
+          },
+          "answers": {"200": {"application/json": "Title"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "POST /api/leases/": {
+          "accepts": {"application/json": "Lease", "application/x-www-form-urlencoded": "Lease", "multipart/form-data": "Lease"},
+          "answers": {"201": {"application/json": "Lease"}},
+          "parameters": {},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "POST /api/parties/": {
+          "accepts": {"application/json": "Party", "application/x-www-form-urlencoded": "Party", "multipart/form-data": "Party"},
+          "answers": {"201": {"application/json": "Party"}},
+          "parameters": {},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "POST /api/properties/": {
+          "accepts": {
+            "application/json": "Property",
+            "application/x-www-form-urlencoded": "Property",
+            "multipart/form-data": "Property"
+          },
+          "answers": {"201": {"application/json": "Property"}},
+          "parameters": {},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "POST /api/titles/": {
+          "accepts": {"application/json": "Title", "application/x-www-form-urlencoded": "Title", "multipart/form-data": "Title"},
+          "answers": {"201": {"application/json": "Title"}},
+          "parameters": {},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "PUT /api/leases/{id}/": {
+          "accepts": {"application/json": "Lease", "application/x-www-form-urlencoded": "Lease", "multipart/form-data": "Lease"},
+          "answers": {"200": {"application/json": "Lease"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "PUT /api/parties/{id}/": {
+          "accepts": {"application/json": "Party", "application/x-www-form-urlencoded": "Party", "multipart/form-data": "Party"},
+          "answers": {"200": {"application/json": "Party"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "PUT /api/properties/{id}/": {
+          "accepts": {
+            "application/json": "Property",
+            "application/x-www-form-urlencoded": "Property",
+            "multipart/form-data": "Property"
+          },
+          "answers": {"200": {"application/json": "Property"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        },
+        "PUT /api/titles/{id}/": {
+          "accepts": {"application/json": "Title", "application/x-www-form-urlencoded": "Title", "multipart/form-data": "Title"},
+          "answers": {"200": {"application/json": "Title"}},
+          "parameters": {"id": {"in": "path", "required": true, "type": "integer"}},
+          "sign in": ["apiToken", "cookieAuth", "password"]
+        }
+      },
+      "records": {
+        "BreakOption": {
+          "break_date": {"required": true, "type": "string (date)"},
+          "conditions": {"type": "string"},
+          "exercisable_by": {"choices": ["either", "landlord", "tenant"], "required": true, "type": "string"},
+          "id": {"read only": true, "required": true, "type": "integer"},
+          "notice_deadline": {"may be null": true, "read only": true, "required": true, "type": "string (date)"},
+          "notice_months": {"maximum": 32767, "may be null": true, "minimum": 0, "type": "integer"}
+        },
+        "Lease": {
+          "actual_end": {"may be null": true, "type": "string (date)"},
+          "aga_on_assignment": {"type": "boolean"},
+          "agreement_type": {
+            "choices": ["afl", "concession", "easement", "fbt", "lease", "licence", "other", "taw", "wayleave"],
+            "required": true,
+            "type": "string"
+          },
+          "alienation": {"type": "string"},
+          "alterations": {"type": "string"},
+          "annual_rent": {"decimals": 2, "digits": 10, "type": "string (decimal)"},
+          "arrears_referral": {"choices": ["", "debt", "legal"], "type": "string"},
+          "arrears_referral_reference": {"maxLength": 60, "type": "string"},
+          "arrears_referred_on": {"may be null": true, "type": "string (date)"},
+          "assignment_terms": {"choices": ["", "absolute", "consent", "free"], "type": "string"},
+          "billing_address": {"type": "string"},
+          "billing_contact_name": {"maxLength": 200, "type": "string"},
+          "billing_email": {"maxLength": 254, "may be empty": true, "type": "string (email)"},
+          "billing_phone": {"maxLength": 30, "type": "string"},
+          "breaks": {"read only": true, "required": true, "type": "list of BreakOption"},
+          "counterparty": {"required": true, "type": "integer"},
+          "created_at": {"read only": true, "required": true, "type": "string (date-time)"},
+          "dealings_with_part": {"type": "boolean"},
+          "demands_on_hold": {"type": "boolean"},
+          "demands_on_hold_reason": {"maxLength": 200, "type": "string"},
+          "deposit": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "deposit_deed_date": {"may be null": true, "type": "string (date)"},
+          "deposit_held": {"maxLength": 200, "type": "string"},
+          "deposit_interest": {"maxLength": 200, "type": "string"},
+          "direction": {"choices": ["in", "out"], "type": "string"},
+          "guarantor": {"may be null": true, "type": "integer"},
+          "headlease": {"may be null": true, "type": "integer"},
+          "id": {"read only": true, "required": true, "type": "integer"},
+          "ifrs16_lease_end": {"may be null": true, "type": "string (date)"},
+          "ifrs16_notes": {"maxLength": 255, "type": "string"},
+          "ifrs16_treatment": {"choices": ["", "low_value", "not_lease", "short_term"], "type": "string"},
+          "incentives": {"type": "string"},
+          "index_base_month": {"may be null": true, "type": "string (date)"},
+          "index_cap_pct": {"decimals": 2, "digits": 3, "may be null": true, "type": "string (decimal)"},
+          "index_collar_pct": {"decimals": 2, "digits": 3, "may be null": true, "type": "string (decimal)"},
+          "index_compounded": {"type": "boolean"},
+          "index_lag_months": {"maximum": 32767, "minimum": 0, "type": "integer"},
+          "index_series": {"may be null": true, "type": "integer"},
+          "index_upward_only": {"type": "boolean"},
+          "insurance": {"choices": ["", "landlord", "landlord_recharged", "tenant"], "type": "string"},
+          "interest_basis": {"choices": ["", "base_plus", "fixed"], "type": "string"},
+          "interest_grace_days": {"maximum": 32767, "minimum": 0, "type": "integer"},
+          "interest_margin_pct": {"decimals": 2, "digits": 3, "may be null": true, "type": "string (decimal)"},
+          "lease_date": {"may be null": true, "type": "string (date)"},
+          "next_review_date": {"may be null": true, "type": "string (date)"},
+          "notes": {"type": "string"},
+          "permitted_use": {"maxLength": 255, "type": "string"},
+          "premises_description": {"maxLength": 255, "type": "string"},
+          "properties": {"required": true, "type": "list of integer"},
+          "rates_excluded": {"type": "boolean"},
+          "reference": {"maxLength": 30, "required": true, "type": "string"},
+          "rent_free_until": {"may be null": true, "type": "string (date)"},
+          "rent_frequency": {"choices": ["annually", "monthly", "peppercorn", "quarter_days", "quarterly"], "type": "string"},
+          "repair_details": {"type": "string"},
+          "repairing": {"choices": ["", "fri", "iri", "landlord", "limited", "other"], "type": "string"},
+          "review_basis": {"choices": ["cpi", "cpih", "fixed", "none", "om", "om_up", "rpi", "turnover"], "type": "string"},
+          "review_interval_years": {"maximum": 32767, "may be null": true, "minimum": 0, "type": "integer"},
+          "security_of_tenure": {"choices": ["contracted_out", "inside", "na", "unknown"], "type": "string"},
+          "service_charge_payable": {"type": "boolean"},
+          "special_rights": {"type": "string"},
+          "status": {"choices": ["current", "ended", "holding_over", "proposed"], "type": "string"},
+          "term_end": {"may be null": true, "type": "string (date)"},
+          "term_start": {"required": true, "type": "string (date)"},
+          "time_of_essence": {"type": "boolean"},
+          "underletting_terms": {"choices": ["", "absolute", "consent", "free"], "type": "string"},
+          "updated_at": {"read only": true, "required": true, "type": "string (date-time)"},
+          "vat_chargeable": {"type": "boolean"}
+        },
+        "PaginatedLeaseList": {
+          "count": {"required": true, "type": "integer"},
+          "next": {"may be null": true, "type": "string (uri)"},
+          "previous": {"may be null": true, "type": "string (uri)"},
+          "results": {"required": true, "type": "list of Lease"}
+        },
+        "PaginatedPartyList": {
+          "count": {"required": true, "type": "integer"},
+          "next": {"may be null": true, "type": "string (uri)"},
+          "previous": {"may be null": true, "type": "string (uri)"},
+          "results": {"required": true, "type": "list of Party"}
+        },
+        "PaginatedPropertyList": {
+          "count": {"required": true, "type": "integer"},
+          "next": {"may be null": true, "type": "string (uri)"},
+          "previous": {"may be null": true, "type": "string (uri)"},
+          "results": {"required": true, "type": "list of Property"}
+        },
+        "PaginatedTitleList": {
+          "count": {"required": true, "type": "integer"},
+          "next": {"may be null": true, "type": "string (uri)"},
+          "previous": {"may be null": true, "type": "string (uri)"},
+          "results": {"required": true, "type": "list of Title"}
+        },
+        "Party": {
+          "address": {"type": "string"},
+          "charity_number": {"maxLength": 12, "type": "string"},
+          "company_number": {"maxLength": 10, "type": "string"},
+          "contact_name": {"maxLength": 200, "type": "string"},
+          "created_at": {"read only": true, "required": true, "type": "string (date-time)"},
+          "email": {"maxLength": 254, "may be empty": true, "type": "string (email)"},
+          "finance_customer_ref": {"maxLength": 30, "type": "string"},
+          "id": {"read only": true, "required": true, "type": "integer"},
+          "name": {"maxLength": 200, "required": true, "type": "string"},
+          "notes": {"type": "string"},
+          "party_type": {
+            "choices": ["charity", "company", "llp", "other", "partnership", "public", "sole_trader"],
+            "required": true,
+            "type": "string"
+          },
+          "phone": {"maxLength": 30, "type": "string"},
+          "updated_at": {"read only": true, "required": true, "type": "string (date-time)"}
+        },
+        "PatchedLease": {
+          "actual_end": {"may be null": true, "type": "string (date)"},
+          "aga_on_assignment": {"type": "boolean"},
+          "agreement_type": {
+            "choices": ["afl", "concession", "easement", "fbt", "lease", "licence", "other", "taw", "wayleave"],
+            "type": "string"
+          },
+          "alienation": {"type": "string"},
+          "alterations": {"type": "string"},
+          "annual_rent": {"decimals": 2, "digits": 10, "type": "string (decimal)"},
+          "arrears_referral": {"choices": ["", "debt", "legal"], "type": "string"},
+          "arrears_referral_reference": {"maxLength": 60, "type": "string"},
+          "arrears_referred_on": {"may be null": true, "type": "string (date)"},
+          "assignment_terms": {"choices": ["", "absolute", "consent", "free"], "type": "string"},
+          "billing_address": {"type": "string"},
+          "billing_contact_name": {"maxLength": 200, "type": "string"},
+          "billing_email": {"maxLength": 254, "may be empty": true, "type": "string (email)"},
+          "billing_phone": {"maxLength": 30, "type": "string"},
+          "breaks": {"read only": true, "type": "list of BreakOption"},
+          "counterparty": {"type": "integer"},
+          "created_at": {"read only": true, "type": "string (date-time)"},
+          "dealings_with_part": {"type": "boolean"},
+          "demands_on_hold": {"type": "boolean"},
+          "demands_on_hold_reason": {"maxLength": 200, "type": "string"},
+          "deposit": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "deposit_deed_date": {"may be null": true, "type": "string (date)"},
+          "deposit_held": {"maxLength": 200, "type": "string"},
+          "deposit_interest": {"maxLength": 200, "type": "string"},
+          "direction": {"choices": ["in", "out"], "type": "string"},
+          "guarantor": {"may be null": true, "type": "integer"},
+          "headlease": {"may be null": true, "type": "integer"},
+          "id": {"read only": true, "type": "integer"},
+          "ifrs16_lease_end": {"may be null": true, "type": "string (date)"},
+          "ifrs16_notes": {"maxLength": 255, "type": "string"},
+          "ifrs16_treatment": {"choices": ["", "low_value", "not_lease", "short_term"], "type": "string"},
+          "incentives": {"type": "string"},
+          "index_base_month": {"may be null": true, "type": "string (date)"},
+          "index_cap_pct": {"decimals": 2, "digits": 3, "may be null": true, "type": "string (decimal)"},
+          "index_collar_pct": {"decimals": 2, "digits": 3, "may be null": true, "type": "string (decimal)"},
+          "index_compounded": {"type": "boolean"},
+          "index_lag_months": {"maximum": 32767, "minimum": 0, "type": "integer"},
+          "index_series": {"may be null": true, "type": "integer"},
+          "index_upward_only": {"type": "boolean"},
+          "insurance": {"choices": ["", "landlord", "landlord_recharged", "tenant"], "type": "string"},
+          "interest_basis": {"choices": ["", "base_plus", "fixed"], "type": "string"},
+          "interest_grace_days": {"maximum": 32767, "minimum": 0, "type": "integer"},
+          "interest_margin_pct": {"decimals": 2, "digits": 3, "may be null": true, "type": "string (decimal)"},
+          "lease_date": {"may be null": true, "type": "string (date)"},
+          "next_review_date": {"may be null": true, "type": "string (date)"},
+          "notes": {"type": "string"},
+          "permitted_use": {"maxLength": 255, "type": "string"},
+          "premises_description": {"maxLength": 255, "type": "string"},
+          "properties": {"type": "list of integer"},
+          "rates_excluded": {"type": "boolean"},
+          "reference": {"maxLength": 30, "type": "string"},
+          "rent_free_until": {"may be null": true, "type": "string (date)"},
+          "rent_frequency": {"choices": ["annually", "monthly", "peppercorn", "quarter_days", "quarterly"], "type": "string"},
+          "repair_details": {"type": "string"},
+          "repairing": {"choices": ["", "fri", "iri", "landlord", "limited", "other"], "type": "string"},
+          "review_basis": {"choices": ["cpi", "cpih", "fixed", "none", "om", "om_up", "rpi", "turnover"], "type": "string"},
+          "review_interval_years": {"maximum": 32767, "may be null": true, "minimum": 0, "type": "integer"},
+          "security_of_tenure": {"choices": ["contracted_out", "inside", "na", "unknown"], "type": "string"},
+          "service_charge_payable": {"type": "boolean"},
+          "special_rights": {"type": "string"},
+          "status": {"choices": ["current", "ended", "holding_over", "proposed"], "type": "string"},
+          "term_end": {"may be null": true, "type": "string (date)"},
+          "term_start": {"type": "string (date)"},
+          "time_of_essence": {"type": "boolean"},
+          "underletting_terms": {"choices": ["", "absolute", "consent", "free"], "type": "string"},
+          "updated_at": {"read only": true, "type": "string (date-time)"},
+          "vat_chargeable": {"type": "boolean"}
+        },
+        "PatchedParty": {
+          "address": {"type": "string"},
+          "charity_number": {"maxLength": 12, "type": "string"},
+          "company_number": {"maxLength": 10, "type": "string"},
+          "contact_name": {"maxLength": 200, "type": "string"},
+          "created_at": {"read only": true, "type": "string (date-time)"},
+          "email": {"maxLength": 254, "may be empty": true, "type": "string (email)"},
+          "finance_customer_ref": {"maxLength": 30, "type": "string"},
+          "id": {"read only": true, "type": "integer"},
+          "name": {"maxLength": 200, "type": "string"},
+          "notes": {"type": "string"},
+          "party_type": {
+            "choices": ["charity", "company", "llp", "other", "partnership", "public", "sole_trader"],
+            "type": "string"
+          },
+          "phone": {"maxLength": 30, "type": "string"},
+          "updated_at": {"read only": true, "type": "string (date-time)"}
+        },
+        "PatchedProperty": {
+          "acquired_on": {"may be null": true, "type": "string (date)"},
+          "address_line_1": {"maxLength": 200, "type": "string"},
+          "address_line_2": {"maxLength": 200, "type": "string"},
+          "area_source": {"choices": ["", "drawings", "estimate", "plan", "survey"], "type": "string"},
+          "area_standard": {"choices": ["", "comp6", "other"], "type": "string"},
+          "areas_measured_by": {"maxLength": 150, "type": "string"},
+          "areas_measured_on": {"may be null": true, "type": "string (date)"},
+          "areas_method": {"maxLength": 200, "type": "string"},
+          "available_from": {"may be null": true, "type": "string (date)"},
+          "available_until": {"may be null": true, "type": "string (date)"},
+          "basement_levels": {"maximum": 32767, "may be null": true, "minimum": 0, "type": "integer"},
+          "boundary": {"may be null": true, "read only": true, "type": "object"},
+          "boundary_source": {"maxLength": 255, "type": "string"},
+          "building_description": {"type": "string"},
+          "built": {"maxLength": 40, "type": "string"},
+          "built_year": {"maximum": 2200, "may be null": true, "minimum": 1000, "type": "integer"},
+          "condition_grade": {"choices": ["", "A", "B", "C", "D"], "type": "string"},
+          "condition_surveyed_on": {"may be null": true, "type": "string (date)"},
+          "conservation_area": {"choices": ["", "no", "yes"], "type": "string"},
+          "construction_detail": {"maxLength": 255, "type": "string"},
+          "construction_type": {
+            "choices": [
+              "",
+              "concrete_frame",
+              "masonry",
+              "mixed",
+              "modular",
+              "other",
+              "portal_frame",
+              "steel_frame",
+              "stone",
+              "timber_frame"
+            ],
+            "type": "string"
+          },
+          "created_at": {"read only": true, "type": "string (date-time)"},
+          "designation_notes": {"maxLength": 255, "type": "string"},
+          "disposal_expected_on": {"may be null": true, "type": "string (date)"},
+          "disposal_expected_value": {"decimals": 2, "digits": 12, "may be null": true, "type": "string (decimal)"},
+          "disposal_method": {
+            "choices": [
+              "",
+              "auction",
+              "building",
+              "community",
+              "development",
+              "formal_tender",
+              "informal_tender",
+              "other",
+              "private_treaty"
+            ],
+            "type": "string"
+          },
+          "disposal_price": {"decimals": 2, "digits": 12, "may be null": true, "type": "string (decimal)"},
+          "disposal_reason": {"maxLength": 255, "type": "string"},
+          "disposed_on": {"may be null": true, "type": "string (date)"},
+          "drainage": {"choices": ["", "mains", "none", "private"], "type": "string"},
+          "easting": {"maximum": 2147483647, "may be null": true, "minimum": 0, "type": "integer"},
+          "electricity": {"choices": ["", "none", "single", "three", "yes"], "type": "string"},
+          "exclude_from_publication": {"type": "boolean"},
+          "gea_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "gia_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "holding_purpose": {"choices": ["", "community", "held_for_sale", "investment", "operational", "surplus"], "type": "string"},
+          "id": {"read only": true, "type": "integer"},
+          "ipms1_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "ipms2_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "ipms3_kind": {"choices": ["", "3.1", "3.2"], "type": "string"},
+          "ipms3_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "ipms_checked": {"choices": ["", "no", "yes"], "type": "string"},
+          "ipms_checked_how": {"maxLength": 200, "type": "string"},
+          "ipms_measured_by": {"maxLength": 150, "type": "string"},
+          "ipms_measured_on": {"may be null": true, "type": "string (date)"},
+          "ipms_method": {"maxLength": 200, "type": "string"},
+          "ipms_notes": {"maxLength": 255, "type": "string"},
+          "ipms_source": {"choices": ["", "drawings", "estimate", "plan", "survey"], "type": "string"},
+          "itza_measured_on": {"may be null": true, "type": "string (date)"},
+          "itza_notes": {"maxLength": 255, "type": "string"},
+          "itza_sqm": {"decimals": 2, "digits": 8, "may be null": true, "type": "string (decimal)"},
+          "itza_workings": {"read only": true},
+          "itza_zone_depth_m": {"decimals": 2, "digits": 3, "may be null": true, "type": "string (decimal)"},
+          "listed_building": {"choices": ["", "1", "2", "2star", "local", "no"], "type": "string"},
+          "location_description": {"type": "string"},
+          "mains_gas": {"choices": ["", "no", "yes"], "type": "string"},
+          "mains_water": {"choices": ["", "no", "yes"], "type": "string"},
+          "managing_surveyor": {"may be null": true, "type": "integer"},
+          "name": {"maxLength": 200, "type": "string"},
+          "nia_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "northing": {"maximum": 2147483647, "may be null": true, "minimum": 0, "type": "integer"},
+          "notes": {"type": "string"},
+          "occupation": {"choices": ["", "council", "let", "na", "part_let", "vacant"], "type": "string"},
+          "parent": {"may be null": true, "type": "integer"},
+          "parking": {"type": "string"},
+          "parking_spaces": {"maximum": 2147483647, "may be null": true, "minimum": 0, "type": "integer"},
+          "portfolio": {"may be null": true, "type": "integer"},
+          "portfolio_name": {"read only": true, "type": "string"},
+          "postcode": {
+            "maxLength": 10,
+            "may be empty": true,
+            "pattern": "^[A-Za-z]{1,2}\\d[A-Za-z\\d]?\\s*\\d[A-Za-z]{2}$",
+            "type": "string"
+          },
+          "property_type": {"choices": ["building", "estate", "land", "site", "unit"], "type": "string"},
+          "purpose_category": {"may be null": true, "type": "integer"},
+          "purpose_review_date": {"may be null": true, "type": "string (date)"},
+          "reference": {"maxLength": 30, "type": "string"},
+          "roof_covering": {
+            "choices": [
+              "",
+              "asphalt",
+              "clay_tile",
+              "composite",
+              "concrete_tile",
+              "felt",
+              "fibre_cement",
+              "green",
+              "grp",
+              "liquid",
+              "metal",
+              "metal_sheet",
+              "mixed",
+              "other",
+              "single_ply",
+              "slate"
+            ],
+            "type": "string"
+          },
+          "roof_detail": {"maxLength": 255, "type": "string"},
+          "roof_type": {
+            "choices": ["", "curved", "flat", "hipped", "mansard", "mixed", "mono", "north_light", "other", "pitched"],
+            "type": "string"
+          },
+          "scheduled_monument": {"choices": ["", "no", "yes"], "type": "string"},
+          "services_notes": {"type": "string"},
+          "site_area_ha": {"decimals": 4, "digits": 8, "may be null": true, "type": "string (decimal)"},
+          "site_hazards": {"type": "string"},
+          "solar_capacity_kwp": {"decimals": 2, "digits": 6, "may be null": true, "type": "string (decimal)"},
+          "solar_pv": {"choices": ["", "no", "yes"], "type": "string"},
+          "sssi": {"choices": ["", "no", "yes"], "type": "string"},
+          "storeys": {"maximum": 32767, "may be null": true, "minimum": 0, "type": "integer"},
+          "strategy_section": {"maxLength": 100, "type": "string"},
+          "tenure": {"choices": ["", "freehold", "leasehold", "none", "other"], "type": "string"},
+          "town": {"maxLength": 100, "type": "string"},
+          "updated_at": {"read only": true, "type": "string (date-time)"},
+          "uprn": {"maxLength": 12, "may be empty": true, "pattern": "^\\d{1,12}$", "type": "string"},
+          "use_class": {"maxLength": 20, "type": "string"},
+          "use_description": {"maxLength": 100, "type": "string"},
+          "use_type": {"may be null": true, "type": "integer"},
+          "usrn": {"maxLength": 8, "may be empty": true, "pattern": "^\\d{1,8}$", "type": "string"},
+          "vacancy_status": {"choices": ["", "available", "under_offer", "underlet", "withdrawn"], "type": "string"},
+          "vacant_since": {"may be null": true, "type": "string (date)"},
+          "window_detail": {"maxLength": 255, "type": "string"},
+          "window_type": {
+            "choices": [
+              "",
+              "aluminium",
+              "curtain",
+              "mixed",
+              "none",
+              "other",
+              "rooflights",
+              "steel",
+              "timber_double",
+              "timber_single",
+              "upvc"
+            ],
+            "type": "string"
+          }
+        },
+        "PatchedTitle": {
+          "created_at": {"read only": true, "type": "string (date-time)"},
+          "deeds_location": {"maxLength": 200, "type": "string"},
+          "id": {"read only": true, "type": "integer"},
+          "notes": {"type": "string"},
+          "properties": {"type": "list of integer"},
+          "restrictions_and_covenants": {"type": "string"},
+          "tenure": {"choices": ["freehold", "leasehold"], "type": "string"},
+          "title_class": {
+            "choices": ["", "absolute", "good_leasehold", "possessory", "qualified", "unregistered"],
+            "type": "string"
+          },
+          "title_number": {
+            "maxLength": 12,
+            "may be empty": true,
+            "may be null": true,
+            "pattern": "^[A-Z]{1,3}\\d{1,7}$",
+            "type": "string"
+          },
+          "updated_at": {"read only": true, "type": "string (date-time)"}
+        },
+        "Property": {
+          "acquired_on": {"may be null": true, "type": "string (date)"},
+          "address_line_1": {"maxLength": 200, "type": "string"},
+          "address_line_2": {"maxLength": 200, "type": "string"},
+          "area_source": {"choices": ["", "drawings", "estimate", "plan", "survey"], "type": "string"},
+          "area_standard": {"choices": ["", "comp6", "other"], "type": "string"},
+          "areas_measured_by": {"maxLength": 150, "type": "string"},
+          "areas_measured_on": {"may be null": true, "type": "string (date)"},
+          "areas_method": {"maxLength": 200, "type": "string"},
+          "available_from": {"may be null": true, "type": "string (date)"},
+          "available_until": {"may be null": true, "type": "string (date)"},
+          "basement_levels": {"maximum": 32767, "may be null": true, "minimum": 0, "type": "integer"},
+          "boundary": {"may be null": true, "read only": true, "required": true, "type": "object"},
+          "boundary_source": {"maxLength": 255, "type": "string"},
+          "building_description": {"type": "string"},
+          "built": {"maxLength": 40, "type": "string"},
+          "built_year": {"maximum": 2200, "may be null": true, "minimum": 1000, "type": "integer"},
+          "condition_grade": {"choices": ["", "A", "B", "C", "D"], "type": "string"},
+          "condition_surveyed_on": {"may be null": true, "type": "string (date)"},
+          "conservation_area": {"choices": ["", "no", "yes"], "type": "string"},
+          "construction_detail": {"maxLength": 255, "type": "string"},
+          "construction_type": {
+            "choices": [
+              "",
+              "concrete_frame",
+              "masonry",
+              "mixed",
+              "modular",
+              "other",
+              "portal_frame",
+              "steel_frame",
+              "stone",
+              "timber_frame"
+            ],
+            "type": "string"
+          },
+          "created_at": {"read only": true, "required": true, "type": "string (date-time)"},
+          "designation_notes": {"maxLength": 255, "type": "string"},
+          "disposal_expected_on": {"may be null": true, "type": "string (date)"},
+          "disposal_expected_value": {"decimals": 2, "digits": 12, "may be null": true, "type": "string (decimal)"},
+          "disposal_method": {
+            "choices": [
+              "",
+              "auction",
+              "building",
+              "community",
+              "development",
+              "formal_tender",
+              "informal_tender",
+              "other",
+              "private_treaty"
+            ],
+            "type": "string"
+          },
+          "disposal_price": {"decimals": 2, "digits": 12, "may be null": true, "type": "string (decimal)"},
+          "disposal_reason": {"maxLength": 255, "type": "string"},
+          "disposed_on": {"may be null": true, "type": "string (date)"},
+          "drainage": {"choices": ["", "mains", "none", "private"], "type": "string"},
+          "easting": {"maximum": 2147483647, "may be null": true, "minimum": 0, "type": "integer"},
+          "electricity": {"choices": ["", "none", "single", "three", "yes"], "type": "string"},
+          "exclude_from_publication": {"type": "boolean"},
+          "gea_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "gia_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "holding_purpose": {"choices": ["", "community", "held_for_sale", "investment", "operational", "surplus"], "type": "string"},
+          "id": {"read only": true, "required": true, "type": "integer"},
+          "ipms1_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "ipms2_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "ipms3_kind": {"choices": ["", "3.1", "3.2"], "type": "string"},
+          "ipms3_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "ipms_checked": {"choices": ["", "no", "yes"], "type": "string"},
+          "ipms_checked_how": {"maxLength": 200, "type": "string"},
+          "ipms_measured_by": {"maxLength": 150, "type": "string"},
+          "ipms_measured_on": {"may be null": true, "type": "string (date)"},
+          "ipms_method": {"maxLength": 200, "type": "string"},
+          "ipms_notes": {"maxLength": 255, "type": "string"},
+          "ipms_source": {"choices": ["", "drawings", "estimate", "plan", "survey"], "type": "string"},
+          "itza_measured_on": {"may be null": true, "type": "string (date)"},
+          "itza_notes": {"maxLength": 255, "type": "string"},
+          "itza_sqm": {"decimals": 2, "digits": 8, "may be null": true, "type": "string (decimal)"},
+          "itza_workings": {"read only": true, "required": true},
+          "itza_zone_depth_m": {"decimals": 2, "digits": 3, "may be null": true, "type": "string (decimal)"},
+          "listed_building": {"choices": ["", "1", "2", "2star", "local", "no"], "type": "string"},
+          "location_description": {"type": "string"},
+          "mains_gas": {"choices": ["", "no", "yes"], "type": "string"},
+          "mains_water": {"choices": ["", "no", "yes"], "type": "string"},
+          "managing_surveyor": {"may be null": true, "type": "integer"},
+          "name": {"maxLength": 200, "required": true, "type": "string"},
+          "nia_sqm": {"decimals": 2, "digits": 10, "may be null": true, "type": "string (decimal)"},
+          "northing": {"maximum": 2147483647, "may be null": true, "minimum": 0, "type": "integer"},
+          "notes": {"type": "string"},
+          "occupation": {"choices": ["", "council", "let", "na", "part_let", "vacant"], "type": "string"},
+          "parent": {"may be null": true, "type": "integer"},
+          "parking": {"type": "string"},
+          "parking_spaces": {"maximum": 2147483647, "may be null": true, "minimum": 0, "type": "integer"},
+          "portfolio": {"may be null": true, "type": "integer"},
+          "portfolio_name": {"read only": true, "required": true, "type": "string"},
+          "postcode": {
+            "maxLength": 10,
+            "may be empty": true,
+            "pattern": "^[A-Za-z]{1,2}\\d[A-Za-z\\d]?\\s*\\d[A-Za-z]{2}$",
+            "type": "string"
+          },
+          "property_type": {"choices": ["building", "estate", "land", "site", "unit"], "required": true, "type": "string"},
+          "purpose_category": {"may be null": true, "type": "integer"},
+          "purpose_review_date": {"may be null": true, "type": "string (date)"},
+          "reference": {"maxLength": 30, "required": true, "type": "string"},
+          "roof_covering": {
+            "choices": [
+              "",
+              "asphalt",
+              "clay_tile",
+              "composite",
+              "concrete_tile",
+              "felt",
+              "fibre_cement",
+              "green",
+              "grp",
+              "liquid",
+              "metal",
+              "metal_sheet",
+              "mixed",
+              "other",
+              "single_ply",
+              "slate"
+            ],
+            "type": "string"
+          },
+          "roof_detail": {"maxLength": 255, "type": "string"},
+          "roof_type": {
+            "choices": ["", "curved", "flat", "hipped", "mansard", "mixed", "mono", "north_light", "other", "pitched"],
+            "type": "string"
+          },
+          "scheduled_monument": {"choices": ["", "no", "yes"], "type": "string"},
+          "services_notes": {"type": "string"},
+          "site_area_ha": {"decimals": 4, "digits": 8, "may be null": true, "type": "string (decimal)"},
+          "site_hazards": {"type": "string"},
+          "solar_capacity_kwp": {"decimals": 2, "digits": 6, "may be null": true, "type": "string (decimal)"},
+          "solar_pv": {"choices": ["", "no", "yes"], "type": "string"},
+          "sssi": {"choices": ["", "no", "yes"], "type": "string"},
+          "storeys": {"maximum": 32767, "may be null": true, "minimum": 0, "type": "integer"},
+          "strategy_section": {"maxLength": 100, "type": "string"},
+          "tenure": {"choices": ["", "freehold", "leasehold", "none", "other"], "type": "string"},
+          "town": {"maxLength": 100, "type": "string"},
+          "updated_at": {"read only": true, "required": true, "type": "string (date-time)"},
+          "uprn": {"maxLength": 12, "may be empty": true, "pattern": "^\\d{1,12}$", "type": "string"},
+          "use_class": {"maxLength": 20, "type": "string"},
+          "use_description": {"maxLength": 100, "type": "string"},
+          "use_type": {"may be null": true, "type": "integer"},
+          "usrn": {"maxLength": 8, "may be empty": true, "pattern": "^\\d{1,8}$", "type": "string"},
+          "vacancy_status": {"choices": ["", "available", "under_offer", "underlet", "withdrawn"], "type": "string"},
+          "vacant_since": {"may be null": true, "type": "string (date)"},
+          "window_detail": {"maxLength": 255, "type": "string"},
+          "window_type": {
+            "choices": [
+              "",
+              "aluminium",
+              "curtain",
+              "mixed",
+              "none",
+              "other",
+              "rooflights",
+              "steel",
+              "timber_double",
+              "timber_single",
+              "upvc"
+            ],
+            "type": "string"
+          }
+        },
+        "Title": {
+          "created_at": {"read only": true, "required": true, "type": "string (date-time)"},
+          "deeds_location": {"maxLength": 200, "type": "string"},
+          "id": {"read only": true, "required": true, "type": "integer"},
+          "notes": {"type": "string"},
+          "properties": {"type": "list of integer"},
+          "restrictions_and_covenants": {"type": "string"},
+          "tenure": {"choices": ["freehold", "leasehold"], "required": true, "type": "string"},
+          "title_class": {
+            "choices": ["", "absolute", "good_leasehold", "possessory", "qualified", "unregistered"],
+            "type": "string"
+          },
+          "title_number": {
+            "maxLength": 12,
+            "may be empty": true,
+            "may be null": true,
+            "pattern": "^[A-Z]{1,3}\\d{1,7}$",
+            "type": "string"
+          },
+          "updated_at": {"read only": true, "required": true, "type": "string (date-time)"}
+        }
+      },
+      "sign in": {
+        "apiToken": {"scheme": "bearer", "type": "http"},
+        "cookieAuth": {"in": "cookie", "name": "sessionid", "type": "apiKey"},
+        "password": {"scheme": "basic", "type": "http"}
+      }
+    }
+  }
+}
