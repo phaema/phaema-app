@@ -285,6 +285,7 @@ if env("EMAIL_HOST", default=""):
     EMAIL_PORT = env.int("EMAIL_PORT", default=587)
     EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
     EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+    EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", default=30)  # seconds; without it a silent server holds up the housekeeping
     EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
 else:
     PHAEMA_FALLBACK_EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"

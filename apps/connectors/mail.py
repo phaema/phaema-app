@@ -20,6 +20,12 @@ def _fallback(**kwargs):
     return import_string(settings.PHAEMA_FALLBACK_EMAIL_BACKEND)(**kwargs)
 
 
+def _made_up(address):
+    """The demonstration people's addresses. No mail server accepts them, and trying again and again makes a sender
+    look like a spammer."""
+    return address.rsplit("@", 1)[-1].strip(" >").lower() in ("example.org", "example.com", "example.net")
+
+
 class EmailBackend(BaseEmailBackend):
     def __init__(self, fail_silently=False, **kwargs):
         super().__init__(fail_silently=fail_silently)
@@ -28,6 +34,12 @@ class EmailBackend(BaseEmailBackend):
     def send_messages(self, email_messages):
         if not email_messages:
             return 0
+        if settings.PHAEMA_DEMO_SITE:
+            pretend = [m for m in email_messages if all(_made_up(a) for a in m.recipients())]
+            if pretend:
+                log.info("%s email(s) to the demonstration's made-up people not sent", len(pretend))
+                real = [m for m in email_messages if m not in pretend]
+                return len(pretend) + (self.send_messages(real) or 0 if real else 0)
         if not graph.mail_on():
             return _fallback(fail_silently=self.fail_silently, **self._kwargs).send_messages(email_messages)
         sent = 0

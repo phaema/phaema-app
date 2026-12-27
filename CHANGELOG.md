@@ -10,6 +10,16 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### Fixed
+- One member of staff's address refused by the mail server no longer stops the hourly housekeeping. Everyone else gets their
+  reminders, and stepped rents, planned jobs and the rest carry on. A refused address is tried again once a day, and
+  `./phaema.sh health` names it.
+- If one part of the housekeeping fails, the other parts still run, and the health check says which part failed.
+- The Monday email about service charge deadlines goes once to each administrator, not every hour.
+- The health check says when the mail server cannot be used. A mail server that does not answer is given up on after
+  30 seconds (`EMAIL_TIMEOUT`).
+- A test site does not try to email the demonstration's made-up people.
+
 ### API
 - The API's description now lists the filters on properties: type, purpose, portfolio, occupation and UPRN. They already
   worked, but were not written down.

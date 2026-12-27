@@ -4,11 +4,10 @@ year-end statements within four months of the year end."""
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.core.mail import send_mail
 from django.template.loader import render_to_string
 
+from apps.core import staff_email
 from apps.core.dates import add_months
 from apps.core.roles import ADMINISTRATORS
 
@@ -61,7 +60,9 @@ def upcoming(today=None, window=WARN_DAYS, user=None):
 
 
 def send_weekly(today=None, base_url=""):
-    """On Mondays, email administrators the service charge deadlines coming up. Returns emails sent."""
+    """On Mondays, email administrators the service charge deadlines coming up, once each. Returns emails sent."""
+    from apps.core.models import Heartbeat
+
     today = today or date.today()
     if today.weekday() != 0:
         return 0
@@ -71,9 +72,18 @@ def send_weekly(today=None, base_url=""):
     admins = get_user_model().objects.filter(is_active=True, groups__name=ADMINISTRATORS).exclude(email="").distinct()
     count = 0
     for user in admins:
+        name = f"service-charge-deadlines-{user.pk}"
+        beat = Heartbeat.last(name)
+        if (beat and beat.detail == today.isoformat()) or staff_email.waiting(user.email):
+            continue
         body = render_to_string("servicecharges/email/deadlines.txt",
                                 {"user": user, "items": items, "today": today, "base_url": base_url.rstrip("/")})
-        send_mail(f"PHAEMA: {len(items)} service charge deadline{'s' if len(items) != 1 else ''}", body,
-                  settings.DEFAULT_FROM_EMAIL, [user.email])
-        count += 1
+        subject = f"PHAEMA: {len(items)} service charge deadline{'s' if len(items) != 1 else ''}"
+        try:
+            sent = staff_email.send(subject, body, user.email)
+        except staff_email.MailServerDown:
+            break  # try the rest in the next run
+        if sent:
+            Heartbeat.beat(name, today.isoformat())
+            count += 1
     return count
