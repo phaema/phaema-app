@@ -10,6 +10,18 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+Nothing yet.
+
+## 1.0.0-beta.6 (27 December 2026)
+
+The sixth beta fixes a fault found on the test site: one email address refused by the mail server stopped reminders and the
+rest of the hourly housekeeping for everyone. **Update if PHAEMA sends email.** It also adds a policy on how the API changes.
+
+### Before updating
+- Take a backup first: `./phaema.sh backup`. There are no database changes.
+- A few minutes after updating, run `./phaema.sh health`. If it names a staff address the mail server refuses, correct it in
+  **Administration**, **Users**.
+
 ### Fixed
 - One member of staff's address refused by the mail server no longer stops the hourly housekeeping. Everyone else gets their
   reminders, and stepped rents, planned jobs and the rest carry on. A refused address is tried again once a day, and
@@ -31,6 +43,7 @@ Run `python manage.py migrate` after every update; the installer's update script
 ### Documentation
 - An [API change policy](docs/api-changes.md): what can change in the API and other interfaces, and how much notice councils and
   suppliers get.
+- The user manual, technical manual and test programme are reissued for this release.
 
 ## 1.0.0-beta.5 (25 December 2026)
 

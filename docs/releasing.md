@@ -53,7 +53,7 @@ How long each release gets security fixes is in [SECURITY.md](../SECURITY.md#sup
 comes out, update the table there in the same pull request: the new version becomes current, and the previous one
 gets fixes for critical and high-severity problems for three months (while below 1.0).
 
-During the beta a security fix goes out as the next beta (for example 1.0.0-beta.6).
+During the beta a security fix goes out as the next beta (for example 1.0.0-beta.7).
 
 ## Security fixes
 
