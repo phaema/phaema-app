@@ -3,19 +3,18 @@
 
 Each event type has reminder points, e.g. 180, 90 and 30 days before (set in Module settings).
 Each person gets one email a day at most, listing every event that has reached a new reminder
-point. Each point is sent once only, so running this more often is harmless; if a day is missed,
+point. Each point is sent once only (a refused address is tried again after a day), so running this more often is harmless; if a day is missed,
 only the most recent point is sent. Overdue events are listed again once a week, on Mondays.
 Events assigned to nobody are sent to the administrators.
 """
 from collections import defaultdict
 from datetime import date
 
-from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
 from django.template.loader import render_to_string
 
+from apps.core import staff_email
 from apps.core.models import ModuleSettings
 from apps.core.roles import ADMINISTRATORS
 
@@ -67,17 +66,26 @@ def send_reminders(today=None, base_url=""):
     today = today or date.today()
     count = 0
     for user, items in due_reminders(today).items():
+        if staff_email.waiting(user.email):
+            continue
         items.sort(key=lambda pair: pair[0].due_date)
         context = {"user": user, "items": [(e, (e.due_date - today).days) for e, _s in items],
                    "base_url": base_url.rstrip("/"), "today": today}
         subject = f"PHAEMA: {len(items)} lease event{'s' if len(items) != 1 else ''} need{'s' if len(items) == 1 else ''} attention"
         body = render_to_string("leases/email/reminders.txt", context)
-        with transaction.atomic():
-            try:
-                for event, stage in items:
-                    ReminderLog.objects.create(event=event, stage=stage, sent_to=user.email)
-            except IntegrityError:
-                continue  # another run got there first
-            send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [user.email])
-        count += 1
+        try:
+            with transaction.atomic():
+                logged = [ReminderLog.objects.create(event=event, stage=stage, sent_to=user.email)
+                          for event, stage in items]
+        except IntegrityError:
+            continue  # another run got there first
+        sent = False
+        try:
+            sent = staff_email.send(subject, body, user.email)
+        except staff_email.MailServerDown:
+            break  # try them all again in the next run
+        finally:
+            if not sent:
+                ReminderLog.objects.filter(pk__in=[entry.pk for entry in logged]).delete()
+        count += sent
     return count

@@ -63,6 +63,9 @@ def check_housekeeping():
     if timezone.now() - beat.at > timedelta(hours=HOUSEKEEPING_HOURS):
         return Result("housekeeping", PROBLEM, f"The hourly housekeeping last finished {_ago(beat.at)}. Check that "
                                                "the scheduler is running ('./phaema.sh status' and 'logs').")
+    if beat.detail:
+        return Result("housekeeping", PROBLEM, f"The hourly housekeeping ran {_ago(beat.at)}, but part of it failed: "
+                                               f"{beat.detail}. The reason is in './phaema.sh logs'.")
     return Result("housekeeping", OK, f"The hourly housekeeping last finished {_ago(beat.at)}.")
 
 
@@ -106,6 +109,7 @@ def check_restore_test():
 
 
 def check_emails():
+    from . import staff_email
     from .models import OutgoingEmail
 
     since = timezone.now() - timedelta(hours=24)
@@ -113,7 +117,16 @@ def check_emails():
     if failed:
         return Result("emails", PROBLEM, f"{failed} email(s) to tenants were refused in the last 24 hours. See "
                                          "Administration, Emails to tenants.")
-    return Result("emails", OK, "No emails to tenants refused in the last 24 hours.")
+    fault = staff_email.down()
+    if fault:
+        return Result("emails", PROBLEM, f"The mail server cannot be used, so reminders are not being sent ({fault}). "
+                                         "Check the email settings; the reason is in './phaema.sh logs'.")
+    refused = staff_email.refused_addresses()
+    if refused:
+        shown = ", ".join(refused[:10]) + (" and others" if len(refused) > 10 else "")
+        return Result("emails", ATTENTION, f"The mail server refuses these staff addresses, so their reminders do not "
+                                           f"arrive: {shown}. Correct them in Administration, Users.")
+    return Result("emails", OK, "No emails refused in the last 24 hours.")
 
 
 def check_sign_ins():

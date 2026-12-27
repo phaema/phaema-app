@@ -190,9 +190,9 @@ def changes_to_deal_with(user):
 def send_reminders(base_url, today=None):
     """Once each financial year, from 1 April: email each property liaison with confirmations still to give.
     Called by the daily housekeeping; returns the number of emails sent."""
-    from django.core.mail import send_mail
     from django.urls import reverse
 
+    from apps.core import staff_email
     from apps.core.models import Heartbeat
 
     if not ModuleSettings.load().space_enabled:
@@ -205,18 +205,34 @@ def send_reminders(base_url, today=None):
     for row in confirmation_rows(year=year, today=today):
         if row.confirmation is None and row.occupier.liaison.email:
             waiting.setdefault(row.occupier.liaison, []).append(row)
-    sent = 0
+    sent, missed = 0, False
     for person, rows in waiting.items():
+        told = f"{name}-{person.pk}"
+        if Heartbeat.last(told):
+            continue
+        if staff_email.waiting(person.email):
+            missed = True
+            continue
         lines = [f"Hello {person.get_full_name() or person.get_username()},", "",
                  f"It is the start of the {financial_year_label(year)} financial year. Please check that PHAEMA "
                  "still has the right details for your department's buildings, and confirm them or tell the estates "
                  "team what has changed:", ""]
         lines += [f"- {r.building.name} ({r.occupier.name})" for r in rows]
         lines += ["", f"Open your buildings: {base_url.rstrip('/')}{reverse('occupier:home')}"]
-        send_mail(f"Please confirm your buildings for {financial_year_label(year)}", "\n".join(lines), None,
-                  [person.email])
-        sent += 1
-    Heartbeat.beat(name, f"{sent} email(s)")
+        try:
+            went = staff_email.send(f"Please confirm your buildings for {financial_year_label(year)}",
+                                    "\n".join(lines), person.email)
+        except staff_email.MailServerDown:
+            missed = True
+            break  # try the rest in the next run
+        if went:
+            Heartbeat.beat(told)
+            sent += 1
+        else:
+            missed = True
+    if not missed:
+        Heartbeat.beat(name, "everyone told")
+        Heartbeat.objects.filter(name__startswith=f"{name}-").delete()
     return sent
 
 
