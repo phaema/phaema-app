@@ -5,7 +5,7 @@ says what PHAEMA is, how it is meant to be run, what protects the data, and what
 claim here is backed by the code, the tests or a document named in it; where evidence does not yet exist, it says so.
 The [assurance-status register](assurance-register.md) has the detail behind the last two sections.
 
-**Version:** 1.0.0-beta.5, released 25 December 2026. **Status:** suitable for evaluation and trials with test or
+**Version:** 1.0.0-beta.6, released 27 December 2026. **Status:** suitable for evaluation and trials with test or
 copied data. **Not yet suitable for live estate management**, until the independent tests in the register are done.
 
 ## What it is and how it is built
@@ -53,7 +53,7 @@ recovery times and off-server backup copies are set by whoever hosts it (see the
 | Audit | A change log the database refuses to alter or delete through the application |
 | Unsafe settings | A public site will not start with a weak database password, insecure cookies or portal codes shown on screen |
 | Backups | Nightly database and files backup, 14 days kept; `./phaema.sh restore-test` restores into a separate database and records the result |
-| Monitoring | `./phaema.sh health --alert` (hourly) checks the database, housekeeping, disk, backup age, restore tests, refused emails and sign-in pauses, and emails administrators |
+| Monitoring | `./phaema.sh health --alert` (hourly) checks the database, housekeeping, disk, backup age, restore tests, refused emails, whether the mail server can be used, and sign-in pauses, and emails administrators |
 | Development | Every change runs the full test suite with a coverage minimum, CodeQL, Ruff security rules, a dependency vulnerability check, a restore test and an image build check |
 
 ## Assurance status
