@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework import serializers, viewsets
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
@@ -31,6 +32,17 @@ class TitleSerializer(ModelCleanSerializer):
         read_only_fields = ["created_at", "updated_at"]
 
 
+FILTERS = {
+    "property_type": (str, "Only this type, as the code used in the property's own property_type field."),
+    "holding_purpose": (str, "Only this purpose, as the code used in holding_purpose."),
+    "portfolio": (int, "Only this portfolio (its id)."),
+    "occupation": (str, "Only this occupation, as the code used in occupation."),
+    "uprn": (str, "Only the property with this UPRN."),
+}
+
+
+@extend_schema_view(list=extend_schema(parameters=[
+    OpenApiParameter(name, kind, description=text) for name, (kind, text) in FILTERS.items()]))
 class PropertyViewSet(viewsets.ModelViewSet):
     """Property register. Everyone with a role can read; changes follow the user's role."""
 
@@ -45,7 +57,7 @@ class PropertyViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         qs = super().get_queryset()
-        for param in ("property_type", "holding_purpose", "portfolio", "occupation", "uprn"):
+        for param in FILTERS:
             value = self.request.query_params.get(param)
             if value:
                 try:

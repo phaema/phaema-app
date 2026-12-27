@@ -10,6 +10,14 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
+### API
+- The API's description now lists the filters on properties: type, purpose, portfolio, occupation and UPRN. They already
+  worked, but were not written down.
+
+### For developers
+- Every change is checked for anything that would break a connected system: the API, map layers, open data, finance export
+  and health check. `python manage.py api_contract` shows what has changed.
+
 ### Documentation
 - An [API change policy](docs/api-changes.md): what can change in the API and other interfaces, and how much notice councils and
   suppliers get.

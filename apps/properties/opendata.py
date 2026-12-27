@@ -75,6 +75,7 @@ def _available(rows):
             and p.pk not in parents]
 
 
+FORMATS = ("csv", "json", "geojson")
 DATASETS = {
     "land-and-assets": ("Land and assets", "Every piece of land and every building the council owns or uses, as the "
                         "Local Government Transparency Code requires.", ASSET_COLUMNS, lambda rows: rows),
@@ -93,7 +94,7 @@ def index(request):
 @cache_page(300)
 def dataset(request, slug, fmt):
     settings = _enabled()
-    if slug not in DATASETS or fmt not in ("csv", "json", "geojson"):
+    if slug not in DATASETS or fmt not in FORMATS:
         raise Http404
     title, description, columns, pick = DATASETS[slug]
     rows = pick(_without_excluded_parents())
