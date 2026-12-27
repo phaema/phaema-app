@@ -10,7 +10,9 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
-Nothing yet.
+### Documentation
+- An [API change policy](docs/api-changes.md): what can change in the API and other interfaces, and how much notice councils and
+  suppliers get.
 
 ## 1.0.0-beta.5 (25 December 2026)
 

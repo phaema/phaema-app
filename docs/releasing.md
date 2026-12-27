@@ -17,7 +17,8 @@ with notes, and an entry in [CHANGELOG.md](../CHANGELOG.md).
 
 1. Make sure `main` is green: tests, coverage minimum, Ruff, CodeQL and the dependency check.
 2. Move the **Unreleased** entries in `CHANGELOG.md` under a new heading with the number and date. Keep
-   **Before updating** at the top of the entry if anything needs action.
+   **Before updating** at the top of the entry if anything needs action. Changes to the API and other interfaces go under
+   **API**, following the [API change policy](api-changes.md).
 3. Set `PHAEMA_VERSION` in `phaema/settings.py` to the same number.
 4. Check the documents in [docs/procurement/document-control.md](procurement/document-control.md) against the
    release, and update the release they describe and the review date there. Update the support table in SECURITY.md
