@@ -30,7 +30,8 @@ These are templates, not legal advice. Each council's data protection officer de
 periods and risks for its own use. The [SECURITY.md](../../SECURITY.md) policy and the
 [technical manual](https://phaema.co.uk/docs/technical-manual.html) hold the technical detail behind the answers.
 
-Two technical guides sit beside the pack: [backup and recovery](../backups.md), for whoever runs the server, and the
+Three technical guides sit beside the pack: [backup and recovery](../backups.md), for whoever runs the server; the
+[API change policy](../api-changes.md), for anyone connecting another system; and the
 [integration catalogue](../integrations.md), listing every connection PHAEMA makes or offers, with its direction,
 authentication, data and limits.
 
