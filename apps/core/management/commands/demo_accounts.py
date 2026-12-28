@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Save and restore the real sign-ins (and open test account requests) on a public test site, so its data can be
-reset without losing them.
+"""Save and restore the real sign-ins, open test account requests, and when the last backup and restore test were made,
+on a public test site, so its data can be reset without losing them.
 
     python manage.py demo_accounts export > accounts.json
     python manage.py demo_accounts import < accounts.json
@@ -17,8 +17,10 @@ from django.contrib.auth.models import Group
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from apps.core.models import AccessArea, AccountRequest, StaffProfile
+from apps.core.models import AccessArea, AccountRequest, Heartbeat, StaffProfile
 
+# The backups are files on the server, so they are still there after a reset: the health check must still know of them.
+KEPT_RECORDS = ("backup", "restore-test")
 FIELDS = ("username", "first_name", "last_name", "email", "password", "is_active", "is_staff", "is_superuser")
 
 
@@ -33,12 +35,13 @@ class Command(BaseCommand):
         if not settings.PHAEMA_DEMO_SITE:
             raise CommandError("Only for a test site: set PHAEMA_DEMO_SITE=True first.")
         if action == "export":
-            data = {"accounts": export_accounts(), "requests": export_requests()}
+            data = {"accounts": export_accounts(), "requests": export_requests(), "records": export_records()}
             self.stdout.write(json.dumps(data, indent=1))
         else:
             data = json.load(options.get("stdin") or sys.stdin)
             count = import_accounts(data["accounts"])
             requests = import_requests(data.get("requests", []))
+            import_records(data.get("records", []))
             self.stderr.write(f"Restored {count} accounts and {requests} account requests.")
 
 
@@ -89,3 +92,17 @@ def import_requests(rows):
         req = AccountRequest.objects.create(**{f: row[f] for f in REQUEST_FIELDS})
         AccountRequest.objects.filter(pk=req.pk).update(requested_at=parse_datetime(row["requested_at"]))
     return len(rows)
+
+
+def export_records():
+    return [{"name": beat.name, "at": beat.at.isoformat(), "detail": beat.detail}
+            for beat in Heartbeat.objects.filter(name__in=KEPT_RECORDS).order_by("name")]
+
+
+def import_records(rows):
+    from django.utils.dateparse import parse_datetime
+
+    for row in rows:
+        if row["name"] in KEPT_RECORDS:
+            Heartbeat.objects.update_or_create(name=row["name"], defaults={"at": parse_datetime(row["at"]),
+                                                                           "detail": row["detail"]})

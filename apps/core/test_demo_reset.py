@@ -47,6 +47,29 @@ def test_accounts_survive_a_reset(settings, make_user):
     assert not get_user_model().objects.filter(username="demo.someone").exists()
 
 
+def test_a_reset_remembers_the_backup_and_restore_test(settings, db):
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from apps.core import health
+    from apps.core.models import Heartbeat
+
+    settings.PHAEMA_DEMO_SITE = True
+    made = timezone.now() - timedelta(hours=3)
+    for name in ("backup", "restore-test", "housekeeping"):
+        Heartbeat.beat(name, "made")
+    Heartbeat.objects.update(at=made)
+    out = io.StringIO()
+    call_command("demo_accounts", "export", stdout=out)
+    Heartbeat.objects.all().delete()  # the reset makes a new database
+    assert health.check_backup().status == health.PROBLEM
+    call_command("demo_accounts", "import", stdin=io.StringIO(out.getvalue()), stderr=io.StringIO())
+    assert health.check_backup().status == health.OK and health.check_restore_test().status == health.OK
+    assert Heartbeat.last("backup").at == made  # when it was made, not when the site was reset
+    assert Heartbeat.last("housekeeping") is None  # that has to run again
+
+
 def test_test_site_banner(settings, make_user):
     client = Client()
     client.force_login(make_user("t.viewer", "Viewers"))

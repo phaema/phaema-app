@@ -10,7 +10,8 @@ Run `python manage.py migrate` after every update; the installer's update script
 
 ## Unreleased
 
-Nothing yet.
+### Fixed
+- A test site no longer warns that no backup has been recorded after each reset of its demonstration data.
 
 ## 1.0.0-beta.6 (27 December 2026)
 
