@@ -91,7 +91,7 @@ Installing with `--demo` marks the server as a public test site (`PHAEMA_DEMO_SI
 page then tells testers that the data is fictional and reset every 48 hours, and a nightly job at 03:00 resets
 it once 48 hours have passed. A reset backs up first, wipes everything (including anything testers added),
 reloads the demonstration data with today's dates, and puts back every sign-in that is not a demonstration
-person, with its password, role and access areas. Change the interval with `PHAEMA_DEMO_RESET_HOURS` in `.env`.
+person, with its password, role and access areas. The record of the last backup and restore test is kept too. Change the interval with `PHAEMA_DEMO_RESET_HOURS` in `.env`.
 The log is in `/var/log/phaema-demo-reset.log`. Never set `PHAEMA_DEMO_SITE` on a server with real data.
 
 Visitors can ask for a sign-in with **Request a test account**, linked from the banner and the sign-in page.
