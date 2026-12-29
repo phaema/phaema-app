@@ -54,8 +54,14 @@ has_alerts() {  # A real report always lists some alerts, if only those accepted
   [ -s "$1" ] && [ "$(jq '[.site[]?.alerts[]?] | length' "$1" 2>/dev/null || echo 0)" -gt 0 ]
 }
 
-signed_in() {  # start address, Cookie header: the start page opens, rather than sending the visitor to sign in
-  [ -z "$2" ] || [ "$(curl -s -o /dev/null -w '%{http_code}' -H "Cookie: $2" "$1")" = 200 ]
+signed_in() {  # start address, Cookie header: the start page opens, or leads to a page that is not for signing in
+  [ -z "$2" ] && return
+  # A start page may send people on, as the tenant portal does for a tenant with one agreement.
+  case "$(curl -sL --max-redirs 5 -o /dev/null -w '%{http_code} %{url_effective}' -H "Cookie: $2" "$1")" in
+    *login* | *sign-in*) return 1 ;;
+    "200 "*) return 0 ;;
+    *) return 1 ;;
+  esac
 }
 
 scan() {  # name, start address, Cookie header
